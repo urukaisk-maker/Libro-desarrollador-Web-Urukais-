@@ -1,14 +1,22 @@
-// Abrir enlaces externos en pestaña nueva
-document.addEventListener('DOMContentLoaded', function () {
-    const links = document.querySelectorAll('a[href^="http"]');
+// external-links.js — Abrir enlaces externos en pestaña nueva
+// Compatible con Material for MkDocs navigation.instant
 
+(function () {
+  'use strict';
+
+  function bootstrap() {
+    var links = document.querySelectorAll('a[href^="http"]');
     links.forEach(function (link) {
-        // No tocar los que ya tienen target
-        if (link.getAttribute('target')) return;
-        // No tocar los del mismo dominio
-        if (link.hostname === window.location.hostname) return;
-
-        link.setAttribute('target', '_blank');
-        link.setAttribute('rel', 'noopener noreferrer');
+      if (link.getAttribute('target')) return;
+      if (link.hostname === window.location.hostname) return;
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener noreferrer');
     });
-});
+  }
+
+  if (typeof document$ !== 'undefined') {
+    document$.subscribe(bootstrap);
+  } else {
+    document.addEventListener('DOMContentLoaded', bootstrap);
+  }
+})();

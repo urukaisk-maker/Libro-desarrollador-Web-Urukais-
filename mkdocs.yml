@@ -21,6 +21,8 @@ theme:
     - navigation.path
     - navigation.tracking
     - navigation.indexes
+    - navigation.instant
+    - navigation.instant.progress
     - search.suggest
     - search.highlight
     - search.share
@@ -186,15 +188,6 @@ nav:
 
 plugins:
   - search
-
-  - i18n:
-      languages:
-        - locale: es
-          name: Español
-          default: true
-        - locale: en
-          name: English
-
   - mkdocs-video
   - meta
 
@@ -213,7 +206,7 @@ plugins:
   - minify:
       minify_html: true
       minify_js: true
-      minify_css: false
+      minify_css: true
       htmlmin_opts:
         remove_comments: true
 
@@ -273,15 +266,10 @@ extra:
     - icon: fontawesome/solid/globe
       link: https://silly-boba-dc057e.netlify.app/
       name: Portfolio de Urukais
-  alternate:
-    - name: Español
-      link: /
-      lang: es
-    - name: English
-      link: /en/
-      lang: en
+
   analytics:
     provider: google
     property: G-61PDYH5BZN
+    feedback: false
 
 copyright: © 2027  Manuel Casimiro Carrasco — Urukais

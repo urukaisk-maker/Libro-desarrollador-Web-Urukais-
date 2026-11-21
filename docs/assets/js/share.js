@@ -68,14 +68,18 @@
     return true;
   }
 
-  // Ejecutar cuando el DOM esté listo, y reintentar por si Material tarda
-  document.addEventListener('DOMContentLoaded', function () {
+  function bootstrap() {
     if (!inyectar()) {
       var intentos = 0;
       var timer = setInterval(function () {
         if (inyectar() || ++intentos > 25) clearInterval(timer);
       }, 200);
     }
-  });
+  }
 
+  if (typeof document$ !== 'undefined') {
+    document$.subscribe(bootstrap);
+  } else {
+    document.addEventListener('DOMContentLoaded', bootstrap);
+  }
 })();

@@ -1,3 +1,4 @@
+cat > docs/javascripts/project-menu.js << 'URUKAIS_EOF'
 (function () {
   'use strict';
 
@@ -6,23 +7,24 @@
     if (!menu || menu.dataset.init === 'true') return;
     menu.dataset.init = 'true';
 
-    // Inyectar botón trigger en el header (antes del botón de búsqueda)
     const headerInner = document.querySelector('.md-header__inner');
-    const searchBtn = headerInner ? headerInner.querySelector('label[for="__search"]') : null;
+    const searchBtn = headerInner
+      ? headerInner.querySelector('label[for="__search"]')
+      : null;
 
     if (headerInner && searchBtn && !document.querySelector('.uru-menu-trigger')) {
-      const trigger = document.createElement('button');
-      trigger.type = 'button';
-      trigger.className = 'md-header__button md-icon uru-menu-trigger';
-      trigger.setAttribute('aria-label', 'Abrir menú del proyecto');
-      trigger.setAttribute('aria-expanded', 'false');
-      trigger.setAttribute('aria-controls', 'uruProjectMenu');
-      trigger.innerHTML =
+      const triggerBtn = document.createElement('button');
+      triggerBtn.type = 'button';
+      triggerBtn.className = 'md-header__button md-icon uru-menu-trigger';
+      triggerBtn.setAttribute('aria-label', 'Abrir menú del proyecto');
+      triggerBtn.setAttribute('aria-expanded', 'false');
+      triggerBtn.setAttribute('aria-controls', 'uruProjectMenu');
+      triggerBtn.innerHTML =
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">' +
         '<path fill="currentColor" d="M16 12a2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2 2 2 0 0 1-2-2' +
         'm-6 0a2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2 2 2 0 0 1-2-2' +
         'm-6 0a2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2 2 2 0 0 1-2-2z"/></svg>';
-      searchBtn.parentNode.insertBefore(trigger, searchBtn);
+      searchBtn.parentNode.insertBefore(triggerBtn, searchBtn);
     }
 
     const trigger = document.querySelector('.uru-menu-trigger');
@@ -53,7 +55,11 @@
     });
 
     document.addEventListener('click', (e) => {
-      if (menu.classList.contains('is-open') && !menu.contains(e.target) && !trigger.contains(e.target)) {
+      if (
+        menu.classList.contains('is-open') &&
+        !menu.contains(e.target) &&
+        !trigger.contains(e.target)
+      ) {
         close();
       }
     });
@@ -63,13 +69,6 @@
     });
   }
 
-  if (typeof document$ !== 'undefined') {
-    document$.subscribe(initProjectMenu);
-  } else {
-    document.addEventListener('DOMContentLoaded', initProjectMenu);
-  }
-  /* A11Y: añadir aria-label al dialog del buscador de Material */
-(function () {
   function fixSearchAria() {
     document.querySelectorAll('.md-search[role="dialog"]').forEach(function (el) {
       if (!el.getAttribute('aria-label')) {
@@ -79,8 +78,14 @@
   }
 
   if (typeof document$ !== 'undefined') {
-    document$.subscribe(fixSearchAria);
+    document$.subscribe(() => {
+      initProjectMenu();
+      fixSearchAria();
+    });
   } else {
-    document.addEventListener('DOMContentLoaded', fixSearchAria);
+    document.addEventListener('DOMContentLoaded', () => {
+      initProjectMenu();
+      fixSearchAria();
+    });
   }
 })();

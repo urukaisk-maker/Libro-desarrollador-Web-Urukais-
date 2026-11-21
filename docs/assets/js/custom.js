@@ -1,423 +1,290 @@
-// ============================================
-// GAMIFICACIÓN: CAPÍTULOS COMPLETADOS
-// ============================================
-document.addEventListener('DOMContentLoaded', () => {
-  console.log("🎮 Script de gamificación cargado");
+// custom.js — Scripts de página personalizados
+// Compatible con Material for MkDocs navigation.instant
+// (command palette eliminada: vive solo en command-palette.js)
 
-  // Solo ejecutar en páginas de capítulos
-  const path = window.location.pathname;
-  if (!path.includes('/capitulos/')) return;
+(function () {
+  'use strict';
 
-  // Esperar un poco a que Material cargue el DOM
-  setTimeout(() => {
-    const content = document.querySelector('.md-content__inner');
-    if (!content) {
-      console.log("❌ No se encontró .md-content__inner");
-      return;
-    }
+  // ─────────────────────────────────────────────────────────
+  // 1. GAMIFICACIÓN: marcar capítulo como completado
+  // ─────────────────────────────────────────────────────────
+  function initChapterComplete() {
+    var path = window.location.pathname;
+    if (path.indexOf('/capitulos/') === -1) return;
 
-    // Crear el contenedor del botón
-    const wrapper = document.createElement('div');
-    wrapper.className = 'chapter-complete-wrapper';
+    setTimeout(function () {
+      var content = document.querySelector('.md-content__inner');
+      if (!content) return;
+      if (content.querySelector('.chapter-complete-wrapper')) return;
 
-    const btn = document.createElement('button');
-    btn.className = 'chapter-complete-btn';
+      var wrapper = document.createElement('div');
+      wrapper.className = 'chapter-complete-wrapper';
 
-    // Comprobar si ya está completado en localStorage
-    const completedChapters = JSON.parse(localStorage.getItem('completed_chapters') || '[]');
-    const isCompleted = completedChapters.includes(path);
+      var btn = document.createElement('button');
+      btn.className = 'chapter-complete-btn';
 
-    if (isCompleted) {
-      btn.classList.add('completed');
-      btn.innerHTML = '✅ Capítulo completado';
-      btn.disabled = true;
+      var completedChapters = JSON.parse(localStorage.getItem('completed_chapters') || '[]');
+      var isCompleted = completedChapters.indexOf(path) !== -1;
+
+      if (isCompleted) {
+        btn.classList.add('completed');
+        btn.innerHTML = '✅ Capítulo completado';
+        btn.disabled = true;
+      } else {
+        btn.innerHTML = '🎯 Marcar como completado';
+      }
+
+      var navFooter = document.querySelector('.md-footer__inner');
+      if (navFooter) {
+        navFooter.parentNode.insertBefore(wrapper, navFooter);
+      } else {
+        content.appendChild(wrapper);
+      }
+      wrapper.appendChild(btn);
+
+      btn.addEventListener('click', function () {
+        if (btn.classList.contains('completed')) return;
+        var list = JSON.parse(localStorage.getItem('completed_chapters') || '[]');
+        if (list.indexOf(path) === -1) list.push(path);
+        localStorage.setItem('completed_chapters', JSON.stringify(list));
+        btn.classList.add('completed');
+        btn.innerHTML = '✅ Capítulo completado';
+        btn.disabled = true;
+        mostrarToastInsignia(list.length);
+      });
+    }, 300);
+  }
+
+  function mostrarToastInsignia(total) {
+    var toast = document.createElement('div');
+    toast.className = 'badge-toast';
+    toast.innerHTML =
+      '<div class="badge-toast__icon">🏆</div>' +
+      '<div>' +
+        '<div style="font-weight: 700;">¡Logro desbloqueado!</div>' +
+        '<div style="font-size: 0.85rem; color: #cbd5e1;">Has completado ' +
+          total + ' capítulo' + (total > 1 ? 's' : '') + '</div>' +
+      '</div>';
+    document.body.appendChild(toast);
+    setTimeout(function () { toast.classList.add('show'); }, 100);
+    setTimeout(function () {
+      toast.classList.remove('show');
+      setTimeout(function () { toast.remove(); }, 400);
+    }, 4000);
+  }
+
+  // ─────────────────────────────────────────────────────────
+  // 2. DASHBOARD DE LOGROS
+  // ─────────────────────────────────────────────────────────
+  function initDashboard() {
+    var dashboard = document.getElementById('achievements-dashboard');
+    if (!dashboard || dashboard.dataset.init === 'true') return;
+    dashboard.dataset.init = 'true';
+
+    var completedChapters = JSON.parse(localStorage.getItem('completed_chapters') || '[]');
+    var totalChapters = 38;
+    var progress = Math.round((completedChapters.length / totalChapters) * 100);
+
+    var html =
+      '<div style="background: var(--md-default-bg-color); padding: 2rem; border-radius: 16px; border: 1px solid var(--md-default-fg-color--lightest); margin-bottom: 2rem;">' +
+        '<h3 style="margin-top: 0; color: var(--md-primary-fg-color);">Tu Progreso</h3>' +
+        '<div style="background: #e2e8f0; height: 20px; border-radius: 10px; overflow: hidden; margin: 1rem 0;">' +
+          '<div style="background: linear-gradient(90deg, #a78bfa, #22d3ee); height: 100%; width: ' + progress + '%; transition: width 1s ease-out;"></div>' +
+        '</div>' +
+        '<p style="margin: 0; font-weight: 600; text-align: right;">' + progress + '% completado (' + completedChapters.length + '/' + totalChapters + ' capítulos)</p>' +
+      '</div>' +
+      '<h3>Capítulos Completados</h3>' +
+      '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">';
+
+    if (completedChapters.length === 0) {
+      html += '<p>Aún no has completado ningún capítulo. ¡Empieza por el <a href="../capitulos/01-introduccion/">Capítulo 1</a>!</p>';
     } else {
-      btn.innerHTML = '🎯 Marcar como completado';
+      completedChapters.forEach(function (p) {
+        var parts = p.split('/');
+        var slug = parts[parts.length - 2] || parts[parts.length - 1];
+        var nombre = slug.replace(/-/g, ' ').replace(/\b\w/g, function (l) { return l.toUpperCase(); });
+        html +=
+          '<div style="background: #dcfce7; color: #166534; padding: 1rem; border-radius: 8px; border: 1px solid #bbf7d0; font-weight: 600; display: flex; align-items: center; gap: 0.5rem;">' +
+            '<span style="font-size: 1.2rem;">✅</span> ' + nombre +
+          '</div>';
+      });
+    }
+    html += '</div>';
+    dashboard.innerHTML = html;
+  }
+
+  // ─────────────────────────────────────────────────────────
+  // 3. ANIMACIONES DE SCROLL (FADE-IN)
+  // ─────────────────────────────────────────────────────────
+  var fadeObserver = null;
+  function initFadeIn() {
+    var els = document.querySelectorAll(
+      '.md-typeset h2:not(.fade-in-section), ' +
+      '.md-typeset h3:not(.fade-in-section), ' +
+      '.grid.cards > ul > li:not(.fade-in-section), ' +
+      '.quiz-container:not(.fade-in-section), ' +
+      '.live-sandbox-wrapper:not(.fade-in-section)'
+    );
+    if (!els.length) return;
+
+    if (!fadeObserver) {
+      fadeObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            fadeObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
     }
 
-    // Insertar al final del contenido (antes de la navegación si es posible)
-    const navFooter = document.querySelector('.md-footer__inner');
-    if (navFooter) {
-      navFooter.parentNode.insertBefore(wrapper, navFooter);
-    } else {
-      content.appendChild(wrapper);
-    }
-    wrapper.appendChild(btn);
-
-    // Lógica al hacer clic
-    btn.addEventListener('click', () => {
-      if (btn.classList.contains('completed')) return;
-
-      completedChapters.push(path);
-      localStorage.setItem('completed_chapters', JSON.stringify(completedChapters));
-
-      btn.classList.add('completed');
-      btn.innerHTML = '✅ Capítulo completado';
-      btn.disabled = true;
-
-      mostrarToastInsignia(completedChapters.length);
-    });
-  }, 500); // Esperar 500ms para asegurar que Material ha renderizado
-});
-
-function mostrarToastInsignia(total) {
-  const toast = document.createElement('div');
-  toast.className = 'badge-toast';
-  toast.innerHTML = `
-  <div class="badge-toast__icon">🏆</div>
-  <div>
-  <div style="font-weight: 700;">¡Logro desbloqueado!</div>
-  <div style="font-size: 0.85rem; color: #cbd5e1;">Has completado ${total} capítulo${total > 1 ? 's' : ''}</div>
-  </div>
-  `;
-  document.body.appendChild(toast);
-
-  setTimeout(() => toast.classList.add('show'), 100);
-  setTimeout(() => {
-    toast.classList.remove('show');
-    setTimeout(() => toast.remove(), 400);
-  }, 4000);
-}
-
-// ============================================
-// DASHBOARD DE LOGROS
-// ============================================
-document.addEventListener('DOMContentLoaded', () => {
-  const dashboard = document.getElementById('achievements-dashboard');
-  if (!dashboard) return;
-
-  const completedChapters = JSON.parse(localStorage.getItem('completed_chapters') || '[]');
-  const totalChapters = 36;
-  const progress = Math.round((completedChapters.length / totalChapters) * 100);
-
-  // Generar HTML del dashboard
-  let html = `
-  <div style="background: var(--md-default-bg-color); padding: 2rem; border-radius: 16px; border: 1px solid var(--md-default-fg-color--lightest); margin-bottom: 2rem;">
-  <h3 style="margin-top: 0; color: var(--md-primary-fg-color);">Tu Progreso</h3>
-  <div style="background: #e2e8f0; height: 20px; border-radius: 10px; overflow: hidden; margin: 1rem 0;">
-  <div style="background: linear-gradient(90deg, #a78bfa, #22d3ee); height: 100%; width: ${progress}%; transition: width 1s ease-out;"></div>
-  </div>
-  <p style="margin: 0; font-weight: 600; text-align: right;">${progress}% completado (${completedChapters.length}/${totalChapters} capítulos)</p>
-  </div>
-
-  <h3>Capítulos Completados</h3>
-  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
-  `;
-
-  if (completedChapters.length === 0) {
-    html += `<p>Aún no has completado ningún capítulo. ¡Empieza por el <a href="../capitulos/01-introduccion/">Capítulo 1</a>!</p>`;
-  } else {
-    completedChapters.forEach(path => {
-      // Extraer el nombre del capítulo de la URL
-      const parts = path.split('/');
-      const slug = parts[parts.length - 2] || parts[parts.length - 1];
-      const nombre = slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-
-      html += `
-      <div style="background: #dcfce7; color: #166534; padding: 1rem; border-radius: 8px; border: 1px solid #bbf7d0; font-weight: 600; display: flex; align-items: center; gap: 0.5rem;">
-      <span style="font-size: 1.2rem;">✅</span> ${nombre}
-      </div>
-      `;
+    els.forEach(function (el) {
+      el.classList.add('fade-in-section');
+      fadeObserver.observe(el);
     });
   }
-  html += `</div>`;
 
-  dashboard.innerHTML = html;
-});
+  // ─────────────────────────────────────────────────────────
+  // 4. CALENDARIO (solo si existe #calendar y FullCalendar cargado)
+  // ─────────────────────────────────────────────────────────
+  function initCalendar() {
+    var calendarEl = document.getElementById('calendar');
+    if (!calendarEl || calendarEl.dataset.init === 'true') return;
+    if (typeof FullCalendar === 'undefined') return;
+    calendarEl.dataset.init = 'true';
 
-// ============================================
-// ANIMACIONES DE SCROLL (FADE-IN)
-// ============================================
-document.addEventListener('DOMContentLoaded', () => {
-  // Elementos a animar
-  const elementsToAnimate = document.querySelectorAll(
-    '.md-typeset h2, .md-typeset h3, .grid.cards > ul > li, .quiz-container, .live-sandbox-wrapper'
-  );
+    var eventosOficiales = [
+      { title: 'Taller: Tu primer portfolio', date: '2026-11-15', color: '#a78bfa' },
+      { title: 'Directo: Entrevistas técnicas', date: '2026-12-20', color: '#22d3ee' },
+      { title: 'Charla: Introducción', date: '2026-10-01', color: '#16a34a' },
+      { title: 'Reto Semanal #1', date: '2026-10-18', color: '#f59e0b' },
+      { title: 'Reto Semanal #2', date: '2026-10-25', color: '#f59e0b' },
+      { title: 'Reto Semanal #3', date: '2026-11-01', color: '#f59e0b' },
+      { title: 'Reto Semanal #4', date: '2026-11-08', color: '#f59e0b' },
+      { title: 'Reto Semanal #5', date: '2026-11-15', color: '#f59e0b' }
+    ];
 
-  // Añadir la clase inicial a todos
-  elementsToAnimate.forEach(el => el.classList.add('fade-in-section'));
+    var eventosUsuario = JSON.parse(localStorage.getItem('mis_eventos_urukais') || '[]');
 
-  // Configurar el observer
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target); // Solo animar una vez
+    var calendar = new FullCalendar.Calendar(calendarEl, {
+      initialView: 'dayGridMonth',
+      locale: 'es',
+      selectable: true,
+      headerToolbar: {
+        left: 'prev,next today',
+        center: 'title',
+        right: 'dayGridMonth,listWeek'
+      },
+      buttonText: { today: 'Hoy', month: 'Mes', week: 'Semana', list: 'Lista' },
+      events: eventosOficiales.concat(eventosUsuario),
+
+      dateClick: function (info) {
+        var titulo = prompt('📌 Añadir evento para el ' + info.dateStr + ':\n(Escribe el título o deja vacío para cancelar)');
+        if (!titulo || !titulo.trim()) return;
+        var nuevoEvento = {
+          id: 'user_' + Date.now(),
+          title: '📌 ' + titulo.trim(),
+          start: info.dateStr,
+          color: '#16a34a',
+          allDay: true
+        };
+        eventosUsuario.push(nuevoEvento);
+        localStorage.setItem('mis_eventos_urukais', JSON.stringify(eventosUsuario));
+        calendar.addEvent(nuevoEvento);
+      },
+
+      eventClick: function (info) {
+        var id = info.event.id;
+        if (id && id.indexOf('user_') === 0) {
+          if (confirm('¿Eliminar "' + info.event.title + '"?')) {
+            info.event.remove();
+            eventosUsuario = eventosUsuario.filter(function (e) { return e.id !== id; });
+            localStorage.setItem('mis_eventos_urukais', JSON.stringify(eventosUsuario));
+          }
+        } else {
+          alert(info.event.title + '\n📅 ' + info.event.startStr);
+        }
       }
     });
-  }, {
-    threshold: 0.1, // Se activa cuando el 10% del elemento es visible
-    rootMargin: '0px 0px -50px 0px'
-  });
 
-  // Observar cada elemento
-  elementsToAnimate.forEach(el => observer.observe(el));
-});
+    calendar.render();
 
-// ============================================
-// CALENDARIO (FULLCALENDAR) - CON EVENTOS LOCALES
-// ============================================
-document.addEventListener('DOMContentLoaded', () => {
-  const calendarEl = document.getElementById('calendar');
-  if (!calendarEl || typeof FullCalendar === 'undefined') return;
-
-  // Eventos oficiales del libro
-  const eventosOficiales = [
-    { title: 'Taller: Tu primer portfolio', date: '2026-11-15', color: '#a78bfa' },
-    { title: 'Directo: Entrevistas técnicas', date: '2026-12-20', color: '#22d3ee' },
-    { title: 'Charla: Introducción', date: '2026-10-01', color: '#16a34a' },
-    { title: 'Reto Semanal #1', date: '2026-10-18', color: '#f59e0b' },
-    { title: 'Reto Semanal #2', date: '2026-10-25', color: '#f59e0b' },
-    { title: 'Reto Semanal #3', date: '2026-11-01', color: '#f59e0b' },
-    { title: 'Reto Semanal #4', date: '2026-11-08', color: '#f59e0b' },
-    { title: 'Reto Semanal #5', date: '2026-11-15', color: '#f59e0b' }
-  ];
-
-  // Cargar eventos guardados por el usuario
-  let eventosUsuario = JSON.parse(localStorage.getItem('mis_eventos_urukais') || '[]');
-
-  const calendar = new FullCalendar.Calendar(calendarEl, {
-    initialView: 'dayGridMonth',
-    locale: 'es',
-    selectable: true,
-    headerToolbar: {
-      left: 'prev,next today',
-      center: 'title',
-      right: 'dayGridMonth,listWeek'
-    },
-    buttonText: { today: 'Hoy', month: 'Mes', week: 'Semana', list: 'Lista' },
-    events: [...eventosOficiales, ...eventosUsuario],
-
-    // Añadir evento al hacer clic en un día
-    dateClick: (info) => {
-      const titulo = prompt(`📌 Añadir evento para el ${info.dateStr}:\n(Escribe el título o deja vacío para cancelar)`);
-      if (!titulo || titulo.trim() === '') return;
-
-      const nuevoEvento = {
-        id: 'user_' + Date.now(),
-                                             title: '📌 ' + titulo.trim(),
-                                             start: info.dateStr,
-                                             color: '#16a34a',
-                                             allDay: true
-      };
-
-      eventosUsuario.push(nuevoEvento);
-      localStorage.setItem('mis_eventos_urukais', JSON.stringify(eventosUsuario));
-      calendar.addEvent(nuevoEvento);
-    },
-
-    // Eliminar evento al hacer clic (solo los del usuario)
-    eventClick: (info) => {
-      const id = info.event.id;
-      if (id && id.startsWith('user_')) {
-        if (confirm(`¿Eliminar "${info.event.title}"?`)) {
-          info.event.remove();
-          eventosUsuario = eventosUsuario.filter(e => e.id !== id);
-          localStorage.setItem('mis_eventos_urukais', JSON.stringify(eventosUsuario));
-        }
-      } else {
-        alert(`${info.event.title}\n📅 ${info.event.startStr}`);
-      }
-    }
-  });
-
-  calendar.render();
-
-  // Botón para limpiar todos los eventos del usuario
-  const btnClear = document.getElementById('clearEvents');
-  if (btnClear) {
-    btnClear.addEventListener('click', () => {
-      if (confirm('¿Seguro que quieres borrar todos tus eventos?')) {
+    var btnClear = document.getElementById('clearEvents');
+    if (btnClear) {
+      btnClear.addEventListener('click', function () {
+        if (!confirm('¿Seguro que quieres borrar todos tus eventos?')) return;
         localStorage.removeItem('mis_eventos_urukais');
         eventosUsuario = [];
-        calendar.getEvents().forEach(e => {
-          if (e.id && e.id.startsWith('user_')) e.remove();
+        calendar.getEvents().forEach(function (e) {
+          if (e.id && e.id.indexOf('user_') === 0) e.remove();
         });
-      }
-    });
-  }
-});
-
-// ============================================
-// COMMAND PALETTE (Ctrl+K)
-// ============================================
-document.addEventListener('DOMContentLoaded', () => {
-  const palette = document.getElementById('commandPalette');
-  const input = document.getElementById('commandInput');
-  const list = document.getElementById('commandList');
-  if (!palette || !input || !list) return;
-
-  const comandos = [
-    { nombre: 'Ir al Inicio', icono: '🏠', accion: () => window.location.href = '/' },
-                          { nombre: 'Empezar a leer (Capítulo 1)', icono: '📖', accion: () => window.location.href = '/capitulos/01-introduccion/' },
-                          { nombre: 'Ir al Playground', icono: '🧪', accion: () => window.location.href = '/playground/' },
-                          { nombre: 'Ir a los Retos', icono: '🔥', accion: () => window.location.href = '/ejercicios-playground/' },
-                          { nombre: 'Ir a Mis Logros', icono: '🏆', accion: () => window.location.href = '/logros/' },
-                          { nombre: 'Ir al Certificado', icono: '🎓', accion: () => window.location.href = '/certificado/' },
-                          { nombre: 'Ir a Mis Proyectos', icono: '🚀', accion: () => window.location.href = '/proyectos-lectores/' },
-                          { nombre: 'Ir a Preguntas de Entrevista', icono: '💼', accion: () => window.location.href = '/entrevistas/' },
-                          { nombre: 'Cambiar Tema (Claro/Oscuro)', icono: '🌓', accion: () => {
-                            const current = document.body.getAttribute('data-md-color-scheme') || 'default';
-                            const newTheme = current === 'slate' ? 'default' : 'slate';
-                            document.body.setAttribute('data-md-color-scheme', newTheme);
-                            localStorage.setItem('__palette', newTheme);
-                          }},
-                          { nombre: 'Ver el GitHub del Proyecto', icono: '💻', accion: () => window.open('https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-', '_blank') },
-                          { nombre: 'Apoyar el Proyecto', icono: '☕', accion: () => window.location.href = '/apoya/' },
-  ];
-
-  let filtered = [...comandos];
-  let selectedIndex = 0;
-
-  function render() {
-    list.innerHTML = filtered.map((cmd, i) => `
-    <li class="command-item ${i === selectedIndex ? 'selected' : ''}" data-index="${i}">
-    <span class="icon">${cmd.icono}</span>
-    <span>${cmd.nombre}</span>
-    </li>
-    `).join('');
-  }
-
-  function openPalette() {
-    palette.classList.add('active');
-    input.value = '';
-    filtered = [...comandos];
-    selectedIndex = 0;
-    render();
-    setTimeout(() => input.focus(), 100);
-  }
-
-  function closePalette() {
-    palette.classList.remove('active');
-  }
-
-  function ejecutarComando(index) {
-    if (filtered[index]) {
-      closePalette();
-      filtered[index].accion();
+      });
     }
   }
 
-  // Atajo Ctrl+K / Cmd+K
-  document.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-      e.preventDefault();
-      if (palette.classList.contains('active')) {
-        closePalette();
-      } else {
-        openPalette();
-      }
-    }
-    if (e.key === 'Escape' && palette.classList.contains('active')) {
-      closePalette();
-    }
-    if (e.key === 'ArrowDown' && palette.classList.contains('active')) {
-      e.preventDefault();
-      selectedIndex = Math.min(selectedIndex + 1, filtered.length - 1);
-      render();
-    }
-    if (e.key === 'ArrowUp' && palette.classList.contains('active')) {
-      e.preventDefault();
-      selectedIndex = Math.max(selectedIndex - 1, 0);
-      render();
-    }
-    if (e.key === 'Enter' && palette.classList.contains('active')) {
-      e.preventDefault();
-      ejecutarComando(selectedIndex);
-    }
-  });
+  // ─────────────────────────────────────────────────────────
+  // 5. AI EXPLAIN en bloques de código (solo capítulos)
+  // ─────────────────────────────────────────────────────────
+  function initAiExplain() {
+    if (window.location.pathname.indexOf('/capitulos/') === -1) return;
 
-  // Filtrar al escribir
-  input.addEventListener('input', () => {
-    const q = input.value.toLowerCase();
-    filtered = comandos.filter(c => c.nombre.toLowerCase().includes(q));
-    selectedIndex = 0;
-    render();
-  });
+    document.querySelectorAll('.highlight').forEach(function (block) {
+      if (block.querySelector('.ai-explain-btn')) return;
 
-  // Clic en un comando
-  list.addEventListener('click', (e) => {
-    const item = e.target.closest('.command-item');
-    if (item) {
-      ejecutarComando(parseInt(item.dataset.index));
-    }
-  });
+      var btn = document.createElement('button');
+      btn.className = 'ai-explain-btn';
+      btn.textContent = '✨ Explícame';
+      btn.title = 'Explicar este código con IA (gratis)';
+      btn.style.cssText = 'position: absolute; top: 0.5rem; right: 0.5rem; background: linear-gradient(135deg, #a78bfa, #22d3ee); color: #0f172a; border: none; padding: 0.3rem 0.7rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; z-index: 10; opacity: 0.9;';
+      block.style.position = 'relative';
+      block.appendChild(btn);
 
-  // Cerrar al hacer clic fuera
-  palette.addEventListener('click', (e) => {
-    if (e.target === palette) closePalette();
-  });
-});
+      btn.addEventListener('click', function () {
+        var codeEl = block.querySelector('code');
+        var codigo = codeEl ? codeEl.textContent : '';
+        if (!codigo.trim()) return;
 
-// ============================================
-// EXPLICACIÓN DE CÓDIGO CON IA (Cloudflare Workers AI - GRATIS)
-// ============================================
-document.addEventListener('DOMContentLoaded', () => {
-  // Solo en páginas de capítulos
-  if (!window.location.pathname.includes('/capitulos/')) return;
+        btn.textContent = '⏳ Pensando...';
+        btn.disabled = true;
 
-  // Añadir botón a cada bloque de código
-  document.querySelectorAll('.highlight').forEach((block) => {
-    if (block.querySelector('.ai-explain-btn')) return;
-
-    const btn = document.createElement('button');
-    btn.className = 'ai-explain-btn';
-    btn.textContent = '✨ Explícame';
-    btn.title = 'Explicar este código con IA (gratis)';
-    btn.style.cssText = 'position: absolute; top: 0.5rem; right: 0.5rem; background: linear-gradient(135deg, #a78bfa, #22d3ee); color: #0f172a; border: none; padding: 0.3rem 0.7rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; z-index: 10; opacity: 0.9;';
-    block.style.position = 'relative';
-    block.appendChild(btn);
-
-    btn.addEventListener('click', async () => {
-      const codigo = block.querySelector('code')?.textContent || '';
-      if (!codigo.trim()) return;
-
-      btn.textContent = '⏳ Pensando...';
-      btn.disabled = true;
-
-      try {
-        const res = await fetch('https://urukais-ai-proxy.urukaisk.workers.dev', {
+        fetch('https://urukais-ai-proxy.urukaisk.workers.dev', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            prompt: `Explica este código de forma clara y breve en español:\n\n${codigo}`
+          body: JSON.stringify({ prompt: 'Explica este código de forma clara y breve en español:\n\n' + codigo })
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error('Error en el proxy de IA');
+            return res.json();
           })
-        });
-
-        if (!res.ok) {
-          throw new Error('Error en el proxy de IA');
-        }
-
-        const data = await res.json();
-        const explicacion = data.respuesta || 'No se recibió respuesta de la IA.';
-
-        alert('✨ Explicación:\n\n' + explicacion);
-        btn.textContent = '✨ Explícame';
-        btn.disabled = false;
-
-      } catch (error) {
-        alert('❌ Error: ' + error.message);
-        btn.textContent = '✨ Explícame';
-        btn.disabled = false;
-      }
+          .then(function (data) {
+            alert('✨ Explicación:\n\n' + (data.respuesta || 'No se recibió respuesta de la IA.'));
+            btn.textContent = '✨ Explícame';
+            btn.disabled = false;
+          })
+          .catch(function (error) {
+            alert('❌ Error: ' + error.message);
+            btn.textContent = '✨ Explícame';
+            btn.disabled = false;
+          });
+      });
     });
-  });
-});
+  }
 
-
-// ===== Quiz interactivo =====
-(function () {
+  // ─────────────────────────────────────────────────────────
+  // 6. QUIZ
+  // ─────────────────────────────────────────────────────────
   function initQuiz() {
     document.querySelectorAll('.quiz').forEach(function (quiz) {
+      if (quiz.dataset.init === 'true') return;
+      quiz.dataset.init = 'true';
+
       quiz.querySelectorAll('.quiz-question').forEach(function (q) {
         var answer = q.dataset.answer;
         if (!answer) return;
-
         q.querySelectorAll('.quiz-option').forEach(function (btn) {
           btn.addEventListener('click', function () {
             if (q.dataset.done) return;
-            var chosen = btn.dataset.opt;
-            if (chosen === answer) {
+            if (btn.dataset.opt === answer) {
               btn.classList.add('is-correct');
               q.dataset.done = '1';
             } else {
@@ -429,111 +296,104 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initQuiz);
-  } else {
+  // ─────────────────────────────────────────────────────────
+  // 7. TASK LIST (solo en páginas con #form-tarea)
+  // ─────────────────────────────────────────────────────────
+  function initTaskList() {
+    var formTarea = document.getElementById('form-tarea');
+    if (!formTarea || formTarea.dataset.init === 'true') return;
+    formTarea.dataset.init = 'true';
+
+    var tareas = JSON.parse(localStorage.getItem('tareas') || '[]');
+    var filtroActual = 'todas';
+
+    function guardar() { localStorage.setItem('tareas', JSON.stringify(tareas)); }
+
+    function render() {
+      var lista = document.getElementById('lista-tareas');
+      var contador = document.getElementById('contador');
+      if (!lista) return;
+      lista.innerHTML = '';
+
+      var filtradas = tareas.filter(function (t) {
+        if (filtroActual === 'pendientes') return !t.completada;
+        if (filtroActual === 'completadas') return t.completada;
+        return true;
+      });
+
+      filtradas.forEach(function (tarea) {
+        var li = document.createElement('li');
+        li.className = tarea.completada ? 'tarea tarea--completada' : 'tarea';
+        li.dataset.id = tarea.id;
+        li.innerHTML =
+          '<input type="checkbox" ' + (tarea.completada ? 'checked' : '') + '>' +
+          '<span>' + tarea.texto + '</span>' +
+          '<button class="btn-eliminar" aria-label="Eliminar">🗑️</button>';
+        lista.appendChild(li);
+      });
+
+      var pendientes = tareas.filter(function (t) { return !t.completada; }).length;
+      if (contador) contador.textContent = 'Te quedan ' + pendientes + ' tarea' + (pendientes === 1 ? '' : 's');
+    }
+
+    formTarea.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = document.getElementById('input-tarea');
+      var texto = input.value.trim();
+      if (!texto) return;
+      tareas.push({ id: Date.now(), texto: texto, completada: false });
+      input.value = '';
+      guardar();
+      render();
+    });
+
+    var lista = document.getElementById('lista-tareas');
+    if (lista) {
+      lista.addEventListener('click', function (e) {
+        var li = e.target.closest('li');
+        if (!li) return;
+        var id = Number(li.dataset.id);
+
+        if (e.target.matches('input[type="checkbox"]')) {
+          var tarea = tareas.find(function (t) { return t.id === id; });
+          if (tarea) { tarea.completada = !tarea.completada; guardar(); render(); }
+        }
+        if (e.target.matches('.btn-eliminar')) {
+          tareas = tareas.filter(function (t) { return t.id !== id; });
+          guardar();
+          render();
+        }
+      });
+    }
+
+    document.querySelectorAll('[data-filtro]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('[data-filtro]').forEach(function (b) { b.classList.remove('activo'); });
+        btn.classList.add('activo');
+        filtroActual = btn.dataset.filtro;
+        render();
+      });
+    });
+
+    render();
+  }
+
+  // ─────────────────────────────────────────────────────────
+  // PUNTO DE ENTRADA ÚNICO
+  // ─────────────────────────────────────────────────────────
+  function runAll() {
+    initChapterComplete();
+    initDashboard();
+    initFadeIn();
+    initCalendar();
+    initAiExplain();
     initQuiz();
+    initTaskList();
+  }
+
+  if (typeof document$ !== 'undefined') {
+    document$.subscribe(runAll);
+  } else {
+    document.addEventListener('DOMContentLoaded', runAll);
   }
 })();
-
-
-// Estado global
-let tareas = JSON.parse(localStorage.getItem('tareas')) || [];
-let filtroActual = 'todas';
-
-// Guardar en localStorage
-function guardar() {
-  localStorage.setItem('tareas', JSON.stringify(tareas));
-}
-
-// Renderizar la lista según el filtro
-function render() {
-  const lista = document.getElementById('lista-tareas');
-  const contador = document.getElementById('contador');
-  lista.innerHTML = '';
-
-  const filtradas = tareas.filter(t => {
-    if (filtroActual === 'pendientes') return !t.completada;
-    if (filtroActual === 'completadas') return t.completada;
-    return true;
-  });
-
-  filtradas.forEach(tarea => {
-    const li = document.createElement('li');
-    li.className = tarea.completada ? 'tarea tarea--completada' : 'tarea';
-    li.dataset.id = tarea.id;
-
-    li.innerHTML = `
-    <input type="checkbox" ${tarea.completada ? 'checked' : ''}>
-    <span>${tarea.texto}</span>
-    <button class="btn-eliminar" aria-label="Eliminar">🗑️</button>
-    `;
-
-    lista.appendChild(li);
-  });
-
-  const pendientes = tareas.filter(t => !t.completada).length;
-  contador.textContent = `Te quedan ${pendientes} tarea${pendientes === 1 ? '' : 's'}`;
-}
-const formTarea = document.getElementById('form-tarea');
-if (formTarea) {
-  // Añadir tarea
-  document.getElementById('form-tarea').addEventListener('submit', e => {
-    e.preventDefault();
-    const input = document.getElementById('input-tarea');
-    const texto = input.value.trim();
-    if (!texto) return;
-
-    tareas.push({ id: Date.now(), texto, completada: false });
-    input.value = '';
-    guardar();
-    render();
-  });
-
-  // Delegación de eventos en la lista
-  document.getElementById('lista-tareas').addEventListener('click', e => {
-    const li = e.target.closest('li');
-    if (!li) return;
-    const id = Number(li.dataset.id);
-
-    if (e.target.matches('input[type="checkbox"]')) {
-      const tarea = tareas.find(t => t.id === id);
-      tarea.completada = !tarea.completada;
-      guardar();
-      render();
-    }
-
-    if (e.target.matches('.btn-eliminar')) {
-      tareas = tareas.filter(t => t.id !== id);
-      guardar();
-      render();
-    }
-  });
-
-  // Cambiar filtro
-  document.querySelectorAll('[data-filtro]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-filtro]').forEach(b => b.classList.remove('activo'));
-      btn.classList.add('activo');
-      filtroActual = btn.dataset.filtro;
-      render();
-    });
-  });
-
-  // Modo oscuro
-  const root = document.documentElement;
-  const temaGuardado = localStorage.getItem('tema') || 'light';
-  root.dataset.theme = temaGuardado;
-
-  const toggleTheme = document.getElementById('toggle-theme');
-  if (toggleTheme) {
-    toggleTheme.addEventListener('click', () => {
-      const nuevo = root.dataset.theme === 'light' ? 'dark' : 'light';
-      root.dataset.theme = nuevo;
-      localStorage.setItem('tema', nuevo);
-    });
-  }
-
-  // Render inicial
-  render();
-}
