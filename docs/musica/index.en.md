@@ -92,3 +92,5 @@ Have a playlist that works well for you? Share it in [Community Challenges](../r
 ---
 
 ➡ Back to the [home page](../index.md)
+<script src="/javascripts/music-search.js"></script>
+<script src="/javascripts/landing.js"></script>

@@ -61,37 +61,48 @@
   }
 
   /* ---------- Giscus diferido (solo cuando el usuario hace scroll) ---------- */
-  function initGiscus() {
-    var container = document.querySelector('.giscus');
-    if (!container || container.dataset.loaded === 'true') return;
+ function initGiscus() {
+  var container = document.querySelector('.giscus');
+  if (!container || container.dataset.loaded === 'true') return;
 
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting || container.dataset.loaded === 'true') return;
-        container.dataset.loaded = 'true';
-        observer.disconnect();
+  var loaded = false;
 
-        var script = document.createElement('script');
-        script.src = 'https://giscus.app/client.js';
-        script.setAttribute('data-repo', 'urukaisk-maker/Libro-desarrollador-Web-Urukais-');
-        script.setAttribute('data-repo-id', 'R_kgDOVF4YjQ');
-        script.setAttribute('data-category', 'Announcements');
-        script.setAttribute('data-category-id', 'DIC_kwDOVF4Yjc4DIHN2');
-        script.setAttribute('data-mapping', 'pathname');
-        script.setAttribute('data-strict', '0');
-        script.setAttribute('data-reactions-enabled', '1');
-        script.setAttribute('data-emit-metadata', '0');
-        script.setAttribute('data-input-position', 'bottom');
-        script.setAttribute('data-theme', 'preferred_color_scheme');
-        script.setAttribute('data-lang', isEn ? 'en' : 'es');
-        script.setAttribute('crossorigin', 'anonymous');
-        script.async = true;
-        container.appendChild(script);
-      });
-    }, { rootMargin: '200px' });
+  function loadGiscus() {
+    if (loaded) return;
+    loaded = true;
+    container.dataset.loaded = 'true';
+    window.removeEventListener('scroll', check);
 
-    observer.observe(container);
+    var script = document.createElement('script');
+    script.src = 'https://giscus.app/client.js';
+    script.setAttribute('data-repo', 'urukaisk-maker/Libro-desarrollador-Web-Urukais-');
+    script.setAttribute('data-repo-id', 'R_kgDOVF4YjQ');
+    script.setAttribute('data-category', 'Announcements');
+    script.setAttribute('data-category-id', 'DIC_kwDOVF4Yjc4DIHN2');
+    script.setAttribute('data-mapping', 'pathname');
+    script.setAttribute('data-strict', '0');
+    script.setAttribute('data-reactions-enabled', '1');
+    script.setAttribute('data-emit-metadata', '0');
+    script.setAttribute('data-input-position', 'bottom');
+    script.setAttribute('data-theme', 'preferred_color_scheme');
+    script.setAttribute('data-lang', isEn ? 'en' : 'es');
+    script.setAttribute('crossorigin', 'anonymous');
+    script.async = true;
+    container.appendChild(script);
   }
+
+  function check() {
+    // Requiere scroll mínimo de 300px (evita disparo en viewport inicial)
+    if (window.scrollY < 300) return;
+    var rect = container.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 100) {
+      loadGiscus();
+    }
+  }
+
+  window.addEventListener('scroll', check, { passive: true });
+  // NO llamamos check() inmediatamente → solo si el usuario scrollea
+}
 
   function run() { initShare(); initGiscus(); }
 

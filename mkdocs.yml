@@ -257,15 +257,10 @@ extra_css:
   - assets/css/custom.css
 
 extra_javascript:
-  - javascripts/quiz.js
-  - javascripts/logros.js
   - javascripts/external-links.js
-  - javascripts/music-search.js
-  - javascripts/landing.js
   - javascripts/command-palette.js
   - javascripts/reading-progress.js
   - javascripts/theme-toggle.js
-  - javascripts/logros-page.js
   - javascripts/project-menu.js
 
 extra:
