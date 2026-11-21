@@ -3418,7 +3418,14 @@ label.md-header__button[for="__drawer"] {
     page-break-after: avoid;
   }
 }
-
+/* ============================================================
+   FUERZA OVERRIDE DE FUENTES (garantiza Inter + JetBrains)
+   Sobrescribe las variables inline que inyecta Material.
+   ============================================================ */
+html body {
+  --md-text-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  --md-code-font: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace !important;
+}
 /* ============================================================
    MÓVIL — Barra de tabs con scroll horizontal
    ============================================================ */

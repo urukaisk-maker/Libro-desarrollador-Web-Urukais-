@@ -389,3 +389,6 @@ Si quieres organizar un evento conmigo o proponer uno:
 [📝 Ver los retos semanales](retos.md){ .md-button .md-button--primary }
 [🎓 Ver mi progreso](logros.md){ .md-button }
 [📖 Volver al índice](index.md){ .md-button }
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.css">
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js"></script>
