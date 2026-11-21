@@ -109,23 +109,19 @@
     </div>
   </div>
 
-  {# ---------- Comodín del proyecto ---------- #}
-  {# A11Y: role=dialog + aria-modal + aria-label (ya tenía aria-label) #}
-  <aside class="uru-pm"
-         id="uruProjectMenu"
-         role="dialog"
-         aria-modal="true"
-         aria-hidden="true"
-         aria-label="{{ 'Project menu' if is_en else 'Menú del proyecto' }}">
-    <div class="uru-pm__inner">
+  <div class="uru-pm" id="uruProjectMenu" role="dialog" aria-modal="true" aria-hidden="true" aria-label="{{ 'Project menu' if is_en else 'Menú del proyecto' }}">
+  <div class="uru-pm__inner">     ← ❌ TE FALTA ESTA LÍNEA
 
-      <header class="uru-pm__header">
-        <img src="{{ 'assets/logo.svg' | url }}" alt="" class="uru-pm__logo" width="40" height="40" aria-hidden="true">
-        <div class="uru-pm__identity">
-          <h2 class="uru-pm__title">Libro del Desarrollador Web</h2>
-          <p class="uru-pm__subtitle">por Urukais · v1.0.0</p>
-        </div>
-      </header>
+    <header class="uru-pm__header">
+      <img src="{{ 'assets/logo.svg' | url }}" alt="" class="uru-pm__logo" width="40" height="40" aria-hidden="true">
+      <div class="uru-pm__identity">
+        <h2 class="uru-pm__title">Libro del Desarrollador Web</h2>
+        <p class="uru-pm__subtitle">por Urukais · v1.0.0</p>
+      </div>
+    </header>
+    ...
+  </div>                          ← cierre de __inner
+</div>                            ← cierre de .uru-pm
 
       <div class="uru-pm__stats">
         <div class="uru-pm__stat">
