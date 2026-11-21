@@ -3418,3 +3418,72 @@ label.md-header__button[for="__drawer"] {
     page-break-after: avoid;
   }
 }
+
+/* ============================================================
+   MÓVIL — Barra de tabs con scroll horizontal
+   ============================================================ */
+@media screen and (max-width: 59.9375em) {
+  /* Contenedor de tabs: no rompe el layout */
+  .md-tabs {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  /* Lista scrolleable horizontalmente */
+  .md-tabs__list {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;      /* scroll suave en iOS */
+    scrollbar-width: none;                  /* Firefox: oculta barra */
+    -ms-overflow-style: none;               /* IE/Edge */
+    padding: 0 0.5rem;
+    gap: 0.25rem;
+  }
+
+  /* Oculta la scrollbar en WebKit (Chrome/Safari) */
+  .md-tabs__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Cada tab: ancho natural, no se comprime */
+  .md-tabs__item {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* Link: sin saltos de línea, con tamaño legible */
+  .md-tabs__link {
+    white-space: nowrap;
+    font-size: 0.78rem;
+    padding: 0.45rem 0.7rem;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Feedback visual: en móvil se ve el tab activo con subrayado */
+  .md-tabs__link--active {
+    opacity: 1;
+  }
+}
+@media screen and (max-width: 59.9375em) {
+  /* Máscara de degradado a ambos lados del listado */
+  .md-tabs__list {
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      black 12px,
+      black calc(100% - 12px),
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      black 12px,
+      black calc(100% - 12px),
+      transparent 100%
+    );
+  }
+}
