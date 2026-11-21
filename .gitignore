@@ -1,5 +1,30 @@
+# Entornos virtuales
 .venv/
+venv/
+env/
+
+# Build de MkDocs
 site/
+
+# Caché Python
 __pycache__/
-*.pyc
-*.bak
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Repo clonado dentro de sí mismo (error típico)
+Libro-desarrollador-Web-Urukais-/
+
+# Logs
+*.log
+
+# Editor
+.vscode/settings.json
+.idea/
