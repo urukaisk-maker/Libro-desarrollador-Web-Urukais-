@@ -31893,27 +31893,37 @@ SOFTWARE.</p></div></body></html></section></section></div><style>.print-site-en
     });
   }
 
+  /* ---------- Giscus diferido (solo cuando el usuario hace scroll) ---------- */
   function initGiscus() {
     var container = document.querySelector('.giscus');
     if (!container || container.dataset.loaded === 'true') return;
-    container.dataset.loaded = 'true';
 
-    var script = document.createElement('script');
-    script.src = 'https://giscus.app/client.js';
-    script.setAttribute('data-repo', 'urukaisk-maker/Libro-desarrollador-Web-Urukais-');
-    script.setAttribute('data-repo-id', 'R_kgDOVF4YjQ');
-    script.setAttribute('data-category', 'Announcements');
-    script.setAttribute('data-category-id', 'DIC_kwDOVF4Yjc4DIHN2');
-    script.setAttribute('data-mapping', 'pathname');
-    script.setAttribute('data-strict', '0');
-    script.setAttribute('data-reactions-enabled', '1');
-    script.setAttribute('data-emit-metadata', '0');
-    script.setAttribute('data-input-position', 'bottom');
-    script.setAttribute('data-theme', 'preferred_color_scheme');
-    script.setAttribute('data-lang', isEn ? 'en' : 'es');
-    script.setAttribute('crossorigin', 'anonymous');
-    script.async = true;
-    container.appendChild(script);
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting || container.dataset.loaded === 'true') return;
+        container.dataset.loaded = 'true';
+        observer.disconnect();
+
+        var script = document.createElement('script');
+        script.src = 'https://giscus.app/client.js';
+        script.setAttribute('data-repo', 'urukaisk-maker/Libro-desarrollador-Web-Urukais-');
+        script.setAttribute('data-repo-id', 'R_kgDOVF4YjQ');
+        script.setAttribute('data-category', 'Announcements');
+        script.setAttribute('data-category-id', 'DIC_kwDOVF4Yjc4DIHN2');
+        script.setAttribute('data-mapping', 'pathname');
+        script.setAttribute('data-strict', '0');
+        script.setAttribute('data-reactions-enabled', '1');
+        script.setAttribute('data-emit-metadata', '0');
+        script.setAttribute('data-input-position', 'bottom');
+        script.setAttribute('data-theme', 'preferred_color_scheme');
+        script.setAttribute('data-lang', isEn ? 'en' : 'es');
+        script.setAttribute('crossorigin', 'anonymous');
+        script.async = true;
+        container.appendChild(script);
+      });
+    }, { rootMargin: '200px' });
+
+    observer.observe(container);
   }
 
   function run() { initShare(); initGiscus(); }
@@ -32036,23 +32046,19 @@ SOFTWARE.</p></div></body></html></section></section></div><style>.print-site-en
     </div>
   </div>
 
-  
-  
-  <aside class="uru-pm"
-         id="uruProjectMenu"
-         role="dialog"
-         aria-modal="true"
-         aria-hidden="true"
-         aria-label="Project menu">
-    <div class="uru-pm__inner">
+  <div class="uru-pm" id="uruProjectMenu" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Project menu">
+  <div class="uru-pm__inner">     ← ❌ TE FALTA ESTA LÍNEA
 
-      <header class="uru-pm__header">
-        <img src="../assets/logo.svg" alt="" class="uru-pm__logo" width="40" height="40" aria-hidden="true">
-        <div class="uru-pm__identity">
-          <h2 class="uru-pm__title">Libro del Desarrollador Web</h2>
-          <p class="uru-pm__subtitle">por Urukais · v1.0.0</p>
-        </div>
-      </header>
+    <header class="uru-pm__header">
+      <img src="../assets/logo.svg" alt="" class="uru-pm__logo" width="40" height="40" aria-hidden="true">
+      <div class="uru-pm__identity">
+        <h2 class="uru-pm__title">Libro del Desarrollador Web</h2>
+        <p class="uru-pm__subtitle">por Urukais · v1.0.0</p>
+      </div>
+    </header>
+    ...
+  </div>                          ← cierre de __inner
+</div>                            ← cierre de .uru-pm
 
       <div class="uru-pm__stats">
         <div class="uru-pm__stat">
