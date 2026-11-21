@@ -182,7 +182,6 @@ nav:
       - 💬 Contacto: contacto.md
       - 🎤 Entrevistas / Agradecimientos: agradecimientos.md
       - 📄 Licencia: licencia.md
-      - 🖨 Versión imprimible: print_page.md
 
 plugins:
   - search
@@ -209,8 +208,6 @@ plugins:
       draggable: true
       auto_caption: true
       caption_position: bottom
-      skin: clean
-      background: var(--md-default-bg-color)
 
   - minify:
       minify_html: true
@@ -228,7 +225,7 @@ plugins:
 
   # ⚠️ print-site SIEMPRE el último plugin
   - print-site:
-      add_to_navigation: false
+      add_to_navigation: true
       print_page_title: 'Versión imprimible'
 
 markdown_extensions:
@@ -270,7 +267,7 @@ extra_javascript:
   - javascripts/reading-progress.js
   - javascripts/theme-toggle.js
   - javascripts/logros-page.js
-  - javascripts/project-menu.js      # ← NUEVA LÍNEA
+  - javascripts/project-menu.js
 
 extra:
   generator: false
