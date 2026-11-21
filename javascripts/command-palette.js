@@ -1,106 +1,159 @@
 // command-palette.js — Buscador rápido tipo VSCode (Ctrl+K / Cmd+K)
-document.addEventListener('DOMContentLoaded', () => {
-  // Evitar duplicados si el script se carga dos veces
-  if (document.getElementById('cmd-palette-overlay')) return;
+// Compatible con Material for MkDocs navigation.instant
 
-  // Construir lista de páginas desde los enlaces del sidebar
-  const pages = [];
-  document.querySelectorAll('.md-nav__link[href]').forEach(link => {
-    const href = link.getAttribute('href');
-    const label = link.textContent.trim();
-    if (!href || !label || href.startsWith('#') || href.startsWith('javascript:')) return;
-    if (!pages.some(p => p.href === href)) {
-      pages.push({ href, label });
-    }
-  });
+(function () {
+  'use strict';
 
-  // Crear el HTML del palette
-  const overlay = document.createElement('div');
-  overlay.id = 'cmd-palette-overlay';
-  overlay.className = 'command-palette-overlay';
-  overlay.innerHTML = `
-    <div class="command-palette">
-      <input type="text" class="command-input" placeholder="Buscar página… (Esc para cerrar)" autofocus>
-      <ul class="command-list"></ul>
-    </div>
-  `;
-  document.body.appendChild(overlay);
-
-  const input = overlay.querySelector('.command-input');
-  const list = overlay.querySelector('.command-list');
+  let pages = [];
+  let overlay = null;
+  let input = null;
+  let list = null;
   let selectedIndex = 0;
-  let filtered = pages;
+  let filtered = [];
+  let globalShortcutsBound = false;
 
-  const render = () => {
+  function collectPages() {
+    pages = [];
+    document.querySelectorAll('.md-nav__link[href]').forEach((link) => {
+      const href = link.getAttribute('href');
+      const label = link.textContent.trim();
+      if (!href || !label) return;
+      if (href.startsWith('#') || href.startsWith('javascript:')) return;
+      if (!pages.some((p) => p.href === href)) {
+        pages.push({ href, label });
+      }
+    });
+  }
+
+  function render() {
+    if (!list) return;
     if (!filtered.length) {
       list.innerHTML = '<li class="command-empty">Sin resultados</li>';
       return;
     }
-    list.innerHTML = filtered.map((p, i) => `
-      <li class="command-item ${i === selectedIndex ? 'selected' : ''}" data-href="${p.href}">
-        <span class="icon">📄</span>
+    list.innerHTML = filtered
+      .map(
+        (p, i) => `
+      <li class="command-item ${i === selectedIndex ? 'selected' : ''}"
+          data-href="${p.href}" role="option" aria-selected="${i === selectedIndex}">
+        <span class="icon" aria-hidden="true">📄</span>
         <span class="label">${p.label}</span>
-      </li>
-    `).join('');
-  };
+      </li>`
+      )
+      .join('');
+  }
 
-  const filter = (query) => {
-    const q = query.toLowerCase().trim();
-    filtered = q ? pages.filter(p => p.label.toLowerCase().includes(q)) : pages;
+  function filter(query) {
+    const q = (query || '').toLowerCase().trim();
+    filtered = q
+      ? pages.filter((p) => p.label.toLowerCase().includes(q))
+      : pages;
     selectedIndex = 0;
     render();
-  };
+  }
 
-  const open = () => {
+  function open() {
+    if (!overlay) return;
     overlay.classList.add('active');
     input.value = '';
     filter('');
-    setTimeout(() => input.focus(), 50);
-  };
+    setTimeout(() => input && input.focus(), 50);
+  }
 
-  const close = () => overlay.classList.remove('active');
+  function close() {
+    if (!overlay) return;
+    overlay.classList.remove('active');
+  }
 
-  const go = (href) => {
+  function go(href) {
     if (href) window.location.href = href;
-  };
+  }
 
-  // Eventos
-  input.addEventListener('input', (e) => filter(e.target.value));
+  function buildOverlay() {
+    overlay = document.createElement('div');
+    overlay.id = 'cmd-palette-overlay';
+    overlay.className = 'command-palette-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-label', 'Buscador de páginas');
+    overlay.innerHTML = `
+      <div class="command-palette">
+        <input
+          type="text"
+          class="command-input"
+          placeholder="Buscar página… (Esc para cerrar)"
+          aria-label="Buscar página"
+          autocomplete="off"
+          autofocus
+        >
+        <ul class="command-list" role="listbox"></ul>
+      </div>
+    `;
+    document.body.appendChild(overlay);
 
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      selectedIndex = Math.min(selectedIndex + 1, filtered.length - 1);
-      render();
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      selectedIndex = Math.max(selectedIndex - 1, 0);
-      render();
-    } else if (e.key === 'Enter') {
-      e.preventDefault();
-      if (filtered[selectedIndex]) go(filtered[selectedIndex].href);
-    } else if (e.key === 'Escape') {
-      close();
+    input = overlay.querySelector('.command-input');
+    list = overlay.querySelector('.command-list');
+
+    input.addEventListener('input', (e) => filter(e.target.value));
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        selectedIndex = Math.min(selectedIndex + 1, filtered.length - 1);
+        render();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        selectedIndex = Math.max(selectedIndex - 1, 0);
+        render();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (filtered[selectedIndex]) go(filtered[selectedIndex].href);
+      } else if (e.key === 'Escape') {
+        close();
+      }
+    });
+
+    list.addEventListener('click', (e) => {
+      const item = e.target.closest('.command-item');
+      if (item) go(item.dataset.href);
+    });
+
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) close();
+    });
+
+    filter('');
+  }
+
+  function bindGlobalShortcuts() {
+    if (globalShortcutsBound) return;
+    globalShortcutsBound = true;
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (overlay && overlay.classList.contains('active')) close();
+        else open();
+      }
+      if (e.key === 'Escape' && overlay && overlay.classList.contains('active')) {
+        close();
+      }
+    });
+  }
+
+  document$.subscribe(() => {
+    collectPages();
+
+    const existing = document.getElementById('cmd-palette-overlay');
+
+    if (existing) {
+      overlay = existing;
+      input = existing.querySelector('.command-input');
+      list = existing.querySelector('.command-list');
+      filter(input ? input.value : '');
+    } else {
+      buildOverlay();
     }
-  });
 
-  list.addEventListener('click', (e) => {
-    const item = e.target.closest('.command-item');
-    if (item) go(item.dataset.href);
+    bindGlobalShortcuts();
   });
-
-  overlay.addEventListener('click', (e) => {
-    if (e.target === overlay) close();
-  });
-
-  // Atajos globales: Ctrl+K / Cmd+K
-  document.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      if (overlay.classList.contains('active')) close();
-      else open();
-    }
-    if (e.key === 'Escape' && overlay.classList.contains('active')) close();
-  });
-
-});
+})();

@@ -1,26 +1,52 @@
-// reading-progress.js — Barra de progreso de lectura en la parte superior
-document.addEventListener('DOMContentLoaded', () => {
-  // Evitar duplicados
-  if (document.getElementById('reading-progress-bar')) return;
+// reading-progress.js — Barra de progreso de lectura (top)
+// Compatible con Material for MkDocs navigation.instant
 
-  // Solo en páginas de contenido (no en la landing)
-  const content = document.querySelector('.md-content__inner');
-  if (!content) return;
+(function () {
+  'use strict';
 
-  // Crear la barra
-  const bar = document.createElement('div');
-  bar.id = 'reading-progress-bar';
-  bar.className = 'reading-progress';
-  document.body.appendChild(bar);
+  var listenerAttached = false;
 
-  const updateProgress = () => {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    bar.style.width = `${Math.min(progress, 100)}%`;
-  };
+  function getOrCreateBar() {
+    var bar = document.getElementById('reading-progress-bar');
+    if (bar) return bar;
+    bar = document.createElement('div');
+    bar.id = 'reading-progress-bar';
+    bar.className = 'reading-progress';
+    document.body.appendChild(bar);
+    return bar;
+  }
 
-  window.addEventListener('scroll', updateProgress, { passive: true });
-  window.addEventListener('resize', updateProgress, { passive: true });
-  updateProgress();
-});
+  function updateProgress() {
+    var bar = document.getElementById('reading-progress-bar');
+    if (!bar) return;
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    bar.style.width = Math.min(progress, 100) + '%';
+  }
+
+  function ensureListener() {
+    if (listenerAttached) return;
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+    listenerAttached = true;
+  }
+
+  function bootstrap() {
+    var content = document.querySelector('.md-content__inner');
+    if (!content) {
+      var bar = document.getElementById('reading-progress-bar');
+      if (bar) bar.style.width = '0%';
+      return;
+    }
+    getOrCreateBar();
+    ensureListener();
+    updateProgress();
+  }
+
+  if (typeof document$ !== 'undefined') {
+    document$.subscribe(bootstrap);
+  } else {
+    document.addEventListener('DOMContentLoaded', bootstrap);
+  }
+})();

@@ -30,7 +30,6 @@
     var e = TOP_EMOJI[norm(t)];
     return e ? e + ' ' + t : t;
   }
-
   function isCurrent(href) {
     if (!href) return false;
     try {
@@ -76,7 +75,7 @@
   function buildSection(item) {
     var section = document.createElement('div');
     section.className = 'dd-mega-section';
-    section.dataset.search = (item.title + ' ' + item.children.map(function(c){return c.title;}).join(' ')).toLowerCase();
+    section.dataset.search = (item.title + ' ' + item.children.map(function (c) { return c.title; }).join(' ')).toLowerCase();
 
     var titleEl = document.createElement(item.href ? 'a' : 'div');
     titleEl.className = 'dd-mega-title';
@@ -109,7 +108,6 @@
     panel.className = 'dd-mega-panel';
     panel.setAttribute('role', 'menu');
 
-    // --- Header del panel ---
     var header = document.createElement('div');
     header.className = 'dd-mega-header';
 
@@ -141,7 +139,6 @@
 
     panel.appendChild(header);
 
-    // --- Grid de secciones ---
     var grid = document.createElement('div');
     grid.className = 'dd-mega-grid';
     navData.forEach(function (item) { grid.appendChild(buildSection(item)); });
@@ -154,7 +151,6 @@
 
     panel.appendChild(grid);
 
-    // --- Filtro en vivo ---
     search.addEventListener('input', function () {
       var q = search.value.trim().toLowerCase();
       var visible = 0;
@@ -169,30 +165,47 @@
     return { panel: panel, search: search, closeBtn: closeBtn };
   }
 
-  function init() {
+  function position(button, panel) {
+    var r = button.getBoundingClientRect();
+    var w = Math.min(window.innerWidth * 0.94, 1280);
+    var left = Math.max(8, (window.innerWidth - w) / 2);
+    panel.style.top = (r.bottom + 6) + 'px';
+    panel.style.left = left + 'px';
+    panel.style.width = w + 'px';
+  }
+
+  function buildAll() {
     if (window.innerWidth < 1220) return true;
 
-    // El botón se inserta en el header, no en las tabs
     var headerInner = document.querySelector('.md-header__inner');
     if (!headerInner) return false;
-    if (headerInner.dataset.megaReady) return true;
 
-    var navData = readNav();
-    if (!navData || !navData.length) return false;
-
-    headerInner.dataset.megaReady = '1';
-
-    // Ocultar el bloque de tabs horizontal completo (para que no ocupe espacio)
+    // Ocultar tabs bar (idempotente)
     var tabsBar = document.querySelector('.md-tabs');
     if (tabsBar) tabsBar.style.display = 'none';
 
-    // Crear el botón "Explorar"
+    // Si ya existe el botón, solo reposicionar y salir
+    var existingBtn = headerInner.querySelector('.dd-menu-button');
+    var existingPanel = document.querySelector('.dd-mega-panel');
+    if (existingBtn && existingPanel) {
+      position(existingBtn, existingPanel);
+      return true;
+    }
+
+    // Limpiar restos
+    if (existingBtn) existingBtn.remove();
+    if (existingPanel) existingPanel.remove();
+
+    // Leer nav fresco
+    var navData = readNav();
+    if (!navData || !navData.length) return false;
+
+    // Crear botón
     var button = document.createElement('button');
     button.className = 'dd-menu-button';
     button.type = 'button';
     button.innerHTML = '<span class="dd-menu-icon">🗂️</span> Explorar <span class="dd-menu-arrow">▾</span>';
 
-    // Insertar ANTES del buscador (si existe)
     var searchBox = headerInner.querySelector('.md-search');
     if (searchBox) {
       headerInner.insertBefore(button, searchBox);
@@ -200,24 +213,15 @@
       headerInner.appendChild(button);
     }
 
-    // Construir y añadir el panel al body
+    // Crear panel
     var built = buildPanel(navData);
     var panel = built.panel;
     document.body.appendChild(panel);
 
-    function position() {
-      var r = button.getBoundingClientRect();
-      var w = Math.min(window.innerWidth * 0.94, 1280);
-      var left = Math.max(8, (window.innerWidth - w) / 2);
-      panel.style.top = (r.bottom + 6) + 'px';
-      panel.style.left = left + 'px';
-      panel.style.width = w + 'px';
-    }
-
     var timer;
     function show() {
       clearTimeout(timer);
-      position();
+      position(button, panel);
       panel.classList.add('is-open');
       button.classList.add('is-active');
       setTimeout(function () { built.search.focus(); }, 100);
@@ -267,17 +271,24 @@
     return true;
   }
 
-  var attempts = 0;
-  function loop() {
-    attempts++;
-    if (init()) return;
-    if (attempts > 60) return;
-    setTimeout(loop, 200);
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', loop);
-  } else {
+  function bootstrap() {
+    var attempts = 0;
+    function loop() {
+      attempts++;
+      if (buildAll()) return;
+      if (attempts > 60) return;
+      setTimeout(loop, 200);
+    }
     loop();
+  }
+
+  // Punto de entrada: carga inicial + cada navegación SPA
+  if (typeof document$ !== 'undefined') {
+    document$.subscribe(bootstrap);
+  } else if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootstrap);
+  } else {
+    bootstrap();
   }
 
   // Recarga al cambiar entre escritorio y móvil
