@@ -68,4 +68,19 @@
   } else {
     document.addEventListener('DOMContentLoaded', initProjectMenu);
   }
+  /* A11Y: añadir aria-label al dialog del buscador de Material */
+(function () {
+  function fixSearchAria() {
+    document.querySelectorAll('.md-search[role="dialog"]').forEach(function (el) {
+      if (!el.getAttribute('aria-label')) {
+        el.setAttribute('aria-label', 'Búsqueda');
+      }
+    });
+  }
+
+  if (typeof document$ !== 'undefined') {
+    document$.subscribe(fixSearchAria);
+  } else {
+    document.addEventListener('DOMContentLoaded', fixSearchAria);
+  }
 })();
