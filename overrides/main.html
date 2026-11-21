@@ -2,27 +2,43 @@
 
 {% block extrahead %}
   {{ super() }}
-      <link rel="stylesheet" href="{{ base_url }}/assets/css/dropdown.css">
+  <link rel="stylesheet" href="{{ base_url }}/assets/css/dropdown.css">
   <link rel="stylesheet" href="{{ base_url }}/assets/css/footer.css">
   <link rel="manifest" href="{{ base_url }}/manifest.json">
   <meta name="theme-color" content="#6a5acd">
+
+  {# ---------- Fuentes: preconnect + carga no-bloqueante ---------- #}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  </noscript>
 
+  {# ---------- LCP: precarga portada WebP solo en la home ---------- #}
+  {% if page and page.is_homepage %}
+  <link rel="preload" as="image" href="{{ 'assets/portada.webp' | url }}" type="image/webp" fetchpriority="high">
+  {% endif %}
+
+  {# ---------- Open Graph / Twitter ---------- #}
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ page.title }} - {{ config.site_name }}">
+  <meta property="og:title" content="{{ page.title if page else config.site_name }} - {{ config.site_name }}">
   <meta property="og:description" content="{{ config.site_description }}">
-  <meta property="og:url" content="{{ page.canonical_url }}">
+  <meta property="og:url" content="{{ page.canonical_url if page else config.site_url }}">
   <meta property="og:image" content="https://libro.urukais.com/assets/portada.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ page.title }} - {{ config.site_name }}">
+  <meta name="twitter:title" content="{{ page.title if page else config.site_name }} - {{ config.site_name }}">
   <meta name="twitter:description" content="{{ config.site_description }}">
   <meta name="twitter:image" content="https://libro.urukais.com/assets/portada.png">
 
-  <meta name="description" content="{{ page.meta.description if page.meta and page.meta.description else config.site_description }}">
+  <meta name="description" content="{{ page.meta.description if page and page.meta and page.meta.description else config.site_description }}">
   <meta name="author" content="{{ config.site_author }}">
-  <link rel="canonical" href="{{ page.canonical_url }}">
+  <link rel="canonical" href="{{ page.canonical_url if page else config.site_url }}">
   <meta name="google-site-verification" content="iyoQTiCncmOuxAaleg0Ch9Y1zVNbizkgHqX86SWojOM" />
 {% endblock %}
 
@@ -76,54 +92,56 @@
     <div class="cookie-banner__actions">
       <button id="acceptCookies" class="cookie-banner__btn">{{ 'Accept' if is_en else 'Aceptar' }}</button>
     </div>
-    <aside class="uru-pm" id="uruProjectMenu" aria-hidden="true" aria-label="Menú del proyecto">
-  <div class="uru-pm__inner">
-
-    <header class="uru-pm__header">
-      <img src="{{ 'assets/logo.svg' | url }}" alt="" class="uru-pm__logo" width="40" height="40">
-      <div class="uru-pm__identity">
-        <h2 class="uru-pm__title">Libro del Desarrollador Web</h2>
-        <p class="uru-pm__subtitle">por Urukais · v1.0.0</p>
-      </div>
-    </header>
-
-    <div class="uru-pm__stats">
-      <div class="uru-pm__stat">
-        <span class="uru-pm__stat-value">38</span>
-        <span class="uru-pm__stat-label">Capítulos</span>
-      </div>
-      <div class="uru-pm__stat">
-        <span class="uru-pm__stat-value">7</span>
-        <span class="uru-pm__stat-label">Niveles</span>
-      </div>
-      <div class="uru-pm__stat">
-        <span class="uru-pm__stat-value">30</span>
-        <span class="uru-pm__stat-label">Ejercicios</span>
-      </div>
-      <div class="uru-pm__stat">
-        <span class="uru-pm__stat-value">14</span>
-        <span class="uru-pm__stat-label">Diagramas</span>
-      </div>
-    </div>
-
-    <nav class="uru-pm__links" aria-label="Accesos rápidos">
-      <a href="{{ '' | url }}" class="uru-pm__link">🏡 Inicio</a>
-      <a href="{{ 'introduccion/' | url }}" class="uru-pm__link">📘 Temario</a>
-      <a href="{{ 'logros/' | url }}" class="uru-pm__link">🏆 Mis logros</a>
-      <a href="{{ 'playground/' | url }}" class="uru-pm__link">💻 Playground</a>
-    </nav>
-
-    <div class="uru-pm__footer">
-      <a href="https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-" target="_blank" rel="noopener" class="uru-pm__action">
-        ⭐ GitHub
-      </a>
-      <a href="{{ 'apoya/' | url }}" class="uru-pm__action uru-pm__action--primary">
-        ❤ Apoyar
-      </a>
-    </div>
-
   </div>
-</aside>
-  </div>
+
+  {# ---------- Comodín del proyecto (fuera del cookie banner) ---------- #}
+  <aside class="uru-pm" id="uruProjectMenu" aria-hidden="true" aria-label="Menú del proyecto">
+    <div class="uru-pm__inner">
+
+      <header class="uru-pm__header">
+        <img src="{{ 'assets/logo.svg' | url }}" alt="" class="uru-pm__logo" width="40" height="40">
+        <div class="uru-pm__identity">
+          <h2 class="uru-pm__title">Libro del Desarrollador Web</h2>
+          <p class="uru-pm__subtitle">por Urukais · v1.0.0</p>
+        </div>
+      </header>
+
+      <div class="uru-pm__stats">
+        <div class="uru-pm__stat">
+          <span class="uru-pm__stat-value">38</span>
+          <span class="uru-pm__stat-label">Capítulos</span>
+        </div>
+        <div class="uru-pm__stat">
+          <span class="uru-pm__stat-value">7</span>
+          <span class="uru-pm__stat-label">Niveles</span>
+        </div>
+        <div class="uru-pm__stat">
+          <span class="uru-pm__stat-value">30</span>
+          <span class="uru-pm__stat-label">Ejercicios</span>
+        </div>
+        <div class="uru-pm__stat">
+          <span class="uru-pm__stat-value">14</span>
+          <span class="uru-pm__stat-label">Diagramas</span>
+        </div>
+      </div>
+
+      <nav class="uru-pm__links" aria-label="Accesos rápidos">
+        <a href="{{ '' | url }}" class="uru-pm__link">🏡 Inicio</a>
+        <a href="{{ 'introduccion/' | url }}" class="uru-pm__link">📘 Temario</a>
+        <a href="{{ 'logros/' | url }}" class="uru-pm__link">🏆 Mis logros</a>
+        <a href="{{ 'playground/' | url }}" class="uru-pm__link">💻 Playground</a>
+      </nav>
+
+      <div class="uru-pm__footer">
+        <a href="https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-" target="_blank" rel="noopener" class="uru-pm__action">
+          ⭐ GitHub
+        </a>
+        <a href="{{ 'apoya/' | url }}" class="uru-pm__action uru-pm__action--primary">
+          ❤ Apoyar
+        </a>
+      </div>
+
+    </div>
+  </aside>
 
 {% endblock %}
