@@ -31988,18 +31988,28 @@ SOFTWARE.</p></div></body></html></section></section></div><style>.print-site-en
 
   <div class="reading-progress" id="readingProgress"></div>
 
-  <div id="commandPalette" class="command-palette-overlay">
+  
+  <div id="commandPalette"
+       class="command-palette-overlay"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Command palette">
     <div class="command-palette">
       <input type="text" id="commandInput" class="command-input" placeholder="Type a command or search..." autocomplete="off">
       <ul id="commandList" class="command-list"></ul>
     </div>
   </div>
 
-  <div class="newsletter-modal-overlay" id="newsletterModal">
+  
+  <div class="newsletter-modal-overlay"
+       id="newsletterModal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="newsletterTitle">
     <div class="newsletter-modal">
       <button class="newsletter-modal__close" id="closeModal" aria-label="Close">×</button>
-      <div class="newsletter-modal__icon">📬</div>
-      <h2 class="newsletter-modal__title">Enjoying the book?</h2>
+      <div class="newsletter-modal__icon" aria-hidden="true">📬</div>
+      <h2 class="newsletter-modal__title" id="newsletterTitle">Enjoying the book?</h2>
       <p class="newsletter-modal__text">
         
         Subscribe to the newsletter and get an email when new chapters, examples, or resources are published. No spam, unsubscribe anytime.
@@ -32012,7 +32022,12 @@ SOFTWARE.</p></div></body></html></section></section></div><style>.print-site-en
     </div>
   </div>
 
-  <div id="cookieBanner" class="cookie-banner">
+  
+  <div id="cookieBanner"
+       class="cookie-banner"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Cookie notice">
     <p>
       
       🍪 This site uses cookies for analytics (Google Analytics) and comments (Giscus). By continuing to browse, you accept their use.
@@ -32024,11 +32039,17 @@ SOFTWARE.</p></div></body></html></section></section></div><style>.print-site-en
   </div>
 
   
-  <aside class="uru-pm" id="uruProjectMenu" aria-hidden="true" aria-label="Menú del proyecto">
+  
+  <aside class="uru-pm"
+         id="uruProjectMenu"
+         role="dialog"
+         aria-modal="true"
+         aria-hidden="true"
+         aria-label="Project menu">
     <div class="uru-pm__inner">
 
       <header class="uru-pm__header">
-        <img src="../assets/logo.svg" alt="" class="uru-pm__logo" width="40" height="40">
+        <img src="../assets/logo.svg" alt="" class="uru-pm__logo" width="40" height="40" aria-hidden="true">
         <div class="uru-pm__identity">
           <h2 class="uru-pm__title">Libro del Desarrollador Web</h2>
           <p class="uru-pm__subtitle">por Urukais · v1.0.0</p>
