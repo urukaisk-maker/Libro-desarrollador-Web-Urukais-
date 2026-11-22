@@ -3514,3 +3514,11 @@ html body {
     justify-content: center;
   }
 }
+
+/* Logo del header con dimensiones explícitas (evita warning de Lighthouse) */
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
