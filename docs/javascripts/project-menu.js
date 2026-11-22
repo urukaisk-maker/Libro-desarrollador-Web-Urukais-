@@ -1,6 +1,7 @@
 (function () {
   'use strict';
 
+  // ─── Menú de proyectos ─────────────────────────────────────────
   function initProjectMenu() {
     const menu = document.getElementById('uruProjectMenu');
     if (!menu || menu.dataset.init === 'true') return;
@@ -68,6 +69,7 @@
     });
   }
 
+  // ─── A11Y: aria-label del dialog de búsqueda ───────────────────
   function fixSearchAria() {
     document.querySelectorAll('.md-search[role="dialog"]').forEach(function (el) {
       if (!el.getAttribute('aria-label')) {
@@ -76,15 +78,41 @@
     });
   }
 
-  if (typeof document$ !== 'undefined') {
-    document$.subscribe(() => {
-      initProjectMenu();
-      fixSearchAria();
-    });
-  } else {
-    document.addEventListener('DOMContentLoaded', () => {
-      initProjectMenu();
-      fixSearchAria();
+  // ─── A11Y: aria-label de botones "Editar esta página" / "Ver código" ─
+  function fixEditLinkAria() {
+    document.querySelectorAll('.md-content__button, .md-content__button.md-icon').forEach(function (el) {
+      if (!el.getAttribute('aria-label') && el.title) {
+        el.setAttribute('aria-label', el.title);
+      }
     });
   }
+
+  // ─── A11Y: aria-label del progressbar de navigation.instant ───
+  function fixProgressbarAria() {
+    document.querySelectorAll('[role="progressbar"]').forEach(function (el) {
+      if (!el.getAttribute('aria-label') && !el.getAttribute('aria-labelledby')) {
+        el.setAttribute('aria-label', 'Progreso de carga');
+      }
+    });
+  }
+
+  // ─── Bootstrap: carga inicial + cada navegación SPA ────────────
+  function bootstrapAll() {
+    initProjectMenu();
+    fixSearchAria();
+    fixEditLinkAria();
+    fixProgressbarAria();
+  }
+
+  if (typeof document$ !== 'undefined') {
+    document$.subscribe(bootstrapAll);
+  } else {
+    document.addEventListener('DOMContentLoaded', bootstrapAll);
+  }
+
+  // ─── MutationObserver: captura el progressbar dinámico ─────────
+  // navigation.instant.progress crea/elimina el <div role="progressbar">
+  // dinámicamente. Este observer le pone aria-label en cuanto aparece.
+  const progressObserver = new MutationObserver(fixProgressbarAria);
+  progressObserver.observe(document.body, { childList: true, subtree: true });
 })();
