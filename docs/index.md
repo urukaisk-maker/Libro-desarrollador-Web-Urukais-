@@ -87,7 +87,7 @@ HTML, CSS, JavaScript, responsive y formularios.
 
 [:octicons-arrow-right-24: Empezar el viaje](capitulos/01-introduccion.md)
 
--   ![Nivel 2](img/2.webp){ width="320" height="180" loading="lazy" }
+-   ![Nivel 2](img/2.webp){ width="320" height="180" }
 
 **Nivel 2: Intermedio**
 
@@ -95,7 +95,7 @@ Git, APIs, despliegue y portfolio.
 
 [:octicons-arrow-right-24: Subir de nivel](capitulos/07-git.md)
 
--   ![Nivel 3](img/3.webp){ width="480" height="270" loading="lazy" }
+-   ![Nivel 3](img/3.webp){ width="480" height="270" }
 
 **Nivel 3: Avanzado**
 
