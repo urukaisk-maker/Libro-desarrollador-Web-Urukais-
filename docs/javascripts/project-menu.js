@@ -1,4 +1,3 @@
-cat > docs/javascripts/project-menu.js << 'URUKAIS_EOF'
 (function () {
   'use strict';
 
