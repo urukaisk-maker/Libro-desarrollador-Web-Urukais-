@@ -1,5 +1,4 @@
 ---
----
 title: Inicio
 hide:
   - navigation
@@ -88,7 +87,7 @@ HTML, CSS, JavaScript, responsive y formularios.
 
 [:octicons-arrow-right-24: Empezar el viaje](capitulos/01-introduccion.md)
 
--   ![Nivel 2](img/2.webp){ width="320" height="180" }
+-   ![Nivel 2](img/2.webp){ width="320" height="180" loading="lazy" }
 
 **Nivel 2: Intermedio**
 
@@ -96,7 +95,7 @@ Git, APIs, despliegue y portfolio.
 
 [:octicons-arrow-right-24: Subir de nivel](capitulos/07-git.md)
 
--   ![Nivel 3](img/3.webp){ width="480" height="270" }
+-   ![Nivel 3](img/3.webp){ width="480" height="270" loading="lazy" }
 
 **Nivel 3: Avanzado**
 
@@ -104,7 +103,7 @@ CSS moderno, JS asíncrono, TypeScript y testing.
 
 [:octicons-arrow-right-24: Explorar la técnica](capitulos/11-css-moderno.md)
 
--   ![Nivel 4](img/4.webp){ width="1010" height="433" }
+-   ![Nivel 4](img/4.webp){ width="1010" height="433" loading="lazy" }
 
 **Nivel 4: Profesional**
 
@@ -112,7 +111,7 @@ Full-stack con Node.js y DevOps.
 
 [:octicons-arrow-right-24: Pensar como pro](capitulos/19-fullstack-node.md)
 
--   ![Nivel 5](img/5.webp){ width="324" height="242" }
+-   ![Nivel 5](img/5.webp){ width="324" height="242" loading="lazy" }
 
 **Nivel 5: Experto**
 
@@ -120,7 +119,7 @@ Web Components, PWA, WebSockets y design systems.
 
 [:octicons-arrow-right-24: Crear experiencias](capitulos/21-web-components.md)
 
--   ![Nivel 6](img/6.webp){ width="800" height="480" }
+-   ![Nivel 6](img/6.webp){ width="800" height="480" loading="lazy" }
 
 **Nivel 6: Élite**
 
@@ -128,7 +127,7 @@ Seguridad, WebAssembly, IA, WebXR y Web3.
 
 [:octicons-arrow-right-24: Romper límites](capitulos/26-seguridad.md)
 
--   ![Nivel 7](img/7.webp){ width="750" height="500" }
+-   ![Nivel 7](img/7.webp){ width="750" height="500" loading="lazy" }
 
 **Nivel 7: Vanguardia**
 
@@ -137,6 +136,7 @@ Testing E2E, Server Components, Edge, Docker y GraphQL.
 [:octicons-arrow-right-24: Ir al futuro](capitulos/31-testing-e2e.md)
 
 </div>
+
 ---
 
 ## 🛠 Herramientas y Recursos
@@ -169,19 +169,19 @@ Testing E2E, Server Components, Edge, Docker y GraphQL.
 
 <div class="grid cards" markdown>
 
--   ![Interactivo](img/card-interactivo.jpg)
+-   ![Interactivo](img/card-interactivo.webp){ width="1280" height="720" loading="lazy" }
 
     **100% Interactivo**
 
     Quizzes, editores en vivo, retos con validación automática y sistema de logros.
 
--   ![Progresivo](img/card-progresivo.jpg)
+-   ![Progresivo](img/card-progresivo.webp){ width="320" height="180" loading="lazy" }
 
     **Progresivo y Estructurado**
 
     7 niveles diseñados para que no te pierdas en el camino.
 
--   ![Open Source](img/card-opensource.jpg)
+-   ![Open Source](img/card-opensource.webp){ width="480" height="270" loading="lazy" }
 
     **Open Source y Gratuito**
 
