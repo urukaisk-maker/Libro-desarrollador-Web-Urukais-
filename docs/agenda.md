@@ -96,7 +96,7 @@
 
 ## 🎤 ¿Quieres que dé una charla o taller?
 
-Si organizas un meetup, una conferencia o un taller y te interesa que participe, escríbeme a [contacto@urukais.com](mailto:contacto@urukais.com) con los detalles:
+Si organizas un meetup, una conferencia o un taller y te interesa que participe, escríbeme a [Urukaisk@gmail.com](mailto:Urukaisk@gmail.com) con los detalles:
 
 - **Evento**: nombre y temática
 - **Formato**: charla, taller, mesa redonda…
@@ -183,7 +183,7 @@ Puedes importar el calendario a tu app de calendario favorita con estos enlaces:
 
 Si quieres organizar un evento conmigo o proponer uno:
 
-- **Email**: [contacto@urukais.com](mailto:contacto@urukais.com)
+- **Email**: [Urukaisk@gmail.com](mailto:Urukaisk@gmail.com)
 - **Asunto**: "Evento: [nombre del evento]"
 - **Formulario**: [Contacto](contacto.md)
 
@@ -291,13 +291,13 @@ Si quieres organizar un evento conmigo o proponer uno:
 
 ## 🎤 ¿Quieres que dé una charla o taller?
 
-Si organizas un meetup, una conferencia o un taller y te interesa que participe, escríbeme a [contacto@urukais.com](mailto:contacto@urukais.com) con los detalles:
+Si organizas un meetup, una conferencia o un taller y te interesa que participe, escríbeme a [Urukaisk@gmail.com](mailto:Urukaisk@gmail.com) con los detalles:
 
 - **Evento**: nombre y temática
 - **Formato**: charla, taller, mesa redonda…
 - **Duración**: 20 min, 1 h, 2 h…
 - **Público objetivo**: principiantes, intermedios, expertos
-- **Fecha y lugar**: presencial u online
+- **Fecha y lugar**: Presencial y online
 - **Presupuesto**: si lo hay, para cubrir desplazamiento
 
 !!! tip "Temas en los que puedo hablar"
@@ -378,7 +378,7 @@ Puedes importar el calendario a tu app de calendario favorita con estos enlaces:
 
 Si quieres organizar un evento conmigo o proponer uno:
 
-- **Email**: [contacto@urukais.com](mailto:contacto@urukais.com)
+- **Email**: [Urukaisk@gmail.com](mailto:Urukaisk@gmail.com)
 - **Asunto**: "Evento: [nombre del evento]"
 - **Formulario**: [Contacto](contacto.md)
 

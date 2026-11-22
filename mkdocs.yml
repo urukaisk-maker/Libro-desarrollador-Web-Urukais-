@@ -31,7 +31,6 @@ theme:
     - content.action.edit
     - content.action.view
     - content.tooltips
-    - toc.follow
   palette:
     - scheme: default
       primary: indigo
@@ -222,6 +221,10 @@ plugins:
       add_to_navigation: true
       print_page_title: 'Versión imprimible'
 
+hooks:
+  - hooks/glightbox_defer.py
+  - hooks/copy_sw.py
+
 
 markdown_extensions:
   - abbr
@@ -256,6 +259,8 @@ extra_javascript:
   - javascripts/reading-progress.js
   - javascripts/theme-toggle.js
   - javascripts/project-menu.js
+  - javascripts/playground.js
+  - javascripts/service-worker-registration.js
 
 extra:
   generator: false
