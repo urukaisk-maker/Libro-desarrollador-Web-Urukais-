@@ -8,7 +8,7 @@ hide:
 
 <div class="landing-hero" markdown>
 
-<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="assets/portada.webp" data-title="Portada del Libro del Desarrollador Web" data-desc-position="bottom">
+<a class="glightbox" aria-label="Portada del Libro del Desarrollador Web" data-type="image" data-width="90%" data-height="auto" href="assets/portada.webp" data-title="Portada del Libro del Desarrollador Web" data-desc-position="bottom">
   <picture>
     <source srcset="assets/portada.webp" type="image/webp">
     <img src="assets/portada.webp"
