@@ -96,12 +96,38 @@
     });
   }
 
+  // ─── SEO: aria-label descriptivo en los headerlinks "¶" ────────
+  function fixHeaderlinkAria() {
+    document.querySelectorAll('.headerlink').forEach(function (el) {
+      if (el.getAttribute('aria-label')) return;
+      var heading = el.closest('h1, h2, h3, h4, h5, h6');
+      var text = heading
+        ? heading.textContent.replace('¶', '').trim()
+        : '';
+      el.setAttribute(
+        'aria-label',
+        text ? 'Enlace permanente a: ' + text : 'Enlace permanente'
+      );
+    });
+  }
+
+  // ─── SEO: alt descriptivo en el logo del header ─────────────────
+  function fixLogoAlt() {
+    document.querySelectorAll('a.md-logo img, a.md-nav__button.md-logo img').forEach(function (el) {
+      if (!el.getAttribute('alt') || el.getAttribute('alt') === 'logo') {
+        el.setAttribute('alt', 'Libro del Desarrollador Web — Urukais');
+      }
+    });
+  }
+
   // ─── Bootstrap: carga inicial + cada navegación SPA ────────────
   function bootstrapAll() {
     initProjectMenu();
     fixSearchAria();
     fixEditLinkAria();
     fixProgressbarAria();
+    fixHeaderlinkAria();
+    fixLogoAlt();
   }
 
   if (typeof document$ !== 'undefined') {
@@ -111,8 +137,6 @@
   }
 
   // ─── MutationObserver: captura el progressbar dinámico ─────────
-  // navigation.instant.progress crea/elimina el <div role="progressbar">
-  // dinámicamente. Este observer le pone aria-label en cuanto aparece.
   const progressObserver = new MutationObserver(fixProgressbarAria);
   progressObserver.observe(document.body, { childList: true, subtree: true });
 })();
