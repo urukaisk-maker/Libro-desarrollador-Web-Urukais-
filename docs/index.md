@@ -54,29 +54,23 @@ hide:
 
 <div class="grid cards" markdown>
 
--   [:material-book-open-variant:{ .lg .middle } **38 capítulos**](#el-viaje-del-desarrollador)
+-   ![Interactivo](img/card-interactivo.webp){ width="1280" height="720" }
 
-    ---
+**100% Interactivo**
 
-    Organizados en 7 niveles progresivos, de principiante a vanguardia.
+Quizzes, editores en vivo, retos con validación automática y sistema de logros.
 
--   [:material-code-braces:{ .lg .middle } **100% interactivo**](playground.md)
+-   ![Progresivo](img/card-progresivo.webp){ width="320" height="180" }
 
-    ---
+**Progresivo y Estructurado**
 
-    Quizzes, editores en vivo, retos validados y sistema de logros.
+7 niveles diseñados para que no te pierdas en el camino.
 
--   [:material-certificate:{ .lg .middle } **Certificación**](certificado.md)
+-   ![Open Source](img/card-opensource.webp){ width="480" height="270" }
 
-    ---
+**Open Source y Gratuito**
 
-    Genera tu certificado en PDF al completar el libro.
-
--   [:material-github:{ .lg .middle } **Open Source**](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-){ target=_blank rel=noopener }
-
-    ---
-
-    Sin anuncios, sin suscripciones, sin muros de pago. Licencia MIT.
+Sin anuncios, sin suscripciones, sin muros de pago. Todo en GitHub bajo licencia MIT.
 
 </div>
 
@@ -86,64 +80,63 @@ hide:
 
 <div class="grid cards tilt-cards" markdown>
 
--   ![Nivel 1](img/1.jpg)
+-   ![Nivel 1](img/1.webp){ width="1280" height="720" }
 
-    **Nivel 1: Principiante**
+**Nivel 1: Principiante**
 
-    HTML, CSS, JavaScript, responsive y formularios.
+HTML, CSS, JavaScript, responsive y formularios.
 
-    [:octicons-arrow-right-24: Empezar el viaje](capitulos/01-introduccion.md)
+[:octicons-arrow-right-24: Empezar el viaje](capitulos/01-introduccion.md)
 
--   ![Nivel 2](img/2.jpg)
+-   ![Nivel 2](img/2.webp){ width="320" height="180" }
 
-    **Nivel 2: Intermedio**
+**Nivel 2: Intermedio**
 
-    Git, APIs, despliegue y portfolio.
+Git, APIs, despliegue y portfolio.
 
-    [:octicons-arrow-right-24: Subir de nivel](capitulos/07-git.md)
+[:octicons-arrow-right-24: Subir de nivel](capitulos/07-git.md)
 
--   ![Nivel 3](img/3.jpg)
+-   ![Nivel 3](img/3.webp){ width="480" height="270" }
 
-    **Nivel 3: Avanzado**
+**Nivel 3: Avanzado**
 
-    CSS moderno, JS asíncrono, TypeScript y testing.
+CSS moderno, JS asíncrono, TypeScript y testing.
 
-    [:octicons-arrow-right-24: Explorar la técnica](capitulos/11-css-moderno.md)
+[:octicons-arrow-right-24: Explorar la técnica](capitulos/11-css-moderno.md)
 
--   ![Nivel 4](img/4.png)
+-   ![Nivel 4](img/4.webp){ width="1010" height="433" }
 
-    **Nivel 4: Profesional**
+**Nivel 4: Profesional**
 
-    Full-stack con Node.js y DevOps.
+Full-stack con Node.js y DevOps.
 
-    [:octicons-arrow-right-24: Pensar como pro](capitulos/19-fullstack-node.md)
+[:octicons-arrow-right-24: Pensar como pro](capitulos/19-fullstack-node.md)
 
--   ![Nivel 5](img/5.png)
+-   ![Nivel 5](img/5.webp){ width="324" height="242" }
 
-    **Nivel 5: Experto**
+**Nivel 5: Experto**
 
-    Web Components, PWA, WebSockets y design systems.
+Web Components, PWA, WebSockets y design systems.
 
-    [:octicons-arrow-right-24: Crear experiencias](capitulos/21-web-components.md)
+[:octicons-arrow-right-24: Crear experiencias](capitulos/21-web-components.md)
 
--   ![Nivel 6](img/6.jpg)
+-   ![Nivel 6](img/6.webp){ width="800" height="480" }
 
-    **Nivel 6: Élite**
+**Nivel 6: Élite**
 
-    Seguridad, WebAssembly, IA, WebXR y Web3.
+Seguridad, WebAssembly, IA, WebXR y Web3.
 
-    [:octicons-arrow-right-24: Romper límites](capitulos/26-seguridad.md)
+[:octicons-arrow-right-24: Romper límites](capitulos/26-seguridad.md)
 
--   ![Nivel 7](img/7.jpg)
+-   ![Nivel 7](img/7.webp){ width="750" height="500" }
 
-    **Nivel 7: Vanguardia**
+**Nivel 7: Vanguardia**
 
-    Testing E2E, Server Components, Edge, Docker y GraphQL.
+Testing E2E, Server Components, Edge, Docker y GraphQL.
 
-    [:octicons-arrow-right-24: Ir al futuro](capitulos/31-testing-e2e.md)
+[:octicons-arrow-right-24: Ir al futuro](capitulos/31-testing-e2e.md)
 
 </div>
-
 ---
 
 ## 🛠 Herramientas y Recursos
