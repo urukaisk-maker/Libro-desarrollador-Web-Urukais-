@@ -83,10 +83,12 @@
 </code></pre></div> <div class="admonition warning"> <p class=admonition-title>No pidas permiso al cargar</p> <p>Pide permiso de notificaciones <strong>después</strong> de que el usuario haga algo significativo (comprar, registrarse, etc.). Si lo pides al cargar, la mayoría denegará.</p> </div> <hr> <h2 id=auditoria-con-lighthouse>🔍 Auditoría con Lighthouse<a class=headerlink href=#auditoria-con-lighthouse title="Permanent link">¶</a></h2> <div class=highlight><pre><span></span><code><span class=c1># En Chrome DevTools</span>
 F12<span class=w> </span>-&gt;<span class=w> </span>Lighthouse<span class=w> </span>-&gt;<span class=w> </span>Analizar
 <span class=c1># Categorías a comprobar: PWA, Performance, Accessibility</span>
-</code></pre></div> <table> <thead> <tr> <th style="text-align: left;">Requisito PWA</th> <th style="text-align: left;">Cómo cumplirlo</th> </tr> </thead> <tbody> <tr> <td style="text-align: left;">HTTPS</td> <td style="text-align: left;">Certificado SSL (Let\x27s Encrypt gratis)</td> </tr> <tr> <td style="text-align: left;">Manifest</td> <td style="text-align: left;">Archivo manifest.json enlazado</td> </tr> <tr> <td style="text-align: left;">Service Worker</td> <td style="text-align: left;">Registrado y con caché</td> </tr> <tr> <td style="text-align: left;">Iconos</td> <td style="text-align: left;">192x192 y 512x512</td> </tr> <tr> <td style="text-align: left;">start_url</td> <td style="text-align: left;">Definida en el manifest</td> </tr> </tbody> </table> <hr> <h2 id=buenas-practicas>✅ Buenas prácticas<a class=headerlink href=#buenas-practicas title="Permanent link">¶</a></h2> <ul> <li>✅ <strong>HTTPS obligatorio</strong>: sin él no hay PWA.</li> <li>✅ <strong>Cachea solo lo necesario</strong>: no infles el caché.</li> <li>✅ <strong>Actualiza el caché</strong> al desplegar nueva versión.</li> <li>✅ <strong>Pide permiso de notificaciones con contexto</strong>.</li> <li>✅ <strong>Prueba offline</strong>: desconecta la red y comprueba que funciona.</li> <li>✅ <strong>Usa Workbox</strong> si el proyecto es grande.</li> <li>❌ <strong>No cachees el HTML para siempre</strong>: los usuarios no verán actualizaciones.</li> </ul> <hr> <h2 id=pon-a-prueba-tus-conocimientos>🧠 Pon a prueba tus conocimientos<a class=headerlink href=#pon-a-prueba-tus-conocimientos title="Permanent link">¶</a></h2> <div class=quiz data-quiz=capitulo-22> <div class=quiz-question data-answer=b> <p><strong>1.</strong> ¿Qué archivo define cómo se instala una PWA?</p> <button class=quiz-option data-opt=a>A) service-worker.js</button> <button class=quiz-option data-opt=b>B) manifest.json</button> <button class=quiz-option data-opt=c>C) index.html</button> </div> <div class=quiz-question data-answer=a> <p><strong>2.</strong> ¿Qué permite que una PWA funcione offline?</p> <button class=quiz-option data-opt=a>A) El Service Worker</button> <button class=quiz-option data-opt=b>B) El manifest</button> <button class=quiz-option data-opt=c>C) El HTML</button> </div> <div class=quiz-question data-answer=c> <p><strong>3.</strong> ¿Qué estrategia devuelve caché y actualiza en segundo plano?</p> <button class=quiz-option data-opt=a>A) Cache first</button> <button class=quiz-option data-opt=b>B) Network first</button> <button class=quiz-option data-opt=c>C) Stale while revalidate</button> </div> </div> <hr> <h2 id=comparte-este-capitulo>📢 Comparte este capítulo<a class=headerlink href=#comparte-este-capitulo title="Permanent link">¶</a></h2> <div class=share-buttons> <a class="share-btn share-btn--twitter" href="https://twitter.com/intent/tweet?text=Cap%C3%ADtulo%2022%3A%20PWA&url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F22-pwa%2F" target=_blank rel=noopener>Twitter</a> <a class="share-btn share-btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F22-pwa%2F" target=_blank rel=noopener>LinkedIn</a> <a class="share-btn share-btn--whatsapp" href="https://wa.me/?text=Cap%C3%ADtulo%2022%3A%20PWA%20https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F22-pwa%2F" target=_blank rel=noopener>WhatsApp</a> <button class="share-btn share-btn--copy" data-copy-url=https://libro.urukais.com/capitulos/22-pwa/ aria-label="Copiar enlace">Copiar enlace</button> </div> <hr> <h2 id=siguiente-paso>➡️ Siguiente paso<a class=headerlink href=#siguiente-paso title="Permanent link">¶</a></h2> <p><a href=../23-websockets/ class="md-button md-button--primary">Ir al Capítulo 23 — WebSockets y tiempo real</a> <a href=../../ class=md-button>Volver al índice</a></p></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button>👽 Reddit</button> <button class="share-btn share-email" type=button>📧 Email</button> <button class="share-btn share-copy" type=button>🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
+</code></pre></div> <table> <thead> <tr> <th style="text-align: left;">Requisito PWA</th> <th style="text-align: left;">Cómo cumplirlo</th> </tr> </thead> <tbody> <tr> <td style="text-align: left;">HTTPS</td> <td style="text-align: left;">Certificado SSL (Let\x27s Encrypt gratis)</td> </tr> <tr> <td style="text-align: left;">Manifest</td> <td style="text-align: left;">Archivo manifest.json enlazado</td> </tr> <tr> <td style="text-align: left;">Service Worker</td> <td style="text-align: left;">Registrado y con caché</td> </tr> <tr> <td style="text-align: left;">Iconos</td> <td style="text-align: left;">192x192 y 512x512</td> </tr> <tr> <td style="text-align: left;">start_url</td> <td style="text-align: left;">Definida en el manifest</td> </tr> </tbody> </table> <hr> <h2 id=buenas-practicas>✅ Buenas prácticas<a class=headerlink href=#buenas-practicas title="Permanent link">¶</a></h2> <ul> <li>✅ <strong>HTTPS obligatorio</strong>: sin él no hay PWA.</li> <li>✅ <strong>Cachea solo lo necesario</strong>: no infles el caché.</li> <li>✅ <strong>Actualiza el caché</strong> al desplegar nueva versión.</li> <li>✅ <strong>Pide permiso de notificaciones con contexto</strong>.</li> <li>✅ <strong>Prueba offline</strong>: desconecta la red y comprueba que funciona.</li> <li>✅ <strong>Usa Workbox</strong> si el proyecto es grande.</li> <li>❌ <strong>No cachees el HTML para siempre</strong>: los usuarios no verán actualizaciones.</li> </ul> <hr> <h2 id=pon-a-prueba-tus-conocimientos>🧠 Pon a prueba tus conocimientos<a class=headerlink href=#pon-a-prueba-tus-conocimientos title="Permanent link">¶</a></h2> <div class=quiz data-quiz=capitulo-22> <div class=quiz-question data-answer=b> <p><strong>1.</strong> ¿Qué archivo define cómo se instala una PWA?</p> <button class=quiz-option data-opt=a>A) service-worker.js</button> <button class=quiz-option data-opt=b>B) manifest.json</button> <button class=quiz-option data-opt=c>C) index.html</button> </div> <div class=quiz-question data-answer=a> <p><strong>2.</strong> ¿Qué permite que una PWA funcione offline?</p> <button class=quiz-option data-opt=a>A) El Service Worker</button> <button class=quiz-option data-opt=b>B) El manifest</button> <button class=quiz-option data-opt=c>C) El HTML</button> </div> <div class=quiz-question data-answer=c> <p><strong>3.</strong> ¿Qué estrategia devuelve caché y actualiza en segundo plano?</p> <button class=quiz-option data-opt=a>A) Cache first</button> <button class=quiz-option data-opt=b>B) Network first</button> <button class=quiz-option data-opt=c>C) Stale while revalidate</button> </div> </div> <hr> <h2 id=comparte-este-capitulo>📢 Comparte este capítulo<a class=headerlink href=#comparte-este-capitulo title="Permanent link">¶</a></h2> <div class=share-buttons> <a class="share-btn share-btn--twitter" href="https://twitter.com/intent/tweet?text=Cap%C3%ADtulo%2022%3A%20PWA&url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F22-pwa%2F" target=_blank rel=noopener>Twitter</a> <a class="share-btn share-btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F22-pwa%2F" target=_blank rel=noopener>LinkedIn</a> <a class="share-btn share-btn--whatsapp" href="https://wa.me/?text=Cap%C3%ADtulo%2022%3A%20PWA%20https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F22-pwa%2F" target=_blank rel=noopener>WhatsApp</a> <button class="share-btn share-btn--copy" data-copy-url=https://libro.urukais.com/capitulos/22-pwa/ aria-label="Copiar enlace">Copiar enlace</button> </div> <hr> <h2 id=siguiente-paso>➡️ Siguiente paso<a class=headerlink href=#siguiente-paso title="Permanent link">¶</a></h2> <p><a href=../23-websockets/ class="md-button md-button--primary">Ir al Capítulo 23 — WebSockets y tiempo real</a> <a href=../../ class=md-button>Volver al índice</a></p></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button aria-label=Twitter>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button aria-label=LinkedIn>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button aria-label=WhatsApp>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button aria-label=Reddit>👽 Reddit</button> <button class="share-btn share-email" type=button aria-label=Email>📧 Email</button> <button class="share-btn share-copy" type=button aria-label="Copiar enlace">🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
 (function () {
+  'use strict';
   var isEn = false;
 
+  // ===== Share buttons =====
   function initShare() {
     var box = document.querySelector('.share-buttons');
     if (!box || box.dataset.init === 'true') return;
@@ -129,18 +131,14 @@ F12<span class=w> </span>-&gt;<span class=w> </span>Lighthouse<span class=w> </s
     });
   }
 
-  /* ---------- Giscus diferido (solo cuando el usuario hace scroll) ---------- */
- function initGiscus() {
-  var container = document.querySelector('.giscus');
-  if (!container || container.dataset.loaded === 'true') return;
+  // ===== Giscus: carga diferida con gate de interacción REAL del usuario =====
+  var giscusObserver = null;
+  var giscusUserInteracted = false;
 
-  var loaded = false;
-
-  function loadGiscus() {
-    if (loaded) return;
-    loaded = true;
+  function loadGiscus(container) {
+    if (!container || container.dataset.loaded === 'true') return;
     container.dataset.loaded = 'true';
-    window.removeEventListener('scroll', check);
+    if (giscusObserver) giscusObserver.unobserve(container);
 
     var script = document.createElement('script');
     script.src = 'https://giscus.app/client.js';
@@ -155,25 +153,55 @@ F12<span class=w> </span>-&gt;<span class=w> </span>Lighthouse<span class=w> </s
     script.setAttribute('data-input-position', 'bottom');
     script.setAttribute('data-theme', 'preferred_color_scheme');
     script.setAttribute('data-lang', isEn ? 'en' : 'es');
+    script.setAttribute('data-loading', 'lazy');
     script.setAttribute('crossorigin', 'anonymous');
     script.async = true;
     container.appendChild(script);
   }
 
-  function check() {
-    // Requiere scroll mínimo de 300px (evita disparo en viewport inicial)
-    if (window.scrollY < 300) return;
-    var rect = container.getBoundingClientRect();
-    if (rect.top < window.innerHeight + 100) {
-      loadGiscus();
+  function markGiscusInteraction() {
+    if (giscusUserInteracted) return;
+    giscusUserInteracted = true;
+    document
+      .querySelectorAll('.giscus[data-attached="true"]:not([data-loaded="true"])')
+      .forEach(function (c) {
+        var rect = c.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 200) loadGiscus(c);
+      });
+  }
+
+  function initGiscus() {
+    var container = document.querySelector('.giscus');
+    if (!container || container.dataset.attached === 'true') return;
+    container.dataset.attached = 'true';
+
+    if (!giscusObserver && 'IntersectionObserver' in window) {
+      giscusObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && giscusUserInteracted) {
+            loadGiscus(entry.target);
+          }
+        });
+      }, { rootMargin: '200px' });
+    }
+
+    if (giscusObserver) {
+      giscusObserver.observe(container);
     }
   }
 
-  window.addEventListener('scroll', check, { passive: true });
-  // NO llamamos check() inmediatamente → solo si el usuario scrollea
-}
+  // Bind user-interaction listeners ONCE per page session (sin leak en SPA)
+  if (!window.__giscusInteractionBound) {
+    window.__giscusInteractionBound = true;
+    ['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(function (evt) {
+      document.addEventListener(evt, markGiscusInteraction, { once: true, passive: true });
+    });
+  }
 
-  function run() { initShare(); initGiscus(); }
+  function run() {
+    initShare();
+    initGiscus();
+  }
 
   if (typeof document$ !== 'undefined') {
     document$.subscribe(run);

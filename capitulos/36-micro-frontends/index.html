@@ -59,10 +59,12 @@ Micro-frontends:    N apps pequeñas, N equipos, N despliegues
 <span class=nb>window</span><span class=p>.</span><span class=nx>addEventListener</span><span class=p>(</span><span class=s2>"carrito:add"</span><span class=p>,</span><span class=w> </span><span class=p>(</span><span class=nx>e</span><span class=p>)</span><span class=w> </span><span class=p>=&gt;</span><span class=w> </span><span class=p>{</span>
 <span class=w>  </span><span class=nx>console</span><span class=p>.</span><span class=nx>log</span><span class=p>(</span><span class=s2>"Añadido:"</span><span class=p>,</span><span class=w> </span><span class=nx>e</span><span class=p>.</span><span class=nx>detail</span><span class=p>.</span><span class=nx>productoId</span><span class=p>);</span>
 <span class=p>});</span>
-</code></pre></div> <div class="admonition warning"> <p class=admonition-title>Cuidado con el acoplamiento</p> <p>Si dos micro-frontends se comunican mucho, quizá no deberían ser micro-frontends separados. La comunicación excesiva es señal de que el dominio está mal dividido.</p> </div> <hr> <h2 id=ventajas-y-desventajas>⚖️ Ventajas y desventajas<a class=headerlink href=#ventajas-y-desventajas title="Permanent link">¶</a></h2> <h3 id=ventajas>Ventajas<a class=headerlink href=#ventajas title="Permanent link">¶</a></h3> <ul> <li>✅ <strong>Equipos independientes</strong>: cada equipo despliega cuando quiere.</li> <li>✅ <strong>Escalabilidad organizacional</strong>: añadir equipos sin conflictos.</li> <li>✅ <strong>Aislamiento de fallos</strong>: si un micro-frontend cae, los demás siguen.</li> <li>✅ <strong>Migración incremental</strong>: puedes migrar una parte sin reescribir todo.</li> <li>✅ <strong>Tecnologías distintas</strong>: un equipo puede usar React, otro Vue.</li> </ul> <h3 id=desventajas>Desventajas<a class=headerlink href=#desventajas title="Permanent link">¶</a></h3> <ul> <li>❌ <strong>Complejidad</strong>: más repos, más pipelines, más despliegues.</li> <li>❌ <strong>Duplicación</strong>: cada app carga sus dependencias.</li> <li>❌ <strong>Consistencia visual</strong>: hay que compartir el design system.</li> <li>❌ <strong>Rendimiento</strong>: más peticiones, más JS.</li> <li>❌ <strong>Debugging</strong>: más difícil seguir un flujo entre apps.</li> <li>❌ <strong>Testing E2E</strong>: más complejo de automatizar.</li> </ul> <hr> <h2 id=pon-a-prueba-tus-conocimientos>🧠 Pon a prueba tus conocimientos<a class=headerlink href=#pon-a-prueba-tus-conocimientos title="Permanent link">¶</a></h2> <div class=quiz data-quiz=capitulo-36> <div class=quiz-question data-answer=b> <p><strong>1.</strong> ¿Qué son los micro-frontends?</p> <button class=quiz-option data-opt=a>A) Pequeños componentes de React</button> <button class=quiz-option data-opt=b>B) Apps frontend independientes que se componen</button> <button class=quiz-option data-opt=c>C) Microservicios en el backend</button> </div> <div class=quiz-question data-answer=a> <p><strong>2.</strong> ¿Qué herramienta permite compartir código en runtime?</p> <button class=quiz-option data-opt=a>A) Module Federation</button> <button class=quiz-option data-opt=b>B) Webpack</button> <button class=quiz-option data-opt=c>C) npm</button> </div> <div class=quiz-question data-answer=c> <p><strong>3.</strong> ¿Cuándo NO usar micro-frontends?</p> <button class=quiz-option data-opt=a>A) En equipos grandes</button> <button class=quiz-option data-opt=b>B) En migraciones incrementales</button> <button class=quiz-option data-opt=c>C"&gt;En proyectos pequeños con 1-3 devs</button> </div> </div> <hr> <h2 id=comparte-este-capitulo>📢 Comparte este capítulo<a class=headerlink href=#comparte-este-capitulo title="Permanent link">¶</a></h2> <div class=share-buttons> <a class="share-btn share-btn--twitter" href="https://twitter.com/intent/tweet?text=Cap%C3%ADtulo%2036%3A%20Micro-frontends&url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F36-micro-frontends%2F" target=_blank rel=noopener>Twitter</a> <a class="share-btn share-btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F36-micro-frontends%2F" target=_blank rel=noopener>LinkedIn</a> <a class="share-btn share-btn--whatsapp" href="https://wa.me/?text=Cap%C3%ADtulo%2036%3A%20Micro-frontends%20https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F36-micro-frontends%2F" target=_blank rel=noopener>WhatsApp</a> <button class="share-btn share-btn--copy" data-copy-url=https://libro.urukais.com/capitulos/36-micro-frontends/ aria-label="Copiar enlace">Copiar enlace</button> </div> <hr> <h2 id=siguiente-paso>➡️ Siguiente paso<a class=headerlink href=#siguiente-paso title="Permanent link">¶</a></h2> <p><a href=../37-ia-generativa/ class="md-button md-button--primary">Ir al Capítulo 37 — Introducción a la IA Generativa</a> <a href=../../ class=md-button>Volver al índice</a></p></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button>👽 Reddit</button> <button class="share-btn share-email" type=button>📧 Email</button> <button class="share-btn share-copy" type=button>🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
+</code></pre></div> <div class="admonition warning"> <p class=admonition-title>Cuidado con el acoplamiento</p> <p>Si dos micro-frontends se comunican mucho, quizá no deberían ser micro-frontends separados. La comunicación excesiva es señal de que el dominio está mal dividido.</p> </div> <hr> <h2 id=ventajas-y-desventajas>⚖️ Ventajas y desventajas<a class=headerlink href=#ventajas-y-desventajas title="Permanent link">¶</a></h2> <h3 id=ventajas>Ventajas<a class=headerlink href=#ventajas title="Permanent link">¶</a></h3> <ul> <li>✅ <strong>Equipos independientes</strong>: cada equipo despliega cuando quiere.</li> <li>✅ <strong>Escalabilidad organizacional</strong>: añadir equipos sin conflictos.</li> <li>✅ <strong>Aislamiento de fallos</strong>: si un micro-frontend cae, los demás siguen.</li> <li>✅ <strong>Migración incremental</strong>: puedes migrar una parte sin reescribir todo.</li> <li>✅ <strong>Tecnologías distintas</strong>: un equipo puede usar React, otro Vue.</li> </ul> <h3 id=desventajas>Desventajas<a class=headerlink href=#desventajas title="Permanent link">¶</a></h3> <ul> <li>❌ <strong>Complejidad</strong>: más repos, más pipelines, más despliegues.</li> <li>❌ <strong>Duplicación</strong>: cada app carga sus dependencias.</li> <li>❌ <strong>Consistencia visual</strong>: hay que compartir el design system.</li> <li>❌ <strong>Rendimiento</strong>: más peticiones, más JS.</li> <li>❌ <strong>Debugging</strong>: más difícil seguir un flujo entre apps.</li> <li>❌ <strong>Testing E2E</strong>: más complejo de automatizar.</li> </ul> <hr> <h2 id=pon-a-prueba-tus-conocimientos>🧠 Pon a prueba tus conocimientos<a class=headerlink href=#pon-a-prueba-tus-conocimientos title="Permanent link">¶</a></h2> <div class=quiz data-quiz=capitulo-36> <div class=quiz-question data-answer=b> <p><strong>1.</strong> ¿Qué son los micro-frontends?</p> <button class=quiz-option data-opt=a>A) Pequeños componentes de React</button> <button class=quiz-option data-opt=b>B) Apps frontend independientes que se componen</button> <button class=quiz-option data-opt=c>C) Microservicios en el backend</button> </div> <div class=quiz-question data-answer=a> <p><strong>2.</strong> ¿Qué herramienta permite compartir código en runtime?</p> <button class=quiz-option data-opt=a>A) Module Federation</button> <button class=quiz-option data-opt=b>B) Webpack</button> <button class=quiz-option data-opt=c>C) npm</button> </div> <div class=quiz-question data-answer=c> <p><strong>3.</strong> ¿Cuándo NO usar micro-frontends?</p> <button class=quiz-option data-opt=a>A) En equipos grandes</button> <button class=quiz-option data-opt=b>B) En migraciones incrementales</button> <button class=quiz-option data-opt=c>C"&gt;En proyectos pequeños con 1-3 devs</button> </div> </div> <hr> <h2 id=comparte-este-capitulo>📢 Comparte este capítulo<a class=headerlink href=#comparte-este-capitulo title="Permanent link">¶</a></h2> <div class=share-buttons> <a class="share-btn share-btn--twitter" href="https://twitter.com/intent/tweet?text=Cap%C3%ADtulo%2036%3A%20Micro-frontends&url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F36-micro-frontends%2F" target=_blank rel=noopener>Twitter</a> <a class="share-btn share-btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F36-micro-frontends%2F" target=_blank rel=noopener>LinkedIn</a> <a class="share-btn share-btn--whatsapp" href="https://wa.me/?text=Cap%C3%ADtulo%2036%3A%20Micro-frontends%20https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F36-micro-frontends%2F" target=_blank rel=noopener>WhatsApp</a> <button class="share-btn share-btn--copy" data-copy-url=https://libro.urukais.com/capitulos/36-micro-frontends/ aria-label="Copiar enlace">Copiar enlace</button> </div> <hr> <h2 id=siguiente-paso>➡️ Siguiente paso<a class=headerlink href=#siguiente-paso title="Permanent link">¶</a></h2> <p><a href=../37-ia-generativa/ class="md-button md-button--primary">Ir al Capítulo 37 — Introducción a la IA Generativa</a> <a href=../../ class=md-button>Volver al índice</a></p></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button aria-label=Twitter>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button aria-label=LinkedIn>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button aria-label=WhatsApp>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button aria-label=Reddit>👽 Reddit</button> <button class="share-btn share-email" type=button aria-label=Email>📧 Email</button> <button class="share-btn share-copy" type=button aria-label="Copiar enlace">🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
 (function () {
+  'use strict';
   var isEn = false;
 
+  // ===== Share buttons =====
   function initShare() {
     var box = document.querySelector('.share-buttons');
     if (!box || box.dataset.init === 'true') return;
@@ -105,18 +107,14 @@ Micro-frontends:    N apps pequeñas, N equipos, N despliegues
     });
   }
 
-  /* ---------- Giscus diferido (solo cuando el usuario hace scroll) ---------- */
- function initGiscus() {
-  var container = document.querySelector('.giscus');
-  if (!container || container.dataset.loaded === 'true') return;
+  // ===== Giscus: carga diferida con gate de interacción REAL del usuario =====
+  var giscusObserver = null;
+  var giscusUserInteracted = false;
 
-  var loaded = false;
-
-  function loadGiscus() {
-    if (loaded) return;
-    loaded = true;
+  function loadGiscus(container) {
+    if (!container || container.dataset.loaded === 'true') return;
     container.dataset.loaded = 'true';
-    window.removeEventListener('scroll', check);
+    if (giscusObserver) giscusObserver.unobserve(container);
 
     var script = document.createElement('script');
     script.src = 'https://giscus.app/client.js';
@@ -131,25 +129,55 @@ Micro-frontends:    N apps pequeñas, N equipos, N despliegues
     script.setAttribute('data-input-position', 'bottom');
     script.setAttribute('data-theme', 'preferred_color_scheme');
     script.setAttribute('data-lang', isEn ? 'en' : 'es');
+    script.setAttribute('data-loading', 'lazy');
     script.setAttribute('crossorigin', 'anonymous');
     script.async = true;
     container.appendChild(script);
   }
 
-  function check() {
-    // Requiere scroll mínimo de 300px (evita disparo en viewport inicial)
-    if (window.scrollY < 300) return;
-    var rect = container.getBoundingClientRect();
-    if (rect.top < window.innerHeight + 100) {
-      loadGiscus();
+  function markGiscusInteraction() {
+    if (giscusUserInteracted) return;
+    giscusUserInteracted = true;
+    document
+      .querySelectorAll('.giscus[data-attached="true"]:not([data-loaded="true"])')
+      .forEach(function (c) {
+        var rect = c.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 200) loadGiscus(c);
+      });
+  }
+
+  function initGiscus() {
+    var container = document.querySelector('.giscus');
+    if (!container || container.dataset.attached === 'true') return;
+    container.dataset.attached = 'true';
+
+    if (!giscusObserver && 'IntersectionObserver' in window) {
+      giscusObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && giscusUserInteracted) {
+            loadGiscus(entry.target);
+          }
+        });
+      }, { rootMargin: '200px' });
+    }
+
+    if (giscusObserver) {
+      giscusObserver.observe(container);
     }
   }
 
-  window.addEventListener('scroll', check, { passive: true });
-  // NO llamamos check() inmediatamente → solo si el usuario scrollea
-}
+  // Bind user-interaction listeners ONCE per page session (sin leak en SPA)
+  if (!window.__giscusInteractionBound) {
+    window.__giscusInteractionBound = true;
+    ['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(function (evt) {
+      document.addEventListener(evt, markGiscusInteraction, { once: true, passive: true });
+    });
+  }
 
-  function run() { initShare(); initGiscus(); }
+  function run() {
+    initShare();
+    initGiscus();
+  }
 
   if (typeof document$ !== 'undefined') {
     document$.subscribe(run);

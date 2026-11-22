@@ -13,10 +13,12 @@
   posts: posts.length,
   ultimoPost: posts[posts.length - 1].title
 };
-</code></pre></div> <p>} catch (err) { console.error('Error:', err.message); return null; } }</p> <p>cargarDatos().then(data =&gt; console.log(data)); ```</p> <hr> <h2 id=conceptos-clave>🧠 Conceptos clave<a class=headerlink href=#conceptos-clave title="Permanent link">¶</a></h2> <ul> <li>`Promise.all()`: espera a que todas las promesas se resuelvan.</li> <li>`async/await`: sintaxis más legible.</li> <li>`try/catch`: manejo de errores.</li> <li>Desestructuración de arrays.</li> </ul> <hr> <h2 id=retos-extra>🚀 Retos extra<a class=headerlink href=#retos-extra title="Permanent link">¶</a></h2> <ul> <li>[ ] Usa `Promise.allSettled` para que un error no cancele todo.</li> <li>[ ] Añade un timeout con `Promise.race`.</li> <li>[ ] Muestra un estado de carga mientras se cargan los datos.</li> </ul> <hr> <p><a href=../11-css-moderno/ class=md-button>← Ejercicio 11</a> <a href=../13-modulos-bundlers/ class="md-button md-button--primary">Ir al ejercicio 13 →</a></p></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button>👽 Reddit</button> <button class="share-btn share-email" type=button>📧 Email</button> <button class="share-btn share-copy" type=button>🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
+</code></pre></div> <p>} catch (err) { console.error('Error:', err.message); return null; } }</p> <p>cargarDatos().then(data =&gt; console.log(data)); ```</p> <hr> <h2 id=conceptos-clave>🧠 Conceptos clave<a class=headerlink href=#conceptos-clave title="Permanent link">¶</a></h2> <ul> <li>`Promise.all()`: espera a que todas las promesas se resuelvan.</li> <li>`async/await`: sintaxis más legible.</li> <li>`try/catch`: manejo de errores.</li> <li>Desestructuración de arrays.</li> </ul> <hr> <h2 id=retos-extra>🚀 Retos extra<a class=headerlink href=#retos-extra title="Permanent link">¶</a></h2> <ul> <li>[ ] Usa `Promise.allSettled` para que un error no cancele todo.</li> <li>[ ] Añade un timeout con `Promise.race`.</li> <li>[ ] Muestra un estado de carga mientras se cargan los datos.</li> </ul> <hr> <p><a href=../11-css-moderno/ class=md-button>← Ejercicio 11</a> <a href=../13-modulos-bundlers/ class="md-button md-button--primary">Ir al ejercicio 13 →</a></p></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button aria-label=Twitter>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button aria-label=LinkedIn>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button aria-label=WhatsApp>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button aria-label=Reddit>👽 Reddit</button> <button class="share-btn share-email" type=button aria-label=Email>📧 Email</button> <button class="share-btn share-copy" type=button aria-label="Copiar enlace">🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
 (function () {
+  'use strict';
   var isEn = false;
 
+  // ===== Share buttons =====
   function initShare() {
     var box = document.querySelector('.share-buttons');
     if (!box || box.dataset.init === 'true') return;
@@ -59,18 +61,14 @@
     });
   }
 
-  /* ---------- Giscus diferido (solo cuando el usuario hace scroll) ---------- */
- function initGiscus() {
-  var container = document.querySelector('.giscus');
-  if (!container || container.dataset.loaded === 'true') return;
+  // ===== Giscus: carga diferida con gate de interacción REAL del usuario =====
+  var giscusObserver = null;
+  var giscusUserInteracted = false;
 
-  var loaded = false;
-
-  function loadGiscus() {
-    if (loaded) return;
-    loaded = true;
+  function loadGiscus(container) {
+    if (!container || container.dataset.loaded === 'true') return;
     container.dataset.loaded = 'true';
-    window.removeEventListener('scroll', check);
+    if (giscusObserver) giscusObserver.unobserve(container);
 
     var script = document.createElement('script');
     script.src = 'https://giscus.app/client.js';
@@ -85,25 +83,55 @@
     script.setAttribute('data-input-position', 'bottom');
     script.setAttribute('data-theme', 'preferred_color_scheme');
     script.setAttribute('data-lang', isEn ? 'en' : 'es');
+    script.setAttribute('data-loading', 'lazy');
     script.setAttribute('crossorigin', 'anonymous');
     script.async = true;
     container.appendChild(script);
   }
 
-  function check() {
-    // Requiere scroll mínimo de 300px (evita disparo en viewport inicial)
-    if (window.scrollY < 300) return;
-    var rect = container.getBoundingClientRect();
-    if (rect.top < window.innerHeight + 100) {
-      loadGiscus();
+  function markGiscusInteraction() {
+    if (giscusUserInteracted) return;
+    giscusUserInteracted = true;
+    document
+      .querySelectorAll('.giscus[data-attached="true"]:not([data-loaded="true"])')
+      .forEach(function (c) {
+        var rect = c.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 200) loadGiscus(c);
+      });
+  }
+
+  function initGiscus() {
+    var container = document.querySelector('.giscus');
+    if (!container || container.dataset.attached === 'true') return;
+    container.dataset.attached = 'true';
+
+    if (!giscusObserver && 'IntersectionObserver' in window) {
+      giscusObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && giscusUserInteracted) {
+            loadGiscus(entry.target);
+          }
+        });
+      }, { rootMargin: '200px' });
+    }
+
+    if (giscusObserver) {
+      giscusObserver.observe(container);
     }
   }
 
-  window.addEventListener('scroll', check, { passive: true });
-  // NO llamamos check() inmediatamente → solo si el usuario scrollea
-}
+  // Bind user-interaction listeners ONCE per page session (sin leak en SPA)
+  if (!window.__giscusInteractionBound) {
+    window.__giscusInteractionBound = true;
+    ['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(function (evt) {
+      document.addEventListener(evt, markGiscusInteraction, { once: true, passive: true });
+    });
+  }
 
-  function run() { initShare(); initGiscus(); }
+  function run() {
+    initShare();
+    initGiscus();
+  }
 
   if (typeof document$ !== 'undefined') {
     document$.subscribe(run);

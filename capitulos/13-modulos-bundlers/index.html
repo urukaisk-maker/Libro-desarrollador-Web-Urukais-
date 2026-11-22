@@ -97,10 +97,12 @@ npm<span class=w> </span>run<span class=w> </span>dev
 <span class=nb>document</span><span class=p>.</span><span class=nx>querySelector</span><span class=p>(</span><span class=s2>"#app"</span><span class=p>).</span><span class=nx>innerHTML</span><span class=w> </span><span class=o>=</span><span class=w> </span><span class=sb>`</span>
 <span class=sb>    &lt;h1&gt;</span><span class=si>${</span><span class=nx>saludar</span><span class=p>(</span><span class=s2>"Vite"</span><span class=p>)</span><span class=si>}</span><span class=sb>&lt;/h1&gt;</span>
 <span class=sb>`</span><span class=p>;</span>
-</code></pre></div> <p><strong>HMR:</strong> con <code>npm run dev</code>, al editar <code>saludar.js</code> o <code>main.js</code>, el navegador actualiza sin recargar la página.</p> </details> <hr> <h2 id=quiz>🧠 Quiz<a class=headerlink href=#quiz title="Permanent link">¶</a></h2> <div class="admonition question"> <p class=admonition-title>Comprueba lo aprendido</p> </div> <details class=success> <summary>1. ¿Qué diferencia hay entre CommonJS y ESM?</summary> <p>CommonJS usa <code>require</code> y <code>module.exports</code>, es síncrono, de Node.js clásico. ESM usa <code>import</code> y <code>export</code>, es asíncrono, hoistea imports, permite top-level await y tree-shaking.</p> </details> <details class=success> <summary>2. ¿Qué hace un bundler?</summary> <p>Resuelve imports, transpila (TS, JSX, SCSS), minifica, hace tree-shaking, empaqueta en uno o pocos archivos y copia assets.</p> </details> <details class=success> <summary>3. ¿Por qué Vite es tan rápido en desarrollo?</summary> <p>Porque sirve los módulos sin empaquetar, usando ESM nativo del navegador. Solo empaqueta en build de producción (con Rollup).</p> </details> <details class=success> <summary>4. ¿Qué es tree-shaking?</summary> <p>Eliminar el código que no se usa del bundle final. Requiere ESM y funciones puras sin efectos secundarios.</p> </details> <details class=success> <summary>5. ¿Qué es code splitting?</summary> <p>Dividir el bundle en chunks que se cargan bajo demanda (con <code>import()</code> dinámico), reduciendo el tiempo de carga inicial.</p> </details> <hr> <h2 id=recursos>📚 Recursos<a class=headerlink href=#recursos title="Permanent link">¶</a></h2> <ul> <li><a href=https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Modules>MDN — JavaScript modules</a></li> <li><a href=https://vite.dev/ >Vite — Docs</a></li> <li><a href=https://rollupjs.org/ >Rollup — Docs</a></li> <li><a href=https://esbuild.github.io/ >esbuild — Docs</a></li> <li><a href=https://webpack.js.org/ >webpack — Docs</a></li> <li><a href=https://nodejs.org/api/esm.html>Node.js — ESM</a></li> <li><a href=https://web.dev/reduce-javascript-payloads-with-code-splitting/ >web.dev — Reduce JavaScript payloads</a></li> </ul> <hr> <p>➡️ Siguiente capítulo: <a href=../14-accesibilidad/ >14 — Accesibilidad</a></p> <hr> <h2 id=pon-a-prueba-tus-conocimientos>🧠 Pon a prueba tus conocimientos<a class=headerlink href=#pon-a-prueba-tus-conocimientos title="Permanent link">¶</a></h2> <div class=quiz data-quiz=capitulo-13> <div class=quiz-question data-answer=b> <p><strong>1.</strong> ¿Qué sistema de módulos usa import/export?</p> <button class=quiz-option data-opt=a>A) CommonJS</button> <button class=quiz-option data-opt=b>B) ES Modules</button> <button class=quiz-option data-opt=c>C) AMD</button> </div> <div class=quiz-question data-answer=b> <p><strong>2.</strong> ¿Qué bundler es más rápido en desarrollo?</p> <button class=quiz-option data-opt=a>A) webpack</button> <button class=quiz-option data-opt=b>B) Vite</button> <button class=quiz-option data-opt=c>C) Rollup</button> </div> <div class=quiz-question data-answer=a> <p><strong>3.</strong> ¿Qué es tree-shaking?</p> <button class=quiz-option data-opt=a>A) Eliminar código no usado</button> <button class=quiz-option data-opt=b>B) Minificar el código</button> <button class=quiz-option data-opt=c>C) Dividir el bundle</button> </div> </div> <hr> <h2 id=comparte-este-capitulo>📢 Comparte este capítulo<a class=headerlink href=#comparte-este-capitulo title="Permanent link">¶</a></h2> <div class=share-buttons> <a class="share-btn share-btn--twitter" href="https://twitter.com/intent/tweet?text=Cap%C3%ADtulo%2013%3A%20M%C3%B3dulos%20y%20bundlers&url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F13-modulos-bundlers%2F" target=_blank rel=noopener>Twitter</a> <a class="share-btn share-btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F13-modulos-bundlers%2F" target=_blank rel=noopener>LinkedIn</a> <button class="share-btn share-btn--copy" data-copy-url=https://libro.urukais.com/capitulos/13-modulos-bundlers/ aria-label="Copiar enlace">Copiar enlace</button> </div></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button>👽 Reddit</button> <button class="share-btn share-email" type=button>📧 Email</button> <button class="share-btn share-copy" type=button>🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
+</code></pre></div> <p><strong>HMR:</strong> con <code>npm run dev</code>, al editar <code>saludar.js</code> o <code>main.js</code>, el navegador actualiza sin recargar la página.</p> </details> <hr> <h2 id=quiz>🧠 Quiz<a class=headerlink href=#quiz title="Permanent link">¶</a></h2> <div class="admonition question"> <p class=admonition-title>Comprueba lo aprendido</p> </div> <details class=success> <summary>1. ¿Qué diferencia hay entre CommonJS y ESM?</summary> <p>CommonJS usa <code>require</code> y <code>module.exports</code>, es síncrono, de Node.js clásico. ESM usa <code>import</code> y <code>export</code>, es asíncrono, hoistea imports, permite top-level await y tree-shaking.</p> </details> <details class=success> <summary>2. ¿Qué hace un bundler?</summary> <p>Resuelve imports, transpila (TS, JSX, SCSS), minifica, hace tree-shaking, empaqueta en uno o pocos archivos y copia assets.</p> </details> <details class=success> <summary>3. ¿Por qué Vite es tan rápido en desarrollo?</summary> <p>Porque sirve los módulos sin empaquetar, usando ESM nativo del navegador. Solo empaqueta en build de producción (con Rollup).</p> </details> <details class=success> <summary>4. ¿Qué es tree-shaking?</summary> <p>Eliminar el código que no se usa del bundle final. Requiere ESM y funciones puras sin efectos secundarios.</p> </details> <details class=success> <summary>5. ¿Qué es code splitting?</summary> <p>Dividir el bundle en chunks que se cargan bajo demanda (con <code>import()</code> dinámico), reduciendo el tiempo de carga inicial.</p> </details> <hr> <h2 id=recursos>📚 Recursos<a class=headerlink href=#recursos title="Permanent link">¶</a></h2> <ul> <li><a href=https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Modules>MDN — JavaScript modules</a></li> <li><a href=https://vite.dev/ >Vite — Docs</a></li> <li><a href=https://rollupjs.org/ >Rollup — Docs</a></li> <li><a href=https://esbuild.github.io/ >esbuild — Docs</a></li> <li><a href=https://webpack.js.org/ >webpack — Docs</a></li> <li><a href=https://nodejs.org/api/esm.html>Node.js — ESM</a></li> <li><a href=https://web.dev/reduce-javascript-payloads-with-code-splitting/ >web.dev — Reduce JavaScript payloads</a></li> </ul> <hr> <p>➡️ Siguiente capítulo: <a href=../14-accesibilidad/ >14 — Accesibilidad</a></p> <hr> <h2 id=pon-a-prueba-tus-conocimientos>🧠 Pon a prueba tus conocimientos<a class=headerlink href=#pon-a-prueba-tus-conocimientos title="Permanent link">¶</a></h2> <div class=quiz data-quiz=capitulo-13> <div class=quiz-question data-answer=b> <p><strong>1.</strong> ¿Qué sistema de módulos usa import/export?</p> <button class=quiz-option data-opt=a>A) CommonJS</button> <button class=quiz-option data-opt=b>B) ES Modules</button> <button class=quiz-option data-opt=c>C) AMD</button> </div> <div class=quiz-question data-answer=b> <p><strong>2.</strong> ¿Qué bundler es más rápido en desarrollo?</p> <button class=quiz-option data-opt=a>A) webpack</button> <button class=quiz-option data-opt=b>B) Vite</button> <button class=quiz-option data-opt=c>C) Rollup</button> </div> <div class=quiz-question data-answer=a> <p><strong>3.</strong> ¿Qué es tree-shaking?</p> <button class=quiz-option data-opt=a>A) Eliminar código no usado</button> <button class=quiz-option data-opt=b>B) Minificar el código</button> <button class=quiz-option data-opt=c>C) Dividir el bundle</button> </div> </div> <hr> <h2 id=comparte-este-capitulo>📢 Comparte este capítulo<a class=headerlink href=#comparte-este-capitulo title="Permanent link">¶</a></h2> <div class=share-buttons> <a class="share-btn share-btn--twitter" href="https://twitter.com/intent/tweet?text=Cap%C3%ADtulo%2013%3A%20M%C3%B3dulos%20y%20bundlers&url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F13-modulos-bundlers%2F" target=_blank rel=noopener>Twitter</a> <a class="share-btn share-btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F13-modulos-bundlers%2F" target=_blank rel=noopener>LinkedIn</a> <button class="share-btn share-btn--copy" data-copy-url=https://libro.urukais.com/capitulos/13-modulos-bundlers/ aria-label="Copiar enlace">Copiar enlace</button> </div></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button aria-label=Twitter>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button aria-label=LinkedIn>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button aria-label=WhatsApp>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button aria-label=Reddit>👽 Reddit</button> <button class="share-btn share-email" type=button aria-label=Email>📧 Email</button> <button class="share-btn share-copy" type=button aria-label="Copiar enlace">🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
 (function () {
+  'use strict';
   var isEn = false;
 
+  // ===== Share buttons =====
   function initShare() {
     var box = document.querySelector('.share-buttons');
     if (!box || box.dataset.init === 'true') return;
@@ -143,18 +145,14 @@ npm<span class=w> </span>run<span class=w> </span>dev
     });
   }
 
-  /* ---------- Giscus diferido (solo cuando el usuario hace scroll) ---------- */
- function initGiscus() {
-  var container = document.querySelector('.giscus');
-  if (!container || container.dataset.loaded === 'true') return;
+  // ===== Giscus: carga diferida con gate de interacción REAL del usuario =====
+  var giscusObserver = null;
+  var giscusUserInteracted = false;
 
-  var loaded = false;
-
-  function loadGiscus() {
-    if (loaded) return;
-    loaded = true;
+  function loadGiscus(container) {
+    if (!container || container.dataset.loaded === 'true') return;
     container.dataset.loaded = 'true';
-    window.removeEventListener('scroll', check);
+    if (giscusObserver) giscusObserver.unobserve(container);
 
     var script = document.createElement('script');
     script.src = 'https://giscus.app/client.js';
@@ -169,25 +167,55 @@ npm<span class=w> </span>run<span class=w> </span>dev
     script.setAttribute('data-input-position', 'bottom');
     script.setAttribute('data-theme', 'preferred_color_scheme');
     script.setAttribute('data-lang', isEn ? 'en' : 'es');
+    script.setAttribute('data-loading', 'lazy');
     script.setAttribute('crossorigin', 'anonymous');
     script.async = true;
     container.appendChild(script);
   }
 
-  function check() {
-    // Requiere scroll mínimo de 300px (evita disparo en viewport inicial)
-    if (window.scrollY < 300) return;
-    var rect = container.getBoundingClientRect();
-    if (rect.top < window.innerHeight + 100) {
-      loadGiscus();
+  function markGiscusInteraction() {
+    if (giscusUserInteracted) return;
+    giscusUserInteracted = true;
+    document
+      .querySelectorAll('.giscus[data-attached="true"]:not([data-loaded="true"])')
+      .forEach(function (c) {
+        var rect = c.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 200) loadGiscus(c);
+      });
+  }
+
+  function initGiscus() {
+    var container = document.querySelector('.giscus');
+    if (!container || container.dataset.attached === 'true') return;
+    container.dataset.attached = 'true';
+
+    if (!giscusObserver && 'IntersectionObserver' in window) {
+      giscusObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && giscusUserInteracted) {
+            loadGiscus(entry.target);
+          }
+        });
+      }, { rootMargin: '200px' });
+    }
+
+    if (giscusObserver) {
+      giscusObserver.observe(container);
     }
   }
 
-  window.addEventListener('scroll', check, { passive: true });
-  // NO llamamos check() inmediatamente → solo si el usuario scrollea
-}
+  // Bind user-interaction listeners ONCE per page session (sin leak en SPA)
+  if (!window.__giscusInteractionBound) {
+    window.__giscusInteractionBound = true;
+    ['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(function (evt) {
+      document.addEventListener(evt, markGiscusInteraction, { once: true, passive: true });
+    });
+  }
 
-  function run() { initShare(); initGiscus(); }
+  function run() {
+    initShare();
+    initGiscus();
+  }
 
   if (typeof document$ !== 'undefined') {
     document$.subscribe(run);

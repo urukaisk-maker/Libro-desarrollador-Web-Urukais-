@@ -46,10 +46,12 @@ btn.addEventListener('click', () =&gt; {
   }
 });
 \`\`\`
-</code></pre></div> <h3 id=reto-5-reloj-en-tiempo-real>🟠 Reto 5: Reloj en tiempo real<a class=headerlink href=#reto-5-reloj-en-tiempo-real title="Permanent link">¶</a></h3> <p><strong>Objetivo</strong>: Mostrar la hora actual en pantalla, actualizándose cada segundo.</p> <p>??? success \"Solución\" ```javascript function actualizar() { document.getElementById('reloj').textContent = new Date().toLocaleTimeString('es-ES'); } setInterval(actualizar, 1000); actualizar(); ```</p> <h3 id=reto-6-calculadora-basica>🔴 Reto 6: Calculadora básica<a class=headerlink href=#reto-6-calculadora-basica title="Permanent link">¶</a></h3> <p><strong>Objetivo</strong>: Una calculadora que sume, reste, multiplique y divida dos números.</p> <p>??? success \"Solución\" ```javascript document.getElementById('calcular').addEventListener('click', () =&gt; { const a = parseFloat(document.getElementById('a').value); const b = parseFloat(document.getElementById('b').value); const op = document.getElementById('op').value; let r; switch (op) { case '+': r = a + b; break; case '-': r = a - b; break; case '*': r = a * b; break; case '/': r = b !== 0 ? a / b : 'Error: /0'; break; } document.getElementById('resultado').textContent = r; }); ```</p> <hr> <h2 id=ejemplos-para-inspirarte>🎨 Ejemplos para inspirarte<a class=headerlink href=#ejemplos-para-inspirarte title="Permanent link">¶</a></h2> <h3 id=ejemplo-1-tarjeta-de-presentacion>Ejemplo 1: Tarjeta de presentación<a class=headerlink href=#ejemplo-1-tarjeta-de-presentacion title="Permanent link">¶</a></h3> <p>```html</p> <div class='\"card\"'> <h2>Ana García</h2> <p>Desarrolladora frontend</p> <a href='\"#\"'>Contactar</a> </div> <p>```</p> <p>```css .card { max-width: 320px; padding: 1.5rem; background: linear-gradient(135deg, #6a5acd, #00bcd4); color: #fff; border-radius: 12px; text-align: center; } .card a { display: inline-block; margin-top: 1rem; padding: .5rem 1rem; background: #fff; color: #6a5acd; border-radius: 6px; text-decoration: none; font-weight: 600; } ```</p> <h3 id=ejemplo-2-spinner-de-carga>Ejemplo 2: Spinner de carga<a class=headerlink href=#ejemplo-2-spinner-de-carga title="Permanent link">¶</a></h3> <p>```css .spinner { width: 48px; height: 48px; border: 4px solid #e0dde8; border-top-color: #6a5acd; border-radius: 50%; animation: spin 1s linear infinite; margin: 2rem auto; } @keyframes spin { to { transform: rotate(360deg); } } ```</p> <h3 id=ejemplo-3-modo-oscuro-con-un-boton>Ejemplo 3: Modo oscuro con un botón<a class=headerlink href=#ejemplo-3-modo-oscuro-con-un-boton title="Permanent link">¶</a></h3> <p>```javascript document.getElementById('tema').addEventListener('click', () =&gt; { document.body.classList.toggle('dark'); }); ```</p> <p>```css body.dark { background: #1a1726; color: #e8e5f5; } ```</p> <hr> <h2 id=seguridad-del-playground>🔒 Seguridad del Playground<a class=headerlink href=#seguridad-del-playground title="Permanent link">¶</a></h2> <p>El editor ejecuta el código en un <strong>iframe aislado</strong> con sandbox. Esto significa que:</p> <ul> <li>✅ Puedes usar HTML, CSS y JavaScript con normalidad.</li> <li>✅ Puedes usar alert, console.log y manipular el DOM.</li> <li>❌ <strong>No</strong> puedes acceder a las cookies de la página principal.</li> <li>❌ <strong>No</strong> puedes hacer peticiones a otros dominios sin CORS.</li> <li>❌ <strong>No</strong> puedes acceder a localStorage de la página principal.</li> </ul> <hr> <h2 id=siguientes-pasos>🚀 Siguientes pasos<a class=headerlink href=#siguientes-pasos title="Permanent link">¶</a></h2> <p><a href=../ejercicios-playground/ class="md-button md-button--primary">🧪 Ir a los ejercicios del Playground</a> <a href=../retos/ class=md-button>🎯 Ver los retos semanales</a> <a href=../entrevistas/ class=md-button>💼 Practicar preguntas de entrevista</a> ''' open('docs/playground.md', 'w', encoding='utf-8').write(contenido) print('OK:', len(contenido.splitlines()), 'líneas escritas') "</p></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button>👽 Reddit</button> <button class="share-btn share-email" type=button>📧 Email</button> <button class="share-btn share-copy" type=button>🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
+</code></pre></div> <h3 id=reto-5-reloj-en-tiempo-real>🟠 Reto 5: Reloj en tiempo real<a class=headerlink href=#reto-5-reloj-en-tiempo-real title="Permanent link">¶</a></h3> <p><strong>Objetivo</strong>: Mostrar la hora actual en pantalla, actualizándose cada segundo.</p> <p>??? success \"Solución\" ```javascript function actualizar() { document.getElementById('reloj').textContent = new Date().toLocaleTimeString('es-ES'); } setInterval(actualizar, 1000); actualizar(); ```</p> <h3 id=reto-6-calculadora-basica>🔴 Reto 6: Calculadora básica<a class=headerlink href=#reto-6-calculadora-basica title="Permanent link">¶</a></h3> <p><strong>Objetivo</strong>: Una calculadora que sume, reste, multiplique y divida dos números.</p> <p>??? success \"Solución\" ```javascript document.getElementById('calcular').addEventListener('click', () =&gt; { const a = parseFloat(document.getElementById('a').value); const b = parseFloat(document.getElementById('b').value); const op = document.getElementById('op').value; let r; switch (op) { case '+': r = a + b; break; case '-': r = a - b; break; case '*': r = a * b; break; case '/': r = b !== 0 ? a / b : 'Error: /0'; break; } document.getElementById('resultado').textContent = r; }); ```</p> <hr> <h2 id=ejemplos-para-inspirarte>🎨 Ejemplos para inspirarte<a class=headerlink href=#ejemplos-para-inspirarte title="Permanent link">¶</a></h2> <h3 id=ejemplo-1-tarjeta-de-presentacion>Ejemplo 1: Tarjeta de presentación<a class=headerlink href=#ejemplo-1-tarjeta-de-presentacion title="Permanent link">¶</a></h3> <p>```html</p> <div class='\"card\"'> <h2>Ana García</h2> <p>Desarrolladora frontend</p> <a href='\"#\"'>Contactar</a> </div> <p>```</p> <p>```css .card { max-width: 320px; padding: 1.5rem; background: linear-gradient(135deg, #6a5acd, #00bcd4); color: #fff; border-radius: 12px; text-align: center; } .card a { display: inline-block; margin-top: 1rem; padding: .5rem 1rem; background: #fff; color: #6a5acd; border-radius: 6px; text-decoration: none; font-weight: 600; } ```</p> <h3 id=ejemplo-2-spinner-de-carga>Ejemplo 2: Spinner de carga<a class=headerlink href=#ejemplo-2-spinner-de-carga title="Permanent link">¶</a></h3> <p>```css .spinner { width: 48px; height: 48px; border: 4px solid #e0dde8; border-top-color: #6a5acd; border-radius: 50%; animation: spin 1s linear infinite; margin: 2rem auto; } @keyframes spin { to { transform: rotate(360deg); } } ```</p> <h3 id=ejemplo-3-modo-oscuro-con-un-boton>Ejemplo 3: Modo oscuro con un botón<a class=headerlink href=#ejemplo-3-modo-oscuro-con-un-boton title="Permanent link">¶</a></h3> <p>```javascript document.getElementById('tema').addEventListener('click', () =&gt; { document.body.classList.toggle('dark'); }); ```</p> <p>```css body.dark { background: #1a1726; color: #e8e5f5; } ```</p> <hr> <h2 id=seguridad-del-playground>🔒 Seguridad del Playground<a class=headerlink href=#seguridad-del-playground title="Permanent link">¶</a></h2> <p>El editor ejecuta el código en un <strong>iframe aislado</strong> con sandbox. Esto significa que:</p> <ul> <li>✅ Puedes usar HTML, CSS y JavaScript con normalidad.</li> <li>✅ Puedes usar alert, console.log y manipular el DOM.</li> <li>❌ <strong>No</strong> puedes acceder a las cookies de la página principal.</li> <li>❌ <strong>No</strong> puedes hacer peticiones a otros dominios sin CORS.</li> <li>❌ <strong>No</strong> puedes acceder a localStorage de la página principal.</li> </ul> <hr> <h2 id=siguientes-pasos>🚀 Siguientes pasos<a class=headerlink href=#siguientes-pasos title="Permanent link">¶</a></h2> <p><a href=../ejercicios-playground/ class="md-button md-button--primary">🧪 Ir a los ejercicios del Playground</a> <a href=../retos/ class=md-button>🎯 Ver los retos semanales</a> <a href=../entrevistas/ class=md-button>💼 Practicar preguntas de entrevista</a> ''' open('docs/playground.md', 'w', encoding='utf-8').write(contenido) print('OK:', len(contenido.splitlines()), 'líneas escritas') "</p></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button aria-label=Twitter>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button aria-label=LinkedIn>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button aria-label=WhatsApp>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button aria-label=Reddit>👽 Reddit</button> <button class="share-btn share-email" type=button aria-label=Email>📧 Email</button> <button class="share-btn share-copy" type=button aria-label="Copiar enlace">🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
 (function () {
+  'use strict';
   var isEn = false;
 
+  // ===== Share buttons =====
   function initShare() {
     var box = document.querySelector('.share-buttons');
     if (!box || box.dataset.init === 'true') return;
@@ -92,18 +94,14 @@ btn.addEventListener('click', () =&gt; {
     });
   }
 
-  /* ---------- Giscus diferido (solo cuando el usuario hace scroll) ---------- */
- function initGiscus() {
-  var container = document.querySelector('.giscus');
-  if (!container || container.dataset.loaded === 'true') return;
+  // ===== Giscus: carga diferida con gate de interacción REAL del usuario =====
+  var giscusObserver = null;
+  var giscusUserInteracted = false;
 
-  var loaded = false;
-
-  function loadGiscus() {
-    if (loaded) return;
-    loaded = true;
+  function loadGiscus(container) {
+    if (!container || container.dataset.loaded === 'true') return;
     container.dataset.loaded = 'true';
-    window.removeEventListener('scroll', check);
+    if (giscusObserver) giscusObserver.unobserve(container);
 
     var script = document.createElement('script');
     script.src = 'https://giscus.app/client.js';
@@ -118,25 +116,55 @@ btn.addEventListener('click', () =&gt; {
     script.setAttribute('data-input-position', 'bottom');
     script.setAttribute('data-theme', 'preferred_color_scheme');
     script.setAttribute('data-lang', isEn ? 'en' : 'es');
+    script.setAttribute('data-loading', 'lazy');
     script.setAttribute('crossorigin', 'anonymous');
     script.async = true;
     container.appendChild(script);
   }
 
-  function check() {
-    // Requiere scroll mínimo de 300px (evita disparo en viewport inicial)
-    if (window.scrollY < 300) return;
-    var rect = container.getBoundingClientRect();
-    if (rect.top < window.innerHeight + 100) {
-      loadGiscus();
+  function markGiscusInteraction() {
+    if (giscusUserInteracted) return;
+    giscusUserInteracted = true;
+    document
+      .querySelectorAll('.giscus[data-attached="true"]:not([data-loaded="true"])')
+      .forEach(function (c) {
+        var rect = c.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 200) loadGiscus(c);
+      });
+  }
+
+  function initGiscus() {
+    var container = document.querySelector('.giscus');
+    if (!container || container.dataset.attached === 'true') return;
+    container.dataset.attached = 'true';
+
+    if (!giscusObserver && 'IntersectionObserver' in window) {
+      giscusObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && giscusUserInteracted) {
+            loadGiscus(entry.target);
+          }
+        });
+      }, { rootMargin: '200px' });
+    }
+
+    if (giscusObserver) {
+      giscusObserver.observe(container);
     }
   }
 
-  window.addEventListener('scroll', check, { passive: true });
-  // NO llamamos check() inmediatamente → solo si el usuario scrollea
-}
+  // Bind user-interaction listeners ONCE per page session (sin leak en SPA)
+  if (!window.__giscusInteractionBound) {
+    window.__giscusInteractionBound = true;
+    ['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(function (evt) {
+      document.addEventListener(evt, markGiscusInteraction, { once: true, passive: true });
+    });
+  }
 
-  function run() { initShare(); initGiscus(); }
+  function run() {
+    initShare();
+    initGiscus();
+  }
 
   if (typeof document$ !== 'undefined') {
     document$.subscribe(run);

@@ -129,10 +129,12 @@ GraphQL:  query { usuario(id: 1) { nombre } } → solo el nombre
 <span class=kd>const</span><span class=w> </span><span class=nx>server</span><span class=w> </span><span class=o>=</span><span class=w> </span><span class=ow>new</span><span class=w> </span><span class=nx>ApolloServer</span><span class=p>({</span><span class=w> </span><span class=nx>typeDefs</span><span class=p>,</span><span class=w> </span><span class=nx>resolvers</span><span class=w> </span><span class=p>});</span>
 <span class=kd>const</span><span class=w> </span><span class=p>{</span><span class=w> </span><span class=nx>url</span><span class=w> </span><span class=p>}</span><span class=w> </span><span class=o>=</span><span class=w> </span><span class=k>await</span><span class=w> </span><span class=nx>startStandaloneServer</span><span class=p>(</span><span class=nx>server</span><span class=p>,</span><span class=w> </span><span class=p>{</span><span class=w> </span><span class=nx>listen</span><span class=o>:</span><span class=w> </span><span class=p>{</span><span class=w> </span><span class=nx>port</span><span class=o>:</span><span class=w> </span><span class=mf>4000</span><span class=w> </span><span class=p>}</span><span class=w> </span><span class=p>});</span>
 <span class=nx>console</span><span class=p>.</span><span class=nx>log</span><span class=p>(</span><span class=s2>"Servidor en "</span><span class=w> </span><span class=o>+</span><span class=w> </span><span class=nx>url</span><span class=p>);</span>
-</code></pre></div> <hr> <h2 id=graphql-vs-rest>✅ GraphQL vs REST<a class=headerlink href=#graphql-vs-rest title="Permanent link">¶</a></h2> <p>| Aspecto | REST | GraphQL | | :--- | :--- | | Peticiones | Múltiples endpoints | Un solo endpoint | | Datos | Overfetching / underfetching | Solo lo que pides | | Versionado | v1, v2... | Evolución del schema | | Curva | Baja | Media | | Caching | HTTP caching | Más complejo | | Subidas de archivos | Nativo | Requiere multipart |</p> <div class="admonition tip"> <p class=admonition-title>Cuándo usar GraphQL</p> <ul> <li>Muchas entidades relacionadas.</li> <li>Móvil con ancho de banda limitado.</li> <li>Múltiples clientes (web, iOS, Android).</li> <li>Evitar overfetching en APIs grandes.</li> </ul> </div> <div class="admonition warning"> <p class=admonition-title>Cuándo NO usar GraphQL</p> <ul> <li>APIs simples con pocos recursos.</li> <li>Equipos pequeños sin experiencia.</li> <li>Cuando HTTP caching es crítico.</li> </ul> </div> <hr> <h2 id=pon-a-prueba-tus-conocimientos>🧠 Pon a prueba tus conocimientos<a class=headerlink href=#pon-a-prueba-tus-conocimientos title="Permanent link">¶</a></h2> <div class=quiz data-quiz=capitulo-35> <div class=quiz-question data-answer=b> <p><strong>1.</strong> ¿Qué ventaja principal tiene GraphQL sobre REST?</p> <button class=quiz-option data-opt=a>A) Es más rápido</button> <button class=quiz-option data-opt=b>B) El cliente pide solo los datos que necesita</button> <button class=quiz-option data-opt=c>C"&gt;Usa menos servidores</button> </div> <div class=quiz-question data-answer=a> <p><strong>2.</strong> ¿Qué operación se usa para modificar datos?</p> <button class=quiz-option data-opt=a>A) Mutation</button> <button class=quiz-option data-opt=b>B) Query</button> <button class=quiz-option data-opt=c>C) Subscription</button> </div> <div class=quiz-question data-answer=c> <p><strong>3.</strong> ¿Qué librería es la más popular para GraphQL?</p> <button class=quiz-option data-opt=a>A) Axios</button> <button class=quiz-option data-opt=b>B) Fetch</button> <button class=quiz-option data-opt=c>C) Apollo</button> </div> </div> <hr> <h2 id=comparte-este-capitulo>📢 Comparte este capítulo<a class=headerlink href=#comparte-este-capitulo title="Permanent link">¶</a></h2> <div class=share-buttons> <a class="share-btn share-btn--twitter" href="https://twitter.com/intent/tweet?text=Cap%C3%ADtulo%2035%3A%20GraphQL&url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F35-graphql%2F" target=_blank rel=noopener>Twitter</a> <a class="share-btn share-btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F35-graphql%2F" target=_blank rel=noopener>LinkedIn</a> <a class="share-btn share-btn--whatsapp" href="https://wa.me/?text=Cap%C3%ADtulo%2035%3A%20GraphQL%20https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F35-graphql%2F" target=_blank rel=noopener>WhatsApp</a> <button class="share-btn share-btn--copy" data-copy-url=https://libro.urukais.com/capitulos/35-graphql/ aria-label="Copiar enlace">Copiar enlace</button> </div> <hr> <h2 id=siguiente-paso>➡️ Siguiente paso<a class=headerlink href=#siguiente-paso title="Permanent link">¶</a></h2> <p><a href=../36-micro-frontends/ class="md-button md-button--primary">Ir al Capítulo 36 — Micro-frontends</a> <a href=../../ class=md-button>Volver al índice</a></p></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button>👽 Reddit</button> <button class="share-btn share-email" type=button>📧 Email</button> <button class="share-btn share-copy" type=button>🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
+</code></pre></div> <hr> <h2 id=graphql-vs-rest>✅ GraphQL vs REST<a class=headerlink href=#graphql-vs-rest title="Permanent link">¶</a></h2> <p>| Aspecto | REST | GraphQL | | :--- | :--- | | Peticiones | Múltiples endpoints | Un solo endpoint | | Datos | Overfetching / underfetching | Solo lo que pides | | Versionado | v1, v2... | Evolución del schema | | Curva | Baja | Media | | Caching | HTTP caching | Más complejo | | Subidas de archivos | Nativo | Requiere multipart |</p> <div class="admonition tip"> <p class=admonition-title>Cuándo usar GraphQL</p> <ul> <li>Muchas entidades relacionadas.</li> <li>Móvil con ancho de banda limitado.</li> <li>Múltiples clientes (web, iOS, Android).</li> <li>Evitar overfetching en APIs grandes.</li> </ul> </div> <div class="admonition warning"> <p class=admonition-title>Cuándo NO usar GraphQL</p> <ul> <li>APIs simples con pocos recursos.</li> <li>Equipos pequeños sin experiencia.</li> <li>Cuando HTTP caching es crítico.</li> </ul> </div> <hr> <h2 id=pon-a-prueba-tus-conocimientos>🧠 Pon a prueba tus conocimientos<a class=headerlink href=#pon-a-prueba-tus-conocimientos title="Permanent link">¶</a></h2> <div class=quiz data-quiz=capitulo-35> <div class=quiz-question data-answer=b> <p><strong>1.</strong> ¿Qué ventaja principal tiene GraphQL sobre REST?</p> <button class=quiz-option data-opt=a>A) Es más rápido</button> <button class=quiz-option data-opt=b>B) El cliente pide solo los datos que necesita</button> <button class=quiz-option data-opt=c>C"&gt;Usa menos servidores</button> </div> <div class=quiz-question data-answer=a> <p><strong>2.</strong> ¿Qué operación se usa para modificar datos?</p> <button class=quiz-option data-opt=a>A) Mutation</button> <button class=quiz-option data-opt=b>B) Query</button> <button class=quiz-option data-opt=c>C) Subscription</button> </div> <div class=quiz-question data-answer=c> <p><strong>3.</strong> ¿Qué librería es la más popular para GraphQL?</p> <button class=quiz-option data-opt=a>A) Axios</button> <button class=quiz-option data-opt=b>B) Fetch</button> <button class=quiz-option data-opt=c>C) Apollo</button> </div> </div> <hr> <h2 id=comparte-este-capitulo>📢 Comparte este capítulo<a class=headerlink href=#comparte-este-capitulo title="Permanent link">¶</a></h2> <div class=share-buttons> <a class="share-btn share-btn--twitter" href="https://twitter.com/intent/tweet?text=Cap%C3%ADtulo%2035%3A%20GraphQL&url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F35-graphql%2F" target=_blank rel=noopener>Twitter</a> <a class="share-btn share-btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F35-graphql%2F" target=_blank rel=noopener>LinkedIn</a> <a class="share-btn share-btn--whatsapp" href="https://wa.me/?text=Cap%C3%ADtulo%2035%3A%20GraphQL%20https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F35-graphql%2F" target=_blank rel=noopener>WhatsApp</a> <button class="share-btn share-btn--copy" data-copy-url=https://libro.urukais.com/capitulos/35-graphql/ aria-label="Copiar enlace">Copiar enlace</button> </div> <hr> <h2 id=siguiente-paso>➡️ Siguiente paso<a class=headerlink href=#siguiente-paso title="Permanent link">¶</a></h2> <p><a href=../36-micro-frontends/ class="md-button md-button--primary">Ir al Capítulo 36 — Micro-frontends</a> <a href=../../ class=md-button>Volver al índice</a></p></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button aria-label=Twitter>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button aria-label=LinkedIn>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button aria-label=WhatsApp>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button aria-label=Reddit>👽 Reddit</button> <button class="share-btn share-email" type=button aria-label=Email>📧 Email</button> <button class="share-btn share-copy" type=button aria-label="Copiar enlace">🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
 (function () {
+  'use strict';
   var isEn = false;
 
+  // ===== Share buttons =====
   function initShare() {
     var box = document.querySelector('.share-buttons');
     if (!box || box.dataset.init === 'true') return;
@@ -175,18 +177,14 @@ GraphQL:  query { usuario(id: 1) { nombre } } → solo el nombre
     });
   }
 
-  /* ---------- Giscus diferido (solo cuando el usuario hace scroll) ---------- */
- function initGiscus() {
-  var container = document.querySelector('.giscus');
-  if (!container || container.dataset.loaded === 'true') return;
+  // ===== Giscus: carga diferida con gate de interacción REAL del usuario =====
+  var giscusObserver = null;
+  var giscusUserInteracted = false;
 
-  var loaded = false;
-
-  function loadGiscus() {
-    if (loaded) return;
-    loaded = true;
+  function loadGiscus(container) {
+    if (!container || container.dataset.loaded === 'true') return;
     container.dataset.loaded = 'true';
-    window.removeEventListener('scroll', check);
+    if (giscusObserver) giscusObserver.unobserve(container);
 
     var script = document.createElement('script');
     script.src = 'https://giscus.app/client.js';
@@ -201,25 +199,55 @@ GraphQL:  query { usuario(id: 1) { nombre } } → solo el nombre
     script.setAttribute('data-input-position', 'bottom');
     script.setAttribute('data-theme', 'preferred_color_scheme');
     script.setAttribute('data-lang', isEn ? 'en' : 'es');
+    script.setAttribute('data-loading', 'lazy');
     script.setAttribute('crossorigin', 'anonymous');
     script.async = true;
     container.appendChild(script);
   }
 
-  function check() {
-    // Requiere scroll mínimo de 300px (evita disparo en viewport inicial)
-    if (window.scrollY < 300) return;
-    var rect = container.getBoundingClientRect();
-    if (rect.top < window.innerHeight + 100) {
-      loadGiscus();
+  function markGiscusInteraction() {
+    if (giscusUserInteracted) return;
+    giscusUserInteracted = true;
+    document
+      .querySelectorAll('.giscus[data-attached="true"]:not([data-loaded="true"])')
+      .forEach(function (c) {
+        var rect = c.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 200) loadGiscus(c);
+      });
+  }
+
+  function initGiscus() {
+    var container = document.querySelector('.giscus');
+    if (!container || container.dataset.attached === 'true') return;
+    container.dataset.attached = 'true';
+
+    if (!giscusObserver && 'IntersectionObserver' in window) {
+      giscusObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && giscusUserInteracted) {
+            loadGiscus(entry.target);
+          }
+        });
+      }, { rootMargin: '200px' });
+    }
+
+    if (giscusObserver) {
+      giscusObserver.observe(container);
     }
   }
 
-  window.addEventListener('scroll', check, { passive: true });
-  // NO llamamos check() inmediatamente → solo si el usuario scrollea
-}
+  // Bind user-interaction listeners ONCE per page session (sin leak en SPA)
+  if (!window.__giscusInteractionBound) {
+    window.__giscusInteractionBound = true;
+    ['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(function (evt) {
+      document.addEventListener(evt, markGiscusInteraction, { once: true, passive: true });
+    });
+  }
 
-  function run() { initShare(); initGiscus(); }
+  function run() {
+    initShare();
+    initGiscus();
+  }
 
   if (typeof document$ !== 'undefined') {
     document$.subscribe(run);

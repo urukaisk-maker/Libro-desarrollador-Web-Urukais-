@@ -215,10 +215,12 @@ Más contenido.
 <span class=p>});</span>
 
 <span class=k>export</span><span class=w> </span><span class=k>default</span><span class=w> </span><span class=nx>router</span><span class=p>;</span>
-</code></pre></div> <h3 id=pasos_4>🚀 Pasos<a class=headerlink href=#pasos_4 title="Permanent link">¶</a></h3> <ol> <li><strong>Backend primero:</strong> Express con <code>GET /tasks</code>, <code>POST /tasks</code>, etc.</li> <li><strong>DB:</strong> SQLite para empezar; migra a PostgreSQL cuando funcione.</li> <li><strong>Auth:</strong> bcrypt + JWT.</li> <li><strong>Frontend:</strong> React + Vite + TypeScript.</li> <li><strong>Cliente HTTP:</strong> <code>fetch</code> o Axios con interceptor de token.</li> <li><strong>Deploy:</strong> Railway para backend, Vercel para frontend.</li> <li><strong>CI:</strong> GitHub Actions que corra <code>npm test</code> en cada PR.</li> </ol> <h3 id=errores-comunes_4>⚠️ Errores comunes<a class=headerlink href=#errores-comunes_4 title="Permanent link">¶</a></h3> <table> <thead> <tr> <th style="text-align: left;">Error</th> <th style="text-align: left;">Por qué es malo</th> </tr> </thead> <tbody> <tr> <td style="text-align: left;"><strong><code>JWT_SECRET</code> en el repo</strong></td> <td style="text-align: left;">Cualquiera puede firmar tokens falsos</td> </tr> <tr> <td style="text-align: left;"><strong>Sin CORS configurado</strong></td> <td style="text-align: left;">El frontend no puede hablar con el backend</td> </tr> <tr> <td style="text-align: left;"><strong>Sin validación de inputs</strong></td> <td style="text-align: left;">SQL injection, XSS, datos corruptos</td> </tr> <tr> <td style="text-align: left;"><strong>Sin tests</strong></td> <td style="text-align: left;">Refactorizar es aterrador</td> </tr> <tr> <td style="text-align: left;"><strong>Sin manejo de errores centralizado</strong></td> <td style="text-align: left;">Cada endpoint devuelve cosas distintas</td> </tr> <tr> <td style="text-align: left;"><strong>Deploy manual</strong></td> <td style="text-align: left;">Un push debe desplegar solo</td> </tr> </tbody> </table> <h3 id=checklist-de-pruebas_4>🧪 Checklist de pruebas<a class=headerlink href=#checklist-de-pruebas_4 title="Permanent link">¶</a></h3> <ul> <li>[ ] Registro con email nuevo → 201.</li> <li>[ ] Registro con email duplicado → 409.</li> <li>[ ] Login con credenciales malas → 401.</li> <li>[ ] Login correcto → token JWT válido.</li> <li>[ ] <code>GET /tasks</code> sin token → 401.</li> <li>[ ] <code>GET /tasks</code> con token → solo mis tareas.</li> <li>[ ] <code>POST /tasks</code> con token → crea la tarea.</li> <li>[ ] Frontend redirige a <code>/login</code> si no hay token.</li> <li>[ ] Push a <code>main</code> → deploy en Railway y Vercel.</li> <li>[ ] PR → CI corre tests.</li> </ul> <h3 id=extensiones_4>🚀 Extensiones<a class=headerlink href=#extensiones_4 title="Permanent link">¶</a></h3> <ol> <li><strong>Refresh tokens</strong> con expiración corta.</li> <li><strong>Roles</strong> (admin / usuario).</li> <li><strong>Email de confirmación</strong> al registrarse.</li> <li><strong>Rate limiting</strong> con <code>express-rate-limit</code>.</li> <li><strong>Tests E2E</strong> con Playwright.</li> <li><strong>Docker Compose</strong> para levantar todo en local.</li> <li><strong>Migrar SQLite a PostgreSQL</strong> con Prisma.</li> </ol> <h3 id=enlaces_4>🔗 Enlaces<a class=headerlink href=#enlaces_4 title="Permanent link">¶</a></h3> <p><a class=md-button href=https://github.com/urukaisk-maker target=_blank>Ver ejemplo en vivo</a> <a href=../ejercicios/19-fullstack-node/ class=md-button>Ver ejercicio resuelto</a></p> <h3 id=capitulos-relacionados_4>📚 Capítulos relacionados<a class=headerlink href=#capitulos-relacionados_4 title="Permanent link">¶</a></h3> <ul> <li><a href=../capitulos/15-typescript/ >15 — TypeScript desde cero</a></li> <li><a href=../capitulos/18-arquitectura/ >18 — Arquitectura frontend</a></li> <li><a href=../capitulos/19-fullstack-node/ >19 — Full-stack con Node.js</a></li> <li><a href=../capitulos/20-devops/ >20 — DevOps para frontend</a></li> </ul> <hr> <h2 id=como-entregar-tu-proyecto>🎁 Cómo entregar tu proyecto<a class=headerlink href=#como-entregar-tu-proyecto title="Permanent link">¶</a></h2> <ol> <li><strong>Publícalo en GitHub</strong> con un README claro.</li> <li><strong>Despliégalo</strong> en Netlify, Vercel o GitHub Pages.</li> <li><strong>Compártelo</strong> en el <a href=../hall-of-fame/ >Hall of Fame</a>.</li> <li><strong>Opcional:</strong> escríbeme y lo destaco en el <a href=../diario/ >Diario</a>.</li> </ol> <div class="admonition tip"> <p class=admonition-title>Un proyecto terminado vale más que diez empezados</p> <p>No esperes a tenerlo perfecto. Publica la v1, recibe feedback, mejora. Iterar es el trabajo real.</p> </div> <hr> <h2 id=siguiente>🚀 Siguiente<a class=headerlink href=#siguiente title="Permanent link">¶</a></h2> <p><a href=../playground/ class=md-button>Ir al Playground</a> <a href=../ejercicios/ class="md-button md-button--primary">Ver ejercicios resueltos</a></p></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button>👽 Reddit</button> <button class="share-btn share-email" type=button>📧 Email</button> <button class="share-btn share-copy" type=button>🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
+</code></pre></div> <h3 id=pasos_4>🚀 Pasos<a class=headerlink href=#pasos_4 title="Permanent link">¶</a></h3> <ol> <li><strong>Backend primero:</strong> Express con <code>GET /tasks</code>, <code>POST /tasks</code>, etc.</li> <li><strong>DB:</strong> SQLite para empezar; migra a PostgreSQL cuando funcione.</li> <li><strong>Auth:</strong> bcrypt + JWT.</li> <li><strong>Frontend:</strong> React + Vite + TypeScript.</li> <li><strong>Cliente HTTP:</strong> <code>fetch</code> o Axios con interceptor de token.</li> <li><strong>Deploy:</strong> Railway para backend, Vercel para frontend.</li> <li><strong>CI:</strong> GitHub Actions que corra <code>npm test</code> en cada PR.</li> </ol> <h3 id=errores-comunes_4>⚠️ Errores comunes<a class=headerlink href=#errores-comunes_4 title="Permanent link">¶</a></h3> <table> <thead> <tr> <th style="text-align: left;">Error</th> <th style="text-align: left;">Por qué es malo</th> </tr> </thead> <tbody> <tr> <td style="text-align: left;"><strong><code>JWT_SECRET</code> en el repo</strong></td> <td style="text-align: left;">Cualquiera puede firmar tokens falsos</td> </tr> <tr> <td style="text-align: left;"><strong>Sin CORS configurado</strong></td> <td style="text-align: left;">El frontend no puede hablar con el backend</td> </tr> <tr> <td style="text-align: left;"><strong>Sin validación de inputs</strong></td> <td style="text-align: left;">SQL injection, XSS, datos corruptos</td> </tr> <tr> <td style="text-align: left;"><strong>Sin tests</strong></td> <td style="text-align: left;">Refactorizar es aterrador</td> </tr> <tr> <td style="text-align: left;"><strong>Sin manejo de errores centralizado</strong></td> <td style="text-align: left;">Cada endpoint devuelve cosas distintas</td> </tr> <tr> <td style="text-align: left;"><strong>Deploy manual</strong></td> <td style="text-align: left;">Un push debe desplegar solo</td> </tr> </tbody> </table> <h3 id=checklist-de-pruebas_4>🧪 Checklist de pruebas<a class=headerlink href=#checklist-de-pruebas_4 title="Permanent link">¶</a></h3> <ul> <li>[ ] Registro con email nuevo → 201.</li> <li>[ ] Registro con email duplicado → 409.</li> <li>[ ] Login con credenciales malas → 401.</li> <li>[ ] Login correcto → token JWT válido.</li> <li>[ ] <code>GET /tasks</code> sin token → 401.</li> <li>[ ] <code>GET /tasks</code> con token → solo mis tareas.</li> <li>[ ] <code>POST /tasks</code> con token → crea la tarea.</li> <li>[ ] Frontend redirige a <code>/login</code> si no hay token.</li> <li>[ ] Push a <code>main</code> → deploy en Railway y Vercel.</li> <li>[ ] PR → CI corre tests.</li> </ul> <h3 id=extensiones_4>🚀 Extensiones<a class=headerlink href=#extensiones_4 title="Permanent link">¶</a></h3> <ol> <li><strong>Refresh tokens</strong> con expiración corta.</li> <li><strong>Roles</strong> (admin / usuario).</li> <li><strong>Email de confirmación</strong> al registrarse.</li> <li><strong>Rate limiting</strong> con <code>express-rate-limit</code>.</li> <li><strong>Tests E2E</strong> con Playwright.</li> <li><strong>Docker Compose</strong> para levantar todo en local.</li> <li><strong>Migrar SQLite a PostgreSQL</strong> con Prisma.</li> </ol> <h3 id=enlaces_4>🔗 Enlaces<a class=headerlink href=#enlaces_4 title="Permanent link">¶</a></h3> <p><a class=md-button href=https://github.com/urukaisk-maker target=_blank>Ver ejemplo en vivo</a> <a href=../ejercicios/19-fullstack-node/ class=md-button>Ver ejercicio resuelto</a></p> <h3 id=capitulos-relacionados_4>📚 Capítulos relacionados<a class=headerlink href=#capitulos-relacionados_4 title="Permanent link">¶</a></h3> <ul> <li><a href=../capitulos/15-typescript/ >15 — TypeScript desde cero</a></li> <li><a href=../capitulos/18-arquitectura/ >18 — Arquitectura frontend</a></li> <li><a href=../capitulos/19-fullstack-node/ >19 — Full-stack con Node.js</a></li> <li><a href=../capitulos/20-devops/ >20 — DevOps para frontend</a></li> </ul> <hr> <h2 id=como-entregar-tu-proyecto>🎁 Cómo entregar tu proyecto<a class=headerlink href=#como-entregar-tu-proyecto title="Permanent link">¶</a></h2> <ol> <li><strong>Publícalo en GitHub</strong> con un README claro.</li> <li><strong>Despliégalo</strong> en Netlify, Vercel o GitHub Pages.</li> <li><strong>Compártelo</strong> en el <a href=../hall-of-fame/ >Hall of Fame</a>.</li> <li><strong>Opcional:</strong> escríbeme y lo destaco en el <a href=../diario/ >Diario</a>.</li> </ol> <div class="admonition tip"> <p class=admonition-title>Un proyecto terminado vale más que diez empezados</p> <p>No esperes a tenerlo perfecto. Publica la v1, recibe feedback, mejora. Iterar es el trabajo real.</p> </div> <hr> <h2 id=siguiente>🚀 Siguiente<a class=headerlink href=#siguiente title="Permanent link">¶</a></h2> <p><a href=../playground/ class=md-button>Ir al Playground</a> <a href=../ejercicios/ class="md-button md-button--primary">Ver ejercicios resueltos</a></p></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button aria-label=Twitter>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button aria-label=LinkedIn>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button aria-label=WhatsApp>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button aria-label=Reddit>👽 Reddit</button> <button class="share-btn share-email" type=button aria-label=Email>📧 Email</button> <button class="share-btn share-copy" type=button aria-label="Copiar enlace">🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
 (function () {
+  'use strict';
   var isEn = false;
 
+  // ===== Share buttons =====
   function initShare() {
     var box = document.querySelector('.share-buttons');
     if (!box || box.dataset.init === 'true') return;
@@ -261,18 +263,14 @@ Más contenido.
     });
   }
 
-  /* ---------- Giscus diferido (solo cuando el usuario hace scroll) ---------- */
- function initGiscus() {
-  var container = document.querySelector('.giscus');
-  if (!container || container.dataset.loaded === 'true') return;
+  // ===== Giscus: carga diferida con gate de interacción REAL del usuario =====
+  var giscusObserver = null;
+  var giscusUserInteracted = false;
 
-  var loaded = false;
-
-  function loadGiscus() {
-    if (loaded) return;
-    loaded = true;
+  function loadGiscus(container) {
+    if (!container || container.dataset.loaded === 'true') return;
     container.dataset.loaded = 'true';
-    window.removeEventListener('scroll', check);
+    if (giscusObserver) giscusObserver.unobserve(container);
 
     var script = document.createElement('script');
     script.src = 'https://giscus.app/client.js';
@@ -287,25 +285,55 @@ Más contenido.
     script.setAttribute('data-input-position', 'bottom');
     script.setAttribute('data-theme', 'preferred_color_scheme');
     script.setAttribute('data-lang', isEn ? 'en' : 'es');
+    script.setAttribute('data-loading', 'lazy');
     script.setAttribute('crossorigin', 'anonymous');
     script.async = true;
     container.appendChild(script);
   }
 
-  function check() {
-    // Requiere scroll mínimo de 300px (evita disparo en viewport inicial)
-    if (window.scrollY < 300) return;
-    var rect = container.getBoundingClientRect();
-    if (rect.top < window.innerHeight + 100) {
-      loadGiscus();
+  function markGiscusInteraction() {
+    if (giscusUserInteracted) return;
+    giscusUserInteracted = true;
+    document
+      .querySelectorAll('.giscus[data-attached="true"]:not([data-loaded="true"])')
+      .forEach(function (c) {
+        var rect = c.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 200) loadGiscus(c);
+      });
+  }
+
+  function initGiscus() {
+    var container = document.querySelector('.giscus');
+    if (!container || container.dataset.attached === 'true') return;
+    container.dataset.attached = 'true';
+
+    if (!giscusObserver && 'IntersectionObserver' in window) {
+      giscusObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && giscusUserInteracted) {
+            loadGiscus(entry.target);
+          }
+        });
+      }, { rootMargin: '200px' });
+    }
+
+    if (giscusObserver) {
+      giscusObserver.observe(container);
     }
   }
 
-  window.addEventListener('scroll', check, { passive: true });
-  // NO llamamos check() inmediatamente → solo si el usuario scrollea
-}
+  // Bind user-interaction listeners ONCE per page session (sin leak en SPA)
+  if (!window.__giscusInteractionBound) {
+    window.__giscusInteractionBound = true;
+    ['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(function (evt) {
+      document.addEventListener(evt, markGiscusInteraction, { once: true, passive: true });
+    });
+  }
 
-  function run() { initShare(); initGiscus(); }
+  function run() {
+    initShare();
+    initGiscus();
+  }
 
   if (typeof document$ !== 'undefined') {
     document$.subscribe(run);

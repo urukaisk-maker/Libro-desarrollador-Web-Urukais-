@@ -33,10 +33,12 @@ input { padding: .5rem; border: 1px solid #ddd; border-radius: 6px; }
 input.invalido { border-color: #dc3545; }
 .error { color: #dc3545; font-size: .75rem; margin-top: .25rem; min-height: 1rem; }
 button { padding: .75rem 1.5rem; background: #6a5acd; color: #fff; border: none; border-radius: 6px; cursor: pointer; }</textarea> <textarea class="playground__textarea is-hidden" data-lang=js spellcheck=false>// Tu código aquí
-</textarea> <div class=playground__actions> <button class="md-button md-button--primary" data-run>▶ Ejecutar</button> </div> </div> <div class=playground__output> <iframe data-output sandbox="allow-scripts allow-modals"></iframe> </div> </div> <details class=success> <summary>Solución</summary> <p>```javascript const form = document.getElementById('registro'); const email = document.getElementById('email'); const password = document.getElementById('password'); const confirmar = document.getElementById('confirmar');</p> <p>function validar(input, extra) { const error = document.getElementById(input.id + '-error'); if (!input.validity.valid) { error.textContent = mensaje(input); input.classList.add('invalido'); return false; } if (extra &amp;&amp; extra()) { error.textContent = 'Las contraseñas no coinciden'; input.classList.add('invalido'); return false; } error.textContent = ''; input.classList.remove('invalido'); return true; }</p> <p>function mensaje(input) { if (input.validity.valueMissing) return 'Este campo es obligatorio'; if (input.validity.typeMismatch) return 'Introduce un email válido'; if (input.validity.tooShort) return 'Mínimo ' + input.minLength + ' caracteres'; return 'Valor inválido'; }</p> <p>[email, password, confirmar].forEach(input =&gt; { input.addEventListener('input', () =&gt; validar(input, input === confirmar ? () =&gt; password.value !== confirmar.value : null)); input.addEventListener('blur', () =&gt; validar(input)); });</p> <p>form.addEventListener('submit', (e) =&gt; { e.preventDefault(); const ok = validar(email) &amp;&amp; validar(password) &amp;&amp; validar(confirmar, () =&gt; password.value !== confirmar.value); if (ok) alert('¡Registro exitoso!'); }); ```</p> </details> <h2 id=pistas-progresivas>💡 Pistas progresivas<a class=headerlink href=#pistas-progresivas title="Permanent link">¶</a></h2> <details class=tip> <summary>Pista 1 — Usa <code>input.validity</code> y <code>novalidate</code></summary> <p>El formulario ya incluye <code>novalidate</code>; inspecciona <code>input.validity</code> (<code>valueMissing</code>, <code>typeMismatch</code>, <code>tooShort</code>) para generar mensajes claros en <code>#&lt;id&gt;-error</code> y bloquear envíos inválidos con <code>e.preventDefault()</code>.</p> </details> <details class=tip> <summary>Pista 2 — Valida coincidencia y sincroniza atributos ARIA</summary> <p>Comprueba que <code>confirmar.value === password.value</code>, asocia cada campo con su error mediante <code>aria-describedby</code> y alterna <code>aria-invalid="true"</code> o <code>"false"</code> junto con la clase <code>invalido</code>.</p> </details> <details class=tip> <summary>Pista 3 — Revalida en <code>input</code>, <code>blur</code> y al editar <code>password</code></summary> <p>Escucha <code>input</code> y <code>blur</code> en los tres campos, y si el usuario cambia <code>password</code> cuando <code>confirmar</code> ya tiene valor, revalida también <code>confirmar</code>.</p> </details> <h2 id=checklist-de-comprobacion>✅ Checklist de comprobación<a class=headerlink href=#checklist-de-comprobacion title="Permanent link">¶</a></h2> <ul> <li> <p>[ ] Valida <code>email</code>, <code>password</code> (mínimo 8 caracteres) y <code>confirmar</code> (coincide con <code>password</code>) en tiempo real (<code>input</code> y <code>blur</code>).</p> </li> <li> <p>[ ] Muestra mensajes descriptivos en <code>#&lt;id&gt;-error</code>, actualiza <code>aria-invalid</code> y vincula <code>aria-describedby</code>.</p> </li> <li> <p>[ ] Impide enviar el formulario (<code>submit</code>) si hay errores y confirma el envío solo cuando es válido.</p> </li> </ul> <h2 id=retos-extra>🚀 Retos extra<a class=headerlink href=#retos-extra title="Permanent link">¶</a></h2> <ul> <li>[ ] <strong>Indicador de fortaleza</strong> de contraseña.</li> <li>[ ] <strong>Términos y condiciones</strong> con checkbox.</li> <li>[ ] <strong>Medidor de progreso</strong> del formulario.</li> </ul> <hr> <p><a href=../ class=md-button>← Volver a retos</a> <a href=../ class="md-button md-button--primary">🎯 Ver todos los retos</a></p></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button>👽 Reddit</button> <button class="share-btn share-email" type=button>📧 Email</button> <button class="share-btn share-copy" type=button>🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
+</textarea> <div class=playground__actions> <button class="md-button md-button--primary" data-run>▶ Ejecutar</button> </div> </div> <div class=playground__output> <iframe data-output sandbox="allow-scripts allow-modals"></iframe> </div> </div> <details class=success> <summary>Solución</summary> <p>```javascript const form = document.getElementById('registro'); const email = document.getElementById('email'); const password = document.getElementById('password'); const confirmar = document.getElementById('confirmar');</p> <p>function validar(input, extra) { const error = document.getElementById(input.id + '-error'); if (!input.validity.valid) { error.textContent = mensaje(input); input.classList.add('invalido'); return false; } if (extra &amp;&amp; extra()) { error.textContent = 'Las contraseñas no coinciden'; input.classList.add('invalido'); return false; } error.textContent = ''; input.classList.remove('invalido'); return true; }</p> <p>function mensaje(input) { if (input.validity.valueMissing) return 'Este campo es obligatorio'; if (input.validity.typeMismatch) return 'Introduce un email válido'; if (input.validity.tooShort) return 'Mínimo ' + input.minLength + ' caracteres'; return 'Valor inválido'; }</p> <p>[email, password, confirmar].forEach(input =&gt; { input.addEventListener('input', () =&gt; validar(input, input === confirmar ? () =&gt; password.value !== confirmar.value : null)); input.addEventListener('blur', () =&gt; validar(input)); });</p> <p>form.addEventListener('submit', (e) =&gt; { e.preventDefault(); const ok = validar(email) &amp;&amp; validar(password) &amp;&amp; validar(confirmar, () =&gt; password.value !== confirmar.value); if (ok) alert('¡Registro exitoso!'); }); ```</p> </details> <h2 id=pistas-progresivas>💡 Pistas progresivas<a class=headerlink href=#pistas-progresivas title="Permanent link">¶</a></h2> <details class=tip> <summary>Pista 1 — Usa <code>input.validity</code> y <code>novalidate</code></summary> <p>El formulario ya incluye <code>novalidate</code>; inspecciona <code>input.validity</code> (<code>valueMissing</code>, <code>typeMismatch</code>, <code>tooShort</code>) para generar mensajes claros en <code>#&lt;id&gt;-error</code> y bloquear envíos inválidos con <code>e.preventDefault()</code>.</p> </details> <details class=tip> <summary>Pista 2 — Valida coincidencia y sincroniza atributos ARIA</summary> <p>Comprueba que <code>confirmar.value === password.value</code>, asocia cada campo con su error mediante <code>aria-describedby</code> y alterna <code>aria-invalid="true"</code> o <code>"false"</code> junto con la clase <code>invalido</code>.</p> </details> <details class=tip> <summary>Pista 3 — Revalida en <code>input</code>, <code>blur</code> y al editar <code>password</code></summary> <p>Escucha <code>input</code> y <code>blur</code> en los tres campos, y si el usuario cambia <code>password</code> cuando <code>confirmar</code> ya tiene valor, revalida también <code>confirmar</code>.</p> </details> <h2 id=checklist-de-comprobacion>✅ Checklist de comprobación<a class=headerlink href=#checklist-de-comprobacion title="Permanent link">¶</a></h2> <ul> <li> <p>[ ] Valida <code>email</code>, <code>password</code> (mínimo 8 caracteres) y <code>confirmar</code> (coincide con <code>password</code>) en tiempo real (<code>input</code> y <code>blur</code>).</p> </li> <li> <p>[ ] Muestra mensajes descriptivos en <code>#&lt;id&gt;-error</code>, actualiza <code>aria-invalid</code> y vincula <code>aria-describedby</code>.</p> </li> <li> <p>[ ] Impide enviar el formulario (<code>submit</code>) si hay errores y confirma el envío solo cuando es válido.</p> </li> </ul> <h2 id=retos-extra>🚀 Retos extra<a class=headerlink href=#retos-extra title="Permanent link">¶</a></h2> <ul> <li>[ ] <strong>Indicador de fortaleza</strong> de contraseña.</li> <li>[ ] <strong>Términos y condiciones</strong> con checkbox.</li> <li>[ ] <strong>Medidor de progreso</strong> del formulario.</li> </ul> <hr> <p><a href=../ class=md-button>← Volver a retos</a> <a href=../ class="md-button md-button--primary">🎯 Ver todos los retos</a></p></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button aria-label=Twitter>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button aria-label=LinkedIn>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button aria-label=WhatsApp>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button aria-label=Reddit>👽 Reddit</button> <button class="share-btn share-email" type=button aria-label=Email>📧 Email</button> <button class="share-btn share-copy" type=button aria-label="Copiar enlace">🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
 (function () {
+  'use strict';
   var isEn = false;
 
+  // ===== Share buttons =====
   function initShare() {
     var box = document.querySelector('.share-buttons');
     if (!box || box.dataset.init === 'true') return;
@@ -79,18 +81,14 @@ button { padding: .75rem 1.5rem; background: #6a5acd; color: #fff; border: none;
     });
   }
 
-  /* ---------- Giscus diferido (solo cuando el usuario hace scroll) ---------- */
- function initGiscus() {
-  var container = document.querySelector('.giscus');
-  if (!container || container.dataset.loaded === 'true') return;
+  // ===== Giscus: carga diferida con gate de interacción REAL del usuario =====
+  var giscusObserver = null;
+  var giscusUserInteracted = false;
 
-  var loaded = false;
-
-  function loadGiscus() {
-    if (loaded) return;
-    loaded = true;
+  function loadGiscus(container) {
+    if (!container || container.dataset.loaded === 'true') return;
     container.dataset.loaded = 'true';
-    window.removeEventListener('scroll', check);
+    if (giscusObserver) giscusObserver.unobserve(container);
 
     var script = document.createElement('script');
     script.src = 'https://giscus.app/client.js';
@@ -105,25 +103,55 @@ button { padding: .75rem 1.5rem; background: #6a5acd; color: #fff; border: none;
     script.setAttribute('data-input-position', 'bottom');
     script.setAttribute('data-theme', 'preferred_color_scheme');
     script.setAttribute('data-lang', isEn ? 'en' : 'es');
+    script.setAttribute('data-loading', 'lazy');
     script.setAttribute('crossorigin', 'anonymous');
     script.async = true;
     container.appendChild(script);
   }
 
-  function check() {
-    // Requiere scroll mínimo de 300px (evita disparo en viewport inicial)
-    if (window.scrollY < 300) return;
-    var rect = container.getBoundingClientRect();
-    if (rect.top < window.innerHeight + 100) {
-      loadGiscus();
+  function markGiscusInteraction() {
+    if (giscusUserInteracted) return;
+    giscusUserInteracted = true;
+    document
+      .querySelectorAll('.giscus[data-attached="true"]:not([data-loaded="true"])')
+      .forEach(function (c) {
+        var rect = c.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 200) loadGiscus(c);
+      });
+  }
+
+  function initGiscus() {
+    var container = document.querySelector('.giscus');
+    if (!container || container.dataset.attached === 'true') return;
+    container.dataset.attached = 'true';
+
+    if (!giscusObserver && 'IntersectionObserver' in window) {
+      giscusObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && giscusUserInteracted) {
+            loadGiscus(entry.target);
+          }
+        });
+      }, { rootMargin: '200px' });
+    }
+
+    if (giscusObserver) {
+      giscusObserver.observe(container);
     }
   }
 
-  window.addEventListener('scroll', check, { passive: true });
-  // NO llamamos check() inmediatamente → solo si el usuario scrollea
-}
+  // Bind user-interaction listeners ONCE per page session (sin leak en SPA)
+  if (!window.__giscusInteractionBound) {
+    window.__giscusInteractionBound = true;
+    ['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(function (evt) {
+      document.addEventListener(evt, markGiscusInteraction, { once: true, passive: true });
+    });
+  }
 
-  function run() { initShare(); initGiscus(); }
+  function run() {
+    initShare();
+    initGiscus();
+  }
 
   if (typeof document$ !== 'undefined') {
     document$.subscribe(run);

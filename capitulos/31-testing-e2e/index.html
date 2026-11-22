@@ -154,10 +154,12 @@ npx<span class=w> </span>playwright<span class=w> </span>show-report<span class=
 <span class=w>        </span><span class=p>).</span><span class=nx>toBeDisabled</span><span class=p>();</span>
 <span class=w>    </span><span class=p>});</span>
 <span class=p>});</span>
-</code></pre></div> </details> <hr> <h2 id=quiz>🧠 Quiz<a class=headerlink href=#quiz title="Permanent link">¶</a></h2> <div class="admonition question"> <p class=admonition-title>Comprueba lo aprendido</p> </div> <details class=success> <summary>1. ¿Qué diferencia hay entre un test unitario y un E2E?</summary> <p>Unitario: prueba una función o componente aislado, milisegundos. E2E: prueba la app completa desde el navegador, segundos o minutos.</p> </details> <details class=success> <summary>2. ¿Cuál es la recomendación general (pirámide de tests)?</summary> <p>Muchos unitarios, algunos de integración, pocos E2E. Los E2E solo para flujos críticos.</p> </details> <details class=success> <summary>3. ¿Qué es el Page Object Model?</summary> <p>Un patrón que encapsula las interacciones con una página en una clase, evitando duplicar selectores y facilitando el mantenimiento.</p> </details> <details class=success> <summary>4. ¿Por qué no usar <code>sleep()</code> o <code>waitForTimeout()</code> en Playwright?</summary> <p>Porque Playwright ya espera automáticamente a que los elementos estén listos. Los <code>sleep</code> fijos hacen los tests lentos y frágiles.</p> </details> <details class=success> <summary>5. ¿Qué es un test "flaky"?</summary> <p>Un test que a veces pasa y a veces falla sin cambios en el código. Es peor que no tener test, porque enseña al equipo a ignorar los fallos.</p> </details> <hr> <h2 id=recursos>📚 Recursos<a class=headerlink href=#recursos title="Permanent link">¶</a></h2> <ul> <li><a href=https://playwright.dev/ >Playwright — Docs oficiales</a></li> <li><a href=https://docs.cypress.io/ >Cypress — Docs oficiales</a></li> <li><a href=https://www.selenium.dev/documentation/ >Selenium — Docs</a></li> <li><a href=https://testing-library.com/docs/queries/about/#priority>Testing Library — Guía de selectores</a></li> <li><a href=https://web.dev/learn/testing>web.dev — Testing</a></li> <li><a href=https://martinfowler.com/articles/practical-test-pyramid.html>Test Pyramid — Martin Fowler</a></li> </ul> <hr> <p>➡️ Siguiente capítulo: <a href=../32-server-components/ >32 — Server Components</a></p> <hr> <h2 id=pon-a-prueba-tus-conocimientos>🧠 Pon a prueba tus conocimientos<a class=headerlink href=#pon-a-prueba-tus-conocimientos title="Permanent link">¶</a></h2> <div class=quiz data-quiz=capitulo-31> <div class=quiz-question data-answer=b> <p><strong>1.</strong> ¿Qué prueba un test E2E?</p> <button class=quiz-option data-opt=a>A) Una función aislada</button> <button class=quiz-option data-opt=b>B) La app completa desde el navegador</button> <button class=quiz-option data-opt=c>C) Un componente</button> </div> <div class=quiz-question data-answer=b> <p><strong>2.</strong> ¿Qué herramienta es recomendada en 2026 para E2E?</p> <button class=quiz-option data-opt=a>A) Selenium</button> <button class=quiz-option data-opt=b>B) Playwright</button> <button class=quiz-option data-opt=c>C) Puppeteer</button> </div> <div class=quiz-question data-answer=b> <p><strong>3.</strong> ¿Qué es un test flaky?</p> <button class=quiz-option data-opt=a>A) Un test que falla siempre</button> <button class=quiz-option data-opt=b>B) Un test que a veces pasa y a veces falla</button> <button class=quiz-option data-opt=c>C) Un test que no se ejecuta</button> </div> </div> <hr> <h2 id=comparte-este-capitulo>📢 Comparte este capítulo<a class=headerlink href=#comparte-este-capitulo title="Permanent link">¶</a></h2> <div class=share-buttons> <a class="share-btn share-btn--twitter" href="https://twitter.com/intent/tweet?text=Cap%C3%ADtulo%2031%3A%20Testing%20E2E&url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F31-testing-e2e%2F" target=_blank rel=noopener>Twitter</a> <a class="share-btn share-btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F31-testing-e2e%2F" target=_blank rel=noopener>LinkedIn</a> <button class="share-btn share-btn--copy" data-copy-url=https://libro.urukais.com/capitulos/31-testing-e2e/ aria-label="Copiar enlace">Copiar enlace</button> </div></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button>👽 Reddit</button> <button class="share-btn share-email" type=button>📧 Email</button> <button class="share-btn share-copy" type=button>🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
+</code></pre></div> </details> <hr> <h2 id=quiz>🧠 Quiz<a class=headerlink href=#quiz title="Permanent link">¶</a></h2> <div class="admonition question"> <p class=admonition-title>Comprueba lo aprendido</p> </div> <details class=success> <summary>1. ¿Qué diferencia hay entre un test unitario y un E2E?</summary> <p>Unitario: prueba una función o componente aislado, milisegundos. E2E: prueba la app completa desde el navegador, segundos o minutos.</p> </details> <details class=success> <summary>2. ¿Cuál es la recomendación general (pirámide de tests)?</summary> <p>Muchos unitarios, algunos de integración, pocos E2E. Los E2E solo para flujos críticos.</p> </details> <details class=success> <summary>3. ¿Qué es el Page Object Model?</summary> <p>Un patrón que encapsula las interacciones con una página en una clase, evitando duplicar selectores y facilitando el mantenimiento.</p> </details> <details class=success> <summary>4. ¿Por qué no usar <code>sleep()</code> o <code>waitForTimeout()</code> en Playwright?</summary> <p>Porque Playwright ya espera automáticamente a que los elementos estén listos. Los <code>sleep</code> fijos hacen los tests lentos y frágiles.</p> </details> <details class=success> <summary>5. ¿Qué es un test "flaky"?</summary> <p>Un test que a veces pasa y a veces falla sin cambios en el código. Es peor que no tener test, porque enseña al equipo a ignorar los fallos.</p> </details> <hr> <h2 id=recursos>📚 Recursos<a class=headerlink href=#recursos title="Permanent link">¶</a></h2> <ul> <li><a href=https://playwright.dev/ >Playwright — Docs oficiales</a></li> <li><a href=https://docs.cypress.io/ >Cypress — Docs oficiales</a></li> <li><a href=https://www.selenium.dev/documentation/ >Selenium — Docs</a></li> <li><a href=https://testing-library.com/docs/queries/about/#priority>Testing Library — Guía de selectores</a></li> <li><a href=https://web.dev/learn/testing>web.dev — Testing</a></li> <li><a href=https://martinfowler.com/articles/practical-test-pyramid.html>Test Pyramid — Martin Fowler</a></li> </ul> <hr> <p>➡️ Siguiente capítulo: <a href=../32-server-components/ >32 — Server Components</a></p> <hr> <h2 id=pon-a-prueba-tus-conocimientos>🧠 Pon a prueba tus conocimientos<a class=headerlink href=#pon-a-prueba-tus-conocimientos title="Permanent link">¶</a></h2> <div class=quiz data-quiz=capitulo-31> <div class=quiz-question data-answer=b> <p><strong>1.</strong> ¿Qué prueba un test E2E?</p> <button class=quiz-option data-opt=a>A) Una función aislada</button> <button class=quiz-option data-opt=b>B) La app completa desde el navegador</button> <button class=quiz-option data-opt=c>C) Un componente</button> </div> <div class=quiz-question data-answer=b> <p><strong>2.</strong> ¿Qué herramienta es recomendada en 2026 para E2E?</p> <button class=quiz-option data-opt=a>A) Selenium</button> <button class=quiz-option data-opt=b>B) Playwright</button> <button class=quiz-option data-opt=c>C) Puppeteer</button> </div> <div class=quiz-question data-answer=b> <p><strong>3.</strong> ¿Qué es un test flaky?</p> <button class=quiz-option data-opt=a>A) Un test que falla siempre</button> <button class=quiz-option data-opt=b>B) Un test que a veces pasa y a veces falla</button> <button class=quiz-option data-opt=c>C) Un test que no se ejecuta</button> </div> </div> <hr> <h2 id=comparte-este-capitulo>📢 Comparte este capítulo<a class=headerlink href=#comparte-este-capitulo title="Permanent link">¶</a></h2> <div class=share-buttons> <a class="share-btn share-btn--twitter" href="https://twitter.com/intent/tweet?text=Cap%C3%ADtulo%2031%3A%20Testing%20E2E&url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F31-testing-e2e%2F" target=_blank rel=noopener>Twitter</a> <a class="share-btn share-btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F31-testing-e2e%2F" target=_blank rel=noopener>LinkedIn</a> <button class="share-btn share-btn--copy" data-copy-url=https://libro.urukais.com/capitulos/31-testing-e2e/ aria-label="Copiar enlace">Copiar enlace</button> </div></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button aria-label=Twitter>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button aria-label=LinkedIn>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button aria-label=WhatsApp>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button aria-label=Reddit>👽 Reddit</button> <button class="share-btn share-email" type=button aria-label=Email>📧 Email</button> <button class="share-btn share-copy" type=button aria-label="Copiar enlace">🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
 (function () {
+  'use strict';
   var isEn = false;
 
+  // ===== Share buttons =====
   function initShare() {
     var box = document.querySelector('.share-buttons');
     if (!box || box.dataset.init === 'true') return;
@@ -200,18 +202,14 @@ npx<span class=w> </span>playwright<span class=w> </span>show-report<span class=
     });
   }
 
-  /* ---------- Giscus diferido (solo cuando el usuario hace scroll) ---------- */
- function initGiscus() {
-  var container = document.querySelector('.giscus');
-  if (!container || container.dataset.loaded === 'true') return;
+  // ===== Giscus: carga diferida con gate de interacción REAL del usuario =====
+  var giscusObserver = null;
+  var giscusUserInteracted = false;
 
-  var loaded = false;
-
-  function loadGiscus() {
-    if (loaded) return;
-    loaded = true;
+  function loadGiscus(container) {
+    if (!container || container.dataset.loaded === 'true') return;
     container.dataset.loaded = 'true';
-    window.removeEventListener('scroll', check);
+    if (giscusObserver) giscusObserver.unobserve(container);
 
     var script = document.createElement('script');
     script.src = 'https://giscus.app/client.js';
@@ -226,25 +224,55 @@ npx<span class=w> </span>playwright<span class=w> </span>show-report<span class=
     script.setAttribute('data-input-position', 'bottom');
     script.setAttribute('data-theme', 'preferred_color_scheme');
     script.setAttribute('data-lang', isEn ? 'en' : 'es');
+    script.setAttribute('data-loading', 'lazy');
     script.setAttribute('crossorigin', 'anonymous');
     script.async = true;
     container.appendChild(script);
   }
 
-  function check() {
-    // Requiere scroll mínimo de 300px (evita disparo en viewport inicial)
-    if (window.scrollY < 300) return;
-    var rect = container.getBoundingClientRect();
-    if (rect.top < window.innerHeight + 100) {
-      loadGiscus();
+  function markGiscusInteraction() {
+    if (giscusUserInteracted) return;
+    giscusUserInteracted = true;
+    document
+      .querySelectorAll('.giscus[data-attached="true"]:not([data-loaded="true"])')
+      .forEach(function (c) {
+        var rect = c.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 200) loadGiscus(c);
+      });
+  }
+
+  function initGiscus() {
+    var container = document.querySelector('.giscus');
+    if (!container || container.dataset.attached === 'true') return;
+    container.dataset.attached = 'true';
+
+    if (!giscusObserver && 'IntersectionObserver' in window) {
+      giscusObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && giscusUserInteracted) {
+            loadGiscus(entry.target);
+          }
+        });
+      }, { rootMargin: '200px' });
+    }
+
+    if (giscusObserver) {
+      giscusObserver.observe(container);
     }
   }
 
-  window.addEventListener('scroll', check, { passive: true });
-  // NO llamamos check() inmediatamente → solo si el usuario scrollea
-}
+  // Bind user-interaction listeners ONCE per page session (sin leak en SPA)
+  if (!window.__giscusInteractionBound) {
+    window.__giscusInteractionBound = true;
+    ['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(function (evt) {
+      document.addEventListener(evt, markGiscusInteraction, { once: true, passive: true });
+    });
+  }
 
-  function run() { initShare(); initGiscus(); }
+  function run() {
+    initShare();
+    initGiscus();
+  }
 
   if (typeof document$ !== 'undefined') {
     document$.subscribe(run);

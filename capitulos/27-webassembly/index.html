@@ -156,10 +156,12 @@ cargo<span class=w> </span>build<span class=w> </span>--target<span class=w> </s
 <span class=nx>console</span><span class=p>.</span><span class=nx>time</span><span class=p>(</span><span class=s2>"js"</span><span class=p>);</span>
 <span class=nx>console</span><span class=p>.</span><span class=nx>log</span><span class=p>(</span><span class=nx>fibJS</span><span class=p>(</span><span class=mf>30</span><span class=p>));</span>
 <span class=nx>console</span><span class=p>.</span><span class=nx>timeEnd</span><span class=p>(</span><span class=s2>"js"</span><span class=p>);</span>
-</code></pre></div> <p><strong>Resultado típico:</strong> Wasm es 2-5x más rápido en este tipo de bucles numéricos.</p> </details> <hr> <h2 id=quiz-de-repaso>🧠 Quiz de repaso<a class=headerlink href=#quiz-de-repaso title="Permanent link">¶</a></h2> <div class="admonition question"> <p class=admonition-title>Comprueba lo aprendido</p> </div> <details class=success> <summary>1. ¿Qué diferencia hay entre WebAssembly y JavaScript?</summary> <p>WebAssembly es un <strong>formato binario</strong> de bajo nivel que se ejecuta en la VM del navegador. JavaScript es un lenguaje de alto nivel. Wasm está pensado para rendimiento y reutilización de código (C/C++/Rust); JS para la lógica y el DOM.</p> </details> <details class=success> <summary>2. ¿Para qué sirve <code>wasm-bindgen</code>?</summary> <p>Para generar el "pegamento" entre Rust y JavaScript: convierte strings, arrays y estructuras complejas automáticamente. Sin él, tendrías que gestionar la memoria lineal a mano.</p> </details> <details class=success> <summary>3. ¿Qué es WASI?</summary> <p>La <strong>WebAssembly System Interface</strong>. Permite ejecutar Wasm fuera del navegador (servidores, CLIs, edge) con acceso controlado a archivos, red, etc. Es la base de los "contenedores Wasm".</p> </details> <details class=success> <summary>4. ¿Cuándo NO merece la pena usar Wasm?</summary> <p>Cuando la tarea es manipulación del DOM, lógica simple, o strings. El coste del puente JS↔Wasm supera la ganancia. También cuando el equipo no tiene experiencia en C/C++/Rust.</p> </details> <details class=success> <summary>5. ¿Qué caso de uso real usa WebAssembly en producción?</summary> <p>Figma (renderizado vectorial), Photoshop web, Google Earth, AutoCAD web, Unity/Unreal, Cloudflare Workers, 1Password, Zoom web. Todos usan Wasm para rendimiento o reutilización de código.</p> </details> <hr> <h2 id=recursos>📚 Recursos<a class=headerlink href=#recursos title="Permanent link">¶</a></h2> <ul> <li><a href=https://developer.mozilla.org/es/docs/WebAssembly>MDN — WebAssembly</a></li> <li><a href=https://rustwasm.github.io/wasm-pack/ >Rust — wasm-pack</a></li> <li><a href=https://rustwasm.github.io/wasm-bindgen/ >Rust — wasm-bindgen</a></li> <li><a href=https://wasi.dev/ >WASI — Docs</a></li> <li><a href=https://wasmtime.dev/ >Wasmtime — Runtime</a></li> <li><a href=https://web.dev/explore/webassembly>web.dev — WebAssembly</a></li> <li><a href=https://github.com/mbasso/awesome-wasm>Awesome Wasm — Lista de recursos</a></li> </ul> <hr> <p>➡️ Siguiente capítulo: <a href=../28-ia-frontend/ >28 — IA en el frontend</a></p></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button>👽 Reddit</button> <button class="share-btn share-email" type=button>📧 Email</button> <button class="share-btn share-copy" type=button>🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
+</code></pre></div> <p><strong>Resultado típico:</strong> Wasm es 2-5x más rápido en este tipo de bucles numéricos.</p> </details> <hr> <h2 id=quiz-de-repaso>🧠 Quiz de repaso<a class=headerlink href=#quiz-de-repaso title="Permanent link">¶</a></h2> <div class="admonition question"> <p class=admonition-title>Comprueba lo aprendido</p> </div> <details class=success> <summary>1. ¿Qué diferencia hay entre WebAssembly y JavaScript?</summary> <p>WebAssembly es un <strong>formato binario</strong> de bajo nivel que se ejecuta en la VM del navegador. JavaScript es un lenguaje de alto nivel. Wasm está pensado para rendimiento y reutilización de código (C/C++/Rust); JS para la lógica y el DOM.</p> </details> <details class=success> <summary>2. ¿Para qué sirve <code>wasm-bindgen</code>?</summary> <p>Para generar el "pegamento" entre Rust y JavaScript: convierte strings, arrays y estructuras complejas automáticamente. Sin él, tendrías que gestionar la memoria lineal a mano.</p> </details> <details class=success> <summary>3. ¿Qué es WASI?</summary> <p>La <strong>WebAssembly System Interface</strong>. Permite ejecutar Wasm fuera del navegador (servidores, CLIs, edge) con acceso controlado a archivos, red, etc. Es la base de los "contenedores Wasm".</p> </details> <details class=success> <summary>4. ¿Cuándo NO merece la pena usar Wasm?</summary> <p>Cuando la tarea es manipulación del DOM, lógica simple, o strings. El coste del puente JS↔Wasm supera la ganancia. También cuando el equipo no tiene experiencia en C/C++/Rust.</p> </details> <details class=success> <summary>5. ¿Qué caso de uso real usa WebAssembly en producción?</summary> <p>Figma (renderizado vectorial), Photoshop web, Google Earth, AutoCAD web, Unity/Unreal, Cloudflare Workers, 1Password, Zoom web. Todos usan Wasm para rendimiento o reutilización de código.</p> </details> <hr> <h2 id=recursos>📚 Recursos<a class=headerlink href=#recursos title="Permanent link">¶</a></h2> <ul> <li><a href=https://developer.mozilla.org/es/docs/WebAssembly>MDN — WebAssembly</a></li> <li><a href=https://rustwasm.github.io/wasm-pack/ >Rust — wasm-pack</a></li> <li><a href=https://rustwasm.github.io/wasm-bindgen/ >Rust — wasm-bindgen</a></li> <li><a href=https://wasi.dev/ >WASI — Docs</a></li> <li><a href=https://wasmtime.dev/ >Wasmtime — Runtime</a></li> <li><a href=https://web.dev/explore/webassembly>web.dev — WebAssembly</a></li> <li><a href=https://github.com/mbasso/awesome-wasm>Awesome Wasm — Lista de recursos</a></li> </ul> <hr> <p>➡️ Siguiente capítulo: <a href=../28-ia-frontend/ >28 — IA en el frontend</a></p></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button aria-label=Twitter>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button aria-label=LinkedIn>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button aria-label=WhatsApp>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button aria-label=Reddit>👽 Reddit</button> <button class="share-btn share-email" type=button aria-label=Email>📧 Email</button> <button class="share-btn share-copy" type=button aria-label="Copiar enlace">🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
 (function () {
+  'use strict';
   var isEn = false;
 
+  // ===== Share buttons =====
   function initShare() {
     var box = document.querySelector('.share-buttons');
     if (!box || box.dataset.init === 'true') return;
@@ -202,18 +204,14 @@ cargo<span class=w> </span>build<span class=w> </span>--target<span class=w> </s
     });
   }
 
-  /* ---------- Giscus diferido (solo cuando el usuario hace scroll) ---------- */
- function initGiscus() {
-  var container = document.querySelector('.giscus');
-  if (!container || container.dataset.loaded === 'true') return;
+  // ===== Giscus: carga diferida con gate de interacción REAL del usuario =====
+  var giscusObserver = null;
+  var giscusUserInteracted = false;
 
-  var loaded = false;
-
-  function loadGiscus() {
-    if (loaded) return;
-    loaded = true;
+  function loadGiscus(container) {
+    if (!container || container.dataset.loaded === 'true') return;
     container.dataset.loaded = 'true';
-    window.removeEventListener('scroll', check);
+    if (giscusObserver) giscusObserver.unobserve(container);
 
     var script = document.createElement('script');
     script.src = 'https://giscus.app/client.js';
@@ -228,25 +226,55 @@ cargo<span class=w> </span>build<span class=w> </span>--target<span class=w> </s
     script.setAttribute('data-input-position', 'bottom');
     script.setAttribute('data-theme', 'preferred_color_scheme');
     script.setAttribute('data-lang', isEn ? 'en' : 'es');
+    script.setAttribute('data-loading', 'lazy');
     script.setAttribute('crossorigin', 'anonymous');
     script.async = true;
     container.appendChild(script);
   }
 
-  function check() {
-    // Requiere scroll mínimo de 300px (evita disparo en viewport inicial)
-    if (window.scrollY < 300) return;
-    var rect = container.getBoundingClientRect();
-    if (rect.top < window.innerHeight + 100) {
-      loadGiscus();
+  function markGiscusInteraction() {
+    if (giscusUserInteracted) return;
+    giscusUserInteracted = true;
+    document
+      .querySelectorAll('.giscus[data-attached="true"]:not([data-loaded="true"])')
+      .forEach(function (c) {
+        var rect = c.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 200) loadGiscus(c);
+      });
+  }
+
+  function initGiscus() {
+    var container = document.querySelector('.giscus');
+    if (!container || container.dataset.attached === 'true') return;
+    container.dataset.attached = 'true';
+
+    if (!giscusObserver && 'IntersectionObserver' in window) {
+      giscusObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && giscusUserInteracted) {
+            loadGiscus(entry.target);
+          }
+        });
+      }, { rootMargin: '200px' });
+    }
+
+    if (giscusObserver) {
+      giscusObserver.observe(container);
     }
   }
 
-  window.addEventListener('scroll', check, { passive: true });
-  // NO llamamos check() inmediatamente → solo si el usuario scrollea
-}
+  // Bind user-interaction listeners ONCE per page session (sin leak en SPA)
+  if (!window.__giscusInteractionBound) {
+    window.__giscusInteractionBound = true;
+    ['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(function (evt) {
+      document.addEventListener(evt, markGiscusInteraction, { once: true, passive: true });
+    });
+  }
 
-  function run() { initShare(); initGiscus(); }
+  function run() {
+    initShare();
+    initGiscus();
+  }
 
   if (typeof document$ !== 'undefined') {
     document$.subscribe(run);

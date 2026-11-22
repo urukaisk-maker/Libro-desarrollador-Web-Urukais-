@@ -84,10 +84,12 @@ h2 { font-size: 3rem; color: #6a5acd; font-variant-numeric: tabular-nums; }</tex
 input, select, button { padding: .5rem; font-size: 1rem; margin: .25rem; }
 button { background: #6a5acd; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
 #resultado { font-size: 1.5rem; font-weight: 700; color: #6a5acd; margin-left: .5rem; }</textarea> <textarea class='\"playground__textarea' is-hidden\&quot; data-lang='\"js\"' spellcheck='\"false\"'>// Tu código aquí
-</textarea> <div class='\"playground__actions\"'> <button class='\"md-button' md-button--primary\&quot; data-run>▶ Ejecutar</button> </div> </div> <div class='\"playground__output\"'> <iframe data-output sandbox='\"allow-scripts' allow-modals\&quot;></iframe> </div> </div> <p>??? success \"Solución\" ```javascript document.getElementById('calcular').addEventListener('click', () =&gt; { const a = parseFloat(document.getElementById('a').value); const b = parseFloat(document.getElementById('b').value); const op = document.getElementById('op').value; let r; switch (op) { case '+': r = a + b; break; case '-': r = a - b; break; case '*': r = a * b; break; case '/': r = b !== 0 ? a / b : 'Error'; break; } document.getElementById('resultado').textContent = r; }); ```</p> <hr> <h2 id=progreso-de-ejercicios_1>📊 Progreso de ejercicios<a class=headerlink href=#progreso-de-ejercicios_1 title="Permanent link">¶</a></h2> <div class='\"ejercicios-progreso\"'> <p>Ejercicios completados: <strong id='\"ej-progreso\"'>0 / 6</strong></p> <div class='\"ejercicios-progreso__bar\"'> <div class='\"ejercicios-progreso__fill\"' id='\"ej-progreso-fill\"' style='\"width:0%\"'></div> </div> </div> <hr> <h2 id=siguientes-pasos_1>➡️ Siguientes pasos<a class=headerlink href=#siguientes-pasos_1 title="Permanent link">¶</a></h2> <p><a href=../playground/ class="md-button md-button--primary">🎮 Volver al Playground</a> <a href=../retos/ class=md-button>🎯 Ver los retos semanales</a> <a href=../logros/ class=md-button>🏆 Ver mis logros</a> ''' open('docs/ejercicios-playground.md', 'w', encoding='utf-8').write(contenido) print('OK:', len(contenido.splitlines()), 'líneas escritas') "</p></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button>👽 Reddit</button> <button class="share-btn share-email" type=button>📧 Email</button> <button class="share-btn share-copy" type=button>🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
+</textarea> <div class='\"playground__actions\"'> <button class='\"md-button' md-button--primary\&quot; data-run>▶ Ejecutar</button> </div> </div> <div class='\"playground__output\"'> <iframe data-output sandbox='\"allow-scripts' allow-modals\&quot;></iframe> </div> </div> <p>??? success \"Solución\" ```javascript document.getElementById('calcular').addEventListener('click', () =&gt; { const a = parseFloat(document.getElementById('a').value); const b = parseFloat(document.getElementById('b').value); const op = document.getElementById('op').value; let r; switch (op) { case '+': r = a + b; break; case '-': r = a - b; break; case '*': r = a * b; break; case '/': r = b !== 0 ? a / b : 'Error'; break; } document.getElementById('resultado').textContent = r; }); ```</p> <hr> <h2 id=progreso-de-ejercicios_1>📊 Progreso de ejercicios<a class=headerlink href=#progreso-de-ejercicios_1 title="Permanent link">¶</a></h2> <div class='\"ejercicios-progreso\"'> <p>Ejercicios completados: <strong id='\"ej-progreso\"'>0 / 6</strong></p> <div class='\"ejercicios-progreso__bar\"'> <div class='\"ejercicios-progreso__fill\"' id='\"ej-progreso-fill\"' style='\"width:0%\"'></div> </div> </div> <hr> <h2 id=siguientes-pasos_1>➡️ Siguientes pasos<a class=headerlink href=#siguientes-pasos_1 title="Permanent link">¶</a></h2> <p><a href=../playground/ class="md-button md-button--primary">🎮 Volver al Playground</a> <a href=../retos/ class=md-button>🎯 Ver los retos semanales</a> <a href=../logros/ class=md-button>🏆 Ver mis logros</a> ''' open('docs/ejercicios-playground.md', 'w', encoding='utf-8').write(contenido) print('OK:', len(contenido.splitlines()), 'líneas escritas') "</p></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button aria-label=Twitter>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button aria-label=LinkedIn>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button aria-label=WhatsApp>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button aria-label=Reddit>👽 Reddit</button> <button class="share-btn share-email" type=button aria-label=Email>📧 Email</button> <button class="share-btn share-copy" type=button aria-label="Copiar enlace">🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
 (function () {
+  'use strict';
   var isEn = false;
 
+  // ===== Share buttons =====
   function initShare() {
     var box = document.querySelector('.share-buttons');
     if (!box || box.dataset.init === 'true') return;
@@ -130,18 +132,14 @@ button { background: #6a5acd; color: #fff; border: none; border-radius: 6px; cur
     });
   }
 
-  /* ---------- Giscus diferido (solo cuando el usuario hace scroll) ---------- */
- function initGiscus() {
-  var container = document.querySelector('.giscus');
-  if (!container || container.dataset.loaded === 'true') return;
+  // ===== Giscus: carga diferida con gate de interacción REAL del usuario =====
+  var giscusObserver = null;
+  var giscusUserInteracted = false;
 
-  var loaded = false;
-
-  function loadGiscus() {
-    if (loaded) return;
-    loaded = true;
+  function loadGiscus(container) {
+    if (!container || container.dataset.loaded === 'true') return;
     container.dataset.loaded = 'true';
-    window.removeEventListener('scroll', check);
+    if (giscusObserver) giscusObserver.unobserve(container);
 
     var script = document.createElement('script');
     script.src = 'https://giscus.app/client.js';
@@ -156,25 +154,55 @@ button { background: #6a5acd; color: #fff; border: none; border-radius: 6px; cur
     script.setAttribute('data-input-position', 'bottom');
     script.setAttribute('data-theme', 'preferred_color_scheme');
     script.setAttribute('data-lang', isEn ? 'en' : 'es');
+    script.setAttribute('data-loading', 'lazy');
     script.setAttribute('crossorigin', 'anonymous');
     script.async = true;
     container.appendChild(script);
   }
 
-  function check() {
-    // Requiere scroll mínimo de 300px (evita disparo en viewport inicial)
-    if (window.scrollY < 300) return;
-    var rect = container.getBoundingClientRect();
-    if (rect.top < window.innerHeight + 100) {
-      loadGiscus();
+  function markGiscusInteraction() {
+    if (giscusUserInteracted) return;
+    giscusUserInteracted = true;
+    document
+      .querySelectorAll('.giscus[data-attached="true"]:not([data-loaded="true"])')
+      .forEach(function (c) {
+        var rect = c.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 200) loadGiscus(c);
+      });
+  }
+
+  function initGiscus() {
+    var container = document.querySelector('.giscus');
+    if (!container || container.dataset.attached === 'true') return;
+    container.dataset.attached = 'true';
+
+    if (!giscusObserver && 'IntersectionObserver' in window) {
+      giscusObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && giscusUserInteracted) {
+            loadGiscus(entry.target);
+          }
+        });
+      }, { rootMargin: '200px' });
+    }
+
+    if (giscusObserver) {
+      giscusObserver.observe(container);
     }
   }
 
-  window.addEventListener('scroll', check, { passive: true });
-  // NO llamamos check() inmediatamente → solo si el usuario scrollea
-}
+  // Bind user-interaction listeners ONCE per page session (sin leak en SPA)
+  if (!window.__giscusInteractionBound) {
+    window.__giscusInteractionBound = true;
+    ['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(function (evt) {
+      document.addEventListener(evt, markGiscusInteraction, { once: true, passive: true });
+    });
+  }
 
-  function run() { initShare(); initGiscus(); }
+  function run() {
+    initShare();
+    initGiscus();
+  }
 
   if (typeof document$ !== 'undefined') {
     document$.subscribe(run);

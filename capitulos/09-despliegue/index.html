@@ -109,10 +109,12 @@ sudo<span class=w> </span>certbot<span class=w> </span>renew<span class=w> </spa
 <span class=w>          </span><span class=nt>path</span><span class=p>:</span><span class=w> </span><span class=s>"."</span>
 <span class=w>      </span><span class="p p-Indicator">-</span><span class=w> </span><span class=nt>id</span><span class=p>:</span><span class=w> </span><span class="l l-Scalar l-Scalar-Plain">deployment</span>
 <span class=w>        </span><span class=nt>uses</span><span class=p>:</span><span class=w> </span><span class="l l-Scalar l-Scalar-Plain">actions/deploy-pages@v4</span>
-</code></pre></div> <p><strong>Nota:</strong> si tu sitio está en la raíz del repo, <code>path: "."</code>. Si está compilado en <code>dist/</code>, <code>path: "dist"</code>.</p> </details> <hr> <h2 id=quiz>🧠 Quiz<a class=headerlink href=#quiz title="Permanent link">¶</a></h2> <div class="admonition question"> <p class=admonition-title>Comprueba lo aprendido</p> </div> <details class=success> <summary>1. ¿Qué diferencia hay entre hosting estático y dinámico?</summary> <p>El estático solo sirve archivos (HTML, CSS, JS, imágenes). El dinámico ejecuta código en el servidor (Node, Python, etc.) y accede a bases de datos.</p> </details> <details class=success> <summary>2. ¿Qué es CI/CD?</summary> <p>Integración Continua / Despliegue Continuo. CI: cada push compila y testea automáticamente. CD: si pasa, se despliega solo.</p> </details> <details class=success> <summary>3. ¿Por qué no debes subir <code>.env</code> al repositorio?</summary> <p>Porque contiene secretos (API keys, contraseñas). En el historial de Git quedan para siempre. Usa variables de entorno en la plataforma y <code>.gitignore</code>.</p> </details> <p>??? success "4. ¿Cómo funciona el HTTPS automático en Vercel/Netlify?** La plataforma emite certificados Let's Encrypt automáticamente al añadir el dominio. No tienes que gestionar nada.</p> <details class=success> <summary>5. ¿Qué es un rollback y cuándo lo necesitas?</summary> <p>Volver a la versión anterior desplegada. Lo necesitas cuando un deploy rompe producción y no puedes arreglarlo en minutos.</p> </details> <hr> <h2 id=recursos>📚 Recursos<a class=headerlink href=#recursos title="Permanent link">¶</a></h2> <ul> <li><a href=https://docs.github.com/en/pages>GitHub Pages — Docs</a></li> <li><a href=https://vercel.com/docs>Vercel — Docs</a></li> <li><a href=https://docs.netlify.com/ >Netlify — Docs</a></li> <li><a href=https://developers.cloudflare.com/pages/ >Cloudflare Pages — Docs</a></li> <li><a href=https://docs.github.com/en/actions>GitHub Actions — Docs</a></li> <li><a href=https://letsencrypt.org/docs/ >Let's Encrypt — Docs</a></li> <li><a href=https://web.dev/learn/pwa/deployment>web.dev — Deploy</a></li> </ul> <hr> <p>➡️ Siguiente capítulo: <a href=../10-proyecto-final/ >10 — Proyecto final</a></p> <hr> <h2 id=pon-a-prueba-tus-conocimientos>🧠 Pon a prueba tus conocimientos<a class=headerlink href=#pon-a-prueba-tus-conocimientos title="Permanent link">¶</a></h2> <div class=quiz data-quiz=capitulo-9> <div class=quiz-question data-answer=a> <p><strong>1.</strong> ¿Qué es CI/CD?</p> <button class=quiz-option data-opt=a>A) Integración y despliegue continuo</button> <button class=quiz-option data-opt=b>B) Un lenguaje de programación</button> <button class=quiz-option data-opt=c>C) Un tipo de servidor</button> </div> <div class=quiz-question data-answer=a> <p><strong>2.</strong> ¿Qué plataforma es ideal para un sitio estático?</p> <button class=quiz-option data-opt=a>A) GitHub Pages</button> <button class=quiz-option data-opt=b>B) AWS EC2</button> <button class=quiz-option data-opt=c>C) Heroku</button> </div> <div class=quiz-question data-answer=a> <p><strong>3.</strong> ¿Por qué no subir .env al repositorio?</p> <button class=quiz-option data-opt=a>A) Porque contiene secretos</button> <button class=quiz-option data-opt=b>B) Porque pesa mucho</button> <button class=quiz-option data-opt=c>C) Porque no es un archivo de texto</button> </div> </div> <hr> <h2 id=comparte-este-capitulo>📢 Comparte este capítulo<a class=headerlink href=#comparte-este-capitulo title="Permanent link">¶</a></h2> <div class=share-buttons> <a class="share-btn share-btn--twitter" href="https://twitter.com/intent/tweet?text=Cap%C3%ADtulo%209%3A%20Despliegue&url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F09-despliegue%2F" target=_blank rel=noopener>Twitter</a> <a class="share-btn share-btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F09-despliegue%2F" target=_blank rel=noopener>LinkedIn</a> <button class="share-btn share-btn--copy" data-copy-url=https://libro.urukais.com/capitulos/09-despliegue/ aria-label="Copiar enlace">Copiar enlace</button> </div></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button>👽 Reddit</button> <button class="share-btn share-email" type=button>📧 Email</button> <button class="share-btn share-copy" type=button>🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
+</code></pre></div> <p><strong>Nota:</strong> si tu sitio está en la raíz del repo, <code>path: "."</code>. Si está compilado en <code>dist/</code>, <code>path: "dist"</code>.</p> </details> <hr> <h2 id=quiz>🧠 Quiz<a class=headerlink href=#quiz title="Permanent link">¶</a></h2> <div class="admonition question"> <p class=admonition-title>Comprueba lo aprendido</p> </div> <details class=success> <summary>1. ¿Qué diferencia hay entre hosting estático y dinámico?</summary> <p>El estático solo sirve archivos (HTML, CSS, JS, imágenes). El dinámico ejecuta código en el servidor (Node, Python, etc.) y accede a bases de datos.</p> </details> <details class=success> <summary>2. ¿Qué es CI/CD?</summary> <p>Integración Continua / Despliegue Continuo. CI: cada push compila y testea automáticamente. CD: si pasa, se despliega solo.</p> </details> <details class=success> <summary>3. ¿Por qué no debes subir <code>.env</code> al repositorio?</summary> <p>Porque contiene secretos (API keys, contraseñas). En el historial de Git quedan para siempre. Usa variables de entorno en la plataforma y <code>.gitignore</code>.</p> </details> <p>??? success "4. ¿Cómo funciona el HTTPS automático en Vercel/Netlify?** La plataforma emite certificados Let's Encrypt automáticamente al añadir el dominio. No tienes que gestionar nada.</p> <details class=success> <summary>5. ¿Qué es un rollback y cuándo lo necesitas?</summary> <p>Volver a la versión anterior desplegada. Lo necesitas cuando un deploy rompe producción y no puedes arreglarlo en minutos.</p> </details> <hr> <h2 id=recursos>📚 Recursos<a class=headerlink href=#recursos title="Permanent link">¶</a></h2> <ul> <li><a href=https://docs.github.com/en/pages>GitHub Pages — Docs</a></li> <li><a href=https://vercel.com/docs>Vercel — Docs</a></li> <li><a href=https://docs.netlify.com/ >Netlify — Docs</a></li> <li><a href=https://developers.cloudflare.com/pages/ >Cloudflare Pages — Docs</a></li> <li><a href=https://docs.github.com/en/actions>GitHub Actions — Docs</a></li> <li><a href=https://letsencrypt.org/docs/ >Let's Encrypt — Docs</a></li> <li><a href=https://web.dev/learn/pwa/deployment>web.dev — Deploy</a></li> </ul> <hr> <p>➡️ Siguiente capítulo: <a href=../10-proyecto-final/ >10 — Proyecto final</a></p> <hr> <h2 id=pon-a-prueba-tus-conocimientos>🧠 Pon a prueba tus conocimientos<a class=headerlink href=#pon-a-prueba-tus-conocimientos title="Permanent link">¶</a></h2> <div class=quiz data-quiz=capitulo-9> <div class=quiz-question data-answer=a> <p><strong>1.</strong> ¿Qué es CI/CD?</p> <button class=quiz-option data-opt=a>A) Integración y despliegue continuo</button> <button class=quiz-option data-opt=b>B) Un lenguaje de programación</button> <button class=quiz-option data-opt=c>C) Un tipo de servidor</button> </div> <div class=quiz-question data-answer=a> <p><strong>2.</strong> ¿Qué plataforma es ideal para un sitio estático?</p> <button class=quiz-option data-opt=a>A) GitHub Pages</button> <button class=quiz-option data-opt=b>B) AWS EC2</button> <button class=quiz-option data-opt=c>C) Heroku</button> </div> <div class=quiz-question data-answer=a> <p><strong>3.</strong> ¿Por qué no subir .env al repositorio?</p> <button class=quiz-option data-opt=a>A) Porque contiene secretos</button> <button class=quiz-option data-opt=b>B) Porque pesa mucho</button> <button class=quiz-option data-opt=c>C) Porque no es un archivo de texto</button> </div> </div> <hr> <h2 id=comparte-este-capitulo>📢 Comparte este capítulo<a class=headerlink href=#comparte-este-capitulo title="Permanent link">¶</a></h2> <div class=share-buttons> <a class="share-btn share-btn--twitter" href="https://twitter.com/intent/tweet?text=Cap%C3%ADtulo%209%3A%20Despliegue&url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F09-despliegue%2F" target=_blank rel=noopener>Twitter</a> <a class="share-btn share-btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F09-despliegue%2F" target=_blank rel=noopener>LinkedIn</a> <button class="share-btn share-btn--copy" data-copy-url=https://libro.urukais.com/capitulos/09-despliegue/ aria-label="Copiar enlace">Copiar enlace</button> </div></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button aria-label=Twitter>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button aria-label=LinkedIn>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button aria-label=WhatsApp>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button aria-label=Reddit>👽 Reddit</button> <button class="share-btn share-email" type=button aria-label=Email>📧 Email</button> <button class="share-btn share-copy" type=button aria-label="Copiar enlace">🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
 (function () {
+  'use strict';
   var isEn = false;
 
+  // ===== Share buttons =====
   function initShare() {
     var box = document.querySelector('.share-buttons');
     if (!box || box.dataset.init === 'true') return;
@@ -155,18 +157,14 @@ sudo<span class=w> </span>certbot<span class=w> </span>renew<span class=w> </spa
     });
   }
 
-  /* ---------- Giscus diferido (solo cuando el usuario hace scroll) ---------- */
- function initGiscus() {
-  var container = document.querySelector('.giscus');
-  if (!container || container.dataset.loaded === 'true') return;
+  // ===== Giscus: carga diferida con gate de interacción REAL del usuario =====
+  var giscusObserver = null;
+  var giscusUserInteracted = false;
 
-  var loaded = false;
-
-  function loadGiscus() {
-    if (loaded) return;
-    loaded = true;
+  function loadGiscus(container) {
+    if (!container || container.dataset.loaded === 'true') return;
     container.dataset.loaded = 'true';
-    window.removeEventListener('scroll', check);
+    if (giscusObserver) giscusObserver.unobserve(container);
 
     var script = document.createElement('script');
     script.src = 'https://giscus.app/client.js';
@@ -181,25 +179,55 @@ sudo<span class=w> </span>certbot<span class=w> </span>renew<span class=w> </spa
     script.setAttribute('data-input-position', 'bottom');
     script.setAttribute('data-theme', 'preferred_color_scheme');
     script.setAttribute('data-lang', isEn ? 'en' : 'es');
+    script.setAttribute('data-loading', 'lazy');
     script.setAttribute('crossorigin', 'anonymous');
     script.async = true;
     container.appendChild(script);
   }
 
-  function check() {
-    // Requiere scroll mínimo de 300px (evita disparo en viewport inicial)
-    if (window.scrollY < 300) return;
-    var rect = container.getBoundingClientRect();
-    if (rect.top < window.innerHeight + 100) {
-      loadGiscus();
+  function markGiscusInteraction() {
+    if (giscusUserInteracted) return;
+    giscusUserInteracted = true;
+    document
+      .querySelectorAll('.giscus[data-attached="true"]:not([data-loaded="true"])')
+      .forEach(function (c) {
+        var rect = c.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 200) loadGiscus(c);
+      });
+  }
+
+  function initGiscus() {
+    var container = document.querySelector('.giscus');
+    if (!container || container.dataset.attached === 'true') return;
+    container.dataset.attached = 'true';
+
+    if (!giscusObserver && 'IntersectionObserver' in window) {
+      giscusObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && giscusUserInteracted) {
+            loadGiscus(entry.target);
+          }
+        });
+      }, { rootMargin: '200px' });
+    }
+
+    if (giscusObserver) {
+      giscusObserver.observe(container);
     }
   }
 
-  window.addEventListener('scroll', check, { passive: true });
-  // NO llamamos check() inmediatamente → solo si el usuario scrollea
-}
+  // Bind user-interaction listeners ONCE per page session (sin leak en SPA)
+  if (!window.__giscusInteractionBound) {
+    window.__giscusInteractionBound = true;
+    ['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(function (evt) {
+      document.addEventListener(evt, markGiscusInteraction, { once: true, passive: true });
+    });
+  }
 
-  function run() { initShare(); initGiscus(); }
+  function run() {
+    initShare();
+    initGiscus();
+  }
 
   if (typeof document$ !== 'undefined') {
     document$.subscribe(run);

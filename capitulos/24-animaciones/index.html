@@ -247,10 +247,12 @@
 <span class=w>        </span><span class=k>transform</span><span class=p>:</span><span class=w> </span><span class=kc>none</span><span class=p>;</span>
 <span class=w>    </span><span class=p>}</span>
 <span class=p>}</span>
-</code></pre></div> </details> <hr> <h2 id=quiz-de-repaso>🧠 Quiz de repaso<a class=headerlink href=#quiz-de-repaso title="Permanent link">¶</a></h2> <div class="admonition question"> <p class=admonition-title>Comprueba lo aprendido</p> </div> <details class=success> <summary>1. ¿Qué diferencia hay entre <code>transition</code> y <code>animation</code>?</summary> <p><code>transition</code> anima entre <strong>dos estados</strong> (inicial y final) cuando cambia una propiedad. <code>animation</code> usa <code>@keyframes</code> y permite <strong>múltiples pasos</strong>, repetición, dirección y control total.</p> </details> <details class=success> <summary>2. ¿Qué propiedades CSS se animan en la GPU?</summary> <p><code>transform</code> y <code>opacity</code>. Son las únicas que no provocan reflow ni repaint. Animar <code>width</code>, <code>top</code> o <code>margin</code> obliga al navegador a recalcular el layout en cada frame.</p> </details> <details class=success> <summary>3. ¿Para qué sirve <code>prefers-reduced-motion</code>?</summary> <p>Para respetar a los usuarios con sensibilidad al movimiento (vértigo, epilepsia). Si lo tienen activado, hay que desactivar o reducir las animaciones. Es un criterio de accesibilidad WCAG.</p> </details> <details class=success> <summary>4. ¿Qué hace <code>animation-fill-mode: both</code>?</summary> <p>Mantiene el estado del primer keyframe <strong>antes</strong> de que empiece la animación y el del último <strong>después</strong> de que termine. Evita saltos visuales.</p> </details> <details class=success> <summary>5. ¿Qué ventaja tienen las scroll-driven animations?</summary> <p>Permiten animar según el scroll <strong>sin JavaScript</strong>, sustituyendo librerías como AOS. Se declaran con <code>animation-timeline: scroll()</code> o <code>view()</code>.</p> </details> <hr> <h2 id=recursos>📚 Recursos<a class=headerlink href=#recursos title="Permanent link">¶</a></h2> <ul> <li><a href=https://developer.mozilla.org/es/docs/Web/CSS/@keyframes>MDN — <code>@keyframes</code></a></li> <li><a href=https://developer.mozilla.org/es/docs/Web/CSS/animation>MDN — <code>animation</code></a></li> <li><a href=https://developer.mozilla.org/es/docs/Web/CSS/@media/prefers-reduced-motion>MDN — <code>prefers-reduced-motion</code></a></li> <li><a href=https://developer.chrome.com/docs/web-platform/view-transitions>Chrome Developers — View Transitions API</a></li> <li><a href=https://developer.chrome.com/docs/css-ui/scroll-driven-animations>Chrome Developers — Scroll-driven animations</a></li> <li><a href=https://web.dev/animations-guide/ >web.dev — Animations performantes</a></li> <li><a href=https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html>WCAG 2.2 — 2.3.3 Animation from Interactions</a></li> </ul> <hr> <p>➡️ Siguiente capítulo: <a href=../25-design-systems/ >25 — Design systems</a></p></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button>👽 Reddit</button> <button class="share-btn share-email" type=button>📧 Email</button> <button class="share-btn share-copy" type=button>🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
+</code></pre></div> </details> <hr> <h2 id=quiz-de-repaso>🧠 Quiz de repaso<a class=headerlink href=#quiz-de-repaso title="Permanent link">¶</a></h2> <div class="admonition question"> <p class=admonition-title>Comprueba lo aprendido</p> </div> <details class=success> <summary>1. ¿Qué diferencia hay entre <code>transition</code> y <code>animation</code>?</summary> <p><code>transition</code> anima entre <strong>dos estados</strong> (inicial y final) cuando cambia una propiedad. <code>animation</code> usa <code>@keyframes</code> y permite <strong>múltiples pasos</strong>, repetición, dirección y control total.</p> </details> <details class=success> <summary>2. ¿Qué propiedades CSS se animan en la GPU?</summary> <p><code>transform</code> y <code>opacity</code>. Son las únicas que no provocan reflow ni repaint. Animar <code>width</code>, <code>top</code> o <code>margin</code> obliga al navegador a recalcular el layout en cada frame.</p> </details> <details class=success> <summary>3. ¿Para qué sirve <code>prefers-reduced-motion</code>?</summary> <p>Para respetar a los usuarios con sensibilidad al movimiento (vértigo, epilepsia). Si lo tienen activado, hay que desactivar o reducir las animaciones. Es un criterio de accesibilidad WCAG.</p> </details> <details class=success> <summary>4. ¿Qué hace <code>animation-fill-mode: both</code>?</summary> <p>Mantiene el estado del primer keyframe <strong>antes</strong> de que empiece la animación y el del último <strong>después</strong> de que termine. Evita saltos visuales.</p> </details> <details class=success> <summary>5. ¿Qué ventaja tienen las scroll-driven animations?</summary> <p>Permiten animar según el scroll <strong>sin JavaScript</strong>, sustituyendo librerías como AOS. Se declaran con <code>animation-timeline: scroll()</code> o <code>view()</code>.</p> </details> <hr> <h2 id=recursos>📚 Recursos<a class=headerlink href=#recursos title="Permanent link">¶</a></h2> <ul> <li><a href=https://developer.mozilla.org/es/docs/Web/CSS/@keyframes>MDN — <code>@keyframes</code></a></li> <li><a href=https://developer.mozilla.org/es/docs/Web/CSS/animation>MDN — <code>animation</code></a></li> <li><a href=https://developer.mozilla.org/es/docs/Web/CSS/@media/prefers-reduced-motion>MDN — <code>prefers-reduced-motion</code></a></li> <li><a href=https://developer.chrome.com/docs/web-platform/view-transitions>Chrome Developers — View Transitions API</a></li> <li><a href=https://developer.chrome.com/docs/css-ui/scroll-driven-animations>Chrome Developers — Scroll-driven animations</a></li> <li><a href=https://web.dev/animations-guide/ >web.dev — Animations performantes</a></li> <li><a href=https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html>WCAG 2.2 — 2.3.3 Animation from Interactions</a></li> </ul> <hr> <p>➡️ Siguiente capítulo: <a href=../25-design-systems/ >25 — Design systems</a></p></div> <div class=share-buttons> <p class=share-buttons__title>📢 Comparte este capítulo</p> <div class=share-buttons__list> <button class="share-btn share-twitter" type=button aria-label=Twitter>𝕏 Twitter</button> <button class="share-btn share-linkedin" type=button aria-label=LinkedIn>💼 LinkedIn</button> <button class="share-btn share-whatsapp" type=button aria-label=WhatsApp>💬 WhatsApp</button> <button class="share-btn share-reddit" type=button aria-label=Reddit>👽 Reddit</button> <button class="share-btn share-email" type=button aria-label=Email>📧 Email</button> <button class="share-btn share-copy" type=button aria-label="Copiar enlace">🔗 Copiar enlace</button> </div> </div> <div class=giscus style="margin-top: 2rem;"></div> <script>
 (function () {
+  'use strict';
   var isEn = false;
 
+  // ===== Share buttons =====
   function initShare() {
     var box = document.querySelector('.share-buttons');
     if (!box || box.dataset.init === 'true') return;
@@ -293,18 +295,14 @@
     });
   }
 
-  /* ---------- Giscus diferido (solo cuando el usuario hace scroll) ---------- */
- function initGiscus() {
-  var container = document.querySelector('.giscus');
-  if (!container || container.dataset.loaded === 'true') return;
+  // ===== Giscus: carga diferida con gate de interacción REAL del usuario =====
+  var giscusObserver = null;
+  var giscusUserInteracted = false;
 
-  var loaded = false;
-
-  function loadGiscus() {
-    if (loaded) return;
-    loaded = true;
+  function loadGiscus(container) {
+    if (!container || container.dataset.loaded === 'true') return;
     container.dataset.loaded = 'true';
-    window.removeEventListener('scroll', check);
+    if (giscusObserver) giscusObserver.unobserve(container);
 
     var script = document.createElement('script');
     script.src = 'https://giscus.app/client.js';
@@ -319,25 +317,55 @@
     script.setAttribute('data-input-position', 'bottom');
     script.setAttribute('data-theme', 'preferred_color_scheme');
     script.setAttribute('data-lang', isEn ? 'en' : 'es');
+    script.setAttribute('data-loading', 'lazy');
     script.setAttribute('crossorigin', 'anonymous');
     script.async = true;
     container.appendChild(script);
   }
 
-  function check() {
-    // Requiere scroll mínimo de 300px (evita disparo en viewport inicial)
-    if (window.scrollY < 300) return;
-    var rect = container.getBoundingClientRect();
-    if (rect.top < window.innerHeight + 100) {
-      loadGiscus();
+  function markGiscusInteraction() {
+    if (giscusUserInteracted) return;
+    giscusUserInteracted = true;
+    document
+      .querySelectorAll('.giscus[data-attached="true"]:not([data-loaded="true"])')
+      .forEach(function (c) {
+        var rect = c.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 200) loadGiscus(c);
+      });
+  }
+
+  function initGiscus() {
+    var container = document.querySelector('.giscus');
+    if (!container || container.dataset.attached === 'true') return;
+    container.dataset.attached = 'true';
+
+    if (!giscusObserver && 'IntersectionObserver' in window) {
+      giscusObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && giscusUserInteracted) {
+            loadGiscus(entry.target);
+          }
+        });
+      }, { rootMargin: '200px' });
+    }
+
+    if (giscusObserver) {
+      giscusObserver.observe(container);
     }
   }
 
-  window.addEventListener('scroll', check, { passive: true });
-  // NO llamamos check() inmediatamente → solo si el usuario scrollea
-}
+  // Bind user-interaction listeners ONCE per page session (sin leak en SPA)
+  if (!window.__giscusInteractionBound) {
+    window.__giscusInteractionBound = true;
+    ['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(function (evt) {
+      document.addEventListener(evt, markGiscusInteraction, { once: true, passive: true });
+    });
+  }
 
-  function run() { initShare(); initGiscus(); }
+  function run() {
+    initShare();
+    initGiscus();
+  }
 
   if (typeof document$ !== 'undefined') {
     document$.subscribe(run);
