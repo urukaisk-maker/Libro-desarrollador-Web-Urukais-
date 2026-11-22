@@ -221,9 +221,7 @@ plugins:
   - print-site:
       add_to_navigation: true
       print_page_title: 'Versión imprimible'
-      
-hooks:
-  - hooks/glightbox_defer.py
+
 
 markdown_extensions:
   - abbr
