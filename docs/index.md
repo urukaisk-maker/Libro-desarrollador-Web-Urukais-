@@ -12,14 +12,13 @@ hide:
 <a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="assets/portada.webp" data-title="Portada del Libro del Desarrollador Web" data-desc-position="bottom">
   <picture>
     <source srcset="assets/portada.webp" type="image/webp">
-    <img src="assets/portada.png"
+    <img src="assets/portada.webp"
          alt="Portada del Libro del Desarrollador Web"
          class="book-cover-img animate-in"
          width="768" height="1376"
          loading="eager" fetchpriority="high" decoding="async">
   </picture>
 </a>
-
 # Aprende desarrollo web desde cero
 
 **El manual definitivo para aprender desarrollo web en español.** Desde los cimientos hasta la vanguardia tecnológica.
