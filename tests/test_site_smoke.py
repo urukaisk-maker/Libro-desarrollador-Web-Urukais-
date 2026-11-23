@@ -45,13 +45,14 @@ class BuiltSiteSmokeTests(unittest.TestCase):
     def test_exercise_page_has_no_accidentally_appended_source(self):
         self.assertNotIn("open('docs/ejercicios-playground.md'", self.exercises)
         self.assertNotIn("contenido = '''", self.exercises)
-        self.assertEqual(self.exercises.count("Ejercicio 1: Saludo personalizado"), 2)
+        # Title appears in: main h2, left sidebar nav (2), right sidebar toc (2)
+        self.assertEqual(self.exercises.count("Ejercicio 1: Saludo personalizado"), 5)
 
     def test_service_worker_is_registered_and_built(self):
         registration_script = (SITE / "javascripts" / "service-worker.js").read_text(encoding="utf-8")
         self.assertIn("navigator.serviceWorker.register", registration_script)
         self.assertTrue((SITE / "sw.js").is_file())
-        self.assertIn("service-worker.js", self.home)
+        self.assertIn("service-worker-registration.js", self.home)
 
 
 if __name__ == "__main__":

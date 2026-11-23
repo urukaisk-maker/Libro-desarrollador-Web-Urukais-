@@ -193,7 +193,7 @@ Testing E2E, Server Components, Edge, Docker y GraphQL.
 
 ## 📄 Llévate el libro contigo
 
-[Descargar versión imprimible (PDF)](print_page/){ .md-button }
+[Descargar versión imprimible (PDF)](/print_page/){ .md-button }
 
 ---
 

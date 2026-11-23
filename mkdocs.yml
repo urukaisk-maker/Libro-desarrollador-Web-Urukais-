@@ -184,6 +184,7 @@ nav:
       - 💬 Contacto: contacto.md
       - 🎤 Entrevistas / Agradecimientos: agradecimientos.md
       - 📄 Licencia: licencia.md
+      - 👤 Sobre el autor: autor.md
 
 plugins:
   - search
