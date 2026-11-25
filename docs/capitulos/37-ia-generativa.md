@@ -65,6 +65,77 @@ async function preguntar(prompt) {
 ```
 
 !!! warning "Nunca expongas la API key en el frontend"
+
+## 🛠️ Ejemplo práctico: API con Next.js y OpenAI (function calling)
+
+A continuación tienes un ejemplo completo de un endpoint en **Next.js 13 (app router)** que expone una ruta `/api/chat` que recibe un *prompt*, llama a la API de OpenAI con **function calling** y devuelve la respuesta al cliente. El código está dividido en backend (API route) y frontend (hook).
+
+```javascript
+// app/api/chat/route.ts
+import { OpenAI } from "openai";
+
+const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY, // ← nunca en el cliente
+});
+
+export async function POST(req: Request) {
+  const { prompt } = await req.json();
+
+  const completion = await openai.chat.completions.create({
+    model: "gpt-4o-mini",
+    messages: [{ role: "user", content: prompt }],
+    // Ejemplo de function calling para obtener un resumen
+    functions: [
+      {
+        name: "resumir_texto",
+        description: "Resume un texto largo en 3 frases",
+        parameters: {
+          type: "object",
+          properties: {
+            texto: { type: "string", description: "Texto a resumir" },
+          },
+          required: ["texto"],
+        },
+      },
+    ],
+    function_call: "auto",
+  });
+
+  // Si el modelo decide llamar a la función, devolvemos el payload de la función
+  const response = completion.choices[0].message;
+  return new Response(JSON.stringify(response), {
+    status: 200,
+    headers: { "Content-Type": "application/json" },
+  });
+}
+```
+
+```javascript
+// hooks/useChat.ts
+import { useState } from "react";
+
+export function useChat() {
+  const [output, setOutput] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function preguntar(prompt: string) {
+    setLoading(true);
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt }),
+    });
+    const data = await res.json();
+    setOutput(data.content ?? data.function_call?.arguments?.texto ?? "");
+    setLoading(false);
+  }
+
+  return { output, loading, preguntar };
+}
+```
+
+> **Clave:** el endpoint está en el *backend* (Next.js server) y nunca expone la clave de API. El frontend solo llama a `/api/chat`.
+
     El código anterior va en el **backend**. En el frontend, haz una petición a tu propio backend, que añade la key y controla el rate limiting.
 
 ---
