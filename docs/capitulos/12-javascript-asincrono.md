@@ -225,6 +225,104 @@ async function cargar() {
 
 ---
 
+## 🛠️ Buenas prácticas y errores comunes
+
+Al trabajar con código asíncrono es fácil cometer errores que provocan bugs difíciles de depurar. A continuación, algunos consejos y trampas habituales.
+
+### 1. No olvides **await**
+
+```javascript
+// ❌ Sin await: la promesa no se espera y se devuelve antes de tiempo
+async function obtenerUsuario() {
+  const respuesta = fetch('/api/usuario'); // devuelve una Promise
+  const datos = await respuesta.json(); // <-- error: respuesta no es un objeto Response
+  return datos;
+}
+```
+
+```javascript
+// ✅ Correcto: espera a que fetch se resuelva
+async function obtenerUsuario() {
+  const respuesta = await fetch('/api/usuario');
+  const datos = await respuesta.json();
+  return datos;
+}
+```
+
+### 2. Usa **try/catch** en todas las operaciones asíncronas
+
+```javascript
+async function cargarDatos() {
+  try {
+    const res = await fetch('/api/datos');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  } catch (err) {
+    console.error('Error al cargar datos:', err);
+    // Manejo de fallback o rethrow
+    throw err;
+  }
+}
+```
+
+### 3. Manejo de errores en **Promise.all**
+
+```javascript
+// Si una promesa falla, Promise.all rechaza todo el conjunto
+const promises = [fetch('/a'), fetch('/b'), fetch('/c')];
+Promise.all(promises)
+  .then(res => Promise.all(res.map(r => r.json())))
+  .catch(err => console.error('Alguna petición falló:', err));
+```
+
+Si quieres que el resto continúe aunque alguna falle, usa **Promise.allSettled**:
+
+```javascript
+const results = await Promise.allSettled(promises);
+results.forEach(r => {
+  if (r.status === 'fulfilled') console.log('OK:', r.value);
+  else console.warn('Fallo:', r.reason);
+});
+```
+
+### 4. Evita **async void** en funciones que no devuelvan promesa
+
+```javascript
+// ❌ async sin return -> devuelve undefined y no se puede encadenar
+button.addEventListener('click', async () => {
+  await hacerAlgo();
+});
+```
+
+```javascript
+// ✅ Devuelve una promesa que puede ser manejada
+button.addEventListener('click', async () => {
+  return await hacerAlgo();
+});
+```
+
+### 5. Usa **AbortController** para cancelar peticiones
+
+```javascript
+const controller = new AbortController();
+const signal = controller.signal;
+
+async function buscar() {
+  try {
+    const res = await fetch('/api/busqueda?q=foo', { signal });
+    return await res.json();
+  } catch (err) {
+    if (err.name === 'AbortError') console.log('Búsqueda cancelada');
+    else console.error(err);
+  }
+}
+
+// Cancelar después de 2 s
+setTimeout(() => controller.abort(), 2000);
+```
+
+---
+
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-12">
