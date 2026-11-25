@@ -111,6 +111,43 @@ Content-Security-Policy:
 ```
 
 !!! tip "Empieza en modo report"
+
+### 🛠️ Implementación práctica de CSP en Express
+
+```js
+// app.js – ejemplo con report‑only y modo estricto
+const express = require('express');
+const helmet = require('helmet');
+const app = express();
+
+// Primero en modo report‑only para detectar violaciones sin bloquear
+app.use(
+  helmet.contentSecurityPolicy({
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'", 'https://cdn.jsdelivr.net'],
+      styleSrc: ["'self'", "'unsafe-inline'"],
+      imgSrc: ["'self'", 'data:', 'https:'],
+    },
+    reportOnly: true, // <-- solo reporta
+  })
+);
+
+// Cuando todo funciona, cambiar a modo estricto
+app.get('/csp-report', (req, res) => {
+  console.log('CSP violation:', req.body);
+  res.status(204).end();
+});
+
+app.listen(3000, () => console.log('Servidor en http://localhost:3000'));
+```
+
+**Consejos:**
+- Usa siempre `reportOnly` al iniciar.
+- Revisa los reportes en `/csp-report` y ajusta `script-src`, `style-src`, etc.
+- Cuando estés seguro, elimina `reportOnly` para aplicar la política real.
+- Evita `'unsafe-inline'` y `'unsafe-eval'`; usa hashes o nonces si necesitas inline scripts.
+- Configura el encabezado `Content-Security-Policy-Report-Only` en producción antes de pasar a `Content-Security-Policy`.
     Usa `Content-Security-Policy-Report-Only` al principio para ver qué se rompe sin bloquear nada. Cuando esté limpio, cámbialo a `Content-Security-Policy`.
 
 ---

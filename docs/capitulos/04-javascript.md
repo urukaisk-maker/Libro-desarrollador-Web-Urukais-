@@ -146,6 +146,36 @@ parrafo.remove();
 
 ## 🎯 Eventos
 
+### 🚀 Ejemplo práctico: fetch con async/await
+
+```javascript
+async function obtenerDatos(url) {
+  try {
+    const respuesta = await fetch(url);
+    if (!respuesta.ok) {
+      throw new Error(`Error HTTP ${respuesta.status}`);
+    }
+    const datos = await respuesta.json();
+    console.log('Datos recibidos:', datos);
+  } catch (error) {
+    console.error('Falló la petición:', error);
+  }
+}
+
+// Uso
+obtenerDatos('https://api.github.com/users/urukais');
+```
+
+### ⚠️ Errores comunes y cómo evitarlos
+
+| Error | Descripción | Corrección |
+| :--- | :--- | :--- |
+| `var` en lugar de `let/const` | Crea ámbito de función y hoisting inesperado. | Usa `let` o `const` y declara antes de usar. |
+| Olvidar `await` | La promesa no se resuelve y obtienes un objeto Promise. | Añade `await` o maneja con `.then()`. |
+| No comprobar `response.ok` | Se asume éxito aunque el servidor devuelva 4xx/5xx. | Verifica `if (!respuesta.ok) { … }`. |
+| No capturar errores | Los rechazos de la promesa provocan excepciones sin manejo. | Usa `try/catch` alrededor del `await`. |
+
+
 ```javascript
 const boton = document.querySelector('button');
 

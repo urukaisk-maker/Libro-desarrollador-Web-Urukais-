@@ -347,6 +347,46 @@ button:focus-visible { outline: 2px solid #6a5acd; outline-offset: 2px; }
 
 ---
 
+## ⚠️ Errores comunes y buenas prácticas
+
+### Errores frecuentes
+
+- **Olvidar `box-sizing: border-box`**: el ancho se calcula sin padding ni borde, provocando desbordes.
+- **Usar unidades fijas (`px`) en layout responsivo**: rompe la adaptabilidad. Prefiere `%`, `vw`, `vh` o funciones como `clamp()`.
+- **Abusar de `!important`**: dificulta el mantenimiento y la cascada.
+- **No declarar `:focus-visible` al quitar `outline`**: afecta la accesibilidad.
+- **Anidar selectores demasiado profundos**: aumenta la especificidad y dificulta la sobrescritura.
+
+### Buenas prácticas
+
+```css
+/* Reset básico y box‑sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Utiliza variables para colores y espacios */
+:root {
+  --color-primario: #6a5acd;
+  --espacio: 1rem;
+}
+
+/* Evita selectores de alta especificidad */
+.button {
+  background: var(--color-primario);
+  padding: var(--espacio);
+}
+
+/* Usa `clamp()` para tipografía fluida */
+h1 {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+```
+
+---
+
 ## 📚 Recursos
 
 - [MDN — CSS](https://developer.mozilla.org/es/docs/Web/CSS)

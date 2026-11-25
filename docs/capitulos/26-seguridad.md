@@ -147,6 +147,48 @@ app.use((req, res, next) => {
 
 ---
 
+## 🛠️ Buenas prácticas y errores comunes
+
+### Errores frecuentes
+
+- **Validar datos del lado del cliente y del servidor**: confiar solo en la validación del cliente permite evadirla.
+- **Usar `innerHTML` sin sanitizar**: abre la puerta a XSS.
+- **Exponer cabeceras de seguridad**: olvidar `X-Frame-Options` o `X-Content-Type-Options`.
+- **Desactivar `SameSite`** en cookies de sesión.
+- **Hardcodear secretos** en el código fuente o repositorios públicos.
+
+### Buenas prácticas recomendadas
+
+```bash
+# 1. Genera y rota secret keys automáticamente
+openssl rand -base64 32 > .env/SECRET_KEY
+
+# 2. Configura encabezados de seguridad con Helmet (Node/Express)
+npm i helmet
+```
+
+```javascript
+import helmet from "helmet";
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'", "https://trusted.cdn.com"],
+        // …
+      },
+    },
+    referrerPolicy: { policy: "no-referrer" },
+    // otras cabeceras: X-Frame-Options, X-Content-Type-Options, etc.
+  })
+);
+```
+
+- Usa **HTTPS** siempre, incluso en entornos de desarrollo local (p.ej., `mkcert`).
+- Implementa **rate limiting** en rutas sensibles.
+- Realiza pruebas de penetración con **OWASP ZAP** o **Burp Suite** de forma periódica.
+- Mantén **dependencias actualizadas** (`npm audit`, `npm audit fix`, `dependabot`).
+
 ## 🔑 Autenticación segura
 
 - ✅ **Hashea contraseñas** con bcrypt, argon2 o scrypt. Nunca en texto plano.

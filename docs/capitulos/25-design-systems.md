@@ -148,6 +148,43 @@ export const Secondary = {
 
 ## 🏛️ Gobernanza
 
+## ⚙️ Errores comunes y buenas prácticas
+
+- ❌ No usar tokens para valores estáticos en cada componente.
+- ❌ Ignorar la accesibilidad (role, aria-label).
+- ❌ No versionar cambios que rompen backward.
+
+✅ Usa hooks como `useTheme` para tokens.
+✅ Utiliza CSS Modules o Styled Components para scoping.
+✅ Automatiza linting con eslint-plugin-react.
+
+### Ejemplo de error común: color hardcoded
+
+```jsx
+// Mal
+<button style={{ backgroundColor: '#6a5acd' }}></button>
+```
+
+### Solución correcta
+
+```tsx
+// Bien
+<button className="btn btn--primary"></button>
+```
+
+### Ejemplo de uso de tokens con styled-components
+
+```tsx
+import styled from 'styled-components';
+
+const Button = styled.button`
+  background: var(--color-primary);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+`;
+```
+
+
 Un design system sin gobernanza muere en 6 meses. Necesitas:
 
 - **Owner**: alguien responsable del sistema.

@@ -163,6 +163,127 @@ window.addEventListener("carrito:add", (e) => {
 
 ---
 
+## 🚀 Ejemplo práctico con Vite + React + Module Federation
+
+A continuación tienes un ejemplo mínimo de cómo montar un host y dos remotos usando Vite 5 y `@originjs/vite-plugin-federation`.
+
+### 1. Estructura del proyecto
+
+```
+my-microfrontend/
+├─ host/
+│  └─ src/main.jsx
+├─ productos/
+│  └─ src/Productos.jsx
+└─ carrito/
+   └─ src/Carrito.jsx
+```
+
+### 2. Configuración del **host** (`host/vite.config.js`)
+
+```javascript
+import { defineConfig } from "vite";
+import federation from "@originjs/vite-plugin-federation";
+
+export default defineConfig({
+  plugins: [
+    federation({
+      name: "host",
+      remotes: {
+        productos: "http://localhost:5001/assets/remoteEntry.js",
+        carrito: "http://localhost:5002/assets/remoteEntry.js",
+      },
+      shared: ["react", "react-dom"]
+    })
+  ]
+});
+```
+
+### 3. Uso de los remotos en el host (`host/src/main.jsx`)
+
+```jsx
+import React from "react";
+import ReactDOM from "react-dom/client";
+import Productos from "productos/Productos";
+import Carrito from "carrito/Carrito";
+
+function App() {
+  return (
+    <div>
+      <h1>Tiendita</h1>
+      <Productos />
+      <Carrito />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+```
+
+### 4. Configuración de un **remote** (`productos/vite.config.js`)
+
+```javascript
+import { defineConfig } from "vite";
+import federation from "@originjs/vite-plugin-federation";
+
+export default defineConfig({
+  plugins: [
+    federation({
+      name: "productos",
+      filename: "remoteEntry.js",
+      exposes: { "./Productos": "./src/Productos.jsx" },
+      shared: ["react", "react-dom"]
+    })
+  ]
+});
+```
+
+### 5. Componentes remotos (`productos/src/Productos.jsx`)
+
+```jsx
+import React from "react";
+
+export default function Productos() {
+  return <div>🛍️ Lista de productos</div>;
+}
+```
+
+Repite una configuración similar para **carrito** cambiando `name`, `filename` y el componente expuesto.
+
+### 6. Ejecutar
+
+```bash
+# En tres terminales diferentes
+cd host && npm i && npm run dev   # http://localhost:5000
+cd productos && npm i && npm run dev   # http://localhost:5001
+cd carrito && npm i && npm run dev   # http://localhost:5002
+```
+
+Abre `http://localhost:5000` y verás los dos micro‑frontends cargados dinámicamente.
+
+---
+
+## ⚠️ Errores comunes y buenas prácticas
+
+| Error | Por qué ocurre | Solución / buena práctica |
+| :--- | :--- | :--- |
+| **Duplicar dependencias** | Cada remote incluye sus propias versiones de React. | Marca `react` y `react-dom` como `shared` y usa la misma versión en todos los paquetes. |
+| **Versiones incompatibles** | Un remote usa React 17 y otro React 18. | Alinea versiones o usa `singleton: true` en la configuración de federation. |
+| **Rutas colisionantes** | Dos remotes exportan `/login`. | Define un namespace (`productos/Login`) o usa Web Components para aislar. |
+| **Carga lenta** | Muchos remotes aumentan peticiones HTTP. | Agrupa remotes que se usan siempre juntos o usa **preload** de los assets. |
+| **Comunicación excesiva** | Micro‑frontends se pasan muchos eventos. | Reevalúa la frontera del dominio; quizá deberían fusionarse. |
+| **Falta de estilo consistente** | Cada equipo tiene su CSS propio. | Centraliza un design system y comparte estilos vía `shared` o mediante un paquete npm. |
+
+### Buenas prácticas rápidas
+
+- **Mantén la API pública mínima**: expón solo los componentes que realmente necesiten otros remotes.
+- **Versiona los remotes**: incluye el número de versión en la URL (`/v1/remoteEntry.js`).
+- **Automatiza el despliegue**: CI/CD por remote para que cada equipo publique independientemente.
+- **Monitorea el bundle**: usa `webpack-bundle-analyzer` o `vite-plugin-visualizer` para detectar duplicados.
+- **Pruebas de integración**: escribe tests end‑to‑end que carguen el host y verifiquen que los remotes aparecen.
+
+---
+
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-36">

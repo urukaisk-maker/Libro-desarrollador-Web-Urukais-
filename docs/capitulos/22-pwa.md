@@ -196,6 +196,65 @@ F12 -> Lighthouse -> Analizar
 
 ---
 
+## 🛠️ Ejemplo práctico moderno
+
+A continuación tienes un ejemplo rápido de cómo crear un Service Worker usando **Workbox**, que automatiza la generación de la caché y la actualización.
+
+```bash
+# Instala Workbox CLI globalmente
+npm install workbox-cli --global
+
+# Genera el service worker a partir de la configuración
+workbox generateSW workbox-config.js
+```
+
+```javascript
+// workbox-config.js
+module.exports = {
+  // Carpeta donde está la build de tu sitio
+  globDirectory: "dist/",
+  // Qué archivos incluir en la caché
+  globPatterns: [
+    "**/*.{html,js,css,png,jpg,svg}"
+  ],
+  // Archivo de salida del Service Worker
+  swDest: "dist/sw.js",
+  // Opciones recomendadas
+  clientsClaim: true,
+  skipWaiting: true,
+};
+```
+
+Una vez generado, registra el Service Worker en tu página principal:
+
+```javascript
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js')
+    .then(reg => console.log('Workbox SW registrado', reg))
+    .catch(err => console.error('Error al registrar SW', err));
+}
+```
+
+## 🚫 Errores comunes y cómo evitarlos
+
+- **Olvidar HTTPS**: los Service Workers solo funcionan en origen seguro (HTTPS) o en `localhost`. Asegúrate de servir tu sitio con certificado SSL.
+- **Cachear el HTML de forma indefinida**: si cacheas `index.html` sin estrategia de actualización, los usuarios no verán cambios. Usa `NetworkFirst` o `StaleWhileRevalidate` para HTML.
+- **No manejar la actualización del Service Worker**: sin el evento `activate` los usuarios seguirán usando la versión antigua. Añade:
+  ```javascript
+  self.addEventListener('activate', event => {
+    event.waitUntil(self.clients.claim());
+  });
+  ```
+- **Ignorar la caída de la red**: siempre proporciona un fallback para peticiones fallidas, por ejemplo:
+  ```javascript
+  self.addEventListener('fetch', event => {
+    event.respondWith(
+      fetch(event.request).catch(() => caches.match('/offline.html'))
+    );
+  });
+  ```
+- **Sobrecargar la caché**: cachear recursos pesados sin límite puede agotar el almacenamiento del usuario. Limita la caché y elimina versiones antiguas en `activate`.
+
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-22">

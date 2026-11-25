@@ -157,6 +157,27 @@ Cuando el usuario envía el formulario, el navegador valida y muestra un mensaje
 
 ---
 
+## 🛠️ Errores comunes y cómo evitarlos
+- ❌ **Olvidar el atributo `name`**: los datos no se envían al servidor.
+- ❌ **Usar `type="text"` para correos o teléfonos**: pierdes validación y teclado optimizado.
+- ❌ **No asociar `<label>` con `<input>`**: afecta la accesibilidad.
+- ❌ **Desactivar la validación nativa con `novalidate` sin alternativa**.
+- ❌ **Colocar varios `<button type="submit">` sin distinguir**: puede enviar el formulario inesperadamente.
+
+### Ejemplo de corrección
+
+```html
+<form action="/registro" method="POST">
+  <!-- Correcto: name y id coinciden, label asociado -->
+  <label for="email">Correo electrónico:</label>
+  <input type="email" id="email" name="email" required>
+
+  <!-- Evita múltiples submit sin claridad -->
+  <button type="submit" name="action" value="save">Guardar</button>
+  <button type="submit" name="action" value="preview">Vista previa</button>
+</form>
+```
+
 ## 🎯 Buenas prácticas
 
 - ✅ **Siempre** asocia cada input con un \`<label>\`.

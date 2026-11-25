@@ -183,6 +183,73 @@ const respuesta: Respuesta<Usuario> = {
 
 ---
 
+## ⚠️ Errores comunes y buenas prácticas
+
+### Errores habituales
+
+- **Olvidar exportar** un tipo o interfaz y luego intentar importarlo.
+  ```typescript
+  // utils.ts
+  interface Usuario { id: number; nombre: string }
+  // otro archivo
+  import { Usuario } from "./utils"; // Error: 'Usuario' no se exporta
+  ```
+- **Uso indiscriminado de `any`** que elimina la seguridad del tipado.
+  ```typescript
+  let datos: any = fetchDatos(); // pierde información de tipo
+  datos.propiedadInexistente; // No hay aviso del compilador
+  ```
+- **No activar `strict`** en `tsconfig.json`, lo que permite pasar por alto muchos chequeos.
+  ```json
+  {
+    "compilerOptions": {
+      // "strict": true, // ← habilítalo
+    }
+  }
+  ```
+
+### Buenas prácticas
+
+- **Prefiere `unknown` en vez de `any`** y realiza una comprobación de tipo antes de usarlo.
+  ```typescript
+  function procesa(valor: unknown) {
+    if (typeof valor === "string") {
+      console.log(valor.toUpperCase());
+    }
+  }
+  ```
+- **Usa `as const`** para crear valores literales inmutables y que el compilador infiera tipos exactos.
+  ```typescript
+  const colores = ["rojo", "verde", "azul"] as const;
+  type Color = typeof colores[number]; // 'rojo' | 'verde' | 'azul'
+  ```
+- **Mantén `strict` activado** y ajusta configuraciones específicas sólo cuando sea necesario.
+  ```json
+  {
+    "compilerOptions": {
+      "strict": true,
+      "noImplicitAny": true,
+      "strictNullChecks": true
+    }
+  }
+  ```
+- **Documenta tus tipos** con comentarios JSDoc para que el IDE ofrezca mejor ayuda.
+  ```typescript
+  /**
+   * Representa una tarea en la lista.
+   */
+  interface Tarea {
+    /** Identificador único */
+    id: number;
+    /** Descripción de la tarea */
+    descripcion: string;
+    /** Estado actual */
+    estado: "pendiente" | "completada";
+  }
+  ```
+
+---
+
 ## 🔄 TypeScript en la práctica
 
 ### Con Vite

@@ -150,6 +150,29 @@ const resultados = await Promise.allSettled([
 
 ## 🚨 Manejo de errores
 
+### 📘 Ejemplo práctico: consumo de una API pública con TypeScript
+
+```typescript
+interface Usuario {
+  id: number;
+  name: string;
+  email: string;
+}
+
+async function obtenerUsuarios(): Promise<Usuario[]> {
+  const response = await fetch('https://jsonplaceholder.typicode.com/users');
+  if (!response.ok) {
+    throw new Error(`Error HTTP ${response.status}`);
+  }
+  const data: Usuario[] = await response.json();
+  return data;
+}
+
+obtenerUsuarios()
+  .then(usuarios => console.log('Usuarios:', usuarios))
+  .catch(err => console.error('Falló la petición:', err));
+```
+
 ```javascript
 async function cargarDatos() {
   try {

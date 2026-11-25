@@ -228,6 +228,107 @@ Los **slots** permiten inyectar contenido desde fuera del componente.
 
 ---
 
+## 🚀 Ejemplo práctico moderno
+
+A continuación tienes un ejemplo completo de un componente que muestra una lista de tareas y permite marcarlas como completadas. Usa ES modules y **TypeScript** para tipar los atributos y eventos.
+
+```ts
+// archivo: todo-list.ts
+import { LitElement, html, css, property, customElement } from 'lit';
+
+interface Tarea {
+  id: number;
+  texto: string;
+  completada: boolean;
+}
+
+@customElement('todo-list')
+export class TodoList extends LitElement {
+  @property({ type: Array })
+  tareas: Tarea[] = [];
+
+  static styles = css`
+    .completada { text-decoration: line-through; color: #777; }
+    button { margin-left: 0.5rem; }
+  `;
+
+  render() {
+    return html`
+      <ul>
+        ${this.tareas.map(
+          t => html`
+            <li class=${t.completada ? 'completada' : ''}>
+              ${t.texto}
+              <button @click=${() => this.toggle(t.id)}>
+                ${t.completada ? 'Desmarcar' : 'Completar'}
+              </button>
+            </li>
+          `
+        )}
+      </ul>
+    `;
+  }
+
+  toggle(id: number) {
+    this.tareas = this.tareas.map(t =>
+      t.id === id ? { ...t, completada: !t.completada } : t
+    );
+    this.dispatchEvent(new CustomEvent('cambio', { detail: this.tareas }));
+  }
+}
+```
+
+En tu página HTML solo tienes que importar el módulo y usar la etiqueta:
+
+```html
+<script type="module" src="./todo-list.js"></script>
+<todo-list></todo-list>
+```
+
+---
+
+## ⚠️ Errores comunes
+
+```js
+// ❌ Olvidar el guion en el nombre del custom element
+class MiBoton extends HTMLElement {}
+customElements.define('miBoton', MiBoton); // ❌ error: name must contain a hyphen
+```
+
+```js
+// ❌ No llamar a super() en el constructor
+class BadComponent extends HTMLElement {
+  constructor() {
+    // super(); // <-- falta
+    this.attachShadow({ mode: 'open' });
+  }
+}
+```
+
+```js
+// ❌ attributeChangedCallback con firma incorrecta
+class WrongAttr extends HTMLElement {
+  static get observedAttributes() { return ['valor']; }
+  attributeChangedCallback(name, oldVal, newVal) {
+    // El primer parámetro debe ser el nombre del atributo, no el valor
+    console.log(name, oldVal, newVal);
+  }
+}
+```
+
+```js
+// ❌ No actualizar el DOM al cambiar atributos observados
+class NoRender extends HTMLElement {
+  static get observedAttributes() { return ['texto']; }
+  attributeChangedCallback(name, oldVal, newVal) {
+    // Falta re‑renderizar el contenido
+    this.textContent = newVal; // ✅ solución rápida
+  }
+}
+```
+
+Corrigiendo estos errores evitarás que tu componente falle en tiempo de ejecución.
+
 ## ➡️ Siguiente paso
 
 [Ir al Capítulo 22 — Progressive Web Apps (PWA)](22-pwa.md){ .md-button .md-button--primary }
