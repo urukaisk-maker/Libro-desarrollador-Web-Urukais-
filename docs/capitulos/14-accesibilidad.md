@@ -166,6 +166,78 @@ Buenas prácticas:
 | **Screen Reader** (NVDA, VoiceOver) | Cómo lo percibe una persona ciega |
 
 !!! tip "Prueba con un lector de pantalla"
+
+## 🚀 Ejemplo práctico: Formulario accesible con validación
+
+A continuación tienes un mini‑formulario que sigue buenas prácticas de accesibilidad y muestra cómo validar con JavaScript sin perder la experiencia de teclado.
+
+```html
+<form id="contact-form" novalidate>
+  <fieldset>
+    <legend>Contacto</legend>
+
+    <label for="name">Nombre:</label>
+    <input type="text" id="name" name="name" required aria-describedby="name-error">
+    <small id="name-error" class="error" aria-live="polite"></small>
+
+    <label for="email">Correo electrónico:</label>
+    <input type="email" id="email" name="email" required aria-describedby="email-error">
+    <small id="email-error" class="error" aria-live="polite"></small>
+
+    <button type="submit">Enviar</button>
+  </fieldset>
+</form>
+```
+
+```css
+/* Enfoca visible con contraste suficiente */
+:focus-visible {
+  outline: 2px solid #0066cc;
+  outline-offset: 2px;
+}
+
+/* Mensajes de error en rojo pero con suficiente contraste */
+.error {
+  color: #d8000c;
+}
+```
+
+```js
+document.getElementById('contact-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const name = this.elements.name;
+  const email = this.elements.email;
+  let valid = true;
+
+  // Reset errors
+  document.getElementById('name-error').textContent = '';
+  document.getElementById('email-error').textContent = '';
+
+  if (!name.value.trim()) {
+    document.getElementById('name-error').textContent = 'Introduce tu nombre.';
+    name.focus();
+    valid = false;
+  }
+
+  if (!email.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) {
+    document.getElementById('email-error').textContent = 'Introduce un correo válido.';
+    if (valid) email.focus();
+    valid = false;
+  }
+
+  if (valid) {
+    // Aquí iría la lógica de envío (fetch, AJAX, etc.)
+    alert('¡Formulario enviado correctamente!');
+  }
+});
+```
+
+### Qué observar
+- Cada `<input>` está asociado a su `<label>` mediante `for`/`id`.
+- Los mensajes de error usan `aria-describedby` y `aria-live="polite"` para que los lectores de pantalla los anuncien.
+- No se elimina el `outline`; se mejora su contraste.
+- La validación se hace con JavaScript pero sin impedir la navegación por teclado.
+
     Nada sustituye a probar tu web con un lector de pantalla real. En Linux puedes usar **Orca**, en Windows **NVDA** (gratis), en macOS **VoiceOver** (integrado).
 
 ---
