@@ -51,28 +51,6 @@ hide:
 
 </div>
 
-<div class="grid cards" markdown>
-
--   ![Interactivo](img/card-interactivo.webp){ width="1280" height="720" }
-
-**100% Interactivo**
-
-Quizzes, editores en vivo, retos con validación automática y sistema de logros.
-
--   ![Progresivo](img/card-progresivo.webp){ width="320" height="180" }
-
-**Progresivo y Estructurado**
-
-7 niveles diseñados para que no te pierdas en el camino.
-
--   ![Open Source](img/card-opensource.webp){ width="480" height="270" }
-
-**Open Source y Gratuito**
-
-Sin anuncios, sin suscripciones, sin muros de pago. Todo en GitHub bajo licencia MIT.
-
-</div>
-
 ---
 
 ## 🚀 El Viaje del Desarrollador
@@ -81,59 +59,59 @@ Sin anuncios, sin suscripciones, sin muros de pago. Todo en GitHub bajo licencia
 
 -   ![Nivel 1](img/1.webp){ width="1280" height="720" }
 
-**Nivel 1: Principiante**
+    **Nivel 1: Principiante**
 
-HTML, CSS, JavaScript, responsive y formularios.
+    HTML, CSS, JavaScript, responsive y formularios.
 
-[:octicons-arrow-right-24: Empezar el viaje](capitulos/01-introduccion.md)
+    [:octicons-arrow-right-24: Empezar el viaje](capitulos/01-introduccion.md)
 
 -   ![Nivel 2](img/2.webp){ width="320" height="180" }
 
-**Nivel 2: Intermedio**
+    **Nivel 2: Intermedio**
 
-Git, APIs, despliegue y portfolio.
+    Git, APIs, despliegue y portfolio.
 
-[:octicons-arrow-right-24: Subir de nivel](capitulos/07-git.md)
+    [:octicons-arrow-right-24: Subir de nivel](capitulos/07-git.md)
 
 -   ![Nivel 3](img/3.webp){ width="480" height="270" }
 
-**Nivel 3: Avanzado**
+    **Nivel 3: Avanzado**
 
-CSS moderno, JS asíncrono, TypeScript y testing.
+    CSS moderno, JS asíncrono, TypeScript y testing.
 
-[:octicons-arrow-right-24: Explorar la técnica](capitulos/11-css-moderno.md)
+    [:octicons-arrow-right-24: Explorar la técnica](capitulos/11-css-moderno.md)
 
 -   ![Nivel 4](img/4.webp){ width="1010" height="433" loading="lazy" }
 
-**Nivel 4: Profesional**
+    **Nivel 4: Profesional**
 
-Full-stack con Node.js y DevOps.
+    Full-stack con Node.js y DevOps.
 
-[:octicons-arrow-right-24: Pensar como pro](capitulos/19-fullstack-node.md)
+    [:octicons-arrow-right-24: Pensar como pro](capitulos/19-fullstack-node.md)
 
 -   ![Nivel 5](img/5.webp){ width="324" height="242" loading="lazy" }
 
-**Nivel 5: Experto**
+    **Nivel 5: Experto**
 
-Web Components, PWA, WebSockets y design systems.
+    Web Components, PWA, WebSockets y design systems.
 
-[:octicons-arrow-right-24: Crear experiencias](capitulos/21-web-components.md)
+    [:octicons-arrow-right-24: Crear experiencias](capitulos/21-web-components.md)
 
 -   ![Nivel 6](img/6.webp){ width="800" height="480" loading="lazy" }
 
-**Nivel 6: Élite**
+    **Nivel 6: Élite**
 
-Seguridad, WebAssembly, IA, WebXR y Web3.
+    Seguridad, WebAssembly, IA, WebXR y Web3.
 
-[:octicons-arrow-right-24: Romper límites](capitulos/26-seguridad.md)
+    [:octicons-arrow-right-24: Romper límites](capitulos/26-seguridad.md)
 
 -   ![Nivel 7](img/7.webp){ width="750" height="500" loading="lazy" }
 
-**Nivel 7: Vanguardia**
+    **Nivel 7: Vanguardia**
 
-Testing E2E, Server Components, Edge, Docker y GraphQL.
+    Testing E2E, Server Components, Edge, Docker y GraphQL.
 
-[:octicons-arrow-right-24: Ir al futuro](capitulos/31-testing-e2e.md)
+    [:octicons-arrow-right-24: Ir al futuro](capitulos/31-testing-e2e.md)
 
 </div>
 
@@ -167,33 +145,125 @@ Testing E2E, Server Components, Edge, Docker y GraphQL.
 
 ## 💡 ¿Por qué este libro?
 
+# 📘 Libro del Desarrollador Web — Urukais
+
+> *"Aprender a programar es como aprender a tocar un instrumento: hace falta practicar, equivocarse y volver a intentarlo."*
+
+El manual abierto para aprender desarrollo web en español, desde los fundamentos hasta las arquitecturas actuales. Combina teoría estructurada con práctica interactiva, ejercicios resueltos, retos semanales, laboratorios en el navegador y seguimiento de progreso con certificado en PDF.
+
+[🌐 Ver el libro](https://libro.urukais.com/) · [📖 Repositorio](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-) · [💬 Debates](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/discussions) · [🐛 Reportar error](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues)
+
+---
+
+## 💡 ¿Por qué este libro?
+
 <div class="grid cards" markdown>
 
 -   ![Interactivo](img/card-interactivo.webp){ width="1280" height="720" loading="lazy" }
 
     **100% Interactivo**
 
-    Quizzes, editores en vivo, retos con validación automática y sistema de logros.
+    Quizzes por capítulo, editores en vivo, retos con validación automática y sistema de logros.
 
 -   ![Progresivo](img/card-progresivo.webp){ width="320" height="180" loading="lazy" }
 
     **Progresivo y Estructurado**
 
-    7 niveles diseñados para que no te pierdas en el camino.
+    7 niveles graduales para avanzar paso a paso desde las bases hasta arquitecturas avanzadas.
 
 -   ![Open Source](img/card-opensource.webp){ width="480" height="270" loading="lazy" }
 
     **Open Source y Gratuito**
 
-    Sin anuncios, sin suscripciones, sin muros de pago. Todo en GitHub bajo licencia MIT.
+    Sin anuncios, sin suscripciones ni muros de pago. Código y contenido bajo licencia MIT.
 
 </div>
 
 ---
 
+## 📊 Estado del proyecto
+
+| Métrica | Valor |
+| :--- | :--- |
+| **Estado** | Completo (`v1.0.0`) |
+| **Niveles y capítulos** | 7 niveles · 38 capítulos |
+| **Ejercicios resueltos** | 30 |
+| **Retos semanales** | 5 |
+| **Apéndices y páginas clave** | 4 apéndices · 25+ páginas principales |
+| **Diagramas Mermaid** | 14 |
+| **Licencia y coste** | MIT · Gratuito (0 €) |
+
+---
+
+## 🚀 Sobre el proyecto
+
+**Libro del Desarrollador Web — Urukais** es un recurso educativo abierto pensado para acompañar el aprendizaje autodidacta y guiado en desarrollo web. Más allá de la lectura teórica, integra herramientas prácticas para experimentar directamente en el navegador y medir el avance.
+
+### ✨ Características principales
+
+* **Contenido estructurado:** 38 capítulos en 7 niveles, 30 ejercicios comentados, 5 retos semanales y 4 apéndices (glosario, hojas de referencia rápida y recursos por nivel).
+* **Práctica interactiva:** cuestionarios al final de cada capítulo, editores en vivo de HTML, CSS y JavaScript, y laboratorios Node.js en **StackBlitz**.
+* **Progreso y certificación:** sistema de logros, seguimiento de avance y generación de certificado en **PDF**.
+* **Proyectos guiados:** recorridos paso a paso (Lista de Tareas, Portfolio, proyecto *El Niño*, entre otros).
+* **Visualización y comunidad:** 14 diagramas con **Mermaid.js**, comentarios con **Giscus** (*GitHub Discussions*), agenda con **FullCalendar**, diario y *Hall of Fame*.
+* **Experiencia de uso:** modo claro/oscuro adaptativo y soporte **PWA** instalable y utilizable sin conexión.
+
+---
+
+## 🗺️ Niveles del libro
+
+| Nivel | Capítulos | Temas principales |
+| :--- | :--- | :--- |
+| 🟢 **Principiante** | `01–06` | HTML, CSS, JavaScript, diseño *responsive* y formularios. |
+| 🟡 **Intermedio** | `07–10` | Git, consumo de APIs, despliegue y portfolio. |
+| 🟠 **Avanzado** | `11–18` | CSS moderno, JS asíncrono, TypeScript, *testing* y arquitectura. |
+| 🔴 **Profesional** | `19–20` | Desarrollo *full-stack* con Node.js y DevOps orientado a *frontend*. |
+| 🟣 **Experto** | `21–25` | *Web Components*, PWA, WebSockets, animaciones y *design systems*. |
+| 🔵 **Élite** | `26–30` | Seguridad, WebAssembly, IA, WebXR y Web3. |
+| 🚀 **Vanguardia** | `31–38` | *Testing* E2E, *Server Components*, *Edge Computing*, Docker, GraphQL, micro-*frontends*, IA generativa y seguridad avanzada. |
+
+---
+
+## 🛠️ Stack tecnológico
+
+| Tecnología | Rol en el proyecto |
+| :--- | :--- |
+| **MkDocs + Material for MkDocs** | Generación del sitio estático y sistema de diseño de la interfaz. |
+| **Python 3.12** | Motor de compilación y *scripts* de apoyo. |
+| **HTML / CSS / JavaScript** | Personalización visual, *quizzes*, *sandbox* y lógica de logros/certificados. |
+| **GitHub Actions & GitHub Pages** | Integración/despliegue continuo y publicación web. |
+| **Mermaid.js & FullCalendar** | Diagramas técnicos y agenda de eventos. |
+| **Giscus** | Debates vinculados a *GitHub Discussions*. |
+
+---
+
+## 📂 Estructura del repositorio
+
+```text
+Libro-desarrollador-Web-Urukais-/
+├── docs/                   # Contenido en Markdown
+│   ├── assets/             # CSS, JS, imágenes, fuentes y favicon.svg
+│   ├── apendices/          # Glosario, chuletas y recursos por nivel
+│   ├── capitulos/          # 38 capítulos (niveles 01 a 38)
+│   ├── ejercicios/         # 30 ejercicios resueltos
+│   ├── proyectos/          # Proyectos guiados
+│   ├── retos/              # 5 retos semanales
+│   └── index.md            # Portada del libro
+├── overrides/              # Personalización de plantillas de Material
+│   ├── main.html
+│   └── partials/
+├── .github/workflows/      # Automatización CI/CD con GitHub Actions
+│   └── deploy.yml
+├── mkdocs.yml              # Configuración principal del sitio
+├── requirements.txt        # Dependencias de Python
+├── README.md
+└── LICENSE                 # Licencia MIT
+
+---
+
 ## 📄 Llévate el libro contigo
 
-[Descargar versión imprimible (PDF)](/print_page/){ .md-button }
+[Descargar versión imprimible (PDF)](print_page/){ .md-button }
 
 ---
 
@@ -214,12 +284,25 @@ Testing E2E, Server Components, Edge, Docker y GraphQL.
 
 ---
 
-## 👤 Sobre el Autor
+## 👤 Sobre el autor
 
-Este libro es un proyecto de **Manuel Casimiro Carrasco (Urukais)**. [Más información](autor.md).
+**Libro del Desarrollador Web — Urukais** ha sido creado y mantenido por **Manuel Casimiro Carrasco** (*Urukais* / *Urukais KLick*), desarrollador web autodidacta enfocado en tecnologías web modernas, documentación técnica, automatización y recursos educativos abiertos.
+
+El proyecto nace con el objetivo de ofrecer un recorrido práctico y estructurado en español —con ejemplos reales, ejercicios resueltos, laboratorios y herramientas interactivas— para quienes aprenden programación web de forma autónoma o complementan su formación técnica.
+
+* **Web y proyectos:** [urukais.com](https://urukais-portafolio.vercel.app/)
+* **GitHub:** [github.com/urukaisk-maker](https://github.com/urukaisk-maker)
+* **Sitio del libro:** [libro.urukais.com](https://libro.urukais.com/)
 
 ---
 
 ## 📜 Licencia
 
-[Licencia MIT](licencia.md) — Puedes usar, copiar, modificar y distribuir el contenido libremente.
+Este proyecto se distribuye bajo la **Licencia MIT**, una licencia de código abierto permisiva y ampliamente utilizada en desarrollo de software y documentación técnica.
+
+### ¿Qué implica en la práctica?
+* **Uso libre:** puedes utilizar el código y los materiales del proyecto tanto para aprendizaje personal como en entornos educativos o comerciales.
+* **Modificación y distribución:** puedes adaptar, ampliar, traducir o redistribuir el contenido y el código fuente, ya sea en su forma original o modificada.
+* **Atribución:** es necesario mantener el aviso de copyright original y el texto de la licencia MIT en las copias o redistribuciones sustanciales del proyecto.
+
+Consulta el texto íntegro en el archivo [`LICENSE`](LICENSE) del repositorio.
