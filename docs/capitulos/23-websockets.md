@@ -178,6 +178,135 @@ conectar();
 - ✅ **Valida los datos** que llegan del cliente.
 - ❌ **No uses WebSockets para todo**: para CRUD simple, HTTP es suficiente.
 
+## 🛠️ Ejemplo práctico moderno
+
+A continuación tienes un ejemplo completo y **moderno** de una aplicación de chat que usa WebSockets con:
+
+- **Token JWT** para autenticación al conectar.
+- **Heartbeat** (ping/pong) para detectar conexiones inactivas.
+- **Reconexión** con back‑off exponencial.
+
+### 1. Servidor (Node.js + ws)
+
+```bash
+npm init -y
+npm install ws jsonwebtoken
+```
+
+```javascript
+// server.js
+import { WebSocketServer } from "ws";
+import jwt from "jsonwebtoken";
+
+const SECRET = "mi_secreto_super_seguro";
+
+const wss = new WebSocketServer({ port: 8080 });
+
+wss.on("connection", (ws, req) => {
+  // 1️⃣ Obtener el token del query string: ws://localhost:8080?token=...
+  const params = new URLSearchParams(req.url?.substring(1));
+  const token = params.get("token");
+
+  try {
+    const payload = jwt.verify(token, SECRET);
+    ws.user = payload; // guardamos datos del usuario
+    console.log(`Usuario ${payload.sub} conectado`);
+  } catch (e) {
+    ws.close(4001, "Token inválido");
+    return;
+  }
+
+  // 2️⃣ Heartbeat
+  ws.isAlive = true;
+  ws.on("pong", () => (ws.isAlive = true));
+
+  ws.on("message", (msg) => {
+    // Reenviamos a todos los clientes autenticados
+    wss.clients.forEach((client) => {
+      if (client.readyState === 1 && client.isAlive) {
+        client.send(msg);
+      }
+    });
+  });
+
+  ws.on("close", () => console.log(`Usuario ${ws.user?.sub} desconectado`));
+});
+
+// Ping cada 30 s
+const interval = setInterval(() => {
+  wss.clients.forEach((ws) => {
+    if (!ws.isAlive) return ws.terminate();
+    ws.isAlive = false;
+    ws.ping();
+  });
+}, 30000);
+```
+
+### 2. Cliente (HTML + JavaScript)
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat WebSocket con JWT</title>
+  <style>
+    #chat { border: 1px solid #ccc; height: 200px; overflow-y: auto; padding: 5px; }
+    #msg { width: 80%; }
+  </style>
+</head>
+<body>
+  <div id="chat"></div>
+  <input id="msg" placeholder="Escribe un mensaje">
+  <button id="send">Enviar</button>
+
+  <script type="module">
+    const token = prompt("Introduce tu JWT"); // en producción vendría de tu login
+    let ws;
+    let attempts = 0;
+
+    function connect() {
+      ws = new WebSocket(`ws://localhost:8080?token=${token}`);
+
+      ws.addEventListener("open", () => {
+        console.log("Conectado al servidor");
+        attempts = 0;
+      });
+
+      ws.addEventListener("message", (e) => {
+        const chat = document.getElementById("chat");
+        const p = document.createElement("p");
+        p.textContent = e.data;
+        chat.appendChild(p);
+        chat.scrollTop = chat.scrollHeight;
+      });
+
+      ws.addEventListener("close", () => {
+        console.log("Conexión cerrada, reconectando…");
+        attempts++;
+        const delay = Math.min(1000 * 2 ** attempts, 30000);
+        setTimeout(connect, delay);
+      });
+
+      ws.addEventListener("error", () => ws.close());
+    }
+
+    connect();
+
+    document.getElementById("send").addEventListener("click", () => {
+      const input = document.getElementById("msg");
+      if (ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ user: "Yo", texto: input.value }));
+        input.value = "";
+      }
+    });
+  </script>
+</body>
+</html>
+```
+
+> **Nota:** Este ejemplo usa **ESM** (`import`) y **JWT**; adapta la lógica de generación del token a tu backend.
+
 ---
 
 ## 🧠 Pon a prueba tus conocimientos
