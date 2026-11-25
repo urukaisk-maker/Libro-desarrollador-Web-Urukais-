@@ -93,6 +93,65 @@ El Dockerfile anterior usa **dos etapas**:
 
 ---
 
+## 🛠️ Ejemplo práctico: Dockerizando una app React con Vite
+
+A continuación tienes un proyecto mínimo con Vite y React. Vamos a crear un Dockerfile
+que use **multi‑stage** y un `docker-compose.yml` para servir la app con Nginx.
+
+```bash
+# estructura del proyecto
+my-app/
+├─ src/
+│  └─ main.jsx
+├─ index.html
+├─ package.json
+├─ vite.config.js
+├─ Dockerfile
+└─ docker-compose.yml
+```
+
+```dockerfile
+# Etapa 1 – build con Node 20
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build   # genera dist/ con Vite
+
+# Etapa 2 – servir con Nginx
+FROM nginx:alpine
+COPY --from=builder /app/dist /usr/share/nginx/html
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
+```
+
+```yaml
+# docker‑compose.yml
+version: "3.9"
+services:
+  frontend:
+    build: .
+    ports:
+      - "8080:80"
+    restart: unless‑stopped
+```
+
+```bash
+# lanzar la app
+docker compose up --build
+# abrir http://localhost:8080
+```
+
+## 🚧 Errores comunes
+
+| Error | Por qué ocurre | Solución |
+|-------|----------------|----------|
+| `COPY . .` copia `node_modules` y aumenta la capa | No está en `.dockerignore` | Añade `node_modules` al archivo `.dockerignore` |
+| La app muestra una página en blanco | `vite` genera rutas relativas y Nginx sirve desde `/` | Usa `base: '/'` en `vite.config.js` o habilita `try_files` en `nginx.conf` |
+| El contenedor se queda sin memoria al `npm ci` | Imagen `node:alpine` sin swap | Incrementa la memoria del daemon o usa `--memory` al crear el contenedor |
+| Los cambios en `src/` no se reflejan | No se vuelve a ejecutar `docker compose up --build` | Usa `docker compose up --build --force-recreate` |
+
 ## ⚙️ nginx.conf
 
 ```nginx
