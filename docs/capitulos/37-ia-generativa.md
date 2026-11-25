@@ -160,6 +160,52 @@ const respuesta = await openai.chat.completions.create({
 
 ---
 
+## Errores comunes al usar IA generativa en frontend
+
+Al trabajar con IA en el cliente es fácil caer en trampas que comprometen la seguridad, el rendimiento o la experiencia del usuario. Aquí tienes tres errores típicos y cómo evitarlos:
+
+1. **Exponer la API key en el frontend**  
+   Intentar llamar directamente a la API de OpenAI desde el navegador revela la clave en el código fuente, permitiendo su abuso.
+
+2. **No gestionar la respuesta como stream**  
+   Obtener toda la respuesta de una sola vez bloquea la UI y puede agotar la memoria con respuestas largas.
+
+3. **Ignorar errores de red o de la API**  
+   Asumir que la petición siempre tendrá éxito genera fallos silenciosos y dificulta el depurado.
+
+### Ejemplo: fetch con streaming (ReadableStream)
+
+```javascript
+// Función que consume la respuesta del LLM como stream y la muestra progresivamente
+async function preguntarStreaming(prompt) {
+  const res = await fetch("/api/ia", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ prompt })
+  });
+
+  if (!res.ok) throw new Error(`Error ${res.status}`);
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let result = "";
+
+  // Leer fragmentos del stream
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    const chunk = decoder.decode(value);
+    result += chunk;
+    // Actualizar la UI con el fragmento recibido
+    document.getElementById("output").textContent = result;
+  }
+
+  return result;
+}
+```
+
+En el backend, la ruta `/api/ia` debe añadir la API key y reenviar la respuesta del modelo como *stream* para que el cliente pueda procesarla sin bloquear la interfaz.
+
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-37">
