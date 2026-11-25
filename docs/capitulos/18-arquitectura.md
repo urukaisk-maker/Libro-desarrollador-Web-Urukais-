@@ -171,6 +171,67 @@ src/
 
 ---
 
+## 🚀 Ejemplo práctico moderno
+
+A continuación tienes un ejemplo real de una aplicación React con Vite, TypeScript y Zustand que sigue la arquitectura feature‑first.
+
+```bash
+# Crear proyecto
+npm create vite@latest mi‑tienda -- --template react-ts
+cd mi‑tienda
+npm install zustand
+```
+
+```tsx
+// src/features/productos/components/ListaProductos.tsx
+import useProductos from '../hooks/useProductos';
+
+export function ListaProductos() {
+  const { productos, cargar } = useProductos();
+
+  useEffect(() => {
+    cargar();
+  }, []);
+
+  return (
+    <ul>
+      {productos.map(p => (
+        <li key={p.id}>{p.nombre} - {p.precio}€</li>
+      ))}
+    </ul>
+  );
+}
+```
+
+```tsx
+// src/features/productos/hooks/useProductos.ts
+import { create } from 'zustand';
+
+interface Producto {
+  id: number;
+  nombre: string;
+  precio: number;
+}
+
+interface Estado {
+  productos: Producto[];
+  cargar: () => Promise<void>;
+}
+
+export const useProductos = create<Estado>((set) => ({
+  productos: [],
+  cargar: async () => {
+    const res = await fetch('/api/productos');
+    const data = await res.json();
+    set({ productos: data });
+  },
+}));
+```
+
+Con esta estructura, cada feature tiene sus componentes, hooks y lógica de negocio aislados, facilitando pruebas y reutilización.
+
+---
+
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-18">
