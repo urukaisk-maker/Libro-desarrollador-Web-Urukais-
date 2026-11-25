@@ -21994,6 +21994,51 @@ Micro-frontends:    N apps pequeñas, N equipos, N despliegues
 <li>❌ <strong>No uses la IA para decisiones críticas</strong> sin supervisión humana.</li>
 </ul>
 <hr>
+<h2 id="capitulos-37-ia-generativa-errores-comunes-al-usar-ia-generativa-en-frontend">Errores comunes al usar IA generativa en frontend<a class="headerlink" href="#capitulos-37-ia-generativa-errores-comunes-al-usar-ia-generativa-en-frontend" title="Permanent link">¶</a></h2>
+<p>Al trabajar con IA en el cliente es fácil caer en trampas que comprometen la seguridad, el rendimiento o la experiencia del usuario. Aquí tienes tres errores típicos y cómo evitarlos:</p>
+<ol>
+<li>
+<p><strong>Exponer la API key en el frontend</strong><br>
+   Intentar llamar directamente a la API de OpenAI desde el navegador revela la clave en el código fuente, permitiendo su abuso.</p>
+</li>
+<li>
+<p><strong>No gestionar la respuesta como stream</strong><br>
+   Obtener toda la respuesta de una sola vez bloquea la UI y puede agotar la memoria con respuestas largas.</p>
+</li>
+<li>
+<p><strong>Ignorar errores de red o de la API</strong><br>
+   Asumir que la petición siempre tendrá éxito genera fallos silenciosos y dificulta el depurado.</p>
+</li>
+</ol>
+<h3 id="capitulos-37-ia-generativa-ejemplo-fetch-con-streaming-readablestream">Ejemplo: fetch con streaming (ReadableStream)<a class="headerlink" href="#capitulos-37-ia-generativa-ejemplo-fetch-con-streaming-readablestream" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1">// Función que consume la respuesta del LLM como stream y la muestra progresivamente</span>
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">preguntarStreaming</span><span class="p">(</span><span class="nx">prompt</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s2">"/api/ia"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"POST"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"Content-Type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span><span class="w"> </span><span class="nx">prompt</span><span class="w"> </span><span class="p">})</span>
+<span class="w">  </span><span class="p">});</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`Error </span><span class="si">${</span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">reader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">body</span><span class="p">.</span><span class="nx">getReader</span><span class="p">();</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">decoder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">TextDecoder</span><span class="p">();</span>
+<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="p">;</span>
+
+<span class="w">  </span><span class="c1">// Leer fragmentos del stream</span>
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">done</span><span class="p">,</span><span class="w"> </span><span class="nx">value</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">reader</span><span class="p">.</span><span class="nx">read</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">done</span><span class="p">)</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">chunk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">decoder</span><span class="p">.</span><span class="nx">decode</span><span class="p">(</span><span class="nx">value</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">result</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nx">chunk</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// Actualizar la UI con el fragmento recibido</span>
+<span class="w">    </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"output"</span><span class="p">).</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">result</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">result</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>En el backend, la ruta <code>/api/ia</code> debe añadir la API key y reenviar la respuesta del modelo como <em>stream</em> para que el cliente pueda procesarla sin bloquear la interfaz.</p>
 <h2 id="capitulos-37-ia-generativa-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-37-ia-generativa-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
 <div class="quiz" data-quiz="capitulo-37">
 <div class="quiz-question" data-answer="b">
