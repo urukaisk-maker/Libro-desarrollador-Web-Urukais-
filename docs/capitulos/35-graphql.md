@@ -124,6 +124,91 @@ subscription {
 
 ## ⚛️ Cliente Apollo
 
+## 🔧 Buenas prácticas y errores comunes
+
+### 1. Evita los errores de *null* en los resolvers
+```graphql
+# Schema
+query {
+  usuario(id: ID!): Usuario
+}
+```
+En el resolver:
+
+```js
+usuario: (_, { id }) => {
+  const user = db.findUser(id);
+  if (!user) throw new Error('Usuario no encontrado');
+  return user;
+}
+```
+
+### 2. Usa fragmentos para reutilizar campos
+```graphql
+fragment UsuarioInfo on Usuario {
+  id
+  nombre
+  email
+}
+```
+Y en una query:
+
+```graphql
+query ObtenerUsuario($id: ID!) {
+  usuario(id: $id) @include(if: true) {
+    ...UsuarioInfo
+    posts {
+      titulo
+    }
+  }
+}
+```
+
+### 3. Habilita caché de Apollo Client
+```js
+const client = new ApolloClient({
+  uri: "https://api.ejemplo.com/graphql",
+  cache: new InMemoryCache({
+    typePolicies: {
+      Query: {
+        fields: {
+          usuarios: {
+            merge(existing = [], incoming) {
+              return [...existing, ...incoming];
+            },
+          },
+        },
+      },
+    },
+  }),
+});
+```
+
+### 4. Evita overfetching en suscripciones
+```graphql
+subscription {
+  nuevoPost {
+    id
+    titulo
+    autor {
+      nombre
+    }
+  }
+}
+```
+Si necesitas más campos, añade solo lo necesario.
+
+### 5. Controla errores HTTP con `onError`
+```js
+import { onError } from "@apollo/client/link/error";
+
+const errorLink = onError(({ graphQLErrors, networkError }) => {
+  if (graphQLErrors) graphQLErrors.forEach(({ message }) => console.log(message));
+  if (networkError) console.log(`[Network error]: ${networkError}`);
+});
+```
+
+
 **Apollo Client** es la librería más popular para consumir GraphQL desde React, Vue, Svelte o vanilla.
 
 ```bash
