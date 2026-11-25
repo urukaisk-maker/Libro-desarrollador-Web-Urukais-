@@ -165,6 +165,69 @@ graph TD
 
 ## 🧪 Ejercicio práctico
 
+## 🏗️ Buenas prácticas y errores comunes
+
+En este apartado te mostraremos algunas buenas prácticas para trabajar con Edge Functions y los errores más frecuentes que suelen surgir en la práctica.
+
+### ✅ Buenas prácticas
+
+- **Mantén la lógica ligera**: los workers tienen límites de CPU y tiempo de ejecución. Evita loops infinitos y procesamiento pesado.
+- **Cachea respuestas**: utiliza la API `caches` para devolver contenido repetido rápidamente.
+- **Almacena estado en KV**: si necesitas persistencia, usa Cloudflare KV o D1 en lugar de intentar escribir en disco.
+- **Controla errores con `try/catch`**: evita que una excepción termine con un 502.
+- **Añade timeouts**: cuando haces `fetch` a terceros, utiliza `AbortController` para evitar que la petición quede colgada.
+- **Valida entradas**: no asumas que los headers existen; verifica antes de usar.
+
+### ⚠️ Errores comunes
+
+1. **Usar `request.cf` sin comprobar** – en Cloudflare Workers puede que el request venga de otro origen sin el objeto `cf`.
+2. **No cachear respuestas** – provoca que cada petición recorra la red y ralentice la latencia.
+3. **Dependencia de módulos Node** – `fs`, `child_process` y similares no están disponibles.
+4. **Ignorar el límite de memoria** – un payload grande puede superar los 128 MB y fallar.
+
+### Código de ejemplo
+
+```javascript
+export default {
+  async fetch(request, env, ctx) {
+    try {
+      // Cache response if possible
+      const cache = caches.default;
+      const cached = await cache.match(request);
+      if (cached) return cached;
+
+      const url = new URL(request.url);
+      const user = url.searchParams.get("user") || "guest";
+
+      // KV lookup (supongamos que env.GREETINGS está montado)
+      const greeting = await env.GREETINGS.get(user) ?? "Hola";
+
+      const body = `<html><body><h1>${greeting}, ${user}!</h1></body></html>`;
+      const response = new Response(body, {
+        headers: { "content-type": "text/html" },
+        status: 200
+      });
+
+      // Store in cache for subsequent requests
+      await cache.put(request, response.clone());
+      return response;
+    } catch (err) {
+      return new Response(
+        JSON.stringify({ error: err.message }),
+        {
+          status: 500,
+          headers: { "content-type": "application/json" }
+        }
+      );
+    }
+  }
+};
+```
+
+Con estas pautas, tu Edge Function será más robusta, segura y fácil de mantener.
+
+---
+
 !!! example "Middleware de autenticación en el edge"
     Escribe una Edge Function (Cloudflare Workers) que:
 
