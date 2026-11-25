@@ -210,6 +210,43 @@ Las **container queries** permiten aplicar estilos según el tamaño del **conte
 ```
 
 ---
+## 🚧 Errores comunes y buenas prácticas
+
+### No mezclar unidades
+```css
+/* ❌ Malo */
+.elemento {
+  width: 100px;
+  width: 10%;
+}
+
+/* ✅ Mejor */
+.elemento {
+  width: clamp(200px, 50%, 400px);
+}
+```
+
+### Evita `!important` innecesario
+```css
+/* ❌ */
+.boton { color: red !important; }
+
+/* ✅ */
+.boton { color: var(--color-rojo); }
+```
+
+### Usa `prefers-reduced-motion` siempre que haya animaciones
+```css
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+}
+```
+
+### No abusar de `:has()` en navegadores no compatibles
+```css
+/* ✅ Solo si sabes que el público lo soporta */
+.card:has(img) { /* estilos */ }
+```
 
 ## ✨ Animaciones y transiciones
 
