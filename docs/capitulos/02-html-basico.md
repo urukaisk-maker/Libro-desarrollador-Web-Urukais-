@@ -237,6 +237,38 @@ Las etiquetas **semánticas** describen el significado del contenido, no solo su
 
 ---
 
+## ⚡ Buenas prácticas y errores comunes
+
+En esta sección repasamos algunos errores típicos al escribir HTML y buenas prácticas que te ayudarán a crear código más limpio, accesible y fácil de mantener.
+
+### Errores comunes
+
+- **Olvidar el atributo `alt` en imágenes**: sin él, los lectores de pantalla no pueden describir la imagen y el SEO sufre.
+- **Anidar etiquetas de forma incorrecta**: siempre cierra en orden inverso al de apertura.
+- **Usar etiquetas de presentación (`<b>`, `<i>`) en lugar de semánticas (`<strong>`, `<em>`)**: pierdes significado para accesibilidad y SEO.
+- **No declarar `<!DOCTYPE html>`**: el navegador entra en modo quirks y el renderizado puede ser inesperado.
+- **Olvidar el `lang` en `<html>`**: afecta a lectores de pantalla y a la indexación.
+
+### Buenas prácticas
+
+- **Utiliza siempre etiquetas semánticas** (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`). Mejoran la accesibilidad y el SEO.
+- **Mantén una única etiqueta `<h1>` por página**, y usa los demás encabezados para estructurar jerárquicamente el contenido.
+- **Valida tu HTML** con el [Validador del W3C](https://validator.w3.org/) para detectar errores.
+- **Añade atributos `rel="noopener noreferrer"` a enlaces externos que se abren en una nueva pestaña** (`target="_blank"`).
+- **Escribe código legible**: usa la indentación consistente (2‑4 espacios) y comentarios cuando sea necesario.
+
+```html
+<!-- Ejemplo de buen uso de etiquetas semánticas y atributos -->
+<header>
+  <h1>Mi blog</h1>
+  <nav>
+    <a href="/" title="Inicio">Inicio</a>
+    <a href="/sobre" title="Sobre mí">Sobre mí</a>
+    <a href="https://external.com" target="_blank" rel="noopener noreferrer">Enlace externo</a>
+  </nav>
+</header>
+```
+
 ## 🧪 Ejercicio práctico
 
 !!! example "Tu primera página completa"
