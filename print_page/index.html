@@ -10179,6 +10179,34 @@ graph LR
 <p>Si dudas entre <code>&lt;div&gt;</code> y una etiqueta semántica, elige la semántica. <code>&lt;div&gt;</code> solo cuando no haya nada mejor.</p>
 </div>
 <hr>
+<h2 id="capitulos-02-html-basico-buenas-practicas-y-errores-comunes">⚡ Buenas prácticas y errores comunes<a class="headerlink" href="#capitulos-02-html-basico-buenas-practicas-y-errores-comunes" title="Permanent link">¶</a></h2>
+<p>En esta sección repasamos algunos errores típicos al escribir HTML y buenas prácticas que te ayudarán a crear código más limpio, accesible y fácil de mantener.</p>
+<h3 id="capitulos-02-html-basico-errores-comunes">Errores comunes<a class="headerlink" href="#capitulos-02-html-basico-errores-comunes" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Olvidar el atributo <code>alt</code> en imágenes</strong>: sin él, los lectores de pantalla no pueden describir la imagen y el SEO sufre.</li>
+<li><strong>Anidar etiquetas de forma incorrecta</strong>: siempre cierra en orden inverso al de apertura.</li>
+<li><strong>Usar etiquetas de presentación (<code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>) en lugar de semánticas (<code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>)</strong>: pierdes significado para accesibilidad y SEO.</li>
+<li><strong>No declarar <code>&lt;!DOCTYPE html&gt;</code></strong>: el navegador entra en modo quirks y el renderizado puede ser inesperado.</li>
+<li><strong>Olvidar el <code>lang</code> en <code>&lt;html&gt;</code></strong>: afecta a lectores de pantalla y a la indexación.</li>
+</ul>
+<h3 id="capitulos-02-html-basico-buenas-practicas">Buenas prácticas<a class="headerlink" href="#capitulos-02-html-basico-buenas-practicas" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Utiliza siempre etiquetas semánticas</strong> (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>). Mejoran la accesibilidad y el SEO.</li>
+<li><strong>Mantén una única etiqueta <code>&lt;h1&gt;</code> por página</strong>, y usa los demás encabezados para estructurar jerárquicamente el contenido.</li>
+<li><strong>Valida tu HTML</strong> con el <a href="https://validator.w3.org/">Validador del W3C</a> para detectar errores.</li>
+<li><strong>Añade atributos <code>rel="noopener noreferrer"</code> a enlaces externos que se abren en una nueva pestaña</strong> (<code>target="_blank"</code>).</li>
+<li><strong>Escribe código legible</strong>: usa la indentación consistente (2‑4 espacios) y comentarios cuando sea necesario.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- Ejemplo de buen uso de etiquetas semánticas y atributos --&gt;</span>
+<span class="p">&lt;</span><span class="nt">header</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Mi blog<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">nav</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"/"</span> <span class="na">title</span><span class="o">=</span><span class="s">"Inicio"</span><span class="p">&gt;</span>Inicio<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"/sobre"</span> <span class="na">title</span><span class="o">=</span><span class="s">"Sobre mí"</span><span class="p">&gt;</span>Sobre mí<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"https://external.com"</span> <span class="na">target</span><span class="o">=</span><span class="s">"_blank"</span> <span class="na">rel</span><span class="o">=</span><span class="s">"noopener noreferrer"</span><span class="p">&gt;</span>Enlace externo<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">nav</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">header</span><span class="p">&gt;</span>
+</code></pre></div>
 <h2 id="capitulos-02-html-basico-ejercicio-practico">🧪 Ejercicio práctico<a class="headerlink" href="#capitulos-02-html-basico-ejercicio-practico" title="Permanent link">¶</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Tu primera página completa</p>
@@ -10688,6 +10716,41 @@ graph LR
 <p>Columnas de mínimo 240px, reparto equitativo.</p>
 </details>
 <hr>
+<h2 id="capitulos-03-css-basico-errores-comunes-y-buenas-practicas">⚠️ Errores comunes y buenas prácticas<a class="headerlink" href="#capitulos-03-css-basico-errores-comunes-y-buenas-practicas" title="Permanent link">¶</a></h2>
+<h3 id="capitulos-03-css-basico-errores-frecuentes">Errores frecuentes<a class="headerlink" href="#capitulos-03-css-basico-errores-frecuentes" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Olvidar <code>box-sizing: border-box</code></strong>: el ancho se calcula sin padding ni borde, provocando desbordes.</li>
+<li><strong>Usar unidades fijas (<code>px</code>) en layout responsivo</strong>: rompe la adaptabilidad. Prefiere <code>%</code>, <code>vw</code>, <code>vh</code> o funciones como <code>clamp()</code>.</li>
+<li><strong>Abusar de <code>!important</code></strong>: dificulta el mantenimiento y la cascada.</li>
+<li><strong>No declarar <code>:focus-visible</code> al quitar <code>outline</code></strong>: afecta la accesibilidad.</li>
+<li><strong>Anidar selectores demasiado profundos</strong>: aumenta la especificidad y dificulta la sobrescritura.</li>
+</ul>
+<h3 id="capitulos-03-css-basico-buenas-practicas">Buenas prácticas<a class="headerlink" href="#capitulos-03-css-basico-buenas-practicas" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c">/* Reset básico y box‑sizing */</span>
+<span class="o">*,</span><span class="w"> </span><span class="o">*</span><span class="p">::</span><span class="nd">before</span><span class="o">,</span><span class="w"> </span><span class="o">*</span><span class="p">::</span><span class="nd">after</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">box-sizing</span><span class="p">:</span><span class="w"> </span><span class="kc">border-box</span><span class="p">;</span>
+<span class="w">  </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">  </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c">/* Utiliza variables para colores y espacios */</span>
+<span class="p">:</span><span class="nd">root</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nv">--color-primario</span><span class="p">:</span><span class="w"> </span><span class="mh">#6a5acd</span><span class="p">;</span>
+<span class="w">  </span><span class="nv">--espacio</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">rem</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c">/* Evita selectores de alta especificidad */</span>
+<span class="p">.</span><span class="nc">button</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--color-primario</span><span class="p">);</span>
+<span class="w">  </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--espacio</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c">/* Usa `clamp()` para tipografía fluida */</span>
+<span class="nt">h1</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="nf">clamp</span><span class="p">(</span><span class="mf">1.5</span><span class="kt">rem</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="kt">vw</span><span class="p">,</span><span class="w"> </span><span class="mf">2.5</span><span class="kt">rem</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<hr>
 <h2 id="capitulos-03-css-basico-recursos">📚 Recursos<a class="headerlink" href="#capitulos-03-css-basico-recursos" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="https://developer.mozilla.org/es/docs/Web/CSS">MDN — CSS</a></li>
@@ -10860,6 +10923,55 @@ graph LR
 </code></pre></div>
 <hr>
 <h2 id="capitulos-04-javascript-eventos">🎯 Eventos<a class="headerlink" href="#capitulos-04-javascript-eventos" title="Permanent link">¶</a></h2>
+<h3 id="capitulos-04-javascript-ejemplo-practico-fetch-con-asyncawait">🚀 Ejemplo práctico: fetch con async/await<a class="headerlink" href="#capitulos-04-javascript-ejemplo-practico-fetch-con-asyncawait" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">obtenerDatos</span><span class="p">(</span><span class="nx">url</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">respuesta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="nx">url</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">respuesta</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`Error HTTP </span><span class="si">${</span><span class="nx">respuesta</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">datos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">respuesta</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Datos recibidos:'</span><span class="p">,</span><span class="w"> </span><span class="nx">datos</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">'Falló la petición:'</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Uso</span>
+<span class="nx">obtenerDatos</span><span class="p">(</span><span class="s1">'https://api.github.com/users/urukais'</span><span class="p">);</span>
+</code></pre></div>
+<h3 id="capitulos-04-javascript-errores-comunes-y-como-evitarlos">⚠️ Errores comunes y cómo evitarlos<a class="headerlink" href="#capitulos-04-javascript-errores-comunes-y-como-evitarlos" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Error</th>
+<th style="text-align: left;">Descripción</th>
+<th style="text-align: left;">Corrección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>var</code> en lugar de <code>let/const</code></td>
+<td style="text-align: left;">Crea ámbito de función y hoisting inesperado.</td>
+<td style="text-align: left;">Usa <code>let</code> o <code>const</code> y declara antes de usar.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Olvidar <code>await</code></td>
+<td style="text-align: left;">La promesa no se resuelve y obtienes un objeto Promise.</td>
+<td style="text-align: left;">Añade <code>await</code> o maneja con <code>.then()</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">No comprobar <code>response.ok</code></td>
+<td style="text-align: left;">Se asume éxito aunque el servidor devuelva 4xx/5xx.</td>
+<td style="text-align: left;">Verifica <code>if (!respuesta.ok) { … }</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">No capturar errores</td>
+<td style="text-align: left;">Los rechazos de la promesa provocan excepciones sin manejo.</td>
+<td style="text-align: left;">Usa <code>try/catch</code> alrededor del <code>await</code>.</td>
+</tr>
+</tbody>
+</table>
 <div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">boton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'button'</span><span class="p">);</span>
 
 <span class="nx">boton</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'click'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
@@ -11608,6 +11720,25 @@ graph LR
 &lt;span class="p"&gt;&lt;/&lt;/span&gt;&lt;span class="nt"&gt;form&lt;/span&gt;&lt;span class="p"&gt;&gt;&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 &lt;hr /&gt;
+&lt;h2 id="errores-comunes-y-como-evitarlos"&gt;🛠️ Errores comunes y cómo evitarlos&lt;a class="headerlink" href="#errores-comunes-y-como-evitarlos" title="Permanent link"&gt;¶&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;❌ &lt;strong&gt;Olvidar el atributo &lt;code&gt;name&lt;/code&gt;&lt;/strong&gt;: los datos no se envían al servidor.&lt;/li&gt;
+&lt;li&gt;❌ &lt;strong&gt;Usar &lt;code&gt;type="text"&lt;/code&gt; para correos o teléfonos&lt;/strong&gt;: pierdes validación y teclado optimizado.&lt;/li&gt;
+&lt;li&gt;❌ &lt;strong&gt;No asociar &lt;code&gt;&lt;label&gt;&lt;/code&gt; con &lt;code&gt;&lt;input&gt;&lt;/code&gt;&lt;/strong&gt;: afecta la accesibilidad.&lt;/li&gt;
+&lt;li&gt;❌ &lt;strong&gt;Desactivar la validación nativa con &lt;code&gt;novalidate&lt;/code&gt; sin alternativa&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;❌ &lt;strong&gt;Colocar varios &lt;code&gt;&lt;button type="submit"&gt;&lt;/code&gt; sin distinguir&lt;/strong&gt;: puede enviar el formulario inesperadamente.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="ejemplo-de-correccion"&gt;Ejemplo de corrección&lt;a class="headerlink" href="#ejemplo-de-correccion" title="Permanent link"&gt;¶&lt;/a&gt;&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;&lt;&lt;/span&gt;&lt;span class="nt"&gt;form&lt;/span&gt; &lt;span class="na"&gt;action&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"/registro"&lt;/span&gt; &lt;span class="na"&gt;method&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"POST"&lt;/span&gt;&lt;span class="p"&gt;&gt;&lt;/span&gt;
+  &lt;span class="cm"&gt;&lt;!-- Correcto: name y id coinciden, label asociado --&gt;&lt;/span&gt;
+  &lt;span class="p"&gt;&lt;&lt;/span&gt;&lt;span class="nt"&gt;label&lt;/span&gt; &lt;span class="na"&gt;for&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"email"&lt;/span&gt;&lt;span class="p"&gt;&gt;&lt;/span&gt;Correo electrónico:&lt;span class="p"&gt;&lt;/&lt;/span&gt;&lt;span class="nt"&gt;label&lt;/span&gt;&lt;span class="p"&gt;&gt;&lt;/span&gt;
+  &lt;span class="p"&gt;&lt;&lt;/span&gt;&lt;span class="nt"&gt;input&lt;/span&gt; &lt;span class="na"&gt;type&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"email"&lt;/span&gt; &lt;span class="na"&gt;id&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"email"&lt;/span&gt; &lt;span class="na"&gt;name&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"email"&lt;/span&gt; &lt;span class="na"&gt;required&lt;/span&gt;&lt;span class="p"&gt;&gt;&lt;/span&gt;
+
+  &lt;span class="cm"&gt;&lt;!-- Evita múltiples submit sin claridad --&gt;&lt;/span&gt;
+  &lt;span class="p"&gt;&lt;&lt;/span&gt;&lt;span class="nt"&gt;button&lt;/span&gt; &lt;span class="na"&gt;type&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"submit"&lt;/span&gt; &lt;span class="na"&gt;name&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"action"&lt;/span&gt; &lt;span class="na"&gt;value&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"save"&lt;/span&gt;&lt;span class="p"&gt;&gt;&lt;/span&gt;Guardar&lt;span class="p"&gt;&lt;/&lt;/span&gt;&lt;span class="nt"&gt;button&lt;/span&gt;&lt;span class="p"&gt;&gt;&lt;/span&gt;
+  &lt;span class="p"&gt;&lt;&lt;/span&gt;&lt;span class="nt"&gt;button&lt;/span&gt; &lt;span class="na"&gt;type&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"submit"&lt;/span&gt; &lt;span class="na"&gt;name&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"action"&lt;/span&gt; &lt;span class="na"&gt;value&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;"preview"&lt;/span&gt;&lt;span class="p"&gt;&gt;&lt;/span&gt;Vista previa&lt;span class="p"&gt;&lt;/&lt;/span&gt;&lt;span class="nt"&gt;button&lt;/span&gt;&lt;span class="p"&gt;&gt;&lt;/span&gt;
+&lt;span class="p"&gt;&lt;/&lt;/span&gt;&lt;span class="nt"&gt;form&lt;/span&gt;&lt;span class="p"&gt;&gt;&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 &lt;h2 id="buenas-practicas"&gt;🎯 Buenas prácticas&lt;a class="headerlink" href="#buenas-practicas" title="Permanent link"&gt;¶&lt;/a&gt;&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;✅ &lt;strong&gt;Siempre&lt;/strong&gt; asocia cada input con un `&lt;label&gt;`.&lt;/li&gt;
@@ -12092,6 +12223,26 @@ Headers:
 <p>`Promise.allSettled` espera a todas, pero <strong>no falla</strong> si alguna falla.</p>
 <hr>
 <h2 id="capitulos-08-apis-manejo-de-errores">🚨 Manejo de errores<a class="headerlink" href="#capitulos-08-apis-manejo-de-errores" title="Permanent link">¶</a></h2>
+<h3 id="capitulos-08-apis-ejemplo-practico-consumo-de-una-api-publica-con-typescript">📘 Ejemplo práctico: consumo de una API pública con TypeScript<a class="headerlink" href="#capitulos-08-apis-ejemplo-practico-consumo-de-una-api-publica-con-typescript" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kd">interface</span><span class="w"> </span><span class="nx">Usuario</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">email</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">obtenerUsuarios</span><span class="p">()</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">Usuario</span><span class="p">[]</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s1">'https://jsonplaceholder.typicode.com/users'</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">response</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`Error HTTP </span><span class="si">${</span><span class="nx">response</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">data</span><span class="o">:</span><span class="w"> </span><span class="kt">Usuario</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">data</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nx">obtenerUsuarios</span><span class="p">()</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">then</span><span class="p">(</span><span class="nx">usuarios</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Usuarios:'</span><span class="p">,</span><span class="w"> </span><span class="nx">usuarios</span><span class="p">))</span>
+<span class="w">  </span><span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="nx">err</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">'Falló la petición:'</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="p">));</span>
+</code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">cargarDatos</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s1">'/api/datos'</span><span class="p">);</span>
@@ -13164,6 +13315,35 @@ sudo<span class="w"> </span>certbot<span class="w"> </span>renew<span class="w">
 <span class="p">.</span><span class="nc">grid</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">grid-template-columns</span><span class="p">:</span><span class="w"> </span><span class="nf">repeat</span><span class="p">(</span><span class="kc">auto</span><span class="nv">-fill</span><span class="p">,</span><span class="w"> </span><span class="nf">minmax</span><span class="p">(</span><span class="mi">200</span><span class="kt">px</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">fr</span><span class="p">));</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div>
 <hr>
+<h2 id="capitulos-11-css-moderno-errores-comunes-y-buenas-practicas">🚧 Errores comunes y buenas prácticas<a class="headerlink" href="#capitulos-11-css-moderno-errores-comunes-y-buenas-practicas" title="Permanent link">¶</a></h2>
+<h3 id="capitulos-11-css-moderno-no-mezclar-unidades">No mezclar unidades<a class="headerlink" href="#capitulos-11-css-moderno-no-mezclar-unidades" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c">/* ❌ Malo */</span>
+<span class="p">.</span><span class="nc">elemento</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">  </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">%</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c">/* ✅ Mejor */</span>
+<span class="p">.</span><span class="nc">elemento</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="nf">clamp</span><span class="p">(</span><span class="mi">200</span><span class="kt">px</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="kt">%</span><span class="p">,</span><span class="w"> </span><span class="mi">400</span><span class="kt">px</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="capitulos-11-css-moderno-evita-important-innecesario">Evita <code>!important</code> innecesario<a class="headerlink" href="#capitulos-11-css-moderno-evita-important-innecesario" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c">/* ❌ */</span>
+<span class="p">.</span><span class="nc">boton</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">red</span><span class="w"> </span><span class="cp">!important</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c">/* ✅ */</span>
+<span class="p">.</span><span class="nc">boton</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--color-rojo</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<h3 id="capitulos-11-css-moderno-usa-prefers-reduced-motion-siempre-que-haya-animaciones">Usa <code>prefers-reduced-motion</code> siempre que haya animaciones<a class="headerlink" href="#capitulos-11-css-moderno-usa-prefers-reduced-motion-siempre-que-haya-animaciones" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="p">@</span><span class="k">media</span><span class="w"> </span><span class="o">(</span><span class="nt">prefers-reduced-motion</span><span class="o">:</span><span class="w"> </span><span class="nt">reduce</span><span class="o">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="o">*</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">animation</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="w"> </span><span class="cp">!important</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="capitulos-11-css-moderno-no-abusar-de-has-en-navegadores-no-compatibles">No abusar de <code>:has()</code> en navegadores no compatibles<a class="headerlink" href="#capitulos-11-css-moderno-no-abusar-de-has-en-navegadores-no-compatibles" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c">/* ✅ Solo si sabes que el público lo soporta */</span>
+<span class="p">.</span><span class="nc">card</span><span class="p">:</span><span class="nd">has</span><span class="o">(</span><span class="nt">img</span><span class="o">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c">/* estilos */</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
 <h2 id="capitulos-11-css-moderno-animaciones-y-transiciones">✨ Animaciones y transiciones<a class="headerlink" href="#capitulos-11-css-moderno-animaciones-y-transiciones" title="Permanent link">¶</a></h2>
 <h3 id="capitulos-11-css-moderno-transiciones">Transiciones<a class="headerlink" href="#capitulos-11-css-moderno-transiciones" title="Permanent link">¶</a></h3>
 <div class="highlight"><pre><span></span><code><span class="p">.</span><span class="nc">boton</span><span class="w"> </span><span class="p">{</span>
@@ -13435,6 +13615,79 @@ sudo<span class="w"> </span>certbot<span class="w"> </span>renew<span class="w">
 <p class="admonition-title">No olvides el catch</p>
 <p>Si no capturas los errores de una promesa, se convierten en <strong>unhandled rejections</strong> y pueden romper la app. Siempre añade `.catch()` o `try/catch`.</p>
 </div>
+<hr>
+<h2 id="capitulos-12-javascript-asincrono-buenas-practicas-y-errores-comunes">🛠️ Buenas prácticas y errores comunes<a class="headerlink" href="#capitulos-12-javascript-asincrono-buenas-practicas-y-errores-comunes" title="Permanent link">¶</a></h2>
+<p>Al trabajar con código asíncrono es fácil cometer errores que provocan bugs difíciles de depurar. A continuación, algunos consejos y trampas habituales.</p>
+<h3 id="capitulos-12-javascript-asincrono-1-no-olvides-await">1. No olvides <strong>await</strong><a class="headerlink" href="#capitulos-12-javascript-asincrono-1-no-olvides-await" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1">// ❌ Sin await: la promesa no se espera y se devuelve antes de tiempo</span>
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">obtenerUsuario</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">respuesta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s1">'/api/usuario'</span><span class="p">);</span><span class="w"> </span><span class="c1">// devuelve una Promise</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">datos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">respuesta</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span><span class="w"> </span><span class="c1">// &lt;-- error: respuesta no es un objeto Response</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">datos</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1">// ✅ Correcto: espera a que fetch se resuelva</span>
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">obtenerUsuario</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">respuesta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s1">'/api/usuario'</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">datos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">respuesta</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">datos</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="capitulos-12-javascript-asincrono-2-usa-trycatch-en-todas-las-operaciones-asincronas">2. Usa <strong>try/catch</strong> en todas las operaciones asíncronas<a class="headerlink" href="#capitulos-12-javascript-asincrono-2-usa-trycatch-en-todas-las-operaciones-asincronas" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">cargarDatos</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s1">'/api/datos'</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s1">'HTTP '</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">'Error al cargar datos:'</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">// Manejo de fallback o rethrow</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="nx">err</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="capitulos-12-javascript-asincrono-3-manejo-de-errores-en-promiseall">3. Manejo de errores en <strong>Promise.all</strong><a class="headerlink" href="#capitulos-12-javascript-asincrono-3-manejo-de-errores-en-promiseall" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1">// Si una promesa falla, Promise.all rechaza todo el conjunto</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">promises</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nx">fetch</span><span class="p">(</span><span class="s1">'/a'</span><span class="p">),</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s1">'/b'</span><span class="p">),</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s1">'/c'</span><span class="p">)];</span>
+<span class="nb">Promise</span><span class="p">.</span><span class="nx">all</span><span class="p">(</span><span class="nx">promises</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">then</span><span class="p">(</span><span class="nx">res</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">all</span><span class="p">(</span><span class="nx">res</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">r</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">json</span><span class="p">())))</span>
+<span class="w">  </span><span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="nx">err</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">'Alguna petición falló:'</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="p">));</span>
+</code></pre></div>
+<p>Si quieres que el resto continúe aunque alguna falle, usa <strong>Promise.allSettled</strong>:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">results</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">allSettled</span><span class="p">(</span><span class="nx">promises</span><span class="p">);</span>
+<span class="nx">results</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="nx">r</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">r</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'fulfilled'</span><span class="p">)</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'OK:'</span><span class="p">,</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">value</span><span class="p">);</span>
+<span class="w">  </span><span class="k">else</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">warn</span><span class="p">(</span><span class="s1">'Fallo:'</span><span class="p">,</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">reason</span><span class="p">);</span>
+<span class="p">});</span>
+</code></pre></div>
+<h3 id="capitulos-12-javascript-asincrono-4-evita-async-void-en-funciones-que-no-devuelvan-promesa">4. Evita <strong>async void</strong> en funciones que no devuelvan promesa<a class="headerlink" href="#capitulos-12-javascript-asincrono-4-evita-async-void-en-funciones-que-no-devuelvan-promesa" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1">// ❌ async sin return -&gt; devuelve undefined y no se puede encadenar</span>
+<span class="nx">button</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'click'</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">hacerAlgo</span><span class="p">();</span>
+<span class="p">});</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1">// ✅ Devuelve una promesa que puede ser manejada</span>
+<span class="nx">button</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'click'</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">hacerAlgo</span><span class="p">();</span>
+<span class="p">});</span>
+</code></pre></div>
+<h3 id="capitulos-12-javascript-asincrono-5-usa-abortcontroller-para-cancelar-peticiones">5. Usa <strong>AbortController</strong> para cancelar peticiones<a class="headerlink" href="#capitulos-12-javascript-asincrono-5-usa-abortcontroller-para-cancelar-peticiones" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">controller</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">AbortController</span><span class="p">();</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">signal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">controller</span><span class="p">.</span><span class="nx">signal</span><span class="p">;</span>
+
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">buscar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s1">'/api/busqueda?q=foo'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">signal</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">err</span><span class="p">.</span><span class="nx">name</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'AbortError'</span><span class="p">)</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Búsqueda cancelada'</span><span class="p">);</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="nx">err</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Cancelar después de 2 s</span>
+<span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">controller</span><span class="p">.</span><span class="nx">abort</span><span class="p">(),</span><span class="w"> </span><span class="mf">2000</span><span class="p">);</span>
+</code></pre></div>
 <hr>
 <h2 id="capitulos-12-javascript-asincrono-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-12-javascript-asincrono-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
 <div class="quiz" data-quiz="capitulo-12">
@@ -14120,8 +14373,74 @@ npm<span class="w"> </span>run<span class="w"> </span>dev
 </table>
 <div class="admonition tip">
 <p class="admonition-title">Prueba con un lector de pantalla</p>
-<p>Nada sustituye a probar tu web con un lector de pantalla real. En Linux puedes usar <strong>Orca</strong>, en Windows <strong>NVDA</strong> (gratis), en macOS <strong>VoiceOver</strong> (integrado).</p>
 </div>
+<h2 id="capitulos-14-accesibilidad-ejemplo-practico-formulario-accesible-con-validacion">🚀 Ejemplo práctico: Formulario accesible con validación<a class="headerlink" href="#capitulos-14-accesibilidad-ejemplo-practico-formulario-accesible-con-validacion" title="Permanent link">¶</a></h2>
+<p>A continuación tienes un mini‑formulario que sigue buenas prácticas de accesibilidad y muestra cómo validar con JavaScript sin perder la experiencia de teclado.</p>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">form</span> <span class="na">id</span><span class="o">=</span><span class="s">"contact-form"</span> <span class="na">novalidate</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">fieldset</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">legend</span><span class="p">&gt;</span>Contacto<span class="p">&lt;/</span><span class="nt">legend</span><span class="p">&gt;</span>
+
+    <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"name"</span><span class="p">&gt;</span>Nombre:<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"text"</span> <span class="na">id</span><span class="o">=</span><span class="s">"name"</span> <span class="na">name</span><span class="o">=</span><span class="s">"name"</span> <span class="na">required</span> <span class="na">aria-describedby</span><span class="o">=</span><span class="s">"name-error"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">small</span> <span class="na">id</span><span class="o">=</span><span class="s">"name-error"</span> <span class="na">class</span><span class="o">=</span><span class="s">"error"</span> <span class="na">aria-live</span><span class="o">=</span><span class="s">"polite"</span><span class="p">&gt;&lt;/</span><span class="nt">small</span><span class="p">&gt;</span>
+
+    <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"email"</span><span class="p">&gt;</span>Correo electrónico:<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"email"</span> <span class="na">id</span><span class="o">=</span><span class="s">"email"</span> <span class="na">name</span><span class="o">=</span><span class="s">"email"</span> <span class="na">required</span> <span class="na">aria-describedby</span><span class="o">=</span><span class="s">"email-error"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">small</span> <span class="na">id</span><span class="o">=</span><span class="s">"email-error"</span> <span class="na">class</span><span class="o">=</span><span class="s">"error"</span> <span class="na">aria-live</span><span class="o">=</span><span class="s">"polite"</span><span class="p">&gt;&lt;/</span><span class="nt">small</span><span class="p">&gt;</span>
+
+    <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"submit"</span><span class="p">&gt;</span>Enviar<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">fieldset</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c">/* Enfoca visible con contraste suficiente */</span>
+<span class="p">:</span><span class="nd">focus-visible</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">outline</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#0066cc</span><span class="p">;</span>
+<span class="w">  </span><span class="k">outline-offset</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c">/* Mensajes de error en rojo pero con suficiente contraste */</span>
+<span class="p">.</span><span class="nc">error</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#d8000c</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'contact-form'</span><span class="p">).</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'submit'</span><span class="p">,</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">e</span><span class="p">.</span><span class="nx">preventDefault</span><span class="p">();</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">elements</span><span class="p">.</span><span class="nx">name</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">email</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">elements</span><span class="p">.</span><span class="nx">email</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">valid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+
+<span class="w">  </span><span class="c1">// Reset errors</span>
+<span class="w">  </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'name-error'</span><span class="p">).</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">  </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'email-error'</span><span class="p">).</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">name</span><span class="p">.</span><span class="nx">value</span><span class="p">.</span><span class="nx">trim</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'name-error'</span><span class="p">).</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Introduce tu nombre.'</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">name</span><span class="p">.</span><span class="nx">focus</span><span class="p">();</span>
+<span class="w">    </span><span class="nx">valid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">email</span><span class="p">.</span><span class="nx">value</span><span class="p">.</span><span class="nx">trim</span><span class="p">()</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="sr">/^[^@\s]+@[^@\s]+\.[^@\s]+$/</span><span class="p">.</span><span class="nx">test</span><span class="p">(</span><span class="nx">email</span><span class="p">.</span><span class="nx">value</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'email-error'</span><span class="p">).</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Introduce un correo válido.'</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">valid</span><span class="p">)</span><span class="w"> </span><span class="nx">email</span><span class="p">.</span><span class="nx">focus</span><span class="p">();</span>
+<span class="w">    </span><span class="nx">valid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">valid</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Aquí iría la lógica de envío (fetch, AJAX, etc.)</span>
+<span class="w">    </span><span class="nx">alert</span><span class="p">(</span><span class="s1">'¡Formulario enviado correctamente!'</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">});</span>
+</code></pre></div>
+<h3 id="capitulos-14-accesibilidad-que-observar">Qué observar<a class="headerlink" href="#capitulos-14-accesibilidad-que-observar" title="Permanent link">¶</a></h3>
+<ul>
+<li>Cada <code>&lt;input&gt;</code> está asociado a su <code>&lt;label&gt;</code> mediante <code>for</code>/<code>id</code>.</li>
+<li>Los mensajes de error usan <code>aria-describedby</code> y <code>aria-live="polite"</code> para que los lectores de pantalla los anuncien.</li>
+<li>No se elimina el <code>outline</code>; se mejora su contraste.</li>
+<li>
+<p>La validación se hace con JavaScript pero sin impedir la navegación por teclado.</p>
+<p>Nada sustituye a probar tu web con un lector de pantalla real. En Linux puedes usar <strong>Orca</strong>, en Windows <strong>NVDA</strong> (gratis), en macOS <strong>VoiceOver</strong> (integrado).</p>
+</li>
+</ul>
 <hr>
 <h2 id="capitulos-14-accesibilidad-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-14-accesibilidad-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
 <div class="quiz" data-quiz="capitulo-14">
@@ -14336,6 +14655,64 @@ npm<span class="w"> </span>run<span class="w"> </span>dev
 <p class="admonition-title">strict: true</p>
 <p>Activa <code>strict: true</code> desde el primer día. Es más estricto, pero te ahorra bugs. Puedes relajarlo después si es necesario.</p>
 </div>
+<hr>
+<h2 id="capitulos-15-typescript-errores-comunes-y-buenas-practicas">⚠️ Errores comunes y buenas prácticas<a class="headerlink" href="#capitulos-15-typescript-errores-comunes-y-buenas-practicas" title="Permanent link">¶</a></h2>
+<h3 id="capitulos-15-typescript-errores-habituales">Errores habituales<a class="headerlink" href="#capitulos-15-typescript-errores-habituales" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Olvidar exportar</strong> un tipo o interfaz y luego intentar importarlo.
+  <div class="highlight"><pre><span></span><code><span class="c1">// utils.ts</span>
+<span class="kd">interface</span><span class="w"> </span><span class="nx">Usuario</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span><span class="w"> </span><span class="nx">nombre</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">}</span>
+<span class="c1">// otro archivo</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Usuario</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./utils"</span><span class="p">;</span><span class="w"> </span><span class="c1">// Error: 'Usuario' no se exporta</span>
+</code></pre></div></li>
+<li><strong>Uso indiscriminado de <code>any</code></strong> que elimina la seguridad del tipado.
+  <div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nx">datos</span><span class="o">:</span><span class="w"> </span><span class="kt">any</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">fetchDatos</span><span class="p">();</span><span class="w"> </span><span class="c1">// pierde información de tipo</span>
+<span class="nx">datos</span><span class="p">.</span><span class="nx">propiedadInexistente</span><span class="p">;</span><span class="w"> </span><span class="c1">// No hay aviso del compilador</span>
+</code></pre></div></li>
+<li><strong>No activar <code>strict</code></strong> en <code>tsconfig.json</code>, lo que permite pasar por alto muchos chequeos.
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"compilerOptions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// "strict": true, // ← habilítalo</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+</ul>
+<h3 id="capitulos-15-typescript-buenas-practicas">Buenas prácticas<a class="headerlink" href="#capitulos-15-typescript-buenas-practicas" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Prefiere <code>unknown</code> en vez de <code>any</code></strong> y realiza una comprobación de tipo antes de usarlo.
+  <div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">procesa</span><span class="p">(</span><span class="nx">valor</span><span class="o">:</span><span class="w"> </span><span class="kt">unknown</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">valor</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"string"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">valor</span><span class="p">.</span><span class="nx">toUpperCase</span><span class="p">());</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Usa <code>as const</code></strong> para crear valores literales inmutables y que el compilador infiera tipos exactos.
+  <div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">colores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"rojo"</span><span class="p">,</span><span class="w"> </span><span class="s2">"verde"</span><span class="p">,</span><span class="w"> </span><span class="s2">"azul"</span><span class="p">]</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kd">const</span><span class="p">;</span>
+<span class="kr">type</span><span class="w"> </span><span class="nx">Color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">typeof</span><span class="w"> </span><span class="nx">colores</span><span class="p">[</span><span class="kt">number</span><span class="p">];</span><span class="w"> </span><span class="c1">// 'rojo' | 'verde' | 'azul'</span>
+</code></pre></div></li>
+<li><strong>Mantén <code>strict</code> activado</strong> y ajusta configuraciones específicas sólo cuando sea necesario.
+  <div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"compilerOptions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"strict"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"noImplicitAny"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"strictNullChecks"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><strong>Documenta tus tipos</strong> con comentarios JSDoc para que el IDE ofrezca mejor ayuda.
+  <div class="highlight"><pre><span></span><code><span class="cm">/**</span>
+<span class="cm"> * Representa una tarea en la lista.</span>
+<span class="cm"> */</span>
+<span class="kd">interface</span><span class="w"> </span><span class="nx">Tarea</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="cm">/** Identificador único */</span>
+<span class="w">  </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="w">  </span><span class="cm">/** Descripción de la tarea */</span>
+<span class="w">  </span><span class="nx">descripcion</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">  </span><span class="cm">/** Estado actual */</span>
+<span class="w">  </span><span class="nx">estado</span><span class="o">:</span><span class="w"> </span><span class="s2">"pendiente"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"completada"</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></li>
+</ul>
 <hr>
 <h2 id="capitulos-15-typescript-typescript-en-la-practica">🔄 TypeScript en la práctica<a class="headerlink" href="#capitulos-15-typescript-typescript-en-la-practica" title="Permanent link">¶</a></h2>
 <h3 id="capitulos-15-typescript-con-vite">Con Vite<a class="headerlink" href="#capitulos-15-typescript-con-vite" title="Permanent link">¶</a></h3>
@@ -15322,6 +15699,57 @@ https://pagespeed.web.dev/
 └── styles/
     └── global.css
 </code></pre></div>
+<hr>
+<h2 id="capitulos-18-arquitectura-ejemplo-practico-moderno">🚀 Ejemplo práctico moderno<a class="headerlink" href="#capitulos-18-arquitectura-ejemplo-practico-moderno" title="Permanent link">¶</a></h2>
+<p>A continuación tienes un ejemplo real de una aplicación React con Vite, TypeScript y Zustand que sigue la arquitectura feature‑first.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Crear proyecto</span>
+npm<span class="w"> </span>create<span class="w"> </span>vite@latest<span class="w"> </span>mi‑tienda<span class="w"> </span>--<span class="w"> </span>--template<span class="w"> </span>react-ts
+<span class="nb">cd</span><span class="w"> </span>mi‑tienda
+npm<span class="w"> </span>install<span class="w"> </span>zustand
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1">// src/features/productos/components/ListaProductos.tsx</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">useProductos</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'../hooks/useProductos'</span><span class="p">;</span>
+
+<span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">ListaProductos</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">productos</span><span class="p">,</span><span class="w"> </span><span class="nx">cargar</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useProductos</span><span class="p">();</span>
+
+<span class="w">  </span><span class="nx">useEffect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">cargar</span><span class="p">();</span>
+<span class="w">  </span><span class="p">},</span><span class="w"> </span><span class="p">[]);</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">ul</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">{</span><span class="nx">productos</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">p</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span>
+<span class="w">        </span><span class="p">&lt;</span><span class="nt">li</span><span class="w"> </span><span class="na">key</span><span class="o">=</span><span class="p">{</span><span class="nx">p</span><span class="p">.</span><span class="nx">id</span><span class="p">}&gt;{</span><span class="nx">p</span><span class="p">.</span><span class="nx">nombre</span><span class="p">}</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">{</span><span class="nx">p</span><span class="p">.</span><span class="nx">precio</span><span class="p">}</span><span class="err">€</span><span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">))}</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1">// src/features/productos/hooks/useProductos.ts</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">create</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'zustand'</span><span class="p">;</span>
+
+<span class="kd">interface</span><span class="w"> </span><span class="nx">Producto</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">nombre</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">precio</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">interface</span><span class="w"> </span><span class="nx">Estado</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">productos</span><span class="o">:</span><span class="w"> </span><span class="kt">Producto</span><span class="p">[];</span>
+<span class="w">  </span><span class="nx">cargar</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Promise</span><span class="p">&lt;</span><span class="nt">void</span><span class="p">&gt;;</span>
+<span class="p">}</span>
+
+<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">useProductos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">create</span><span class="p">&lt;</span><span class="nt">Estado</span><span class="p">&gt;((</span><span class="nx">set</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span>
+<span class="w">  </span><span class="nx">productos</span><span class="o">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="nx">cargar</span><span class="o">:</span><span class="w"> </span><span class="kt">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s1">'/api/productos'</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
+<span class="w">    </span><span class="nx">set</span><span class="p">({</span><span class="w"> </span><span class="nx">productos</span><span class="o">:</span><span class="w"> </span><span class="kt">data</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="p">}));</span>
+</code></pre></div>
+<p>Con esta estructura, cada feature tiene sus componentes, hooks y lógica de negocio aislados, facilitando pruebas y reutilización.</p>
 <hr>
 <h2 id="capitulos-18-arquitectura-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-18-arquitectura-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
 <div class="quiz" data-quiz="capitulo-18">
@@ -16383,6 +16811,89 @@ git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </
 </div>
 
 <hr>
+<h2 id="capitulos-21-web-components-ejemplo-practico-moderno">🚀 Ejemplo práctico moderno<a class="headerlink" href="#capitulos-21-web-components-ejemplo-practico-moderno" title="Permanent link">¶</a></h2>
+<p>A continuación tienes un ejemplo completo de un componente que muestra una lista de tareas y permite marcarlas como completadas. Usa ES modules y <strong>TypeScript</strong> para tipar los atributos y eventos.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// archivo: todo-list.ts</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">LitElement</span><span class="p">,</span><span class="w"> </span><span class="nx">html</span><span class="p">,</span><span class="w"> </span><span class="nx">css</span><span class="p">,</span><span class="w"> </span><span class="nx">property</span><span class="p">,</span><span class="w"> </span><span class="nx">customElement</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'lit'</span><span class="p">;</span>
+
+<span class="kd">interface</span><span class="w"> </span><span class="nx">Tarea</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">completada</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">@customElement</span><span class="p">(</span><span class="s1">'todo-list'</span><span class="p">)</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nx">TodoList</span><span class="w"> </span><span class="k">extends</span><span class="w"> </span><span class="nx">LitElement</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">@property</span><span class="p">({</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="nb">Array</span><span class="w"> </span><span class="p">})</span>
+<span class="w">  </span><span class="nx">tareas</span><span class="o">:</span><span class="w"> </span><span class="kt">Tarea</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="nx">styles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">css</span><span class="sb">`</span>
+<span class="sb">    .completada { text-decoration: line-through; color: #777; }</span>
+<span class="sb">    button { margin-left: 0.5rem; }</span>
+<span class="sb">  `</span><span class="p">;</span>
+
+<span class="w">  </span><span class="nx">render</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">html</span><span class="sb">`</span>
+<span class="sb">      &lt;ul&gt;</span>
+<span class="sb">        </span><span class="si">${</span><span class="k">this</span><span class="p">.</span><span class="nx">tareas</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span>
+<span class="w">          </span><span class="nx">t</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">html</span><span class="sb">`</span>
+<span class="sb">            &lt;li class=</span><span class="si">${</span><span class="nx">t</span><span class="p">.</span><span class="nx">completada</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'completada'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="sb">&gt;</span>
+<span class="sb">              </span><span class="si">${</span><span class="nx">t</span><span class="p">.</span><span class="nx">texto</span><span class="si">}</span>
+<span class="sb">              &lt;button @click=</span><span class="si">${</span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">toggle</span><span class="p">(</span><span class="nx">t</span><span class="p">.</span><span class="nx">id</span><span class="p">)</span><span class="si">}</span><span class="sb">&gt;</span>
+<span class="sb">                </span><span class="si">${</span><span class="nx">t</span><span class="p">.</span><span class="nx">completada</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'Desmarcar'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'Completar'</span><span class="si">}</span>
+<span class="sb">              &lt;/button&gt;</span>
+<span class="sb">            &lt;/li&gt;</span>
+<span class="sb">          `</span>
+<span class="w">        </span><span class="p">)</span><span class="si">}</span>
+<span class="sb">      &lt;/ul&gt;</span>
+<span class="sb">    `</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="nx">toggle</span><span class="p">(</span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="nx">tareas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">tareas</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">t</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">      </span><span class="nx">t</span><span class="p">.</span><span class="nx">id</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">id</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="nx">t</span><span class="p">,</span><span class="w"> </span><span class="nx">completada</span><span class="o">:</span><span class="w"> </span><span class="o">!</span><span class="nx">t</span><span class="p">.</span><span class="nx">completada</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">t</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="nx">dispatchEvent</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">CustomEvent</span><span class="p">(</span><span class="s1">'cambio'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">detail</span><span class="o">:</span><span class="w"> </span><span class="kt">this.tareas</span><span class="w"> </span><span class="p">}));</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>En tu página HTML solo tienes que importar el módulo y usar la etiqueta:</p>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">script</span> <span class="na">type</span><span class="o">=</span><span class="s">"module"</span> <span class="na">src</span><span class="o">=</span><span class="s">"./todo-list.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">todo-list</span><span class="p">&gt;&lt;/</span><span class="nt">todo-list</span><span class="p">&gt;</span>
+</code></pre></div>
+<hr>
+<h2 id="capitulos-21-web-components-errores-comunes">⚠️ Errores comunes<a class="headerlink" href="#capitulos-21-web-components-errores-comunes" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1">// ❌ Olvidar el guion en el nombre del custom element</span>
+<span class="kd">class</span><span class="w"> </span><span class="nx">MiBoton</span><span class="w"> </span><span class="k">extends</span><span class="w"> </span><span class="nx">HTMLElement</span><span class="w"> </span><span class="p">{}</span>
+<span class="nx">customElements</span><span class="p">.</span><span class="nx">define</span><span class="p">(</span><span class="s1">'miBoton'</span><span class="p">,</span><span class="w"> </span><span class="nx">MiBoton</span><span class="p">);</span><span class="w"> </span><span class="c1">// ❌ error: name must contain a hyphen</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1">// ❌ No llamar a super() en el constructor</span>
+<span class="kd">class</span><span class="w"> </span><span class="nx">BadComponent</span><span class="w"> </span><span class="k">extends</span><span class="w"> </span><span class="nx">HTMLElement</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kr">constructor</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// super(); // &lt;-- falta</span>
+<span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="nx">attachShadow</span><span class="p">({</span><span class="w"> </span><span class="nx">mode</span><span class="o">:</span><span class="w"> </span><span class="s1">'open'</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1">// ❌ attributeChangedCallback con firma incorrecta</span>
+<span class="kd">class</span><span class="w"> </span><span class="nx">WrongAttr</span><span class="w"> </span><span class="k">extends</span><span class="w"> </span><span class="nx">HTMLElement</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="nx">get</span><span class="w"> </span><span class="nx">observedAttributes</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">[</span><span class="s1">'valor'</span><span class="p">];</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nx">attributeChangedCallback</span><span class="p">(</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">oldVal</span><span class="p">,</span><span class="w"> </span><span class="nx">newVal</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// El primer parámetro debe ser el nombre del atributo, no el valor</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">oldVal</span><span class="p">,</span><span class="w"> </span><span class="nx">newVal</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1">// ❌ No actualizar el DOM al cambiar atributos observados</span>
+<span class="kd">class</span><span class="w"> </span><span class="nx">NoRender</span><span class="w"> </span><span class="k">extends</span><span class="w"> </span><span class="nx">HTMLElement</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="nx">get</span><span class="w"> </span><span class="nx">observedAttributes</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">[</span><span class="s1">'texto'</span><span class="p">];</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nx">attributeChangedCallback</span><span class="p">(</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">oldVal</span><span class="p">,</span><span class="w"> </span><span class="nx">newVal</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Falta re‑renderizar el contenido</span>
+<span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">newVal</span><span class="p">;</span><span class="w"> </span><span class="c1">// ✅ solución rápida</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Corrigiendo estos errores evitarás que tu componente falle en tiempo de ejecución.</p>
 <h2 id="capitulos-21-web-components-siguiente-paso">➡️ Siguiente paso<a class="headerlink" href="#capitulos-21-web-components-siguiente-paso" title="Permanent link">¶</a></h2>
 <p><a class="md-button md-button--primary" href="#capitulos-22-pwa">Ir al Capítulo 22 — Progressive Web Apps (PWA)</a>
 <a class="md-button" href="#.">Volver al índice</a></p></div></body></html></section><section class="print-page" id="capitulos-22-pwa" heading-number="2.6.2"><html><head>
@@ -16622,6 +17133,54 @@ F12<span class="w"> </span>-&gt;<span class="w"> </span>Lighthouse<span class="w
 <li>❌ <strong>No cachees el HTML para siempre</strong>: los usuarios no verán actualizaciones.</li>
 </ul>
 <hr>
+<h2 id="capitulos-22-pwa-ejemplo-practico-moderno">🛠️ Ejemplo práctico moderno<a class="headerlink" href="#capitulos-22-pwa-ejemplo-practico-moderno" title="Permanent link">¶</a></h2>
+<p>A continuación tienes un ejemplo rápido de cómo crear un Service Worker usando <strong>Workbox</strong>, que automatiza la generación de la caché y la actualización.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Instala Workbox CLI globalmente</span>
+npm<span class="w"> </span>install<span class="w"> </span>workbox-cli<span class="w"> </span>--global
+
+<span class="c1"># Genera el service worker a partir de la configuración</span>
+workbox<span class="w"> </span>generateSW<span class="w"> </span>workbox-config.js
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1">// workbox-config.js</span>
+<span class="nx">module</span><span class="p">.</span><span class="nx">exports</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// Carpeta donde está la build de tu sitio</span>
+<span class="w">  </span><span class="nx">globDirectory</span><span class="o">:</span><span class="w"> </span><span class="s2">"dist/"</span><span class="p">,</span>
+<span class="w">  </span><span class="c1">// Qué archivos incluir en la caché</span>
+<span class="w">  </span><span class="nx">globPatterns</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"**/*.{html,js,css,png,jpg,svg}"</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="c1">// Archivo de salida del Service Worker</span>
+<span class="w">  </span><span class="nx">swDest</span><span class="o">:</span><span class="w"> </span><span class="s2">"dist/sw.js"</span><span class="p">,</span>
+<span class="w">  </span><span class="c1">// Opciones recomendadas</span>
+<span class="w">  </span><span class="nx">clientsClaim</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">skipWaiting</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>Una vez generado, registra el Service Worker en tu página principal:</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="s1">'serviceWorker'</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nx">navigator</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">navigator</span><span class="p">.</span><span class="nx">serviceWorker</span><span class="p">.</span><span class="nx">register</span><span class="p">(</span><span class="s1">'/sw.js'</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="nx">then</span><span class="p">(</span><span class="nx">reg</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Workbox SW registrado'</span><span class="p">,</span><span class="w"> </span><span class="nx">reg</span><span class="p">))</span>
+<span class="w">    </span><span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="nx">err</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">'Error al registrar SW'</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="capitulos-22-pwa-errores-comunes-y-como-evitarlos">🚫 Errores comunes y cómo evitarlos<a class="headerlink" href="#capitulos-22-pwa-errores-comunes-y-como-evitarlos" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Olvidar HTTPS</strong>: los Service Workers solo funcionan en origen seguro (HTTPS) o en <code>localhost</code>. Asegúrate de servir tu sitio con certificado SSL.</li>
+<li><strong>Cachear el HTML de forma indefinida</strong>: si cacheas <code>index.html</code> sin estrategia de actualización, los usuarios no verán cambios. Usa <code>NetworkFirst</code> o <code>StaleWhileRevalidate</code> para HTML.</li>
+<li><strong>No manejar la actualización del Service Worker</strong>: sin el evento <code>activate</code> los usuarios seguirán usando la versión antigua. Añade:
+  <div class="highlight"><pre><span></span><code><span class="nx">self</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'activate'</span><span class="p">,</span><span class="w"> </span><span class="nx">event</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">event</span><span class="p">.</span><span class="nx">waitUntil</span><span class="p">(</span><span class="nx">self</span><span class="p">.</span><span class="nx">clients</span><span class="p">.</span><span class="nx">claim</span><span class="p">());</span>
+<span class="p">});</span>
+</code></pre></div></li>
+<li><strong>Ignorar la caída de la red</strong>: siempre proporciona un fallback para peticiones fallidas, por ejemplo:
+  <div class="highlight"><pre><span></span><code><span class="nx">self</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'fetch'</span><span class="p">,</span><span class="w"> </span><span class="nx">event</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">event</span><span class="p">.</span><span class="nx">respondWith</span><span class="p">(</span>
+<span class="w">    </span><span class="nx">fetch</span><span class="p">(</span><span class="nx">event</span><span class="p">.</span><span class="nx">request</span><span class="p">).</span><span class="k">catch</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">caches</span><span class="p">.</span><span class="nx">match</span><span class="p">(</span><span class="s1">'/offline.html'</span><span class="p">))</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">});</span>
+</code></pre></div></li>
+<li><strong>Sobrecargar la caché</strong>: cachear recursos pesados sin límite puede agotar el almacenamiento del usuario. Limita la caché y elimina versiones antiguas en <code>activate</code>.</li>
+</ul>
 <h2 id="capitulos-22-pwa-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-22-pwa-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
 <div class="quiz" data-quiz="capitulo-22">
 <div class="quiz-question" data-answer="b">
@@ -16848,6 +17407,127 @@ WebSocket: conexión persistente ↔ mensajes en ambos sentidos
 <li>✅ <strong>Valida los datos</strong> que llegan del cliente.</li>
 <li>❌ <strong>No uses WebSockets para todo</strong>: para CRUD simple, HTTP es suficiente.</li>
 </ul>
+<h2 id="capitulos-23-websockets-ejemplo-practico-moderno">🛠️ Ejemplo práctico moderno<a class="headerlink" href="#capitulos-23-websockets-ejemplo-practico-moderno" title="Permanent link">¶</a></h2>
+<p>A continuación tienes un ejemplo completo y <strong>moderno</strong> de una aplicación de chat que usa WebSockets con:</p>
+<ul>
+<li><strong>Token JWT</strong> para autenticación al conectar.</li>
+<li><strong>Heartbeat</strong> (ping/pong) para detectar conexiones inactivas.</li>
+<li><strong>Reconexión</strong> con back‑off exponencial.</li>
+</ul>
+<h3 id="capitulos-23-websockets-1-servidor-nodejs-ws">1. Servidor (Node.js + ws)<a class="headerlink" href="#capitulos-23-websockets-1-servidor-nodejs-ws" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>init<span class="w"> </span>-y
+npm<span class="w"> </span>install<span class="w"> </span>ws<span class="w"> </span>jsonwebtoken
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1">// server.js</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">WebSocketServer</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"ws"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">jwt</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"jsonwebtoken"</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">SECRET</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"mi_secreto_super_seguro"</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">wss</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">WebSocketServer</span><span class="p">({</span><span class="w"> </span><span class="nx">port</span><span class="o">:</span><span class="w"> </span><span class="mf">8080</span><span class="w"> </span><span class="p">});</span>
+
+<span class="nx">wss</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"connection"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">ws</span><span class="p">,</span><span class="w"> </span><span class="nx">req</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// 1️⃣ Obtener el token del query string: ws://localhost:8080?token=...</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">params</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">URLSearchParams</span><span class="p">(</span><span class="nx">req</span><span class="p">.</span><span class="nx">url</span><span class="o">?</span><span class="p">.</span><span class="nx">substring</span><span class="p">(</span><span class="mf">1</span><span class="p">));</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">params</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s2">"token"</span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">payload</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">jwt</span><span class="p">.</span><span class="nx">verify</span><span class="p">(</span><span class="nx">token</span><span class="p">,</span><span class="w"> </span><span class="nx">SECRET</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">ws</span><span class="p">.</span><span class="nx">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">payload</span><span class="p">;</span><span class="w"> </span><span class="c1">// guardamos datos del usuario</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Usuario </span><span class="si">${</span><span class="nx">payload</span><span class="p">.</span><span class="nx">sub</span><span class="si">}</span><span class="sb"> conectado`</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">ws</span><span class="p">.</span><span class="nx">close</span><span class="p">(</span><span class="mf">4001</span><span class="p">,</span><span class="w"> </span><span class="s2">"Token inválido"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c1">// 2️⃣ Heartbeat</span>
+<span class="w">  </span><span class="nx">ws</span><span class="p">.</span><span class="nx">isAlive</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">ws</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"pong"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">ws</span><span class="p">.</span><span class="nx">isAlive</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">));</span>
+
+<span class="w">  </span><span class="nx">ws</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"message"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">msg</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Reenviamos a todos los clientes autenticados</span>
+<span class="w">    </span><span class="nx">wss</span><span class="p">.</span><span class="nx">clients</span><span class="p">.</span><span class="nx">forEach</span><span class="p">((</span><span class="nx">client</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">client</span><span class="p">.</span><span class="nx">readyState</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">client</span><span class="p">.</span><span class="nx">isAlive</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">client</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span><span class="nx">msg</span><span class="p">);</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="w">  </span><span class="p">});</span>
+
+<span class="w">  </span><span class="nx">ws</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"close"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Usuario </span><span class="si">${</span><span class="nx">ws</span><span class="p">.</span><span class="nx">user</span><span class="o">?</span><span class="p">.</span><span class="nx">sub</span><span class="si">}</span><span class="sb"> desconectado`</span><span class="p">));</span>
+<span class="p">});</span>
+
+<span class="c1">// Ping cada 30 s</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">interval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">setInterval</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">wss</span><span class="p">.</span><span class="nx">clients</span><span class="p">.</span><span class="nx">forEach</span><span class="p">((</span><span class="nx">ws</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">ws</span><span class="p">.</span><span class="nx">isAlive</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">ws</span><span class="p">.</span><span class="nx">terminate</span><span class="p">();</span>
+<span class="w">    </span><span class="nx">ws</span><span class="p">.</span><span class="nx">isAlive</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">ws</span><span class="p">.</span><span class="nx">ping</span><span class="p">();</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="p">},</span><span class="w"> </span><span class="mf">30000</span><span class="p">);</span>
+</code></pre></div>
+<h3 id="capitulos-23-websockets-2-cliente-html-javascript">2. Cliente (HTML + JavaScript)<a class="headerlink" href="#capitulos-23-websockets-2-cliente-html-javascript" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">"es"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">"UTF-8"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Chat WebSocket con JWT<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">#</span><span class="nn">chat</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#ccc</span><span class="p">;</span><span class="w"> </span><span class="k">height</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">overflow-y</span><span class="p">:</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span><span class="w"> </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">#</span><span class="nn">msg</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">80</span><span class="kt">%</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"chat"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"msg"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Escribe un mensaje"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">button</span> <span class="na">id</span><span class="o">=</span><span class="s">"send"</span><span class="p">&gt;</span>Enviar<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+
+  <span class="p">&lt;</span><span class="nt">script</span> <span class="na">type</span><span class="o">=</span><span class="s">"module"</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">prompt</span><span class="p">(</span><span class="s2">"Introduce tu JWT"</span><span class="p">);</span><span class="w"> </span><span class="c1">// en producción vendría de tu login</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">ws</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">attempts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kd">function</span><span class="w"> </span><span class="nx">connect</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">ws</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">WebSocket</span><span class="p">(</span><span class="sb">`ws://localhost:8080?token=</span><span class="si">${</span><span class="nx">token</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+
+<span class="w">      </span><span class="nx">ws</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"open"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"Conectado al servidor"</span><span class="p">);</span>
+<span class="w">        </span><span class="nx">attempts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="w">      </span><span class="p">});</span>
+
+<span class="w">      </span><span class="nx">ws</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"message"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="nx">chat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"chat"</span><span class="p">);</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="nx">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">"p"</span><span class="p">);</span>
+<span class="w">        </span><span class="nx">p</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">data</span><span class="p">;</span>
+<span class="w">        </span><span class="nx">chat</span><span class="p">.</span><span class="nx">appendChild</span><span class="p">(</span><span class="nx">p</span><span class="p">);</span>
+<span class="w">        </span><span class="nx">chat</span><span class="p">.</span><span class="nx">scrollTop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">chat</span><span class="p">.</span><span class="nx">scrollHeight</span><span class="p">;</span>
+<span class="w">      </span><span class="p">});</span>
+
+<span class="w">      </span><span class="nx">ws</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"close"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"Conexión cerrada, reconectando…"</span><span class="p">);</span>
+<span class="w">        </span><span class="nx">attempts</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="nx">delay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">min</span><span class="p">(</span><span class="mf">1000</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">2</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="nx">attempts</span><span class="p">,</span><span class="w"> </span><span class="mf">30000</span><span class="p">);</span>
+<span class="w">        </span><span class="nx">setTimeout</span><span class="p">(</span><span class="nx">connect</span><span class="p">,</span><span class="w"> </span><span class="nx">delay</span><span class="p">);</span>
+<span class="w">      </span><span class="p">});</span>
+
+<span class="w">      </span><span class="nx">ws</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"error"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">ws</span><span class="p">.</span><span class="nx">close</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nx">connect</span><span class="p">();</span>
+
+<span class="w">    </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"send"</span><span class="p">).</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">input</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"msg"</span><span class="p">);</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">ws</span><span class="p">.</span><span class="nx">readyState</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">WebSocket</span><span class="p">.</span><span class="nx">OPEN</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">ws</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span><span class="w"> </span><span class="nx">user</span><span class="o">:</span><span class="w"> </span><span class="s2">"Yo"</span><span class="p">,</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="nx">input</span><span class="p">.</span><span class="nx">value</span><span class="w"> </span><span class="p">}));</span>
+<span class="w">        </span><span class="nx">input</span><span class="p">.</span><span class="nx">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="p">;</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="w">  </span><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<blockquote>
+<p><strong>Nota:</strong> Este ejemplo usa <strong>ESM</strong> (<code>import</code>) y <strong>JWT</strong>; adapta la lógica de generación del token a tu backend.</p>
+</blockquote>
 <hr>
 <h2 id="capitulos-23-websockets-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-23-websockets-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
 <div class="quiz" data-quiz="capitulo-23">
@@ -17672,6 +18352,32 @@ npm<span class="w"> </span>run<span class="w"> </span>storybook
 </div>
 <hr>
 <h2 id="capitulos-25-design-systems-gobernanza">🏛️ Gobernanza<a class="headerlink" href="#capitulos-25-design-systems-gobernanza" title="Permanent link">¶</a></h2>
+<h2 id="capitulos-25-design-systems-errores-comunes-y-buenas-practicas">⚙️ Errores comunes y buenas prácticas<a class="headerlink" href="#capitulos-25-design-systems-errores-comunes-y-buenas-practicas" title="Permanent link">¶</a></h2>
+<ul>
+<li>❌ No usar tokens para valores estáticos en cada componente.</li>
+<li>❌ Ignorar la accesibilidad (role, aria-label).</li>
+<li>❌ No versionar cambios que rompen backward.</li>
+</ul>
+<p>✅ Usa hooks como <code>useTheme</code> para tokens.
+✅ Utiliza CSS Modules o Styled Components para scoping.
+✅ Automatiza linting con eslint-plugin-react.</p>
+<h3 id="capitulos-25-design-systems-ejemplo-de-error-comun-color-hardcoded">Ejemplo de error común: color hardcoded<a class="headerlink" href="#capitulos-25-design-systems-ejemplo-de-error-comun-color-hardcoded" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1">// Mal</span>
+<span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">style</span><span class="o">=</span><span class="p">{{</span><span class="w"> </span><span class="nx">backgroundColor</span><span class="o">:</span><span class="w"> </span><span class="s1">'#6a5acd'</span><span class="w"> </span><span class="p">}}&gt;&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+</code></pre></div>
+<h3 id="capitulos-25-design-systems-solucion-correcta">Solución correcta<a class="headerlink" href="#capitulos-25-design-systems-solucion-correcta" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1">// Bien</span>
+<span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"btn btn--primary"</span><span class="p">&gt;&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+</code></pre></div>
+<h3 id="capitulos-25-design-systems-ejemplo-de-uso-de-tokens-con-styled-components">Ejemplo de uso de tokens con styled-components<a class="headerlink" href="#capitulos-25-design-systems-ejemplo-de-uso-de-tokens-con-styled-components" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="nx">styled</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'styled-components'</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">Button</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">styled</span><span class="p">.</span><span class="nx">button</span><span class="sb">`</span>
+<span class="sb">  background: var(--color-primary);</span>
+<span class="sb">  padding: var(--space-2);</span>
+<span class="sb">  border-radius: var(--radius-md);</span>
+<span class="sb">`</span><span class="p">;</span>
+</code></pre></div>
 <p>Un design system sin gobernanza muere en 6 meses. Necesitas:</p>
 <ul>
 <li><strong>Owner</strong>: alguien responsable del sistema.</li>
@@ -17890,6 +18596,43 @@ HTTPS: navegador → cifrado TLS → servidor   (✅ seguro)
 <p>Usa <code>Content-Security-Policy-Report-Only</code> al principio para ver qué se rompe sin bloquear nada. Cuando esté limpio, cambia a <code>Content-Security-Policy</code>.</p>
 </div>
 <hr>
+<h2 id="capitulos-26-seguridad-buenas-practicas-y-errores-comunes">🛠️ Buenas prácticas y errores comunes<a class="headerlink" href="#capitulos-26-seguridad-buenas-practicas-y-errores-comunes" title="Permanent link">¶</a></h2>
+<h3 id="capitulos-26-seguridad-errores-frecuentes">Errores frecuentes<a class="headerlink" href="#capitulos-26-seguridad-errores-frecuentes" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Validar datos del lado del cliente y del servidor</strong>: confiar solo en la validación del cliente permite evadirla.</li>
+<li><strong>Usar <code>innerHTML</code> sin sanitizar</strong>: abre la puerta a XSS.</li>
+<li><strong>Exponer cabeceras de seguridad</strong>: olvidar <code>X-Frame-Options</code> o <code>X-Content-Type-Options</code>.</li>
+<li><strong>Desactivar <code>SameSite</code></strong> en cookies de sesión.</li>
+<li><strong>Hardcodear secretos</strong> en el código fuente o repositorios públicos.</li>
+</ul>
+<h3 id="capitulos-26-seguridad-buenas-practicas-recomendadas">Buenas prácticas recomendadas<a class="headerlink" href="#capitulos-26-seguridad-buenas-practicas-recomendadas" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># 1. Genera y rota secret keys automáticamente</span>
+openssl<span class="w"> </span>rand<span class="w"> </span>-base64<span class="w"> </span><span class="m">32</span><span class="w"> </span>&gt;<span class="w"> </span>.env/SECRET_KEY
+
+<span class="c1"># 2. Configura encabezados de seguridad con Helmet (Node/Express)</span>
+npm<span class="w"> </span>i<span class="w"> </span>helmet
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="nx">helmet</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"helmet"</span><span class="p">;</span>
+<span class="nx">app</span><span class="p">.</span><span class="nx">use</span><span class="p">(</span>
+<span class="w">  </span><span class="nx">helmet</span><span class="p">({</span>
+<span class="w">    </span><span class="nx">contentSecurityPolicy</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">directives</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">defaultSrc</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"'self'"</span><span class="p">],</span>
+<span class="w">        </span><span class="nx">scriptSrc</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"'self'"</span><span class="p">,</span><span class="w"> </span><span class="s2">"https://trusted.cdn.com"</span><span class="p">],</span>
+<span class="w">        </span><span class="c1">// …</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nx">referrerPolicy</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">policy</span><span class="o">:</span><span class="w"> </span><span class="s2">"no-referrer"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="c1">// otras cabeceras: X-Frame-Options, X-Content-Type-Options, etc.</span>
+<span class="w">  </span><span class="p">})</span>
+<span class="p">);</span>
+</code></pre></div>
+<ul>
+<li>Usa <strong>HTTPS</strong> siempre, incluso en entornos de desarrollo local (p.ej., <code>mkcert</code>).</li>
+<li>Implementa <strong>rate limiting</strong> en rutas sensibles.</li>
+<li>Realiza pruebas de penetración con <strong>OWASP ZAP</strong> o <strong>Burp Suite</strong> de forma periódica.</li>
+<li>Mantén <strong>dependencias actualizadas</strong> (<code>npm audit</code>, <code>npm audit fix</code>, <code>dependabot</code>).</li>
+</ul>
 <h2 id="capitulos-26-seguridad-autenticacion-segura">🔑 Autenticación segura<a class="headerlink" href="#capitulos-26-seguridad-autenticacion-segura" title="Permanent link">¶</a></h2>
 <ul>
 <li>✅ <strong>Hashea contraseñas</strong> con bcrypt, argon2 o scrypt. Nunca en texto plano.</li>
@@ -21162,6 +21905,78 @@ docker<span class="w"> </span>run<span class="w"> </span>-p<span class="w"> </sp
 <p>La imagen final solo contiene Nginx y los archivos estáticos. Node.js y las dependencias se quedan en la etapa de build, que se descarta.</p>
 </div>
 <hr>
+<h2 id="capitulos-34-docker-ejemplo-practico-dockerizando-una-app-react-con-vite">🛠️ Ejemplo práctico: Dockerizando una app React con Vite<a class="headerlink" href="#capitulos-34-docker-ejemplo-practico-dockerizando-una-app-react-con-vite" title="Permanent link">¶</a></h2>
+<p>A continuación tienes un proyecto mínimo con Vite y React. Vamos a crear un Dockerfile
+que use <strong>multi‑stage</strong> y un <code>docker-compose.yml</code> para servir la app con Nginx.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># estructura del proyecto</span>
+my-app/
+├─<span class="w"> </span>src/
+│<span class="w">  </span>└─<span class="w"> </span>main.jsx
+├─<span class="w"> </span>index.html
+├─<span class="w"> </span>package.json
+├─<span class="w"> </span>vite.config.js
+├─<span class="w"> </span>Dockerfile
+└─<span class="w"> </span>docker-compose.yml
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c"># Etapa 1 – build con Node 20</span>
+<span class="k">FROM</span><span class="w"> </span><span class="s">node:20-alpine</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s">builder</span>
+<span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
+<span class="k">COPY</span><span class="w"> </span>package*.json<span class="w"> </span>./
+<span class="k">RUN</span><span class="w"> </span>npm<span class="w"> </span>ci
+<span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>.
+<span class="k">RUN</span><span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>build<span class="w">   </span>#<span class="w"> </span>genera<span class="w"> </span>dist/<span class="w"> </span>con<span class="w"> </span>Vite
+
+<span class="c"># Etapa 2 – servir con Nginx</span>
+<span class="k">FROM</span><span class="w"> </span><span class="s">nginx:alpine</span>
+<span class="k">COPY</span><span class="w"> </span>--from<span class="o">=</span>builder<span class="w"> </span>/app/dist<span class="w"> </span>/usr/share/nginx/html
+<span class="k">EXPOSE</span><span class="w"> </span><span class="s">80</span>
+<span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">"nginx"</span><span class="p">,</span><span class="w"> </span><span class="s2">"-g"</span><span class="p">,</span><span class="w"> </span><span class="s2">"daemon off;"</span><span class="p">]</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># docker‑compose.yml</span>
+<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"3.9"</span>
+<span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">frontend</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">build</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"8080:80"</span>
+<span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless‑stopped</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># lanzar la app</span>
+docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>--build
+<span class="c1"># abrir http://localhost:8080</span>
+</code></pre></div>
+<h2 id="capitulos-34-docker-errores-comunes">🚧 Errores comunes<a class="headerlink" href="#capitulos-34-docker-errores-comunes" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Por qué ocurre</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>COPY . .</code> copia <code>node_modules</code> y aumenta la capa</td>
+<td>No está en <code>.dockerignore</code></td>
+<td>Añade <code>node_modules</code> al archivo <code>.dockerignore</code></td>
+</tr>
+<tr>
+<td>La app muestra una página en blanco</td>
+<td><code>vite</code> genera rutas relativas y Nginx sirve desde <code>/</code></td>
+<td>Usa <code>base: '/'</code> en <code>vite.config.js</code> o habilita <code>try_files</code> en <code>nginx.conf</code></td>
+</tr>
+<tr>
+<td>El contenedor se queda sin memoria al <code>npm ci</code></td>
+<td>Imagen <code>node:alpine</code> sin swap</td>
+<td>Incrementa la memoria del daemon o usa <code>--memory</code> al crear el contenedor</td>
+</tr>
+<tr>
+<td>Los cambios en <code>src/</code> no se reflejan</td>
+<td>No se vuelve a ejecutar <code>docker compose up --build</code></td>
+<td>Usa <code>docker compose up --build --force-recreate</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="capitulos-34-docker-nginxconf">⚙️ nginx.conf<a class="headerlink" href="#capitulos-34-docker-nginxconf" title="Permanent link">¶</a></h2>
 <div class="highlight"><pre><span></span><code><span class="k">server</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kn">listen</span><span class="w"> </span><span class="mi">80</span><span class="p">;</span>
@@ -21378,6 +22193,75 @@ GraphQL:  query { usuario(id: 1) { nombre } } → solo el nombre
 </code></pre></div>
 <hr>
 <h2 id="capitulos-35-graphql-cliente-apollo">⚛️ Cliente Apollo<a class="headerlink" href="#capitulos-35-graphql-cliente-apollo" title="Permanent link">¶</a></h2>
+<h2 id="capitulos-35-graphql-buenas-practicas-y-errores-comunes">🔧 Buenas prácticas y errores comunes<a class="headerlink" href="#capitulos-35-graphql-buenas-practicas-y-errores-comunes" title="Permanent link">¶</a></h2>
+<h3 id="capitulos-35-graphql-1-evita-los-errores-de-null-en-los-resolvers">1. Evita los errores de <em>null</em> en los resolvers<a class="headerlink" href="#capitulos-35-graphql-1-evita-los-errores-de-null-en-los-resolvers" title="Permanent link">¶</a></h3>
+<p></p><div class="highlight"><pre><span></span><code><span class="c"># Schema</span>
+<span class="k">query</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">usuario</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="no">ID</span><span class="err">!</span><span class="p">)</span><span class="err">:</span><span class="w"> </span><span class="n">Usuario</span>
+<span class="p">}</span>
+</code></pre></div>
+En el resolver:
+<div class="highlight"><pre><span></span><code><span class="nx">usuario</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">id</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">findUser</span><span class="p">(</span><span class="nx">id</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">user</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s1">'Usuario no encontrado'</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">user</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="capitulos-35-graphql-2-usa-fragmentos-para-reutilizar-campos">2. Usa fragmentos para reutilizar campos<a class="headerlink" href="#capitulos-35-graphql-2-usa-fragmentos-para-reutilizar-campos" title="Permanent link">¶</a></h3>
+<p></p><div class="highlight"><pre><span></span><code><span class="k">fragment</span><span class="w"> </span><span class="nf">UsuarioInfo</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="nc">Usuario</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">id</span>
+<span class="w">  </span><span class="n">nombre</span>
+<span class="w">  </span><span class="n">email</span>
+<span class="p">}</span>
+</code></pre></div>
+Y en una query:
+<div class="highlight"><pre><span></span><code><span class="k">query</span><span class="w"> </span><span class="nf">ObtenerUsuario</span><span class="p">(</span><span class="nv">$id</span><span class="p">:</span><span class="w"> </span><span class="nb">ID</span><span class="p">!)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">usuario</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nv">$id</span><span class="p">)</span><span class="w"> </span><span class="nd">@include</span><span class="p">(</span><span class="n">if</span><span class="p">:</span><span class="w"> </span><span class="nb">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">...</span><span class="n">UsuarioInfo</span>
+<span class="w">    </span><span class="n">posts</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">titulo</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="capitulos-35-graphql-3-habilita-cache-de-apollo-client">3. Habilita caché de Apollo Client<a class="headerlink" href="#capitulos-35-graphql-3-habilita-cache-de-apollo-client" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">client</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ApolloClient</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">uri</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://api.ejemplo.com/graphql"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">cache</span><span class="o">:</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">InMemoryCache</span><span class="p">({</span>
+<span class="w">    </span><span class="nx">typePolicies</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">Query</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">fields</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nx">usuarios</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nx">merge</span><span class="p">(</span><span class="nx">existing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nx">incoming</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">              </span><span class="k">return</span><span class="w"> </span><span class="p">[...</span><span class="nx">existing</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="nx">incoming</span><span class="p">];</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">          </span><span class="p">},</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">  </span><span class="p">}),</span>
+<span class="p">});</span>
+</code></pre></div>
+<h3 id="capitulos-35-graphql-4-evita-overfetching-en-suscripciones">4. Evita overfetching en suscripciones<a class="headerlink" href="#capitulos-35-graphql-4-evita-overfetching-en-suscripciones" title="Permanent link">¶</a></h3>
+<p></p><div class="highlight"><pre><span></span><code><span class="k">subscription</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">nuevoPost</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">id</span>
+<span class="w">    </span><span class="n">titulo</span>
+<span class="w">    </span><span class="n">autor</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">nombre</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+Si necesitas más campos, añade solo lo necesario.
+<h3 id="capitulos-35-graphql-5-controla-errores-http-con-onerror">5. Controla errores HTTP con <code>onError</code><a class="headerlink" href="#capitulos-35-graphql-5-controla-errores-http-con-onerror" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">onError</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"@apollo/client/link/error"</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">errorLink</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">onError</span><span class="p">(({</span><span class="w"> </span><span class="nx">graphQLErrors</span><span class="p">,</span><span class="w"> </span><span class="nx">networkError</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">graphQLErrors</span><span class="p">)</span><span class="w"> </span><span class="nx">graphQLErrors</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(({</span><span class="w"> </span><span class="nx">message</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">message</span><span class="p">));</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">networkError</span><span class="p">)</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`[Network error]: </span><span class="si">${</span><span class="nx">networkError</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="p">});</span>
+</code></pre></div>
 <p><strong>Apollo Client</strong> es la librería más popular para consumir GraphQL desde React, Vue, Svelte o vanilla.</p>
 <div class="highlight"><pre><span></span><code>npm<span class="w"> </span>install<span class="w"> </span>@apollo/client<span class="w"> </span>graphql
 </code></pre></div>
@@ -21716,6 +22600,134 @@ Micro-frontends:    N apps pequeñas, N equipos, N despliegues
 <li>❌ <strong>Testing E2E</strong>: más complejo de automatizar.</li>
 </ul>
 <hr>
+<h2 id="capitulos-36-micro-frontends-ejemplo-practico-con-vite-react-module-federation">🚀 Ejemplo práctico con Vite + React + Module Federation<a class="headerlink" href="#capitulos-36-micro-frontends-ejemplo-practico-con-vite-react-module-federation" title="Permanent link">¶</a></h2>
+<p>A continuación tienes un ejemplo mínimo de cómo montar un host y dos remotos usando Vite 5 y <code>@originjs/vite-plugin-federation</code>.</p>
+<h3 id="capitulos-36-micro-frontends-1-estructura-del-proyecto">1. Estructura del proyecto<a class="headerlink" href="#capitulos-36-micro-frontends-1-estructura-del-proyecto" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code>my-microfrontend/
+├─ host/
+│  └─ src/main.jsx
+├─ productos/
+│  └─ src/Productos.jsx
+└─ carrito/
+   └─ src/Carrito.jsx
+</code></pre></div>
+<h3 id="capitulos-36-micro-frontends-2-configuracion-del-host-hostviteconfigjs">2. Configuración del <strong>host</strong> (<code>host/vite.config.js</code>)<a class="headerlink" href="#capitulos-36-micro-frontends-2-configuracion-del-host-hostviteconfigjs" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">defineConfig</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"vite"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">federation</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"@originjs/vite-plugin-federation"</span><span class="p">;</span>
+
+<span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="nx">defineConfig</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">plugins</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nx">federation</span><span class="p">({</span>
+<span class="w">      </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"host"</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">remotes</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">productos</span><span class="o">:</span><span class="w"> </span><span class="s2">"http://localhost:5001/assets/remoteEntry.js"</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">carrito</span><span class="o">:</span><span class="w"> </span><span class="s2">"http://localhost:5002/assets/remoteEntry.js"</span><span class="p">,</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nx">shared</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"react"</span><span class="p">,</span><span class="w"> </span><span class="s2">"react-dom"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">})</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">});</span>
+</code></pre></div>
+<h3 id="capitulos-36-micro-frontends-3-uso-de-los-remotos-en-el-host-hostsrcmainjsx">3. Uso de los remotos en el host (<code>host/src/main.jsx</code>)<a class="headerlink" href="#capitulos-36-micro-frontends-3-uso-de-los-remotos-en-el-host-hostsrcmainjsx" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="nx">React</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"react"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">ReactDOM</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"react-dom/client"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">Productos</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"productos/Productos"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">Carrito</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"carrito/Carrito"</span><span class="p">;</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">App</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span><span class="nx">Tiendita</span><span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">Productos</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">Carrito</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="nx">ReactDOM</span><span class="p">.</span><span class="nx">createRoot</span><span class="p">(</span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"root"</span><span class="p">)).</span><span class="nx">render</span><span class="p">(&lt;</span><span class="nt">App</span><span class="w"> </span><span class="p">/&gt;);</span>
+</code></pre></div>
+<h3 id="capitulos-36-micro-frontends-4-configuracion-de-un-remote-productosviteconfigjs">4. Configuración de un <strong>remote</strong> (<code>productos/vite.config.js</code>)<a class="headerlink" href="#capitulos-36-micro-frontends-4-configuracion-de-un-remote-productosviteconfigjs" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">defineConfig</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"vite"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">federation</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"@originjs/vite-plugin-federation"</span><span class="p">;</span>
+
+<span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="nx">defineConfig</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">plugins</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nx">federation</span><span class="p">({</span>
+<span class="w">      </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"productos"</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">filename</span><span class="o">:</span><span class="w"> </span><span class="s2">"remoteEntry.js"</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">exposes</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"./Productos"</span><span class="o">:</span><span class="w"> </span><span class="s2">"./src/Productos.jsx"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="nx">shared</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"react"</span><span class="p">,</span><span class="w"> </span><span class="s2">"react-dom"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">})</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">});</span>
+</code></pre></div>
+<h3 id="capitulos-36-micro-frontends-5-componentes-remotos-productossrcproductosjsx">5. Componentes remotos (<code>productos/src/Productos.jsx</code>)<a class="headerlink" href="#capitulos-36-micro-frontends-5-componentes-remotos-productossrcproductosjsx" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="nx">React</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"react"</span><span class="p">;</span>
+
+<span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">Productos</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span><span class="err">🛍️</span><span class="w"> </span><span class="nx">Lista</span><span class="w"> </span><span class="nx">de</span><span class="w"> </span><span class="nx">productos</span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Repite una configuración similar para <strong>carrito</strong> cambiando <code>name</code>, <code>filename</code> y el componente expuesto.</p>
+<h3 id="capitulos-36-micro-frontends-6-ejecutar">6. Ejecutar<a class="headerlink" href="#capitulos-36-micro-frontends-6-ejecutar" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># En tres terminales diferentes</span>
+<span class="nb">cd</span><span class="w"> </span>host<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>i<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>dev<span class="w">   </span><span class="c1"># http://localhost:5000</span>
+<span class="nb">cd</span><span class="w"> </span>productos<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>i<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>dev<span class="w">   </span><span class="c1"># http://localhost:5001</span>
+<span class="nb">cd</span><span class="w"> </span>carrito<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>i<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>dev<span class="w">   </span><span class="c1"># http://localhost:5002</span>
+</code></pre></div>
+<p>Abre <code>http://localhost:5000</code> y verás los dos micro‑frontends cargados dinámicamente.</p>
+<hr>
+<h2 id="capitulos-36-micro-frontends-errores-comunes-y-buenas-practicas">⚠️ Errores comunes y buenas prácticas<a class="headerlink" href="#capitulos-36-micro-frontends-errores-comunes-y-buenas-practicas" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Error</th>
+<th style="text-align: left;">Por qué ocurre</th>
+<th style="text-align: left;">Solución / buena práctica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Duplicar dependencias</strong></td>
+<td style="text-align: left;">Cada remote incluye sus propias versiones de React.</td>
+<td style="text-align: left;">Marca <code>react</code> y <code>react-dom</code> como <code>shared</code> y usa la misma versión en todos los paquetes.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Versiones incompatibles</strong></td>
+<td style="text-align: left;">Un remote usa React 17 y otro React 18.</td>
+<td style="text-align: left;">Alinea versiones o usa <code>singleton: true</code> en la configuración de federation.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Rutas colisionantes</strong></td>
+<td style="text-align: left;">Dos remotes exportan <code>/login</code>.</td>
+<td style="text-align: left;">Define un namespace (<code>productos/Login</code>) o usa Web Components para aislar.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Carga lenta</strong></td>
+<td style="text-align: left;">Muchos remotes aumentan peticiones HTTP.</td>
+<td style="text-align: left;">Agrupa remotes que se usan siempre juntos o usa <strong>preload</strong> de los assets.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Comunicación excesiva</strong></td>
+<td style="text-align: left;">Micro‑frontends se pasan muchos eventos.</td>
+<td style="text-align: left;">Reevalúa la frontera del dominio; quizá deberían fusionarse.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Falta de estilo consistente</strong></td>
+<td style="text-align: left;">Cada equipo tiene su CSS propio.</td>
+<td style="text-align: left;">Centraliza un design system y comparte estilos vía <code>shared</code> o mediante un paquete npm.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="capitulos-36-micro-frontends-buenas-practicas-rapidas">Buenas prácticas rápidas<a class="headerlink" href="#capitulos-36-micro-frontends-buenas-practicas-rapidas" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Mantén la API pública mínima</strong>: expón solo los componentes que realmente necesiten otros remotes.</li>
+<li><strong>Versiona los remotes</strong>: incluye el número de versión en la URL (<code>/v1/remoteEntry.js</code>).</li>
+<li><strong>Automatiza el despliegue</strong>: CI/CD por remote para que cada equipo publique independientemente.</li>
+<li><strong>Monitorea el bundle</strong>: usa <code>webpack-bundle-analyzer</code> o <code>vite-plugin-visualizer</code> para detectar duplicados.</li>
+<li><strong>Pruebas de integración</strong>: escribe tests end‑to‑end que carguen el host y verifiquen que los remotes aparecen.</li>
+</ul>
+<hr>
 <h2 id="capitulos-36-micro-frontends-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-36-micro-frontends-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
 <div class="quiz" data-quiz="capitulo-36">
 <div class="quiz-question" data-answer="b">
@@ -21845,8 +22857,74 @@ Micro-frontends:    N apps pequeñas, N equipos, N despliegues
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Nunca expongas la API key en el frontend</p>
-<p>El código anterior va en el <strong>backend</strong>. En el frontend, haz una petición a tu propio backend, que añade la key y controla el rate limiting.</p>
 </div>
+<h2 id="capitulos-37-ia-generativa-ejemplo-practico-api-con-nextjs-y-openai-function-calling">🛠️ Ejemplo práctico: API con Next.js y OpenAI (function calling)<a class="headerlink" href="#capitulos-37-ia-generativa-ejemplo-practico-api-con-nextjs-y-openai-function-calling" title="Permanent link">¶</a></h2>
+<p>A continuación tienes un ejemplo completo de un endpoint en <strong>Next.js 13 (app router)</strong> que expone una ruta <code>/api/chat</code> que recibe un <em>prompt</em>, llama a la API de OpenAI con <strong>function calling</strong> y devuelve la respuesta al cliente. El código está dividido en backend (API route) y frontend (hook).</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// app/api/chat/route.ts</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">OpenAI</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"openai"</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">openai</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">OpenAI</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">apiKey</span><span class="o">:</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">OPENAI_API_KEY</span><span class="p">,</span><span class="w"> </span><span class="c1">// ← nunca en el cliente</span>
+<span class="p">});</span>
+
+<span class="k">export</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">POST</span><span class="p">(</span><span class="nx">req</span><span class="o">:</span><span class="w"> </span><span class="nx">Request</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">prompt</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">req</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
+
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">completion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">openai</span><span class="p">.</span><span class="nx">chat</span><span class="p">.</span><span class="nx">completions</span><span class="p">.</span><span class="nx">create</span><span class="p">({</span>
+<span class="w">    </span><span class="nx">model</span><span class="o">:</span><span class="w"> </span><span class="s2">"gpt-4o-mini"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nx">role</span><span class="o">:</span><span class="w"> </span><span class="s2">"user"</span><span class="p">,</span><span class="w"> </span><span class="nx">content</span><span class="o">:</span><span class="w"> </span><span class="nx">prompt</span><span class="w"> </span><span class="p">}],</span>
+<span class="w">    </span><span class="c1">// Ejemplo de function calling para obtener un resumen</span>
+<span class="w">    </span><span class="nx">functions</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"resumir_texto"</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">"Resume un texto largo en 3 frases"</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">parameters</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nx">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
+<span class="w">          </span><span class="nx">properties</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w"> </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">"Texto a resumir"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">          </span><span class="p">},</span>
+<span class="w">          </span><span class="nx">required</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"texto"</span><span class="p">],</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nx">function_call</span><span class="o">:</span><span class="w"> </span><span class="s2">"auto"</span><span class="p">,</span>
+<span class="w">  </span><span class="p">});</span>
+
+<span class="w">  </span><span class="c1">// Si el modelo decide llamar a la función, devolvemos el payload de la función</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">completion</span><span class="p">.</span><span class="nx">choices</span><span class="p">[</span><span class="mf">0</span><span class="p">].</span><span class="nx">message</span><span class="p">;</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Response</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">response</span><span class="p">),</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="mf">200</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"Content-Type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1">// hooks/useChat.ts</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">useState</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"react"</span><span class="p">;</span>
+
+<span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">useChat</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">output</span><span class="p">,</span><span class="w"> </span><span class="nx">setOutput</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(</span><span class="s2">""</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">loading</span><span class="p">,</span><span class="w"> </span><span class="nx">setLoading</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">preguntar</span><span class="p">(</span><span class="nx">prompt</span><span class="o">:</span><span class="w"> </span><span class="nx">string</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">setLoading</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s2">"/api/chat"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"POST"</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"Content-Type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span><span class="w"> </span><span class="nx">prompt</span><span class="w"> </span><span class="p">}),</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
+<span class="w">    </span><span class="nx">setOutput</span><span class="p">(</span><span class="nx">data</span><span class="p">.</span><span class="nx">content</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="nx">data</span><span class="p">.</span><span class="nx">function_call</span><span class="o">?</span><span class="p">.</span><span class="nb">arguments</span><span class="o">?</span><span class="p">.</span><span class="nx">texto</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">""</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">setLoading</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">output</span><span class="p">,</span><span class="w"> </span><span class="nx">loading</span><span class="p">,</span><span class="w"> </span><span class="nx">preguntar</span><span class="w"> </span><span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+<blockquote>
+<p><strong>Clave:</strong> el endpoint está en el <em>backend</em> (Next.js server) y nunca expone la clave de API. El frontend solo llama a <code>/api/chat</code>.</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code>El código anterior va en el **backend**. En el frontend, haz una petición a tu propio backend, que añade la key y controla el rate limiting.
+</code></pre></div>
 <hr>
 <h2 id="capitulos-37-ia-generativa-prompt-engineering">🎯 Prompt engineering<a class="headerlink" href="#capitulos-37-ia-generativa-prompt-engineering" title="Permanent link">¶</a></h2>
 <p>La diferencia entre una buena y una mala respuesta está en el prompt.</p>
@@ -22218,8 +23296,41 @@ Micro-frontends:    N apps pequeñas, N equipos, N despliegues
 </code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Empieza en modo report</p>
-<p>Usa <code>Content-Security-Policy-Report-Only</code> al principio para ver qué se rompe sin bloquear nada. Cuando esté limpio, cámbialo a <code>Content-Security-Policy</code>.</p>
 </div>
+<h3 id="capitulos-38-seguridad-avanzada-implementacion-practica-de-csp-en-express">🛠️ Implementación práctica de CSP en Express<a class="headerlink" href="#capitulos-38-seguridad-avanzada-implementacion-practica-de-csp-en-express" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1">// app.js – ejemplo con report‑only y modo estricto</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">express</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s1">'express'</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">helmet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s1">'helmet'</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">app</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">express</span><span class="p">();</span>
+
+<span class="c1">// Primero en modo report‑only para detectar violaciones sin bloquear</span>
+<span class="nx">app</span><span class="p">.</span><span class="nx">use</span><span class="p">(</span>
+<span class="w">  </span><span class="nx">helmet</span><span class="p">.</span><span class="nx">contentSecurityPolicy</span><span class="p">({</span>
+<span class="w">    </span><span class="nx">directives</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">defaultSrc</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"'self'"</span><span class="p">],</span>
+<span class="w">      </span><span class="nx">scriptSrc</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"'self'"</span><span class="p">,</span><span class="w"> </span><span class="s1">'https://cdn.jsdelivr.net'</span><span class="p">],</span>
+<span class="w">      </span><span class="nx">styleSrc</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"'self'"</span><span class="p">,</span><span class="w"> </span><span class="s2">"'unsafe-inline'"</span><span class="p">],</span>
+<span class="w">      </span><span class="nx">imgSrc</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"'self'"</span><span class="p">,</span><span class="w"> </span><span class="s1">'data:'</span><span class="p">,</span><span class="w"> </span><span class="s1">'https:'</span><span class="p">],</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nx">reportOnly</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="c1">// &lt;-- solo reporta</span>
+<span class="w">  </span><span class="p">})</span>
+<span class="p">);</span>
+
+<span class="c1">// Cuando todo funciona, cambiar a modo estricto</span>
+<span class="nx">app</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s1">'/csp-report'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">req</span><span class="p">,</span><span class="w"> </span><span class="nx">res</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'CSP violation:'</span><span class="p">,</span><span class="w"> </span><span class="nx">req</span><span class="p">.</span><span class="nx">body</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="p">(</span><span class="mf">204</span><span class="p">).</span><span class="nx">end</span><span class="p">();</span>
+<span class="p">});</span>
+
+<span class="nx">app</span><span class="p">.</span><span class="nx">listen</span><span class="p">(</span><span class="mf">3000</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'Servidor en http://localhost:3000'</span><span class="p">));</span>
+</code></pre></div>
+<p><strong>Consejos:</strong>
+- Usa siempre <code>reportOnly</code> al iniciar.
+- Revisa los reportes en <code>/csp-report</code> y ajusta <code>script-src</code>, <code>style-src</code>, etc.
+- Cuando estés seguro, elimina <code>reportOnly</code> para aplicar la política real.
+- Evita <code>'unsafe-inline'</code> y <code>'unsafe-eval'</code>; usa hashes o nonces si necesitas inline scripts.
+- Configura el encabezado <code>Content-Security-Policy-Report-Only</code> en producción antes de pasar a <code>Content-Security-Policy</code>.
+    Usa <code>Content-Security-Policy-Report-Only</code> al principio para ver qué se rompe sin bloquear nada. Cuando esté limpio, cámbialo a <code>Content-Security-Policy</code>.</p>
 <hr>
 <h2 id="capitulos-38-seguridad-avanzada-gestion-de-secretos">🔑 Gestión de secretos<a class="headerlink" href="#capitulos-38-seguridad-avanzada-gestion-de-secretos" title="Permanent link">¶</a></h2>
 <table>
