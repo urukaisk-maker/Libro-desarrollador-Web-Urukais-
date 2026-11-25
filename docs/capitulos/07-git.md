@@ -193,6 +193,35 @@ git stash drop         # eliminar un stash
 
 ---
 
+## 🛠️ Git En Action: flujo moderno con ramas integrativas
+
+En equipos reales, el flujo más extendido hoy en día combina **Push Injia del Git Hub**, **revisión de código** y **Integración Continua**. A continuación tienes un mini-simulado de un PR típico.
+
+### 1. Se crea la rama desde main actualizada
+
+```bash
+git checkout main
+git pull origin main
+git switch -c feat/edicion-perfil
+```
+
+### 2. Work, commit and push
+
+```bash
+# Cambios locales en src/perfil.html
+git add src/perfil.html
+git commit -m "feat(perfil): formulario de edición de usuario"
+git push -u origin feat/edicion-perfil
+```
+
+### 3. Se abre el PR en GitHub con una plantilla
+
+```markdown
+## Cambio
+Añá
+
+---
+
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-7">
