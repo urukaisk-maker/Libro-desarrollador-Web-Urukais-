@@ -1,0 +1,19 @@
+# Libro del Desarrollador Web — Urukais
+
+## Qué es
+Libro educativo de desarrollo web en español. MkDocs Material + GitHub Pages.
+38 capítulos, 7 niveles, v1.0.0.
+
+## Comandos
+    source .venv/bin/activate.fish
+    mkdocs serve                  # local -> http://127.0.0.1:8000
+    mkdocs build --strict         # DEBE pasar sin warnings antes de cualquier commit
+
+## Reglas de oro
+1. NUNCA git push directo a master. Siempre rama + PR.
+2. mkdocs build --strict debe pasar antes de commitear.
+3. Español de España, tuteo, tono cercano.
+4. Todo bloque de código lleva lenguaje declarado (html, css, js, bash).
+5. Si añades o mueves un .md, actualiza nav en mkdocs.yml.
+6. Enlaces internos SIEMPRE relativos, nunca /docs/...
+7. No rompas la numeración 01-38 ni los 7 niveles.
