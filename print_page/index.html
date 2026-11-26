@@ -16514,6 +16514,22 @@ railway<span class="w"> </span>up
 <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html">OWASP — Autenticación</a></li>
 <li><a href="https://www.prisma.io/docs">Prisma — Docs (ORM moderno)</a></li>
 </ul>
+<h2 id="capitulos-19-fullstack-node-errores-comunes-y-buenas-practicas">🛠️ Errores comunes y buenas prácticas<a class="headerlink" href="#capitulos-19-fullstack-node-errores-comunes-y-buenas-practicas" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Olvidar cerrar la conexión</strong>: Con Prisma, usar <code>await prisma.$disconnect()</code> al terminar.</li>
+<li><strong>No usar <code>async/await</code></strong>: <code>await</code> en rutas que llaman a servicios asíncronos.</li>
+<li><strong>Exponer errores de producción</strong>: usar <code>next(err)</code> y middleware de error sin stack trace.</li>
+</ul>
+<p>Ejemplo moderno tipado con TypeScript:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// services/usuarios.service.ts</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">PrismaClient</span><span class="p">,</span><span class="w"> </span><span class="nx">Usuario</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@prisma/client'</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">prisma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">PrismaClient</span><span class="p">();</span>
+
+<span class="k">export</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">crear</span><span class="p">(</span><span class="nx">datos</span><span class="o">:</span><span class="w"> </span><span class="kt">Omit</span><span class="o">&lt;</span><span class="nx">Usuario</span><span class="p">,</span><span class="w"> </span><span class="s1">'id'</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">Usuario</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">prisma</span><span class="p">.</span><span class="nx">usuario</span><span class="p">.</span><span class="nx">create</span><span class="p">({</span><span class="w"> </span><span class="nx">data</span><span class="o">:</span><span class="w"> </span><span class="kt">datos</span><span class="w"> </span><span class="p">});</span>
+<span class="p">}</span>
+</code></pre></div>
 <hr>
 <p>➡️ Siguiente capítulo: <a href="#capitulos-20-devops">20 — DevOps para frontend</a></p></div></body></html></section><section class="print-page" id="capitulos-20-devops" heading-number="2.5.5"><html><head>
         <script type="text/javascript">
@@ -21306,6 +21322,41 @@ npx<span class="w"> </span>playwright<span class="w"> </span>show-report<span cl
 </code></pre></div>
 </details>
 <hr>
+<h2 id="capitulos-31-testing-e2e-errores-comunes-y-buenas-practicas">⚠️ Errores comunes y buenas prácticas<a class="headerlink" href="#capitulos-31-testing-e2e-errores-comunes-y-buenas-practicas" title="Permanent link">¶</a></h2>
+<p>Al escribir tests E2E con Playwright, suele aparecer alguno de estos problemas:</p>
+<ul>
+<li>
+<p><strong>Olvidar esperar a la carga de la página</strong><br>
+  </p><div class="highlight"><pre><span></span><code><span class="c1">// ❌ Incorrecto: asume que la página ya está cargada</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">getByRole</span><span class="p">(</span><span class="s1">'button'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s1">'Entrar'</span><span class="w"> </span><span class="p">}).</span><span class="nx">click</span><span class="p">();</span>
+<span class="c1">// ✅ Correcto: espera a que la URL cambie o a un elemento visible</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">getByRole</span><span class="p">(</span><span class="s1">'button'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s1">'Entrar'</span><span class="w"> </span><span class="p">}).</span><span class="nx">click</span><span class="p">();</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">expect</span><span class="p">(</span><span class="nx">page</span><span class="p">).</span><span class="nx">toHaveURL</span><span class="p">(</span><span class="sr">/dashboard/</span><span class="p">);</span>
+</code></pre></div>
+</li>
+<li>
+<p><strong>Usar <code>page.waitForTimeout()</code></strong><br>
+  </p><div class="highlight"><pre><span></span><code><span class="c1">// ❌ Hace que los tests sean lentos y frágiles</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">waitForTimeout</span><span class="p">(</span><span class="mf">2000</span><span class="p">);</span>
+</code></pre></div>
+  En su lugar, confía en los <strong>locators</strong> que tienen auto‑espera.
+</li>
+<li>
+<p><strong>Seleccionadores débiles</strong><br>
+  </p><div class="highlight"><pre><span></span><code><span class="c1">// ❌ Depende de clases CSS que pueden cambiar</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">click</span><span class="p">(</span><span class="s1">'.btn-primary'</span><span class="p">);</span>
+<span class="c1">// ✅ Usa roles o texto accesible</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">getByRole</span><span class="p">(</span><span class="s1">'button'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s1">'Entrar'</span><span class="w"> </span><span class="p">}).</span><span class="nx">click</span><span class="p">();</span>
+</code></pre></div>
+</li>
+<li>
+<p><strong>No limpiar datos entre tests</strong><br>
+  Mantén el estado aislado creando un nuevo contexto o usando fixtures:</p>
+</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="nx">test</span><span class="p">.</span><span class="nx">use</span><span class="p">({</span><span class="w"> </span><span class="nx">storageState</span><span class="o">:</span><span class="w"> </span><span class="s1">'auth.json'</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+<p>Aplica estos consejos y tus pruebas serán más estables y mantenibles.</p>
 <h2 id="capitulos-31-testing-e2e-quiz">🧠 Quiz<a class="headerlink" href="#capitulos-31-testing-e2e-quiz" title="Permanent link">¶</a></h2>
 <div class="admonition question">
 <p class="admonition-title">Comprueba lo aprendido</p>
@@ -26212,7 +26263,13 @@ async function cargarWasm() {
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-26-seguridad">← Ejercicio 26</a>
-<a class="md-button md-button--primary" href="#ejercicios-28-ia-frontend">Ir al ejercicio 28 →</a></p></div></body></html></section><section class="print-page" id="ejercicios-28-ia-frontend" heading-number="3.8.8"><html><head>
+<a class="md-button md-button--primary" href="#ejercicios-28-ia-frontend">Ir al ejercicio 28 →</a></p>
+<h2 id="ejercicios-27-webassembly-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-27-webassembly-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Error al cargar el módulo:</strong> Olvidar que <code>instantiateStreaming</code> requiere que el servidor sirva el archivo <code>.wasm</code> con el MIME type <code>application/wasm</code>. Si no lo haces, verás un error de tipo “incorrect MIME type”.</li>
+<li><strong>Error de tipos en las funciones exportadas:</strong> Pasar valores que no encajan con los tipos esperados (por ejemplo, pasar un número flotante a una función que espera <code>i32</code>). Esto provoca resultados inesperados o errores de runtime.</li>
+</ul>
+<p><strong>Reto adicional:</strong> Modifica el ejemplo para que el módulo exporte una función que reciba una cadena codificada en UTF‑8 y la devuelva en mayúsculas, sin usar JavaScript intermedio. (No se incluye la solución.)</p></div></body></html></section><section class="print-page" id="ejercicios-28-ia-frontend" heading-number="3.8.8"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
