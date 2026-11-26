@@ -53,3 +53,10 @@ document.getElementById('resultado').textContent = input;
 
 [← Ejercicio 25](25-design-systems.md){ .md-button }
 [Ir al ejercicio 27 →](27-webassembly.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+- **Error 1:** Usar `innerHTML` sin sanitizar la entrada del usuario → XSS.
+- **Error 2:** Validar solo en el cliente, dejando la lógica vulnerable en el servidor.
+
+- **Reto adicional:** Implementa una función que utilice `fetch` para enviar el comentario al servidor y luego muestre la respuesta sanitizada sin usar DOMPurify.

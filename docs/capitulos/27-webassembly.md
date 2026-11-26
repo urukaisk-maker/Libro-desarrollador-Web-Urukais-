@@ -485,6 +485,38 @@ sumar_muchas_veces(10000);
 
     **Resultado típico:** Wasm es 2-5x más rápido en este tipo de bucles numéricos.
 
+## ⚠️ Errores comunes y trucos modernos
+
+- **Olvidar inicializar el módulo Wasm**: antes de llamar a cualquier función debes esperar a que `init()` se resuelva.
+  ```javascript
+  import init, { sumar } from "./pkg/mi_wasm.js";
+  await init(); // ← imprescindible
+  console.log(sumar(2, 3));
+  ```
+
+- **Pasar tipos incorrectos**: WebAssembly sólo entiende números de 32/64 bits. Si pasas un `Number` de JavaScript que supera el rango, el resultado será truncado.
+  ```rust
+  #[wasm_bindgen]
+  pub fn multiplicar(a: u32, b: u32) -> u32 {
+      a.wrapping_mul(b) // evita overflow inesperado
+  }
+  ```
+
+- **Olvidar liberar la memoria lineal** cuando trabajas con `Vec<u8>` o `String`. Usa `wasm-bindgen` o `js_sys::Uint8Array` para convertir y deja que el GC de JS se encargue.
+  ```rust
+  #[wasm_bindgen]
+  pub fn procesar(datos: &[u8]) -> Vec<u8> {
+      datos.iter().map(|b| b ^ 0xFF).collect()
+  }
+  ```
+
+- **No usar `wasm-opt`**: la herramienta de optimización de Binaryen reduce el tamaño del .wasm y mejora la velocidad.
+  ```bash
+  wasm-opt -O3 -o mi_modulo_opt.wasm mi_modulo.wasm
+  ```
+
+Estos fallos son los que más suelen aparecer al inicio y suelen ser fáciles de corregir.
+
 ---
 
 ## 🧠 Quiz de repaso
