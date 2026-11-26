@@ -489,6 +489,28 @@ Salida típica:
 
 ---
 
+## ⚠️ Errores comunes al escribir tests
+
+- **No esperar a Promises**: olvidar `await` hace que los tests se completen antes de que la promesa sea resuelta.
+- **Mockear todo**: sustituir cada dependencia puede ocultar errores reales de integración.
+- **No comprobar el resultado**: ejecutar una línea sin `expect` no aporta calidad a la cobertura.
+- **Usar `getByTestId` excesivamente**: favorece el diseño y no la accesibilidad.
+
+## 🧪 Ejemplo práctico con TypeScript
+
+```ts
+import { describe, it, expect } from "vitest";
+import { fetchUser } from "./api";
+
+describe("fetchUser", () => {
+  it("debe devolver un usuario tipado correctamente", async () => {
+    const user = await fetchUser(1);
+    expect(user).toHaveProperty("id", 1);
+    expect(user).toHaveProperty("name");
+  });
+});
+```
+
 ## 📚 Recursos
 
 - [Vitest — Docs oficiales](https://vitest.dev/)
