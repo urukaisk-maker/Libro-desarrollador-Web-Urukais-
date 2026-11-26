@@ -14296,6 +14296,28 @@ npm<span class="w"> </span>run<span class="w"> </span>dev
 </div>
 
 <hr>
+<h2 id="capitulos-13-modulos-bundlers-errores-comunes">⚠️ Errores comunes<a class="headerlink" href="#capitulos-13-modulos-bundlers-errores-comunes" title="Permanent link">¶</a></h2>
+<ol>
+<li><strong>Ruta de import incorrecta</strong> – Los módulos ES deben usar rutas relativas y extensión (<code>./foo.js</code>). Si omites la extensión, el bundler puede fallar.</li>
+<li><strong>Exportaciones por defecto mezcladas con nomiadas</strong> – No mezcles <code>export default</code> y <code>export const</code> sin conocer el nombre al importar.</li>
+<li><strong>Dependencias que usan CommonJS</strong> – Algunas librerías antiguas dependen de <code>require</code>. Si no las transpilan, Vite mostrará errores de <code>Module not found</code>.</li>
+</ol>
+<h2 id="capitulos-13-modulos-bundlers-ejemplo-moderno-con-tipado">🧑‍💻 Ejemplo moderno con Tipado<a class="headerlink" href="#capitulos-13-modulos-bundlers-ejemplo-moderno-con-tipado" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1">// src/utils/format.ts</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">formatDate</span><span class="p">(</span><span class="nx">date</span><span class="o">:</span><span class="w"> </span><span class="kt">Date</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">date</span><span class="p">.</span><span class="nx">toISOString</span><span class="p">().</span><span class="nx">split</span><span class="p">(</span><span class="s1">'T'</span><span class="p">)[</span><span class="mf">0</span><span class="p">];</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1">// src/main.ts</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">formatDate</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./utils/format'</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">today</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">formatDate</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">());</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`Hoy es </span><span class="si">${</span><span class="nx">today</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+</code></pre></div>
+<blockquote>
+<p><strong>Tip</strong>: Con Vite, añade <code>esbuild</code> a la configuración para que transpile TS a JS en segundos.</p>
+</blockquote>
+<hr>
 <h2 id="capitulos-13-modulos-bundlers-comparte-este-capitulo">📢 Comparte este capítulo<a class="headerlink" href="#capitulos-13-modulos-bundlers-comparte-este-capitulo" title="Permanent link">¶</a></h2>
 <div class="share-buttons">
 <a class="share-btn share-btn--twitter" href="https://twitter.com/intent/tweet?text=Cap%C3%ADtulo%2013%3A%20M%C3%B3dulos%20y%20bundlers&amp;url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F13-modulos-bundlers%2F" target="_blank" rel="noopener">Twitter</a>
@@ -15422,6 +15444,25 @@ Si cambias el estado interno pero el comportamiento es el mismo, el test no debe
 <p>Que tus tests <strong>ejecutan</strong> todas las líneas del código. No significa que no haya bugs: un test puede ejecutar una línea sin comprobar su resultado.</p>
 </details>
 <hr>
+<h2 id="capitulos-16-testing-errores-comunes-al-escribir-tests">⚠️ Errores comunes al escribir tests<a class="headerlink" href="#capitulos-16-testing-errores-comunes-al-escribir-tests" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>No esperar a Promises</strong>: olvidar <code>await</code> hace que los tests se completen antes de que la promesa sea resuelta.</li>
+<li><strong>Mockear todo</strong>: sustituir cada dependencia puede ocultar errores reales de integración.</li>
+<li><strong>No comprobar el resultado</strong>: ejecutar una línea sin <code>expect</code> no aporta calidad a la cobertura.</li>
+<li><strong>Usar <code>getByTestId</code> excesivamente</strong>: favorece el diseño y no la accesibilidad.</li>
+</ul>
+<h2 id="capitulos-16-testing-ejemplo-practico-con-typescript">🧪 Ejemplo práctico con TypeScript<a class="headerlink" href="#capitulos-16-testing-ejemplo-practico-con-typescript" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">describe</span><span class="p">,</span><span class="w"> </span><span class="nx">it</span><span class="p">,</span><span class="w"> </span><span class="nx">expect</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"vitest"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">fetchUser</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./api"</span><span class="p">;</span>
+
+<span class="nx">describe</span><span class="p">(</span><span class="s2">"fetchUser"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">it</span><span class="p">(</span><span class="s2">"debe devolver un usuario tipado correctamente"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetchUser</span><span class="p">(</span><span class="mf">1</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="nx">user</span><span class="p">).</span><span class="nx">toHaveProperty</span><span class="p">(</span><span class="s2">"id"</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="nx">user</span><span class="p">).</span><span class="nx">toHaveProperty</span><span class="p">(</span><span class="s2">"name"</span><span class="p">);</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="p">});</span>
+</code></pre></div>
 <h2 id="capitulos-16-testing-recursos">📚 Recursos<a class="headerlink" href="#capitulos-16-testing-recursos" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="https://vitest.dev/">Vitest — Docs oficiales</a></li>
@@ -18374,6 +18415,16 @@ npm<span class="w"> </span>install<span class="w"> </span>ws<span class="w"> </s
 <p>Permiten animar según el scroll <strong>sin JavaScript</strong>, sustituyendo librerías como AOS. Se declaran con <code>animation-timeline: scroll()</code> o <code>view()</code>.</p>
 </details>
 <hr>
+<h2 id="capitulos-24-animaciones-errores-comunes">🔧 Errores comunes<a class="headerlink" href="#capitulos-24-animaciones-errores-comunes" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Olvidar <code>animation-fill-mode</code></strong>: la animación se vuelve a su estado inicial cuando termina. Solución: usar <code>forwards</code> o <code>both</code>.</li>
+<li><strong>Usar propiedades que provocan reflow</strong>: <code>width</code>, <code>height</code>, <code>margin</code>. Opta por <code>transform</code> y <code>opacity</code> para rendimiento.</li>
+<li><strong>No respetar <code>prefers-reduced-motion</code></strong>: los usuarios con sensibilidad al movimiento pueden experimentar mareos. Añade una media query.</li>
+<li><strong>Animaciones en scroll sin <code>animation-timeline</code></strong>: se disparan con JavaScript y pueden consumir CPU. Prefiere la API nativa.</li>
+</ul>
+<blockquote>
+<p><em>Tip:</em> usa <code>animation: name 0.6s ease-out both</code> y coloca <code>animation-fill-mode: both</code> directamente.</p>
+</blockquote>
 <h2 id="capitulos-24-animaciones-recursos">📚 Recursos<a class="headerlink" href="#capitulos-24-animaciones-recursos" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="https://developer.mozilla.org/es/docs/Web/CSS/@keyframes">MDN — <code>@keyframes</code></a></li>
@@ -20393,6 +20444,27 @@ Ahora:  navegador → modelo → respuesta (todo local)
 </code></pre></div>
 </details>
 <hr>
+<h2 id="capitulos-29-webxr-errores-comunes-en-webxr">🚨 Errores comunes en WebXR<a class="headerlink" href="#capitulos-29-webxr-errores-comunes-en-webxr" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Omitir <code>renderer.xr.enabled = true</code></strong>: sin habilitar, la escena no entra en modo VR.</li>
+<li><strong>No usar <code>setAnimationLoop</code></strong>: el navegador no controla la frecuencia de renderizado y provoca mareos.</li>
+<li><strong>Manejar el evento <code>select</code> en el objeto incorrecto</strong>: el evento se dispara en la cámara, no en el mesh.</li>
+<li><strong>No comprobar soporte de WebXR</strong>: en dispositivos sin soporte la app se bloquea.</li>
+<li><strong>Renderizar fuera de <code>renderer.setAnimationLoop</code></strong>: puede dar flickering o frame drops.</li>
+</ul>
+<p>Ejemplo de manejo correcto del evento <code>select</code> y verificación de soporte:</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">navigator</span><span class="p">.</span><span class="nx">xr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">sessionSupported</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">navigator</span><span class="p">.</span><span class="nx">xr</span><span class="p">.</span><span class="nx">isSessionSupported</span><span class="p">(</span><span class="s1">'immersive-vr'</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">sessionSupported</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">renderer</span><span class="p">.</span><span class="nx">xr</span><span class="p">.</span><span class="nx">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">    </span><span class="nb">document</span><span class="p">.</span><span class="nx">body</span><span class="p">.</span><span class="nx">appendChild</span><span class="p">(</span><span class="nx">VRButton</span><span class="p">.</span><span class="nx">createButton</span><span class="p">(</span><span class="nx">renderer</span><span class="p">));</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nx">cubo</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'select'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">cubo</span><span class="p">.</span><span class="nx">material</span><span class="p">.</span><span class="nx">color</span><span class="p">.</span><span class="nx">setScalar</span><span class="p">(</span><span class="nb">Math</span><span class="p">.</span><span class="nx">random</span><span class="p">());</span>
+<span class="p">});</span>
+</code></pre></div>
 <h2 id="capitulos-29-webxr-quiz-de-repaso">🧠 Quiz de repaso<a class="headerlink" href="#capitulos-29-webxr-quiz-de-repaso" title="Permanent link">¶</a></h2>
 <div class="admonition question">
 <p class="admonition-title">Comprueba lo aprendido</p>
