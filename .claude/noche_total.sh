@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
-# Fase 1: capítulos aún no mejorados (actualizador)
-# Fase 2: ejercicios más cortos (practica)
+# Versión ligera: lee solo el final de cada archivo para no superar 8000 TPM en capítulos largos
 
-MAX_TAREAS="${1:-25}"
-PAUSA="${2:-180}"
+MAX_TAREAS="${1:-30}"
+PAUSA="${2:-240}"
 LOG="/tmp/urukais_noche_total_$(date +%Y%m%d_%H%M).log"
 
 if [ -z "$GROQ_API_KEY" ]; then echo "❌ Falta GROQ_API_KEY."; exit 1; fi
@@ -15,7 +14,7 @@ if [ "$RAMA" = "master" ] || [ "$RAMA" = "main" ]; then
   git checkout -b "$RAMA"
 fi
 
-echo "🌙 Noche total en rama $RAMA | Meta: $MAX_TAREAS | Pausa: ${PAUSA}s | Log: $LOG" | tee -a "$LOG"
+echo "🌙 Noche total v2 en rama $RAMA | Meta: $MAX_TAREAS | Pausa: ${PAUSA}s | Log: $LOG" | tee -a "$LOG"
 
 HECHOS=0; FALLOS=0; PROCESADOS=0; SKIPS=0
 YA_BOT=$(git log --grep="docs(bot):" --name-only --pretty=format: | sort -u)
@@ -34,15 +33,14 @@ ejecutar_tarea() {
   else
     M1="openai/gpt-oss-20b"; M2="openai/gpt-oss-120b"
   fi
-  M3="qwen/qwen3.8-27b"
 
-  for MOD in "$M1" "$M2" "$M3"; do
+  for MOD in "$M1" "$M2"; do
     jcode --provider groq -m "$MOD" --tools read,edit run "$PROMPT" >> "$LOG" 2>&1 || true
     if ! git diff --quiet "$FILE"; then
       break
     fi
-    echo "↻ $MOD sin cambios en $FILE; probando siguiente modelo en 15s..." | tee -a "$LOG"
-    sleep 15
+    echo "↻ $MOD sin cambios en $FILE; probando respaldo en 60s..." | tee -a "$LOG"
+    sleep 60
   done
 
   if git diff --quiet "$FILE"; then
@@ -70,19 +68,21 @@ ejecutar_tarea() {
   return 0
 }
 
-# --- FASE 1: Capítulos pendientes ---
+# --- FASE 1: Capítulos pendientes (incluidos los largos gracias a offset de lectura) ---
 CAPS=$(wc -w docs/capitulos/*.md | grep -v " total$" | sort -n | awk '{print $2}')
 for CAP in $CAPS; do
   [ "$PROCESADOS" -ge "$MAX_TAREAS" ] && break
   if echo "$YA_BOT" | grep -qx "$CAP"; then
     continue
   fi
-  P_CAP="Lee .claude/agents/actualizador.md y ${CAP}. En español de España (tuteo), enriquece ${CAP} añadiendo una sección práctica que le falte (ejemplo moderno, errores comunes o buenas prácticas) con bloques de código tipados. NO borres lo existente. Usa edit una sola vez y responde solo HECHO."
+  TOTAL_L=$(wc -l < "$CAP")
+  INICIO=$((TOTAL_L > 90 ? TOTAL_L - 90 : 1))
+  P_CAP="Lee SOLO desde la línea ${INICIO} hasta el final de ${CAP} (NO leas .claude/agents ni el archivo entero para ahorrar tokens). En español de España (tuteo), añade con edit justo antes del resumen/quiz final (o al final) una sección breve y útil de errores comunes o un ejemplo práctico moderno con bloques de código tipados. Responde solo HECHO."
   ejecutar_tarea "$CAP" "actualizador" "$P_CAP"
   [ $? -eq 2 ] && echo "🛑 Cuota diaria agotada." | tee -a "$LOG" && break
 done
 
-# --- FASE 2: Ejercicios más cortos (si no se agotó la cuota) ---
+# --- FASE 2: Ejercicios más cortos ---
 if [ "$SKIPS" -lt 4 ] && [ "$PROCESADOS" -lt "$MAX_TAREAS" ]; then
   EJS=$(wc -w docs/ejercicios/*.md 2>/dev/null | grep -v " total$" | sort -n | awk '{print $2}')
   for EJ in $EJS; do
@@ -90,12 +90,14 @@ if [ "$SKIPS" -lt 4 ] && [ "$PROCESADOS" -lt "$MAX_TAREAS" ]; then
     if echo "$YA_BOT" | grep -qx "$EJ"; then
       continue
     fi
-    P_EJ="Lee .claude/agents/practica.md y ${EJ}. En español de España (tuteo), añade al final una sección breve '## Errores frecuentes y variante extra' con 2 errores típicos al resolver el ejercicio y un reto adicional sin dar la solución completa. NO borres nada. Usa edit una sola vez y responde solo HECHO."
+    TOTAL_L=$(wc -l < "$EJ")
+    INICIO=$((TOTAL_L > 80 ? TOTAL_L - 80 : 1))
+    P_EJ="Lee SOLO desde la línea ${INICIO} hasta el final de ${EJ}. En español de España (tuteo), añade al final con edit una sección breve '## Errores frecuentes y variante extra' con 2 errores típicos y un reto adicional sin dar la solución. Responde solo HECHO."
     ejecutar_tarea "$EJ" "practica" "$P_EJ"
     [ $? -eq 2 ] && echo "🛑 Cuota diaria agotada." | tee -a "$LOG" && break
   done
 fi
 
 echo "" | tee -a "$LOG"
-echo "🌅 Fin noche total: $HECHOS mejorados | $FALLOS revertidos" | tee -a "$LOG"
+echo "🌅 Fin noche total v2: $HECHOS mejorados | $FALLOS revertidos" | tee -a "$LOG"
 echo "👉 Revisa mañana: git log master..HEAD --stat" | tee -a "$LOG"
