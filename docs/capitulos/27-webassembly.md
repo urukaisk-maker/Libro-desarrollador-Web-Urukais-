@@ -506,6 +506,24 @@ sumar_muchas_veces(10000);
 ??? success "5. ¿Qué caso de uso real usa WebAssembly en producción?"
     Figma (renderizado vectorial), Photoshop web, Google Earth, AutoCAD web, Unity/Unreal, Cloudflare Workers, 1Password, Zoom web. Todos usan Wasm para rendimiento o reutilización de código.
 
+## 💡 Errores comunes
+- **No medir antes de optimizar**: muchas veces JS es tan rápido como Wasm y el puente añade latencia.
+- **Pasar muchos parámetros**: cada llamada transita el puente y puede saturar el stack. Agrupa datos o usa estructuras en memoria compartida.
+- **Olvidar la memoria lineal**: si allocas y no liberas, el navegador se queda sin memoria. Usa `wasm-bindgen` o herramientas de gestión de memoria.
+- **Mala gestión de tipos**: enviar `i32` cuando necesitas `f64` provoca conversiones costosas.
+- **Depuración sin `wasm-bindgen`**: los mensajes de error suelen ser crípticos; habilita `console.log` en Rust con `wasm-bindgen` y `console_error_panic_hook`.
+
+```ts
+// Ejemplo TypeScript tipado para Wasm
+import init, { sum } from "./pkg/mi_wasm.js";
+
+await init();
+const numbers: Uint32Array = new Uint32Array([1, 2, 3, 4, 5]);
+console.log(sum(numbers)); // 15
+```
+
+    Figma (renderizado vectorial), Photoshop web, Google Earth, AutoCAD web, Unity/Unreal, Cloudflare Workers, 1Password, Zoom web. Todos usan Wasm para rendimiento o reutilización de código.
+
 ---
 
 ## 📚 Recursos
