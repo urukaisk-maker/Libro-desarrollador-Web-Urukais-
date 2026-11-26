@@ -185,6 +185,51 @@ Crea un archivo llamado `index.html` con este contenido:
 
 ---
 
+## 🚧 Errores comunes y cómo evitarlos
+
+Al iniciarte en el desarrollo web es fácil tropezar con algunos problemas típicos. Aquí tienes los más habituales y cómo solucionarlos:
+
+| Error | Qué ocurre | Solución |
+|-------|------------|----------|
+| Olvidar el `<!DOCTYPE html>` | El navegador entra en modo quirks y el renderizado puede variar. | Añade `<!DOCTYPE html>` como primera línea del documento. |
+| No cerrar etiquetas | El DOM se descompone y el CSS puede aplicarse de forma inesperada. | Usa siempre el cierre `</etiqueta>` o la sintaxis autocerrada `<meta … />`. |
+| Referencias relativas incorrectas | Los enlaces o recursos no se cargan. | Asegúrate de que los caminos son relativos al archivo actual (`./css/estilos.css`). |
+| No especificar charset | Los caracteres pueden mostrarse mal. | Incluye `<meta charset="UTF-8">` dentro del `<head>`. |
+
+### Ejemplo práctico moderno (HTML + CSS + TypeScript)
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejemplo tipado</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1 id="saludo"></h1>
+
+    <script type="module" src="app.ts"></script>
+</body>
+</html>
+```
+
+```css
+/* styles.css */
+body { font-family: Arial, sans-serif; margin: 2rem; }
+h1 { color: #2c3e50; }
+```
+
+```ts
+// app.ts
+const saludo = document.getElementById('saludo');
+if (saludo) {
+    saludo.textContent = `¡Hola, ${navigator.language}!`;
+}
+```
+
+> **Tip:** Usa `tsc --watch` para compilar automáticamente el TypeScript a JavaScript mientras desarrollas.
+
 ➡️ Siguiente capítulo: [02 — HTML básico](02-html-basico.md)
 
 
