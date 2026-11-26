@@ -373,6 +373,33 @@ console.log(sumar(2, 3));
 
 ---
 
+## ⚠️ Errores comunes
+
+1. **Ruta de import incorrecta** – Los módulos ES deben usar rutas relativas y extensión (`./foo.js`). Si omites la extensión, el bundler puede fallar.
+2. **Exportaciones por defecto mezcladas con nomiadas** – No mezcles `export default` y `export const` sin conocer el nombre al importar.
+3. **Dependencias que usan CommonJS** – Algunas librerías antiguas dependen de `require`. Si no las transpilan, Vite mostrará errores de `Module not found`.
+
+## 🧑‍💻 Ejemplo moderno con Tipado
+
+```ts
+// src/utils/format.ts
+export function formatDate(date: Date): string {
+    return date.toISOString().split('T')[0];
+}
+```
+
+```ts
+// src/main.ts
+import { formatDate } from './utils/format';
+
+const today = formatDate(new Date());
+console.log(`Hoy es ${today}`);
+```
+
+> **Tip**: Con Vite, añade `esbuild` a la configuración para que transpile TS a JS en segundos.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

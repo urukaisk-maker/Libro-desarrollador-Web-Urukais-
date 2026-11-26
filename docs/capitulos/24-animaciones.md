@@ -595,6 +595,15 @@ Permite animar elementos **según el scroll**, sin JavaScript. Hay dos tipos:
 
 ---
 
+## 🔧 Errores comunes
+
+- **Olvidar `animation-fill-mode`**: la animación se vuelve a su estado inicial cuando termina. Solución: usar `forwards` o `both`.
+- **Usar propiedades que provocan reflow**: `width`, `height`, `margin`. Opta por `transform` y `opacity` para rendimiento.
+- **No respetar `prefers-reduced-motion`**: los usuarios con sensibilidad al movimiento pueden experimentar mareos. Añade una media query.
+- **Animaciones en scroll sin `animation-timeline`**: se disparan con JavaScript y pueden consumir CPU. Prefiere la API nativa.
+
+> _Tip:_ usa `animation: name 0.6s ease-out both` y coloca `animation-fill-mode: both` directamente.
+
 ## 📚 Recursos
 
 - [MDN — `@keyframes`](https://developer.mozilla.org/es/docs/Web/CSS/@keyframes)

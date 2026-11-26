@@ -439,6 +439,29 @@ const instancias = new THREE.InstancedMesh(geometria, material, 1000);
 
 ---
 
+## 🚨 Errores comunes en WebXR
+- **Omitir `renderer.xr.enabled = true`**: sin habilitar, la escena no entra en modo VR.
+- **No usar `setAnimationLoop`**: el navegador no controla la frecuencia de renderizado y provoca mareos.
+- **Manejar el evento `select` en el objeto incorrecto**: el evento se dispara en la cámara, no en el mesh.
+- **No comprobar soporte de WebXR**: en dispositivos sin soporte la app se bloquea.
+- **Renderizar fuera de `renderer.setAnimationLoop`**: puede dar flickering o frame drops.
+
+Ejemplo de manejo correcto del evento `select` y verificación de soporte:
+
+```typescript
+if (navigator.xr) {
+  const sessionSupported = await navigator.xr.isSessionSupported('immersive-vr');
+  if (sessionSupported) {
+    renderer.xr.enabled = true;
+    document.body.appendChild(VRButton.createButton(renderer));
+  }
+}
+
+cubo.addEventListener('select', () => {
+  cubo.material.color.setScalar(Math.random());
+});
+```
+
 ## 🧠 Quiz de repaso
 
 !!! question "Comprueba lo aprendido"
