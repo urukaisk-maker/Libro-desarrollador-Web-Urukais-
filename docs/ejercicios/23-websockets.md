@@ -61,3 +61,13 @@ description: "Ejercicio resuelto 23: 23 — WebSockets. Solución comentada paso
 
 [← Ejercicio 22](22-pwa.md){ .md-button }
 [Ir al ejercicio 24 →](24-animaciones.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+- **Error de conexión:** Usar `ws://` en vez de `wss://` en entornos HTTPS genera bloqueos por seguridad.
+- **Error de envío vacío:** No comprobar si el mensaje está vacío provoca que se envíe una cadena vacía y el servidor la ignore.
+
+### Reto adicional
+
+- [ ] Implementa un historial de mensajes que persista en `localStorage` y recupéralo al recargar la página.
+
