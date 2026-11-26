@@ -9901,6 +9901,67 @@ graph LR
 <li><a href="https://roadmap.sh/frontend">roadmap.sh — Frontend Developer Roadmap</a></li>
 </ul>
 <hr>
+<h2 id="capitulos-01-introduccion-errores-comunes-y-como-evitarlos">🚧 Errores comunes y cómo evitarlos<a class="headerlink" href="#capitulos-01-introduccion-errores-comunes-y-como-evitarlos" title="Permanent link">¶</a></h2>
+<p>Al iniciarte en el desarrollo web es fácil tropezar con algunos problemas típicos. Aquí tienes los más habituales y cómo solucionarlos:</p>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Qué ocurre</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Olvidar el <code>&lt;!DOCTYPE html&gt;</code></td>
+<td>El navegador entra en modo quirks y el renderizado puede variar.</td>
+<td>Añade <code>&lt;!DOCTYPE html&gt;</code> como primera línea del documento.</td>
+</tr>
+<tr>
+<td>No cerrar etiquetas</td>
+<td>El DOM se descompone y el CSS puede aplicarse de forma inesperada.</td>
+<td>Usa siempre el cierre <code>&lt;/etiqueta&gt;</code> o la sintaxis autocerrada <code>&lt;meta … /&gt;</code>.</td>
+</tr>
+<tr>
+<td>Referencias relativas incorrectas</td>
+<td>Los enlaces o recursos no se cargan.</td>
+<td>Asegúrate de que los caminos son relativos al archivo actual (<code>./css/estilos.css</code>).</td>
+</tr>
+<tr>
+<td>No especificar charset</td>
+<td>Los caracteres pueden mostrarse mal.</td>
+<td>Incluye <code>&lt;meta charset="UTF-8"&gt;</code> dentro del <code>&lt;head&gt;</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="capitulos-01-introduccion-ejemplo-practico-moderno-html-css-typescript">Ejemplo práctico moderno (HTML + CSS + TypeScript)<a class="headerlink" href="#capitulos-01-introduccion-ejemplo-practico-moderno-html-css-typescript" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">"es"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">"UTF-8"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Ejemplo tipado<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"styles.css"</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">h1</span> <span class="na">id</span><span class="o">=</span><span class="s">"saludo"</span><span class="p">&gt;&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+
+    <span class="p">&lt;</span><span class="nt">script</span> <span class="na">type</span><span class="o">=</span><span class="s">"module"</span> <span class="na">src</span><span class="o">=</span><span class="s">"app.ts"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c">/* styles.css */</span>
+<span class="nt">body</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="n">Arial</span><span class="p">,</span><span class="w"> </span><span class="kc">sans-serif</span><span class="p">;</span><span class="w"> </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">rem</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="nt">h1</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#2c3e50</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1">// app.ts</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">saludo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'saludo'</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">saludo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">saludo</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`¡Hola, </span><span class="si">${</span><span class="nx">navigator</span><span class="p">.</span><span class="nx">language</span><span class="si">}</span><span class="sb">!`</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<blockquote>
+<p><strong>Tip:</strong> Usa <code>tsc --watch</code> para compilar automáticamente el TypeScript a JavaScript mientras desarrollas.</p>
+</blockquote>
 <p>➡️ Siguiente capítulo: <a href="#capitulos-02-html-basico">02 — HTML básico</a></p>
 <hr>
 <h2 id="capitulos-01-introduccion-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-01-introduccion-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
@@ -11518,6 +11579,33 @@ graph LR
 </ul>
 <hr>
 <p>➡️ Siguiente capítulo: <a href="#capitulos-06-formularios">06 — Formularios</a></p>
+<h2 id="capitulos-05-responsive-errores-comunes-y-ejemplo-practico">⚠️ Errores comunes y ejemplo práctico<a class="headerlink" href="#capitulos-05-responsive-errores-comunes-y-ejemplo-practico" title="Permanent link">¶</a></h2>
+<h3 id="capitulos-05-responsive-errores-habituales">Errores habituales<a class="headerlink" href="#capitulos-05-responsive-errores-habituales" title="Permanent link">¶</a></h3>
+<ul>
+<li>Olvidar la meta viewport → el sitio no se adapta.</li>
+<li>Usar unidades fijas (<code>px</code>) en tipografía o márgenes → rompe el flujo.</li>
+<li>Aplicar <code>height: 100vh</code> sin considerar la barra de navegación → contenido recortado.</li>
+<li>No probar en dispositivos reales, solo en el emulador del navegador.</li>
+</ul>
+<h3 id="capitulos-05-responsive-ejemplo-moderno-css-tipado">Ejemplo moderno (CSS tipado)<a class="headerlink" href="#capitulos-05-responsive-ejemplo-moderno-css-tipado" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c">/* Tipografía fluida con clamp y variables */</span>
+<span class="p">:</span><span class="nd">root</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nv">--min-font</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">rem</span><span class="p">;</span>
+<span class="w">  </span><span class="nv">--max-font</span><span class="p">:</span><span class="w"> </span><span class="mf">1.5</span><span class="kt">rem</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c">/* Hero */</span>
+<span class="p">.</span><span class="nc">hero</span><span class="w"> </span><span class="nt">h1</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="nf">clamp</span><span class="p">(</span><span class="nf">var</span><span class="p">(</span><span class="nv">--min-font</span><span class="p">),</span><span class="w"> </span><span class="mi">4</span><span class="kt">vw</span><span class="p">,</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--max-font</span><span class="p">));</span>
+<span class="w">  </span><span class="k">line-height</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c">/* Contenedor que respeta la barra del móvil */</span>
+<span class="p">.</span><span class="nc">fullscreen</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">height</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="n">dvh</span><span class="p">;</span><span class="w"> </span><span class="c">/* usa la altura dinámica del viewport */</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Este fragmento muestra cómo combinar <code>clamp()</code>, variables CSS y la unidad <code>dvh</code> para evitar los errores mencionados.</p>
 <hr>
 <h2 id="capitulos-05-responsive-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-05-responsive-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
 <div class="quiz" data-quiz="capitulo-5">
@@ -12015,6 +12103,24 @@ git<span class="w"> </span>stash<span class="w"> </span>pop<span class="w">     
 git<span class="w"> </span>stash<span class="w"> </span>apply<span class="w">        </span><span class="c1"># recuperar sin eliminar</span>
 git<span class="w"> </span>stash<span class="w"> </span>drop<span class="w">         </span><span class="c1"># eliminar un stash</span>
 </code></pre></div>
+<hr>
+<h2 id="capitulos-07-git-git-en-action-flujo-moderno-con-ramas-integrativas">🛠️ Git En Action: flujo moderno con ramas integrativas<a class="headerlink" href="#capitulos-07-git-git-en-action-flujo-moderno-con-ramas-integrativas" title="Permanent link">¶</a></h2>
+<p>En equipos reales, el flujo más extendido hoy en día combina <strong>Push Injia del Git Hub</strong>, <strong>revisión de código</strong> y <strong>Integración Continua</strong>. A continuación tienes un mini-simulado de un PR típico.</p>
+<h3 id="capitulos-07-git-1-se-crea-la-rama-desde-main-actualizada">1. Se crea la rama desde main actualizada<a class="headerlink" href="#capitulos-07-git-1-se-crea-la-rama-desde-main-actualizada" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>checkout<span class="w"> </span>main
+git<span class="w"> </span>pull<span class="w"> </span>origin<span class="w"> </span>main
+git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>feat/edicion-perfil
+</code></pre></div>
+<h3 id="capitulos-07-git-2-work-commit-and-push">2. Work, commit and push<a class="headerlink" href="#capitulos-07-git-2-work-commit-and-push" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Cambios locales en src/perfil.html</span>
+git<span class="w"> </span>add<span class="w"> </span>src/perfil.html
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"feat(perfil): formulario de edición de usuario"</span>
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>feat/edicion-perfil
+</code></pre></div>
+<h3 id="capitulos-07-git-3-se-abre-el-pr-en-github-con-una-plantilla">3. Se abre el PR en GitHub con una plantilla<a class="headerlink" href="#capitulos-07-git-3-se-abre-el-pr-en-github-con-una-plantilla" title="Permanent link">¶</a></h3>
+<p>```markdown</p>
+<h2 id="capitulos-07-git-cambio">Cambio<a class="headerlink" href="#capitulos-07-git-cambio" title="Permanent link">¶</a></h2>
+<p>Añá</p>
 <hr>
 <h2 id="capitulos-07-git-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-07-git-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
 <div class="quiz" data-quiz="capitulo-7">
@@ -12721,6 +12827,20 @@ sudo<span class="w"> </span>certbot<span class="w"> </span>renew<span class="w">
 <li><a href="https://letsencrypt.org/docs/">Let's Encrypt — Docs</a></li>
 <li><a href="https://web.dev/learn/pwa/deployment">web.dev — Deploy</a></li>
 </ul>
+<h2 id="capitulos-09-despliegue-errores-comunes">⚠️ Errores comunes<a class="headerlink" href="#capitulos-09-despliegue-errores-comunes" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Olvidar <code>git push</code> al branch correcto</strong>: si haces <code>push</code> al <code>main</code>, el flujo CI no se dispara.</li>
+<li><strong>No usar secretos en GitHub Actions</strong>: variables sensibles deben estar en <em>Secrets</em>.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1"># Ejemplo de uso de un secreto en GitHub Actions</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Build</span>
+<span class="w">  </span><span class="nt">env</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">API_KEY</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.API_KEY }}</span>
+<span class="w">  </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">echo $API_KEY</span>
+</code></pre></div>
+<ul>
+<li><strong>Ruta incorrecta en <code>path</code> del artefacto</strong>: si tu sitio está en <code>dist/</code> y usas <code>path: "."</code>, obtendrás 404.</li>
+</ul>
 <hr>
 <p>➡️ Siguiente capítulo: <a href="#capitulos-10-proyecto-final">10 — Proyecto final</a></p>
 <hr>
@@ -13146,6 +13266,16 @@ sudo<span class="w"> </span>certbot<span class="w"> </span>renew<span class="w">
 
 <hr>
 <h2 id="capitulos-10-proyecto-final-siguiente-paso">➡️ Siguiente paso<a class="headerlink" href="#capitulos-10-proyecto-final-siguiente-paso" title="Permanent link">¶</a></h2>
+<h2 id="capitulos-10-proyecto-final-errores-comunes-en-tu-portfolio">📌 Errores comunes en tu portfolio<a class="headerlink" href="#capitulos-10-proyecto-final-errores-comunes-en-tu-portfolio" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>No usar etiquetas semánticas</strong>: el contenido se vuelve inaccesible.</li>
+<li><strong>Olvidar las imágenes alt</strong>: afecta a lectores de pantalla.</li>
+<li><strong>Modo oscuro sin contraste</strong>: dificulta la lectura.</li>
+<li><strong>No optimizar assets</strong>: carga lenta.</li>
+<li><strong>Enlaces internos incorrectos</strong>: <code>href="#"</code> o rutas absolutas.</li>
+<li><strong>Lighthouse bajo 90</strong>: revisa los informes y corrige.</li>
+</ul>
+<p>Asegúrate de revisar estos puntos antes de publicar.</p>
 <p><a class="md-button md-button--primary" href="#capitulos-11-css-moderno">Ir al Capítulo 11 — CSS moderno</a>
 <a class="md-button" href="#.">Volver al índice</a></p></div></body></html></section></section>
                     <section class='print-page md-section' id='section-2-4' heading-number='2.4'>
@@ -15505,7 +15635,30 @@ https://pagespeed.web.dev/
 <span class="ni">&amp;lt;</span>link rel="prefetch" href="/proxima-pagina.html"<span class="ni">&amp;gt;</span>
 </code></pre></div>
 <hr>
-<h2 id="capitulos-17-rendimiento-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-17-rendimiento-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
+<h2 id="capitulos-17-rendimiento-errores-comunes-al-optimizar-y-como-evitarlos">🛠️ Errores comunes al optimizar (y cómo evitarlos)<a class="headerlink" href="#capitulos-17-rendimiento-errores-comunes-al-optimizar-y-como-evitarlos" title="Permanent link">¶</a></h2>
+<p>Te has dedicado a optimizar y la web sigue siendo lenta. Revisa si has caído en uno de estos clásicos.</p>
+<h3 id="capitulos-17-rendimiento-1-lazy-loading-en-la-imagen-del-lcp">1. Lazy loading en la imagen del LCP<a class="headerlink" href="#capitulos-17-rendimiento-1-lazy-loading-en-la-imagen-del-lcp" title="Permanent link">¶</a></h3>
+<p>La primera imagen visible (sobre la dobladura) <strong>nunca</strong> debe cargar de forma diferida: deterioras tu métrica LCP justo en el elemento que más pesa.</p>
+<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- MAL: la hero es el LCP, no se debe diferir --&gt;</span>
+<span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">"hero.webp"</span> <span class="na">alt</span><span class="o">=</span><span class="s">"Hero de la portada"</span> <span class="na">loading</span><span class="o">=</span><span class="s">"lazy"</span><span class="p">&gt;</span>
+
+<span class="cm">&lt;!-- BIEN: la carga es prioritaria y declares su tamaño para evitar CLS --&gt;</span>
+<span class="p">&lt;</span><span class="nt">img</span>
+  <span class="na">src</span><span class="o">=</span><span class="s">"hero.webp"</span>
+  <span class="na">alt</span><span class="o">=</span><span class="s">"Hero de la portada"</span>
+  <span class="na">fetchpriority</span><span class="o">=</span><span class="s">"high"</span>
+  <span class="na">width</span><span class="o">=</span><span class="s">"1600"</span>
+  <span class="na">height</span><span class="o">=</span><span class="s">"900"</span>
+<span class="p">&gt;</span>
+</code></pre></div>
+<h3 id="capitulos-17-rendimiento-2-font-display-swap-sin-size-adjust">2. <code>font-display: swap</code> sin <code>size-adjust</code><a class="headerlink" href="#capitulos-17-rendimiento-2-font-display-swap-sin-size-adjust" title="Permanent link">¶</a></h3>
+<p>Con <code>swap</code>, el texto salta de lo ancho de la fuente de respaldo a la custom. Esos micro saltos se acumulan en <strong>CLS</strong>.</p>
+<p>```css
+/* ALIJO: reserva el espacio aproximado de Inter antes de que cargue */
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter.woff2") format("woff2");
+  font-ox:</p>
 <div class="quiz" data-quiz="capitulo-17">
 <div class="quiz-question" data-answer="b">
 <p><strong>1.</strong> ¿Qué mide LCP?</p>
@@ -16504,6 +16657,43 @@ docker<span class="w"> </span>run<span class="w"> </span>-p<span class="w"> </sp
 </div>
 <hr>
 <h2 id="capitulos-20-devops-versionado-semantico">📦 Versionado semántico<a class="headerlink" href="#capitulos-20-devops-versionado-semantico" title="Permanent link">¶</a></h2>
+<h2 id="capitulos-20-devops-practicas-comunes-y-errores">🛠️ Prácticas comunes y errores<a class="headerlink" href="#capitulos-20-devops-practicas-comunes-y-errores" title="Permanent link">¶</a></h2>
+<h3 id="capitulos-20-devops-evita-hardcodear-urls">✅ Evita hardcodear URLs<a class="headerlink" href="#capitulos-20-devops-evita-hardcodear-urls" title="Permanent link">¶</a></h3>
+<p>Es tentador poner la URL del backend directamente en el código:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">apiUrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'https://api.miapp.com'</span><span class="p">;</span>
+</code></pre></div>
+<p>Pero si cambias de entorno, tendrás que actualizar todo el código. Utiliza variables de entorno y el sistema de Vite:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// .env.production</span>
+<span class="nx">VITE_API_URL</span><span class="o">=</span><span class="nx">https</span><span class="o">:</span><span class="c1">//api.miapp.com</span>
+
+<span class="c1">// En tu código</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">apiUrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">import</span><span class="p">.</span><span class="nx">meta</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">VITE_API_URL</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="capitulos-20-devops-error-frecuente-no-usar-cache-en-docker">⚠️ Error frecuente: no usar caché en Docker<a class="headerlink" href="#capitulos-20-devops-error-frecuente-no-usar-cache-en-docker" title="Permanent link">¶</a></h3>
+<p>Si usas <code>npm install</code> en la capa <code>node_modules</code> sin cache, la imagen final crecerá y los builds se volverán lentos.</p>
+<div class="highlight"><pre><span></span><code><span class="c"># build stage</span>
+<span class="k">RUN</span><span class="w"> </span>npm<span class="w"> </span>ci<span class="w"> </span>--only<span class="o">=</span>production<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>cache<span class="w"> </span>clean<span class="w"> </span>--force
+</code></pre></div>
+<h3 id="capitulos-20-devops-buenas-practicas-de-ci">🔄 Buenas prácticas de CI<a class="headerlink" href="#capitulos-20-devops-buenas-practicas-de-ci" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Cachea dependencias</strong>: evita reinstalar cada vez.</li>
+<li><strong>Paralleliza jobs</strong>: ejecuta tests y build en paralelo.</li>
+<li><strong>Fail fast</strong>: aborta el workflow si los tests fallan.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1"># .github/workflows/build.yml</span>
+<span class="nt">jobs</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">test</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
+<span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v4</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/setup-node@v4</span>
+<span class="w">        </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">node-version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span>
+<span class="w">          </span><span class="nt">cache</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">npm</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">npm ci</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">npm test</span>
+</code></pre></div>
+<hr>
 <div class="highlight"><pre><span></span><code>MAJOR.MINOR.PATCH
 1.2.3
 </code></pre></div>
@@ -19589,6 +19779,17 @@ Ahora:  navegador → modelo → respuesta (todo local)
 </ul>
 <hr>
 <h2 id="capitulos-28-ia-frontend-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-28-ia-frontend-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
+<h2 id="capitulos-28-ia-frontend-errores-comunes-y-buenas-practicas-adicionales">🛠️ Errores comunes y buenas prácticas adicionales<a class="headerlink" href="#capitulos-28-ia-frontend-errores-comunes-y-buenas-practicas-adicionales" title="Permanent link">¶</a></h2>
+<h3 id="capitulos-28-ia-frontend-error-comun-cargar-el-modelo-sin-esperar">🚨 Error común: cargar el modelo sin esperar<a class="headerlink" href="#capitulos-28-ia-frontend-error-comun-cargar-el-modelo-sin-esperar" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1">// ❌ No esperas a que el modelo se cargue antes de usarlo</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">cocoSsd</span><span class="p">.</span><span class="nx">load</span><span class="p">();</span><span class="w"> </span><span class="c1">// se asume que está listo</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">predictions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">model</span><span class="p">.</span><span class="nx">detect</span><span class="p">(</span><span class="nx">image</span><span class="p">);</span><span class="w"> </span><span class="c1">// puede fallar si el modelo no está listo</span>
+</code></pre></div>
+<h3 id="capitulos-28-ia-frontend-buenas-practicas_1">✅ Buenas prácticas<a class="headerlink" href="#capitulos-28-ia-frontend-buenas-practicas_1" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">cocoSsd</span><span class="p">.</span><span class="nx">load</span><span class="p">();</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">model</span><span class="p">;</span><span class="w"> </span><span class="c1">// asegurarse de que la promesa se resuelve</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">predictions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">model</span><span class="p">.</span><span class="nx">detect</span><span class="p">(</span><span class="nx">image</span><span class="p">);</span>
+</code></pre></div>
 <div class="quiz" data-quiz="capitulo-28">
 <div class="quiz-question" data-answer="a">
 <p><strong>1.</strong> ¿Qué librería de Google permite ejecutar ML en el navegador?</p>
@@ -20599,6 +20800,22 @@ Ahora:  navegador → modelo → respuesta (todo local)
 </ul>
 <hr>
 <p>➡️ Siguiente capítulo: <a href="#capitulos-31-testing-e2e">31 — Testing E2E</a></p>
+<h2 id="capitulos-30-web3-errores-comunes-al-usar-ethersjs">⚠️ Errores comunes al usar ethers.js<a class="headerlink" href="#capitulos-30-web3-errores-comunes-al-usar-ethersjs" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>No conectar una wallet</strong>: para escribir debes usar un <em>signer</em>.</li>
+<li><strong>Usar el provider directamente para transacciones</strong>: <code>JsonRpcProvider</code> solo permite leer.</li>
+<li><strong>Ignorar tipos en TypeScript</strong>: <code>ethers.js</code> ofrece tipos, pero olvidarlos causa errores en tiempo de compilación.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1">// ❌ Intento de escribir sin wallet</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">provider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">JsonRpcProvider</span><span class="p">(</span><span class="nx">RPC</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">signer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">provider</span><span class="p">.</span><span class="nx">getSigner</span><span class="p">();</span><span class="w"> </span><span class="c1">// No hay wallet, devuelve undefined</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">contrato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Contract</span><span class="p">(</span><span class="nx">DIRECCION</span><span class="p">,</span><span class="w"> </span><span class="nx">ABI</span><span class="p">,</span><span class="w"> </span><span class="nx">signer</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">contrato</span><span class="p">.</span><span class="nx">incrementar</span><span class="p">();</span><span class="w"> </span><span class="c1">// Error al ejecutar</span>
+</code></pre></div>
+<ul>
+<li><strong>No manejar <code>await</code> correctamente</strong>: olvidarse de <code>await</code> en llamadas async hace que la promesa nunca se resuelva.</li>
+</ul>
+<hr>
 <hr>
 <h2 id="capitulos-30-web3-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-30-web3-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
 <div class="quiz" data-quiz="capitulo-30">
@@ -21391,6 +21608,57 @@ npx<span class="w"> </span>playwright<span class="w"> </span>show-report<span cl
 <span class="p">}</span>
 </code></pre></div>
 </details>
+<h2 id="capitulos-32-server-components-errores-comunes-y-ejemplo-practico">⚠️ Errores comunes y ejemplo práctico<a class="headerlink" href="#capitulos-32-server-components-errores-comunes-y-ejemplo-practico" title="Permanent link">¶</a></h2>
+<h3 id="capitulos-32-server-components-errores-habituales">Errores habituales<a class="headerlink" href="#capitulos-32-server-components-errores-habituales" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Olvidar <code>"use client"</code></strong> en componentes que usan hooks o acceso al DOM.</li>
+<li><strong>Pasar funciones o clases</strong> como props desde un Server Component; no son serializables y provocan errores en tiempo de ejecución.</li>
+<li><strong>Intentar hacer fetch en un Client Component</strong> sin <code>useEffect</code>; el código se ejecutará en el cliente y no aprovechará el renderizado en el servidor.</li>
+<li><strong>Importar directamente un Server Component</strong> dentro de un Client Component; la compilación fallará.</li>
+</ul>
+<h3 id="capitulos-32-server-components-ejemplo-moderno-typescript">Ejemplo moderno (TypeScript)<a class="headerlink" href="#capitulos-32-server-components-ejemplo-moderno-typescript" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1">// app/products/page.tsx (Server Component)</span>
+<span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">Page</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">productos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s1">'https://api.example.com/productos'</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="nx">then</span><span class="p">(</span><span class="nx">r</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">json</span><span class="p">());</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">section</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span><span class="nx">Catálogo</span><span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">{</span><span class="cm">/* Pasamos datos tipados al componente cliente */</span><span class="p">}</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">ListaProductos</span><span class="w"> </span><span class="na">productos</span><span class="o">=</span><span class="p">{</span><span class="nx">productos</span><span class="p">}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// app/products/ListaProductos.tsx (Client Component)</span>
+<span class="s2">"use client"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">useState</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'react'</span><span class="p">;</span>
+
+<span class="kd">interface</span><span class="w"> </span><span class="nx">Producto</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">nombre</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">precio</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">interface</span><span class="w"> </span><span class="nx">Props</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">productos</span><span class="o">:</span><span class="w"> </span><span class="kt">Producto</span><span class="p">[];</span>
+<span class="p">}</span>
+
+<span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">ListaProductos</span><span class="p">({</span><span class="w"> </span><span class="nx">productos</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="nx">Props</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">seleccionado</span><span class="p">,</span><span class="w"> </span><span class="nx">setSeleccionado</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">&lt;</span><span class="nt">Producto</span><span class="w"> </span><span class="err">|</span><span class="w"> </span><span class="na">null</span><span class="p">&gt;(</span><span class="kc">null</span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">ul</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">{</span><span class="nx">productos</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">p</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span>
+<span class="w">        </span><span class="p">&lt;</span><span class="nt">li</span><span class="w"> </span><span class="na">key</span><span class="o">=</span><span class="p">{</span><span class="nx">p</span><span class="p">.</span><span class="nx">id</span><span class="p">}</span><span class="w"> </span><span class="na">onClick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setSeleccionado</span><span class="p">(</span><span class="nx">p</span><span class="p">)}&gt;</span>
+<span class="w">          </span><span class="p">{</span><span class="nx">p</span><span class="p">.</span><span class="nx">nombre</span><span class="p">}</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="err">€</span><span class="p">{</span><span class="nx">p</span><span class="p">.</span><span class="nx">precio</span><span class="p">}</span>
+<span class="w">        </span><span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">))}</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
 <hr>
 <h2 id="capitulos-32-server-components-quiz">🧠 Quiz<a class="headerlink" href="#capitulos-32-server-components-quiz" title="Permanent link">¶</a></h2>
 <div class="admonition question">
@@ -21687,6 +21955,62 @@ npx<span class="w"> </span>playwright<span class="w"> </span>show-report<span cl
 4. Solo las peticiones válidas llegan al backend central.</p>
 <hr>
 <h2 id="capitulos-33-edge-computing-ejercicio-practico">🧪 Ejercicio práctico<a class="headerlink" href="#capitulos-33-edge-computing-ejercicio-practico" title="Permanent link">¶</a></h2>
+<h2 id="capitulos-33-edge-computing-buenas-practicas-y-errores-comunes">🏗️ Buenas prácticas y errores comunes<a class="headerlink" href="#capitulos-33-edge-computing-buenas-practicas-y-errores-comunes" title="Permanent link">¶</a></h2>
+<p>En este apartado te mostraremos algunas buenas prácticas para trabajar con Edge Functions y los errores más frecuentes que suelen surgir en la práctica.</p>
+<h3 id="capitulos-33-edge-computing-buenas-practicas">✅ Buenas prácticas<a class="headerlink" href="#capitulos-33-edge-computing-buenas-practicas" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Mantén la lógica ligera</strong>: los workers tienen límites de CPU y tiempo de ejecución. Evita loops infinitos y procesamiento pesado.</li>
+<li><strong>Cachea respuestas</strong>: utiliza la API <code>caches</code> para devolver contenido repetido rápidamente.</li>
+<li><strong>Almacena estado en KV</strong>: si necesitas persistencia, usa Cloudflare KV o D1 en lugar de intentar escribir en disco.</li>
+<li><strong>Controla errores con <code>try/catch</code></strong>: evita que una excepción termine con un 502.</li>
+<li><strong>Añade timeouts</strong>: cuando haces <code>fetch</code> a terceros, utiliza <code>AbortController</code> para evitar que la petición quede colgada.</li>
+<li><strong>Valida entradas</strong>: no asumas que los headers existen; verifica antes de usar.</li>
+</ul>
+<h3 id="capitulos-33-edge-computing-errores-comunes">⚠️ Errores comunes<a class="headerlink" href="#capitulos-33-edge-computing-errores-comunes" title="Permanent link">¶</a></h3>
+<ol>
+<li><strong>Usar <code>request.cf</code> sin comprobar</strong> – en Cloudflare Workers puede que el request venga de otro origen sin el objeto <code>cf</code>.</li>
+<li><strong>No cachear respuestas</strong> – provoca que cada petición recorra la red y ralentice la latencia.</li>
+<li><strong>Dependencia de módulos Node</strong> – <code>fs</code>, <code>child_process</code> y similares no están disponibles.</li>
+<li><strong>Ignorar el límite de memoria</strong> – un payload grande puede superar los 128 MB y fallar.</li>
+</ol>
+<h3 id="capitulos-33-edge-computing-codigo-de-ejemplo">Código de ejemplo<a class="headerlink" href="#capitulos-33-edge-computing-codigo-de-ejemplo" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">async</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="nx">request</span><span class="p">,</span><span class="w"> </span><span class="nx">env</span><span class="p">,</span><span class="w"> </span><span class="nx">ctx</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="c1">// Cache response if possible</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">cache</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">caches</span><span class="p">.</span><span class="k">default</span><span class="p">;</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">cached</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">cache</span><span class="p">.</span><span class="nx">match</span><span class="p">(</span><span class="nx">request</span><span class="p">);</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">cached</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">cached</span><span class="p">;</span>
+
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">URL</span><span class="p">(</span><span class="nx">request</span><span class="p">.</span><span class="nx">url</span><span class="p">);</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">url</span><span class="p">.</span><span class="nx">searchParams</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s2">"user"</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s2">"guest"</span><span class="p">;</span>
+
+<span class="w">      </span><span class="c1">// KV lookup (supongamos que env.GREETINGS está montado)</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">greeting</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">env</span><span class="p">.</span><span class="nx">GREETINGS</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="nx">user</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">"Hola"</span><span class="p">;</span>
+
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">body</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`&lt;html&gt;&lt;body&gt;&lt;h1&gt;</span><span class="si">${</span><span class="nx">greeting</span><span class="si">}</span><span class="sb">, </span><span class="si">${</span><span class="nx">user</span><span class="si">}</span><span class="sb">!&lt;/h1&gt;&lt;/body&gt;&lt;/html&gt;`</span><span class="p">;</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Response</span><span class="p">(</span><span class="nx">body</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"content-type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"text/html"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="mf">200</span>
+<span class="w">      </span><span class="p">});</span>
+
+<span class="w">      </span><span class="c1">// Store in cache for subsequent requests</span>
+<span class="w">      </span><span class="k">await</span><span class="w"> </span><span class="nx">cache</span><span class="p">.</span><span class="nx">put</span><span class="p">(</span><span class="nx">request</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">clone</span><span class="p">());</span>
+<span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="nx">response</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Response</span><span class="p">(</span>
+<span class="w">        </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span><span class="w"> </span><span class="nx">error</span><span class="o">:</span><span class="w"> </span><span class="nx">err</span><span class="p">.</span><span class="nx">message</span><span class="w"> </span><span class="p">}),</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="mf">500</span><span class="p">,</span>
+<span class="w">          </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"content-type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>Con estas pautas, tu Edge Function será más robusta, segura y fácil de mantener.</p>
+<hr>
 <div class="admonition example">
 <p class="admonition-title">Middleware de autenticación en el edge</p>
 <p>Escribe una Edge Function (Cloudflare Workers) que:</p>
