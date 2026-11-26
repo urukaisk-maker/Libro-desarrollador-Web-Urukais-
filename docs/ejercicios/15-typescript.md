@@ -54,3 +54,9 @@ console.log(numero.toFixed(2));   // "42.00"
 
 [← Ejercicio 14](14-accesibilidad.md){ .md-button }
 [Volver al índice](index.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+- **Error 1**: Olvidar cerrar el generic al llamar a la función. Por ejemplo, `identidad<string>("hola")` con una coma extra o sin `>` provocará un error de sintaxis.
+- **Error 2**: Asignar la función a una variable sin tipar, lo que hace que el tipo sea `any`. Ejemplo: `const f = identidad; f("hola")` genera un error porque `f` no tiene el tipo genérico.
+- **Reto adicional**: Crea una función `inverso<T>(arr: T[]): T[]` que devuelva el array al revés sin usar métodos auxiliares como `reverse`. No te pases la solución.
