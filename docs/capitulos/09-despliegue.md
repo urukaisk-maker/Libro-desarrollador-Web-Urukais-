@@ -361,6 +361,22 @@ graph LR
 - [Let's Encrypt — Docs](https://letsencrypt.org/docs/)
 - [web.dev — Deploy](https://web.dev/learn/pwa/deployment)
 
+## ⚠️ Errores comunes
+
+- **Olvidar `git push` al branch correcto**: si haces `push` al `main`, el flujo CI no se dispara.
+- **No usar secretos en GitHub Actions**: variables sensibles deben estar en *Secrets*.
+
+```yaml
+# Ejemplo de uso de un secreto en GitHub Actions
+- name: Build
+  env:
+    API_KEY: ${{ secrets.API_KEY }}
+  run: echo $API_KEY
+```
+
+- **Ruta incorrecta en `path` del artefacto**: si tu sitio está en `dist/` y usas `path: "."`, obtendrás 404.
+
+
 ---
 
 ➡️ Siguiente capítulo: [10 — Proyecto final](10-proyecto-final.md)
