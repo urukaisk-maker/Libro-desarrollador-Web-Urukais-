@@ -190,6 +190,24 @@ console.log(salida[0].translation_text);
 
 ## 🧠 Pon a prueba tus conocimientos
 
+## 🛠️ Errores comunes y buenas prácticas adicionales
+
+### 🚨 Error común: cargar el modelo sin esperar
+
+```javascript
+// ❌ No esperas a que el modelo se cargue antes de usarlo
+const model = await cocoSsd.load(); // se asume que está listo
+const predictions = await model.detect(image); // puede fallar si el modelo no está listo
+```
+
+### ✅ Buenas prácticas
+
+```javascript
+const model = await cocoSsd.load();
+await model; // asegurarse de que la promesa se resuelve
+const predictions = await model.detect(image);
+```
+
 <div class="quiz" data-quiz="capitulo-28">
 <div class="quiz-question" data-answer="a">
 <p><strong>1.</strong> ¿Qué librería de Google permite ejecutar ML en el navegador?</p>

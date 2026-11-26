@@ -166,8 +166,38 @@ Carga recursos **solo cuando se necesitan**, no antes.
 
 ---
 
-## 🧠 Pon a prueba tus conocimientos
+## 🛠️ Errores comunes al optimizar (y cómo evitarlos)
 
+Te has dedicado a optimizar y la web sigue siendo lenta. Revisa si has caído en uno de estos clásicos.
+
+### 1. Lazy loading en la imagen del LCP
+
+La primera imagen visible (sobre la dobladura) **nunca** debe cargar de forma diferida: deterioras tu métrica LCP justo en el elemento que más pesa.
+
+```html
+<!-- MAL: la hero es el LCP, no se debe diferir -->
+<img src="hero.webp" alt="Hero de la portada" loading="lazy">
+
+<!-- BIEN: la carga es prioritaria y declares su tamaño para evitar CLS -->
+<img
+  src="hero.webp"
+  alt="Hero de la portada"
+  fetchpriority="high"
+  width="1600"
+  height="900"
+>
+```
+
+### 2. `font-display: swap` sin `size-adjust`
+
+Con `swap`, el texto salta de lo ancho de la fuente de respaldo a la custom. Esos micro saltos se acumulan en **CLS**.
+
+```css
+/* ALIJO: reserva el espacio aproximado de Inter antes de que cargue */
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter.woff2") format("woff2");
+  font-ox:
 <div class="quiz" data-quiz="capitulo-17">
 <div class="quiz-question" data-answer="b">
 <p><strong>1.</strong> ¿Qué mide LCP?</p>

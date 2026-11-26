@@ -163,6 +163,58 @@ const apiUrl = import.meta.env.VITE_API_URL;
 
 ## 📦 Versionado semántico
 
+## 🛠️ Prácticas comunes y errores
+
+### ✅ Evita hardcodear URLs
+
+Es tentador poner la URL del backend directamente en el código:
+
+```js
+const apiUrl = 'https://api.miapp.com';
+```
+
+Pero si cambias de entorno, tendrás que actualizar todo el código. Utiliza variables de entorno y el sistema de Vite:
+
+```js
+// .env.production
+VITE_API_URL=https://api.miapp.com
+
+// En tu código
+const apiUrl = import.meta.env.VITE_API_URL;
+```
+
+### ⚠️ Error frecuente: no usar caché en Docker
+
+Si usas `npm install` en la capa `node_modules` sin cache, la imagen final crecerá y los builds se volverán lentos.
+
+```dockerfile
+# build stage
+RUN npm ci --only=production && npm cache clean --force
+```
+
+### 🔄 Buenas prácticas de CI
+
+- **Cachea dependencias**: evita reinstalar cada vez.
+- **Paralleliza jobs**: ejecuta tests y build en paralelo.
+- **Fail fast**: aborta el workflow si los tests fallan.
+
+```yaml
+# .github/workflows/build.yml
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm test
+```
+
+---
+
 ```
 MAJOR.MINOR.PATCH
 1.2.3

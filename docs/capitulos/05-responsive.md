@@ -398,6 +398,36 @@ Crea tantas columnas como quepan (mínimo 250px). **Cero media queries**.
 
 ➡️ Siguiente capítulo: [06 — Formularios](06-formularios.md)
 
+## ⚠️ Errores comunes y ejemplo práctico
+
+### Errores habituales
+- Olvidar la meta viewport → el sitio no se adapta.
+- Usar unidades fijas (`px`) en tipografía o márgenes → rompe el flujo.
+- Aplicar `height: 100vh` sin considerar la barra de navegación → contenido recortado.
+- No probar en dispositivos reales, solo en el emulador del navegador.
+
+### Ejemplo moderno (CSS tipado)
+```css
+/* Tipografía fluida con clamp y variables */
+:root {
+  --min-font: 1rem;
+  --max-font: 1.5rem;
+}
+
+/* Hero */
+.hero h1 {
+  font-size: clamp(var(--min-font), 4vw, var(--max-font));
+  line-height: 1.2;
+}
+
+/* Contenedor que respeta la barra del móvil */
+.fullscreen {
+  height: 100dvh; /* usa la altura dinámica del viewport */
+}
+```
+
+Este fragmento muestra cómo combinar `clamp()`, variables CSS y la unidad `dvh` para evitar los errores mencionados.
+
 
 ---
 
