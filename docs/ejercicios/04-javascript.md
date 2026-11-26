@@ -57,3 +57,10 @@ Crea un contador que:
 
 [← Ejercicio 03](03-css-basico.md){ .md-button }
 [Ir al ejercicio 05 →](05-responsive.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+- **Olvidar declarar la variable `contador` con `let`**: si se usa `var` o se omite, puede causar hoisting inesperado o que el contador sea global.
+- **No actualizar el DOM después de cambiar el contador**: modificar `contador` sin asignar `numero.textContent` hará que la pantalla no refleje el nuevo valor.
+
+**Reto adicional**: Implementa que, al mantener pulsado el botón de +1, el contador se incremente automáticamente cada 200 ms. (Sin dar la solución)
