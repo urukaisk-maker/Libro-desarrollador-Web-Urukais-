@@ -563,6 +563,25 @@ app.use(errorHandler); // siempre al final
 - [OWASP — Autenticación](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
 - [Prisma — Docs (ORM moderno)](https://www.prisma.io/docs)
 
+## 🛠️ Errores comunes y buenas prácticas
+
+- **Olvidar cerrar la conexión**: Con Prisma, usar `await prisma.$disconnect()` al terminar.
+- **No usar `async/await`**: `await` en rutas que llaman a servicios asíncronos.
+- **Exponer errores de producción**: usar `next(err)` y middleware de error sin stack trace.
+
+Ejemplo moderno tipado con TypeScript:
+
+```ts
+// services/usuarios.service.ts
+import { PrismaClient, Usuario } from '@prisma/client';
+
+const prisma = new PrismaClient();
+
+export async function crear(datos: Omit<Usuario, 'id'>): Promise<Usuario> {
+  return prisma.usuario.create({ data: datos });
+}
+```
+
 ---
 
 ➡️ Siguiente capítulo: [20 — DevOps para frontend](20-devops.md)
