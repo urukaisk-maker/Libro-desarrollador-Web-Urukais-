@@ -314,6 +314,43 @@ jobs:
 
 ---
 
+## ⚠️ Errores comunes y buenas prácticas
+
+Al escribir tests E2E con Playwright, suele aparecer alguno de estos problemas:
+
+- **Olvidar esperar a la carga de la página**  
+  ```ts
+  // ❌ Incorrecto: asume que la página ya está cargada
+  await page.getByRole('button', { name: 'Entrar' }).click();
+  // ✅ Correcto: espera a que la URL cambie o a un elemento visible
+  await page.getByRole('button', { name: 'Entrar' }).click();
+  await expect(page).toHaveURL(/dashboard/);
+  ```
+
+- **Usar `page.waitForTimeout()`**  
+  ```ts
+  // ❌ Hace que los tests sean lentos y frágiles
+  await page.waitForTimeout(2000);
+  ```
+  En su lugar, confía en los **locators** que tienen auto‑espera.
+
+- **Seleccionadores débiles**  
+  ```ts
+  // ❌ Depende de clases CSS que pueden cambiar
+  await page.click('.btn-primary');
+  // ✅ Usa roles o texto accesible
+  await page.getByRole('button', { name: 'Entrar' }).click();
+  ```
+
+- **No limpiar datos entre tests**  
+  Mantén el estado aislado creando un nuevo contexto o usando fixtures:
+
+  ```ts
+  test.use({ storageState: 'auth.json' });
+  ```
+
+Aplica estos consejos y tus pruebas serán más estables y mantenibles.
+
 ## 🧠 Quiz
 
 !!! question "Comprueba lo aprendido"
