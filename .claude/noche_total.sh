@@ -1,20 +1,25 @@
 #!/usr/bin/env bash
-# Versión ligera: lee solo el final de cada archivo para no superar 8000 TPM en capítulos largos
+# Versión final:
+# - Fase 1: últimos capítulos pendientes (solo falta 27-webassembly)
+# - Fase 2: ejercicios (excluye index.md)
+# - Fase 3: retos semanales (excluye index.md)
 
-MAX_TAREAS="${1:-30}"
-PAUSA="${2:-240}"
-LOG="/tmp/urukais_noche_total_$(date +%Y%m%d_%H%M).log"
+MAX_TAREAS="${1:-35}"
+PAUSA="${2:-210}"
+LOG="/tmp/urukais_final_$(date +%Y%m%d_%H%M).log"
 
 if [ -z "$GROQ_API_KEY" ]; then echo "❌ Falta GROQ_API_KEY."; exit 1; fi
 if [ -n "$(git status --porcelain)" ]; then echo "❌ Tienes cambios sin guardar en git."; exit 1; fi
 
 RAMA=$(git branch --show-current)
 if [ "$RAMA" = "master" ] || [ "$RAMA" = "main" ]; then
-  RAMA="bot/noche-total-$(date +%Y%m%d-%H%M)"
+  RAMA="bot/tirón-final-$(date +%Y%m%d-%H%M)"
+  # Evita tilde en nombre de rama por compatibilidad
+  RAMA="bot/tiron-final-$(date +%Y%m%d-%H%M)"
   git checkout -b "$RAMA"
 fi
 
-echo "🌙 Noche total v2 en rama $RAMA | Meta: $MAX_TAREAS | Pausa: ${PAUSA}s | Log: $LOG" | tee -a "$LOG"
+echo "🌙 Tirón final en rama $RAMA | Meta: $MAX_TAREAS | Pausa: ${PAUSA}s | Log: $LOG" | tee -a "$LOG"
 
 HECHOS=0; FALLOS=0; PROCESADOS=0; SKIPS=0
 YA_BOT=$(git log --grep="docs(bot):" --name-only --pretty=format: | sort -u)
@@ -68,28 +73,24 @@ ejecutar_tarea() {
   return 0
 }
 
-# --- FASE 1: Capítulos pendientes (incluidos los largos gracias a offset de lectura) ---
-CAPS=$(wc -w docs/capitulos/*.md | grep -v " total$" | sort -n | awk '{print $2}')
-for CAP in $CAPS; do
+# --- FASE 1: Capítulos pendientes ---
+for CAP in $(wc -w docs/capitulos/*.md | grep -v " total$" | sort -n | awk '{print $2}'); do
   [ "$PROCESADOS" -ge "$MAX_TAREAS" ] && break
-  if echo "$YA_BOT" | grep -qx "$CAP"; then
-    continue
-  fi
+  [ "$(basename "$CAP")" = "index.md" ] && continue
+  echo "$YA_BOT" | grep -qx "$CAP" && continue
   TOTAL_L=$(wc -l < "$CAP")
   INICIO=$((TOTAL_L > 90 ? TOTAL_L - 90 : 1))
-  P_CAP="Lee SOLO desde la línea ${INICIO} hasta el final de ${CAP} (NO leas .claude/agents ni el archivo entero para ahorrar tokens). En español de España (tuteo), añade con edit justo antes del resumen/quiz final (o al final) una sección breve y útil de errores comunes o un ejemplo práctico moderno con bloques de código tipados. Responde solo HECHO."
+  P_CAP="Lee SOLO desde la línea ${INICIO} hasta el final de ${CAP}. En español de España (tuteo), añade con edit justo antes del resumen/quiz final (o al final) una sección breve y útil de errores comunes o un ejemplo práctico moderno con bloques de código tipados. Responde solo HECHO."
   ejecutar_tarea "$CAP" "actualizador" "$P_CAP"
   [ $? -eq 2 ] && echo "🛑 Cuota diaria agotada." | tee -a "$LOG" && break
 done
 
-# --- FASE 2: Ejercicios más cortos ---
+# --- FASE 2: Ejercicios (sin index.md) ---
 if [ "$SKIPS" -lt 4 ] && [ "$PROCESADOS" -lt "$MAX_TAREAS" ]; then
-  EJS=$(wc -w docs/ejercicios/*.md 2>/dev/null | grep -v " total$" | sort -n | awk '{print $2}')
-  for EJ in $EJS; do
+  for EJ in $(wc -w docs/ejercicios/*.md 2>/dev/null | grep -v " total$" | sort -n | awk '{print $2}'); do
     [ "$PROCESADOS" -ge "$MAX_TAREAS" ] && break
-    if echo "$YA_BOT" | grep -qx "$EJ"; then
-      continue
-    fi
+    [ "$(basename "$EJ")" = "index.md" ] && continue
+    echo "$YA_BOT" | grep -qx "$EJ" && continue
     TOTAL_L=$(wc -l < "$EJ")
     INICIO=$((TOTAL_L > 80 ? TOTAL_L - 80 : 1))
     P_EJ="Lee SOLO desde la línea ${INICIO} hasta el final de ${EJ}. En español de España (tuteo), añade al final con edit una sección breve '## Errores frecuentes y variante extra' con 2 errores típicos y un reto adicional sin dar la solución. Responde solo HECHO."
@@ -98,6 +99,20 @@ if [ "$SKIPS" -lt 4 ] && [ "$PROCESADOS" -lt "$MAX_TAREAS" ]; then
   done
 fi
 
+# --- FASE 3: Retos semanales (sin index.md) ---
+if [ "$SKIPS" -lt 4 ] && [ "$PROCESADOS" -lt "$MAX_TAREAS" ]; then
+  for RETO in $(wc -w docs/retos/*.md 2>/dev/null | grep -v " total$" | sort -n | awk '{print $2}'); do
+    [ "$PROCESADOS" -ge "$MAX_TAREAS" ] && break
+    [ "$(basename "$RETO")" = "index.md" ] && continue
+    echo "$YA_BOT" | grep -qx "$RETO" && continue
+    TOTAL_L=$(wc -l < "$RETO")
+    INICIO=$((TOTAL_L > 80 ? TOTAL_L - 80 : 1))
+    P_RETO="Lee SOLO desde la línea ${INICIO} hasta el final de ${RETO}. En español de España (tuteo), añade al final con edit una sección breve '## Pistas y criterios de evaluación' sin revelar la solución. Responde solo HECHO."
+    ejecutar_tarea "$RETO" "practica" "$P_RETO"
+    [ $? -eq 2 ] && echo "🛑 Cuota diaria agotada." | tee -a "$LOG" && break
+  done
+fi
+
 echo "" | tee -a "$LOG"
-echo "🌅 Fin noche total v2: $HECHOS mejorados | $FALLOS revertidos" | tee -a "$LOG"
-echo "👉 Revisa mañana: git log master..HEAD --stat" | tee -a "$LOG"
+echo "🌅 Fin tirón final: $HECHOS mejorados | $FALLOS revertidos" | tee -a "$LOG"
+echo "👉 Mañana recuerda: git push -u origin HEAD" | tee -a "$LOG"
