@@ -50,3 +50,10 @@ cargarWasm().catch(console.error);
 
 [← Ejercicio 26](26-seguridad.md){ .md-button }
 [Ir al ejercicio 28 →](28-ia-frontend.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+- **Error al cargar el módulo:** Olvidar que `instantiateStreaming` requiere que el servidor sirva el archivo `.wasm` con el MIME type `application/wasm`. Si no lo haces, verás un error de tipo “incorrect MIME type”.
+- **Error de tipos en las funciones exportadas:** Pasar valores que no encajan con los tipos esperados (por ejemplo, pasar un número flotante a una función que espera `i32`). Esto provoca resultados inesperados o errores de runtime.
+
+**Reto adicional:** Modifica el ejemplo para que el módulo exporte una función que reciba una cadena codificada en UTF‑8 y la devuelva en mayúsculas, sin usar JavaScript intermedio. (No se incluye la solución.)
