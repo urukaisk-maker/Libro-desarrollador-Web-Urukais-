@@ -270,6 +270,61 @@ graph TD
     }
     ~~~
 
+## ⚠️ Errores comunes y ejemplo práctico
+
+### Errores habituales
+
+- **Olvidar `"use client"`** en componentes que usan hooks o acceso al DOM.
+- **Pasar funciones o clases** como props desde un Server Component; no son serializables y provocan errores en tiempo de ejecución.
+- **Intentar hacer fetch en un Client Component** sin `useEffect`; el código se ejecutará en el cliente y no aprovechará el renderizado en el servidor.
+- **Importar directamente un Server Component** dentro de un Client Component; la compilación fallará.
+
+### Ejemplo moderno (TypeScript)
+
+```tsx
+// app/products/page.tsx (Server Component)
+export default async function Page() {
+  const productos = await fetch('https://api.example.com/productos')
+    .then(r => r.json());
+
+  return (
+    <section>
+      <h1>Catálogo</h1>
+      {/* Pasamos datos tipados al componente cliente */}
+      <ListaProductos productos={productos} />
+    </section>
+  );
+}
+
+// app/products/ListaProductos.tsx (Client Component)
+"use client";
+import { useState } from 'react';
+
+interface Producto {
+  id: number;
+  nombre: string;
+  precio: number;
+}
+
+interface Props {
+  productos: Producto[];
+}
+
+export default function ListaProductos({ productos }: Props) {
+  const [seleccionado, setSeleccionado] = useState<Producto | null>(null);
+
+  return (
+    <ul>
+      {productos.map(p => (
+        <li key={p.id} onClick={() => setSeleccionado(p)}>
+          {p.nombre} - €{p.precio}
+        </li>
+      ))}
+    </ul>
+  );
+}
+```
+
 ---
 
 ## 🧠 Quiz
