@@ -19571,6 +19571,38 @@ cargo<span class="w"> </span>build<span class="w"> </span>--target<span class="w
 </code></pre></div>
 <p><strong>Resultado típico:</strong> Wasm es 2-5x más rápido en este tipo de bucles numéricos.</p>
 </details>
+<h2 id="capitulos-27-webassembly-errores-comunes-y-trucos-modernos">⚠️ Errores comunes y trucos modernos<a class="headerlink" href="#capitulos-27-webassembly-errores-comunes-y-trucos-modernos" title="Permanent link">¶</a></h2>
+<ul>
+<li>
+<p><strong>Olvidar inicializar el módulo Wasm</strong>: antes de llamar a cualquier función debes esperar a que <code>init()</code> se resuelva.
+  </p><div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="nx">init</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">sumar</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./pkg/mi_wasm.js"</span><span class="p">;</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">init</span><span class="p">();</span><span class="w"> </span><span class="c1">// ← imprescindible</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">sumar</span><span class="p">(</span><span class="mf">2</span><span class="p">,</span><span class="w"> </span><span class="mf">3</span><span class="p">));</span>
+</code></pre></div>
+</li>
+<li>
+<p><strong>Pasar tipos incorrectos</strong>: WebAssembly sólo entiende números de 32/64 bits. Si pasas un <code>Number</code> de JavaScript que supera el rango, el resultado será truncado.
+  </p><div class="highlight"><pre><span></span><code><span class="cp">#[wasm_bindgen]</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">multiplicar</span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">a</span><span class="p">.</span><span class="n">wrapping_mul</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="c1">// evita overflow inesperado</span>
+<span class="p">}</span>
+</code></pre></div>
+</li>
+<li>
+<p><strong>Olvidar liberar la memoria lineal</strong> cuando trabajas con <code>Vec&lt;u8&gt;</code> o <code>String</code>. Usa <code>wasm-bindgen</code> o <code>js_sys::Uint8Array</code> para convertir y deja que el GC de JS se encargue.
+  </p><div class="highlight"><pre><span></span><code><span class="cp">#[wasm_bindgen]</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">procesar</span><span class="p">(</span><span class="n">datos</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">u8</span><span class="p">])</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">u8</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">datos</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="n">b</span><span class="o">|</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="mh">0xFF</span><span class="p">).</span><span class="n">collect</span><span class="p">()</span>
+<span class="p">}</span>
+</code></pre></div>
+</li>
+<li>
+<p><strong>No usar <code>wasm-opt</code></strong>: la herramienta de optimización de Binaryen reduce el tamaño del .wasm y mejora la velocidad.
+  </p><div class="highlight"><pre><span></span><code>wasm-opt<span class="w"> </span>-O3<span class="w"> </span>-o<span class="w"> </span>mi_modulo_opt.wasm<span class="w"> </span>mi_modulo.wasm
+</code></pre></div>
+</li>
+</ul>
+<p>Estos fallos son los que más suelen aparecer al inicio y suelen ser fáciles de corregir.</p>
 <hr>
 <h2 id="capitulos-27-webassembly-quiz-de-repaso">🧠 Quiz de repaso<a class="headerlink" href="#capitulos-27-webassembly-quiz-de-repaso" title="Permanent link">¶</a></h2>
 <div class="admonition question">
@@ -24813,7 +24845,13 @@ body {
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-03-css-basico">← Ejercicio 03</a>
-<a class="md-button md-button--primary" href="#ejercicios-05-responsive">Ir al ejercicio 05 →</a></p></div></body></html></section><section class="print-page" id="ejercicios-05-responsive" heading-number="3.4.5"><html><head>
+<a class="md-button md-button--primary" href="#ejercicios-05-responsive">Ir al ejercicio 05 →</a></p>
+<h2 id="ejercicios-04-javascript-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-04-javascript-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Olvidar declarar la variable <code>contador</code> con <code>let</code></strong>: si se usa <code>var</code> o se omite, puede causar hoisting inesperado o que el contador sea global.</li>
+<li><strong>No actualizar el DOM después de cambiar el contador</strong>: modificar <code>contador</code> sin asignar <code>numero.textContent</code> hará que la pantalla no refleje el nuevo valor.</li>
+</ul>
+<p><strong>Reto adicional</strong>: Implementa que, al mantener pulsado el botón de +1, el contador se incremente automáticamente cada 200 ms. (Sin dar la solución)</p></div></body></html></section><section class="print-page" id="ejercicios-05-responsive" heading-number="3.4.5"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -26218,7 +26256,17 @@ document.getElementById('resultado').textContent = input;</p>
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-25-design-systems">← Ejercicio 25</a>
-<a class="md-button md-button--primary" href="#ejercicios-27-webassembly">Ir al ejercicio 27 →</a></p></div></body></html></section><section class="print-page" id="ejercicios-27-webassembly" heading-number="3.8.7"><html><head>
+<a class="md-button md-button--primary" href="#ejercicios-27-webassembly">Ir al ejercicio 27 →</a></p>
+<h2 id="ejercicios-26-seguridad-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-26-seguridad-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Error 1:</strong> Usar <code>innerHTML</code> sin sanitizar la entrada del usuario → XSS.</li>
+<li>
+<p><strong>Error 2:</strong> Validar solo en el cliente, dejando la lógica vulnerable en el servidor.</p>
+</li>
+<li>
+<p><strong>Reto adicional:</strong> Implementa una función que utilice <code>fetch</code> para enviar el comentario al servidor y luego muestre la respuesta sanitizada sin usar DOMPurify.</p>
+</li>
+</ul></div></body></html></section><section class="print-page" id="ejercicios-27-webassembly" heading-number="3.8.7"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -26385,7 +26433,14 @@ async function comprobarXR() {
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-28-ia-frontend">← Ejercicio 28</a>
-<a class="md-button md-button--primary" href="#ejercicios-30-web3">Ir al ejercicio 30 →</a></p></div></body></html></section><section class="print-page" id="ejercicios-30-web3" heading-number="3.9.2"><html><head>
+<a class="md-button md-button--primary" href="#ejercicios-30-web3">Ir al ejercicio 30 →</a></p>
+<h2 id="ejercicios-29-webxr-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-29-webxr-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Olvidar comprobar <code>navigator.xr</code></strong>: Si el navegador no lo tiene, la función lanza una excepción en <code>isSessionSupported</code>. Asegúrate de validar su existencia antes de usarla.</li>
+<li><strong>Confundir los modos <code>immersive-vr</code> y <code>immersive-ar</code></strong>: Se pueden suponer que ambos se comportan igual, pero <code>immersive-ar</code> solo funciona con dispositivos que tienen cámara. Probar en un PC sin cámara dará <code>false</code>.</li>
+</ul>
+<h3 id="ejercicios-29-webxr-reto-adicional">Reto adicional<a class="headerlink" href="#ejercicios-29-webxr-reto-adicional" title="Permanent link">¶</a></h3>
+<p>Implementa una función que, además de comprobar VR, también verifique si el entorno tiene soporte para <em>hand tracking</em> (<code>hand-tracking</code>), y muestra un mensaje al usuario. No entregues la solución aquí.</p></div></body></html></section><section class="print-page" id="ejercicios-30-web3" heading-number="3.9.2"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
