@@ -61,3 +61,12 @@ Crea un botón de "Cerrar" que:
 
 [← Ejercicio 13](13-modulos-bundlers.md){ .md-button }
 [Ir al ejercicio 15 →](15-typescript.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+### Errores típicos
+1. Olvidar añadir `type="button"` a los botones que no envían formularios, provocando envíos inesperados.
+2. No proporcionar un `aria-label` cuando el contenido visual del botón es solo un ícono, lo que deja al lector de pantalla sin información.
+
+### Reto adicional
+- Implementa un botón de cierre que también cierre el modal con la tecla `Esc`, sin usar librerías externas.
