@@ -25563,7 +25563,13 @@ console.log(numero.toFixed(2));   // "42.00"
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-14-accesibilidad">← Ejercicio 14</a>
-<a class="md-button md-button--primary" href="#ejercicios">Volver al índice</a></p></div></body></html></section></section>
+<a class="md-button md-button--primary" href="#ejercicios">Volver al índice</a></p>
+<h2 id="ejercicios-15-typescript-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-15-typescript-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Error 1</strong>: Olvidar cerrar el generic al llamar a la función. Por ejemplo, <code>identidad&lt;string&gt;("hola")</code> con una coma extra o sin <code>&gt;</code> provocará un error de sintaxis.</li>
+<li><strong>Error 2</strong>: Asignar la función a una variable sin tipar, lo que hace que el tipo sea <code>any</code>. Ejemplo: <code>const f = identidad; f("hola")</code> genera un error porque <code>f</code> no tiene el tipo genérico.</li>
+<li><strong>Reto adicional</strong>: Crea una función <code>inverso&lt;T&gt;(arr: T[]): T[]</code> que devuelva el array al revés sin usar métodos auxiliares como <code>reverse</code>. No te pases la solución.</li>
+</ul></div></body></html></section></section>
                     <section class='print-page md-section' id='section-3-7' heading-number='3.7'>
                         <h1>🔵 Bloque 4 (16–20)<a class='headerlink' href='#section-3-7' title='Permanent link'></a>
                         </h1>
@@ -26080,7 +26086,16 @@ const ASSETS = ['/', '/index.html', '/styles.css'];</p>
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-22-pwa">← Ejercicio 22</a>
-<a class="md-button md-button--primary" href="#ejercicios-24-animaciones">Ir al ejercicio 24 →</a></p></div></body></html></section><section class="print-page" id="ejercicios-24-animaciones" heading-number="3.8.4"><html><head>
+<a class="md-button md-button--primary" href="#ejercicios-24-animaciones">Ir al ejercicio 24 →</a></p>
+<h2 id="ejercicios-23-websockets-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-23-websockets-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Error de conexión:</strong> Usar <code>ws://</code> en vez de <code>wss://</code> en entornos HTTPS genera bloqueos por seguridad.</li>
+<li><strong>Error de envío vacío:</strong> No comprobar si el mensaje está vacío provoca que se envíe una cadena vacía y el servidor la ignore.</li>
+</ul>
+<h3 id="ejercicios-23-websockets-reto-adicional">Reto adicional<a class="headerlink" href="#ejercicios-23-websockets-reto-adicional" title="Permanent link">¶</a></h3>
+<ul>
+<li>[ ] Implementa un historial de mensajes que persista en <code>localStorage</code> y recupéralo al recargar la página.</li>
+</ul></div></body></html></section><section class="print-page" id="ejercicios-24-animaciones" heading-number="3.8.4"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -26499,7 +26514,17 @@ async function comprobarXR() {
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-29-webxr">← Ejercicio 29</a>
-<a class="md-button md-button--primary" href="#ejercicios">Volver al índice</a></p></div></body></html></section></section></section>
+<a class="md-button md-button--primary" href="#ejercicios">Volver al índice</a></p>
+<h2 id="ejercicios-30-web3-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-30-web3-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<p><strong>Errores típicos</strong></p>
+<ol>
+<li>Olvidar comprobar <code>window.ethereum</code> antes de solicitar cuentas, lo que provoca errores en navegadores sin MetaMask.</li>
+<li>No manejar la excepción del rechazo de permiso, dejando al usuario sin feedback.</li>
+</ol>
+<p><strong>Reto adicional</strong></p>
+<ul>
+<li>Implementa una detección automática de la red (Mainnet, Ropsten, etc.) y muestra un aviso si el usuario está en una red diferente a la esperada.</li>
+</ul></div></body></html></section></section></section>
                     <section class='print-page md-section' id='section-4' heading-number='4'>
                         <h1>🛠 Proyectos y Retos<a class='headerlink' href='#section-4' title='Permanent link'></a>
                         </h1>
