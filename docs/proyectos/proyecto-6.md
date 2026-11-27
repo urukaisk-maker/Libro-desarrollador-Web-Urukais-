@@ -25,3 +25,9 @@ description: "Proyecto 6: Los Guardianes Silenciosos. Tutorial paso a paso del L
 [👾 Abrir Los Guardianes](https://rad-dolphin-182dfb.netlify.app/){ .md-button .md-button--primary target=_blank }
 
 [Volver a Mis Proyectos](../proyectos-lectores.md){ .md-button }
+
+## Ideas de ampliación y checklist QA
+
+- Añadir una sección de **testimonios** de usuarios que hayan probado el proyecto.
+- Implementar **tests unitarios** para el código JavaScript y WebAssembly con Jest y wasm-bindgen.
+- Mejorar la **accesibilidad** del editor en vivo (aria‑labels, contraste, soporte teclado).
