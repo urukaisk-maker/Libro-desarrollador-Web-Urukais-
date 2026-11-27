@@ -1,8 +1,9 @@
-const CACHE_NAME = 'libro-urukais-v1';
+const CACHE_NAME = 'libro-urukais-v1.1.1';
 const ASSETS = [
   '/',
   '/assets/css/share.css',
   '/assets/css/custom.css',
+  '/assets/css/efectos.css',
   '/assets/js/share.js',
   '/assets/favicon.svg'
 ];

@@ -387,6 +387,22 @@ Si has llegado hasta aquí, ya sabes:
 
 ---
 
+## 📌 Errores comunes en tu portfolio
+
+- **No usar etiquetas semánticas**: el contenido se vuelve inaccesible.
+- **Olvidar las imágenes alt**: afecta a lectores de pantalla.
+- **Modo oscuro sin contraste**: dificulta la lectura.
+- **No optimizar assets**: carga lenta.
+- **Enlaces internos incorrectos**: `href="#"` o rutas absolutas.
+- **Lighthouse bajo 90**: revisa los informes y corrige.
+
+Asegúrate de revisar estos puntos antes de publicar.
+
+[Ir al Capítulo 11 — CSS moderno](11-css-moderno.md){ .md-button .md-button--primary }
+[Volver al índice](../index.md){ .md-button }
+
+---
+
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-10">
@@ -418,17 +434,3 @@ Si has llegado hasta aquí, ya sabes:
 ---
 
 ## ➡️ Siguiente paso
-
-## 📌 Errores comunes en tu portfolio
-
-- **No usar etiquetas semánticas**: el contenido se vuelve inaccesible.
-- **Olvidar las imágenes alt**: afecta a lectores de pantalla.
-- **Modo oscuro sin contraste**: dificulta la lectura.
-- **No optimizar assets**: carga lenta.
-- **Enlaces internos incorrectos**: `href="#"` o rutas absolutas.
-- **Lighthouse bajo 90**: revisa los informes y corrige.
-
-Asegúrate de revisar estos puntos antes de publicar.
-
-[Ir al Capítulo 11 — CSS moderno](11-css-moderno.md){ .md-button .md-button--primary }
-[Volver al índice](../index.md){ .md-button }
