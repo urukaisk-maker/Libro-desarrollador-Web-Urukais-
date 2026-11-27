@@ -3910,3 +3910,133 @@ html body {
   outline: 2px solid var(--uru-accent);
   outline-offset: 3px;
 }
+
+/* Identidad futurista: cabecera y botones */
+.md-header {
+  border-bottom: 1px solid rgba(106, 90, 205, 0.35);
+}
+
+[data-md-color-scheme="slate"] .md-header {
+  box-shadow: 0 2px 18px rgba(34, 211, 238, 0.12);
+}
+
+.md-typeset .md-button {
+  border-radius: 0.5rem;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.md-typeset .md-button:focus-visible {
+  outline: 2px solid var(--uru-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .md-button { transition: none; }
+}
+
+/* Urukais: tema oscuro espacial */
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #0c1022;
+  --md-default-fg-color: #e9edff;
+  --md-primary-fg-color: #765ee6;
+  --md-accent-fg-color: #22d3ee;
+}
+[data-md-color-scheme="slate"] .md-header,
+[data-md-color-scheme="slate"] .md-tabs {
+  background: #101530;
+}
+[data-md-color-scheme="slate"] .md-header {
+  border-bottom: 1px solid rgba(34, 211, 238, .35);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, .3);
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition,
+[data-md-color-scheme="slate"] .playground__editor,
+[data-md-color-scheme="slate"] .playground__output {
+  background: #151b35;
+  border: 1px solid rgba(167, 139, 250, .4);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+}
+[data-md-color-scheme="slate"] .md-typeset .md-button--primary {
+  background: #6246c8;
+  border-color: #a78bfa;
+  color: #fff;
+}
+[data-md-color-scheme="slate"] .md-typeset .md-button:hover {
+  box-shadow: 0 0 16px rgba(34, 211, 238, .35);
+}
+
+/* Viaje espacial y menú: modo oscuro */
+[data-md-color-scheme="slate"] .md-typeset .grid.cards.tilt-cards > ul > li {
+  background: #151b35;
+  border: 1px solid rgba(167, 139, 250, .5);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+}
+[data-md-color-scheme="slate"] .md-typeset .grid.cards.tilt-cards > ul > li:hover {
+  border-color: #22d3ee;
+  box-shadow: 0 8px 28px rgba(34, 211, 238, .18);
+}
+[data-md-color-scheme="slate"] .md-typeset .grid.cards.tilt-cards > ul > li > p:last-child a {
+  display: inline-block;
+  padding: .5rem .8rem;
+  border: 1px solid #8d7af0;
+  border-radius: .5rem;
+  background: #30265f;
+  color: #fff;
+  text-decoration: none;
+}
+[data-md-color-scheme="slate"] .md-typeset .grid.cards.tilt-cards > ul > li > p:last-child a:hover {
+  border-color: #22d3ee;
+  box-shadow: 0 0 14px rgba(34, 211, 238, .3);
+}
+[data-md-color-scheme="slate"] .uru-pm__link,
+[data-md-color-scheme="slate"] .uru-pm__action {
+  border: 1px solid rgba(167, 139, 250, .45);
+  border-radius: .5rem;
+}
+[data-md-color-scheme="slate"] .uru-pm__link:focus-visible,
+[data-md-color-scheme="slate"] .uru-pm__action:focus-visible,
+[data-md-color-scheme="slate"] .md-typeset .grid.cards.tilt-cards a:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 3px;
+}
+
+/* Tarjetas del viaje: estilo espacial */
+.md-typeset .grid.cards.tilt-cards > ul > li {
+  background: #161b38;
+  color: #f0f2ff;
+  border: 1px solid #765ee6;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(72, 50, 160, .3);
+}
+.md-typeset .grid.cards.tilt-cards > ul > li:hover {
+  border-color: #22d3ee;
+  box-shadow: 0 8px 28px rgba(34, 211, 238, .25);
+}
+.md-typeset .grid.cards.tilt-cards > ul > li > p:last-child a {
+  display: inline-block;
+  padding: .6rem 1rem;
+  background: #6246c8;
+  border: 1px solid #a78bfa;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.md-typeset .grid.cards.tilt-cards > ul > li > p:last-child a:hover {
+  background: #16758a;
+  border-color: #22d3ee;
+}
+
+/* Legibilidad de las tarjetas del viaje */
+.md-typeset .grid.cards.tilt-cards > ul > li,
+.md-typeset .grid.cards.tilt-cards > ul > li p,
+.md-typeset .grid.cards.tilt-cards > ul > li strong,
+.md-typeset .grid.cards.tilt-cards > ul > li h2,
+.md-typeset .grid.cards.tilt-cards > ul > li h3 {
+  color: #eef2ff !important;
+}
+.md-typeset .grid.cards.tilt-cards > ul > li a,
+.md-typeset .grid.cards.tilt-cards > ul > li a span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
