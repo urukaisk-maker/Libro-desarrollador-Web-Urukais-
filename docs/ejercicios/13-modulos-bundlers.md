@@ -59,3 +59,10 @@ console.log(PI);          // 3.1416
 
 [← Ejercicio 12](12-javascript-asincrono.md){ .md-button }
 [Ir al ejercicio 14 →](14-accesibilidad.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+- **Error al usar rutas relativas:** olvidar el `./` al importar un módulo y obtener `Cannot find module`. Asegúrate siempre de que la ruta sea relativa al archivo que importa.
+- **Olvidar `type="module"` en el script:** al cargar `app.js` sin especificar `type="module"` el navegador no reconoce la sintaxis `import/export`. Añade `<script type="module" src="app.js"></script>`.
+
+**Reto adicional:** Refactoriza los módulos para que `math.js` exporte un objeto por defecto con todas sus funciones y constantes, y actualiza `app.js` para usar la importación por defecto. No incluyas la solución.
