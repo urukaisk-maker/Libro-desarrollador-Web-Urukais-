@@ -3873,3 +3873,25 @@ html body {
   height: 32px;
   object-fit: contain;
 }
+/* Playground compacto en móvil */
+@media (max-width: 600px) {
+  .playground {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .playground__editor, .playground__output {
+    min-width: 0;
+  }
+  .playground__textarea {
+    min-height: 180px;
+    font-size: 16px;
+  }
+  .playground__output iframe {
+    min-height: 200px;
+    height: 200px;
+    flex: none;
+  }
+  .playground__actions {
+    flex-wrap: wrap;
+  }
+}
