@@ -1,0 +1,120 @@
+.certificado-progreso {
+  margin: 1.25rem 0 2rem;
+}
+
+.certificado-progreso__bar {
+  width: 100%;
+  height: 14px;
+  background: rgba(106, 90, 205, 0.15);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.certificado-progreso__fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6a5acd, #00bcd4);
+  transition: width 0.35s ease;
+}
+
+.certificado-progreso__text {
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+.certificado-preview {
+  margin: 1.5rem 0 2rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: var(--md-default-bg-color, #ffffff);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.certificado-preview__border {
+  border: 4px double #6a5acd;
+  border-radius: 8px;
+  padding: 2.2rem 1.8rem;
+  text-align: center;
+}
+
+.certificado-preview__logo {
+  font-size: 2.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.certificado-preview__title {
+  margin: 0 !important;
+  color: #6a5acd;
+  font-size: 1.75rem;
+}
+
+.certificado-preview__subtitle {
+  margin: 0.25rem 0 1.2rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.certificado-preview__name {
+  font-size: 1.9rem;
+  font-weight: 800;
+  margin: 0.6rem auto;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid #00bcd4;
+  display: inline-block;
+  min-width: 240px;
+}
+
+.certificado-preview__footer {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 2rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.certificado-preview__label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+}
+
+.certificado-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 560px;
+  margin: 1.25rem 0 2rem;
+}
+
+.certificado-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.certificado-field input {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 6px;
+  background: var(--md-default-bg-color, #fff);
+  color: var(--md-default-fg-color, #111);
+  font-size: 0.95rem;
+}
+
+.certificado-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.certificado-actions button[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media print {
+  .print-site-banner,
+  #print-site-banner {
+    display: none !important;
+  }
+}
