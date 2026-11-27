@@ -81,3 +81,11 @@ Crea una galería que:
 
 [← Ejercicio 04](04-javascript.md){ .md-button }
 [Volver al índice](index.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+- **Error 1:** Olvidar incluir la regla `box-sizing: border-box;` y los márgenes/padding hacen que el layout se desborde.
+- **Error 2:** Usar `width` fijo en los ítems en lugar de `grid` flexible, provocando que no se adapten al número de columnas.
+
+### Reto adicional
+Intenta crear una galería que, además de cambiar el número de columnas, ajuste automáticamente el tamaño de los ítems con `auto-fit` y `minmax`, sin modificar el HTML. No se incluye la solución.
