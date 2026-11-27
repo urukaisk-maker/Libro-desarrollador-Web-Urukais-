@@ -24,3 +24,10 @@ description: "Proyecto 3: Felices Fiestas 2025/26. Tutorial paso a paso del Libr
 [🎄 Abrir Felices Fiestas](https://tranquil-taffy-3dbe57.netlify.app/){ .md-button .md-button--primary target=_blank }
 
 [Volver a Mis Proyectos](../proyectos-lectores.md){ .md-button }
+
+## Ideas de ampliación y checklist QA
+
+- 🛠️ **Optimizar el rendimiento**: Minificar JS y CSS, usar lazy loading para las imágenes de catálogo.
+- 📈 **Añadir métricas de uso**: Integrar Google Analytics o Plausible para saber cuántos usuarios llegan al contador y al cine navideño.
+- 🔐 **Mejorar la accesibilidad**: Añadir roles ARIA, contraste alto y navegación con teclado.
+
