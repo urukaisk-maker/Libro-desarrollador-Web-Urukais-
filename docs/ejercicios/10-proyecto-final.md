@@ -114,3 +114,10 @@ article {
 
 [← Ejercicio 09](09-despliegue.md){ .md-button }
 [Volver al índice](index.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+- **Olvidar cerrar la etiqueta `<header>` o cualquier otra**: provoca que el resto del documento quede dentro del encabezado y el estilo se rompe.
+- **No enlazar correctamente el archivo CSS**: usar una ruta absoluta o olvidar el atributo `rel="stylesheet"` hace que los estilos no se apliquen.
+
+**Reto adicional**: Añade una sección “Testimonios” que cargue datos desde un archivo JSON usando JavaScript sin mostrar el código completo.
