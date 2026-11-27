@@ -1,4 +1,3 @@
-<div align="center">
 
 # 📘 Libro del Desarrollador Web — Urukais
 
@@ -6,6 +5,7 @@
 
 [![MkDocs](https://img.shields.io/badge/MkDocs-1.6-blue?logo=markdown&logoColor=white)](https://www.mkdocs.org/)
 [![Material for MkDocs](https://img.shields.io/badge/Material_for_MkDocs-9.7-6a5acd?logo=materialdesign&logoColor=white)](https://squidfunk.github.io/mkdocs-material/)
+[![QA Build Estricto](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/actions/workflows/qa-pr.yml/badge.svg)](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/actions/workflows/qa-pr.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-live-success?logo=github)](https://libro.urukais.com)
 [![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/releases)
@@ -23,6 +23,7 @@
 | :--- | :--- |
 | **Capítulos** | 38 / 38 ✅ |
 | **Ejercicios resueltos** | 30 / 30 ✅ |
+| **Proyectos guiados** | 7 / 7 ✅ |
 | **Retos semanales** | 5 / 5 ✅ |
 | **Niveles** | 7 / 7 ✅ |
 | **Diagramas Mermaid** | 14 ✅ |
@@ -50,17 +51,18 @@ No es solo un libro de texto; es un **entorno de aprendizaje interactivo** con q
 ## ✨ Características principales
 
 - **📚 38 capítulos** organizados en **7 niveles** (desde Principiante hasta Vanguardia).
-- **✅ 30 ejercicios resueltos**: soluciones comentadas para practicar.
+- **✅ 30 ejercicios resueltos**: soluciones comentadas, errores frecuentes y retos extra.
 - **🧠 Quizzes interactivos**: tests al final de cada capítulo.
 - **💻 Editores de código en vivo**: prueba HTML, CSS y JS directamente en la página.
 - **🧪 Laboratorios StackBlitz**: entornos Node.js reales en el navegador.
-- **🏆 Sistema de logros y certificación**: genera tu certificado en PDF.
-- **📁 Proyectos guiados**: tutoriales paso a paso (Lista de Tareas, Portfolio, El Niño…).
+- **🏆 Sistema de logros y certificación**: XP, niveles y certificado en PDF.
+- **📁 7 proyectos guiados**: tutoriales paso a paso (Lista de Tareas, Portfolio, El Niño…) con checklist QA.
 - **📊 14 diagramas de arquitectura**: creados con Mermaid.js.
 - **💬 Comentarios (Giscus)**: debate en cada capítulo usando GitHub Discussions.
-- **🌙 Modo oscuro/claro**: con diseño adaptativo en ambos esquemas.
+- **🌙 Modo oscuro/claro**: con diseño adaptativo, micro-interacciones accesibles (`prefers-reduced-motion`) y efectos suaves.
 - **📱 PWA**: instalable y funcional sin conexión.
 - **🌍 Comunidad activa**: Diario, Agenda, Retos Semanales y Hall of Fame.
+- **🤖 Calidad y mantenimiento continuo**: validación automática en cada PR (`mkdocs build --strict`) y equipo de agentes IA locales a coste 0 €.
 
 ---
 
@@ -84,9 +86,9 @@ No es solo un libro de texto; es un **entorno de aprendizaje interactivo** con q
 | :--- | :--- |
 | **MkDocs + Material for MkDocs** | Generación del sitio estático y diseño de la interfaz. |
 | **Python 3.12** | Motor de construcción y scripts de automatización. |
-| **HTML/CSS/JS** | Personalización de la UI, lógica de quizzes, sandbox y gamificación. |
-| **GitHub Actions** | CI/CD automatizado para despliegues. |
-| **GitHub Pages** | Alojamiento con dominio personalizado. |
+| **HTML/CSS/JS** | Personalización de la UI, efectos accesibles, quizzes, sandbox y gamificación. |
+| **GitHub Actions** | CI/CD automatizado para validación estricta de PRs y despliegues. |
+| **GitHub Pages** | Alojamiento con dominio personalizado (`libro.urukais.com`). |
 | **Giscus** | Comentarios anclados a GitHub Discussions. |
 | **Mermaid.js** | Diagramas de arquitectura y flujo. |
 | **FullCalendar** | Calendario de eventos de la agenda. |
@@ -94,27 +96,66 @@ No es solo un libro de texto; es un **entorno de aprendizaje interactivo** con q
 
 ---
 
+## 🤖 Mantenimiento automatizado y QA (0 €)
+
+El proyecto incorpora un flujo de mantenimiento asistido por **5 agentes especializados** en `.claude/agents/`, regidos por las normas de estilo y arquitectura definidas en [`CLAUDE.md`](CLAUDE.md) (enlazado también como [`AGENTS.md`](AGENTS.md)):
+
+| Agente | Rol | Ámbito |
+| :--- | :--- | :--- |
+| **📊 `analista`** | Detecta carencias, desbalances y oportunidades de mejora | Solo lectura |
+| **🔄 `actualizador`** | Actualiza contenido técnico, ejemplos y apéndices | `docs/capitulos/`, `docs/apendices/` |
+| **🧪 `practica`** | Crea y refuerza ejercicios, quizzes, retos y proyectos | `docs/ejercicios/`, `docs/retos/`, `docs/proyectos/` |
+| **🎨 `ui`** | Cuida estilos, modo claro/oscuro, accesibilidad y PWA | `docs/assets/`, `overrides/` |
+| **🔍 `qa`** | Guardián de calidad: valida `mkdocs build --strict` antes de cada PR | Todo el repo (solo auditoría) |
+
+---
+
 ## 📂 Estructura del proyecto
 
-```text
-Libro-desarrollador-Web-Urukais-/
-├── docs/                          # Contenido en Markdown
-│   ├── assets/                    # CSS, JS, imágenes y fuentes
-│   │   ├── css/                   # Estilos personalizados
-│   │   ├── js/                    # Lógica de quizzes, mega-menú, logros, etc.
-│   │   └── favicon.svg            # Logo del sitio
-│   ├── apendices/                 # Glosario, chuletas, recursos por nivel
-│   ├── capitulos/                 # Los 38 capítulos del libro
-│   ├── ejercicios/                # 30 ejercicios resueltos
-│   ├── proyectos/                 # Proyectos guiados
-│   ├── retos/                     # 5 retos semanales
-│   └── index.md                   # Portada del libro
-├── overrides/                     # Personalización del tema Material
-│   ├── main.html                  # Plantilla principal
-│   └── partials/                  # Parciales (footer, copyright, etc.)
-├── .github/workflows/             # CI/CD (GitHub Actions)
-│   └── deploy.yml                 # Workflow de despliegue
-├── mkdocs.yml                     # Configuración del sitio
-├── requirements.txt               # Dependencias de Python
-├── README.md                      # Este archivo
-└── LICENSE                        # Licencia MIT
+    Libro-desarrollador-Web-Urukais-/
+    ├── .claude/                       # Sistema de agentes IA locales (0 €/mes)
+    │   ├── agents/                    # Roles: analista, actualizador, practica, ui, qa
+    │   ├── agente.sh                  # Lanzador individual por rol
+    │   └── super_noche.sh             # Orquestador automático por fases con auto-QA
+    ├── .github/workflows/             # CI/CD (GitHub Actions)
+    │   ├── deploy.yml                 # Workflow de despliegue a GitHub Pages
+    │   └── qa-pr.yml                  # Validación automática mkdocs build --strict en PRs
+    ├── docs/                          # Contenido en Markdown
+    │   ├── assets/                    # CSS (custom, share, efectos), JS, imágenes y fuentes
+    │   ├── apendices/                 # Glosario, chuletas, recursos por nivel
+    │   ├── capitulos/                 # Los 38 capítulos del libro
+    │   ├── ejercicios/                # 30 ejercicios resueltos
+    │   ├── proyectos/                 # 7 proyectos guiados
+    │   ├── retos/                     # 5 retos semanales
+    │   └── index.md                   # Portada del libro
+    ├── overrides/                     # Personalización del tema Material
+    │   ├── main.html                  # Plantilla principal
+    │   └── partials/                  # Parciales (footer, copyright, etc.)
+    ├── CLAUDE.md                      # Reglas del proyecto para agentes y colaboradores
+    ├── AGENTS.md                      # Enlace simbólico a CLAUDE.md
+    ├── mkdocs.yml                     # Configuración del sitio
+    ├── requirements.txt               # Dependencias de Python
+    ├── README.md                      # Este archivo
+    └── LICENSE                        # Licencia MIT
+
+---
+
+## 💻 Desarrollo local y contribuciones
+
+1. Clona el repositorio y prepara el entorno virtual:
+
+       git clone https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-.git
+       cd Libro-desarrollador-Web-Urukais-
+       python -m venv .venv
+       source .venv/bin/activate
+       pip install -r requirements.txt
+
+2. Previsualiza en local (`http://127.0.0.1:8000`):
+
+       mkdocs serve
+
+3. Antes de abrir un Pull Request hacia `master`, comprueba que la compilación estricta pasa sin errores:
+
+       mkdocs build --strict
+
+¡Cualquier mejora, corrección de errata o nuevo reto es bienvenida mediante Pull Request!
