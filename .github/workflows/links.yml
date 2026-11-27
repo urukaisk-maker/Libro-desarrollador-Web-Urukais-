@@ -1,0 +1,20 @@
+name: QA — Enlaces Externos
+
+on:
+  schedule:
+    - cron: "0 6 * * 0"   # Cada domingo a las 06:00 UTC
+  workflow_dispatch:       # También se puede lanzar a mano desde Actions
+
+jobs:
+  linkChecker:
+    name: Comprobar enlaces en docs/
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Revisar enlaces con Lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose --no-progress --exclude "127.0.0.1" --exclude "localhost" --exclude "api.example.com" "docs/**/*.md" "README.md"
+          fail: false

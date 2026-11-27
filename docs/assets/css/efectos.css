@@ -33,3 +33,11 @@
     animation: none !important;
   }
 }
+
+@media print {
+  .md-content__inner > * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
