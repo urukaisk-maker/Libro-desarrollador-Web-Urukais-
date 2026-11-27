@@ -63,4 +63,12 @@ Tu web estará en \`https://tu-usuario.github.io/mi-web/\`.
 ---
 
 [← Ejercicio 08](08-apis.md){ .md-button }
+
+## Errores frecuentes y variante extra
+
+**Error 1:** Olvidar cambiar la rama a `main` antes de hacer `git push`, lo que lleva a que el repositorio remoto quede sin la rama esperada.
+
+**Error 2:** No haber habilitado la opción *Source: Deploy from a branch* o haber seleccionado una carpeta equivocada, con lo que GitHub Pages no genera la web.
+
+**Reto adicional:** Configura un dominio personalizado usando Cloudflare y verifica que el certificado SSL se renueve automáticamente, sin mostrar la solución paso a paso.
 [Ir al ejercicio 10 →](10-proyecto-final.md){ .md-button .md-button--primary }
