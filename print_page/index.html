@@ -24654,6 +24654,16 @@ button {
 <li>[ ] Añade una imagen con `<a class="glightbox" data-type="image" data-width="90%" data-height="auto" href="#ejercicios-01-introduccion" data-desc-position="bottom"><img></a>`.</li>
 </ul>
 <hr>
+<h2 id="ejercicios-01-introduccion-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-01-introduccion-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Error 1</strong>: Olvidar cerrar la etiqueta <code>&lt;button&gt;</code> o usar un <code>id</code> repetido, lo que hace que el script no lo encuentre.</li>
+<li>
+<p><strong>Error 2</strong>: Escribir <code>alert('¡Hola!')</code> con comillas simples dentro de comillas simples sin escape, provocando un error de sintaxis.</p>
+</li>
+<li>
+<p>[ ] Crea una función que cambie el color del párrafo cuando pulses el botón.</p>
+</li>
+</ul>
 <p><a class="md-button" href="#ejercicios">← Volver al índice</a>
 <a class="md-button md-button--primary" href="#ejercicios-02-html-basico">Ir al ejercicio 02 →</a></p></div></body></html></section><section class="print-page" id="ejercicios-02-html-basico" heading-number="3.4.2"><html><head>
         <script type="text/javascript">
@@ -24727,7 +24737,14 @@ button {
 <li>[ ] Añade una imagen con `<figure>` y `<figcaption>`.</figcaption></figure></li>
 <li>[ ] Añade una tabla con ``.
 <li>[ ] Añade un formulario de contacto.</li><hr><p><a class="md-button" href="#ejercicios-01-introduccion">← Ejercicio 01</a>
-<a class="md-button md-button--primary" href="#ejercicios-03-css-basico">Ir al ejercicio 03 →</a></p><table>
+<a class="md-button md-button--primary" href="#ejercicios-03-css-basico">Ir al ejercicio 03 →</a></p><h2 id="errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-02-html-basico-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2><ul>
+<li><strong>Olvidar el atributo <code>lang</code> en <code>&lt;html&gt;</code></strong>: los lectores de pantalla y los motores de búsqueda no saben en qué idioma está el contenido.</li>
+<li><strong>Usar <code>&lt;div&gt;</code> en vez de etiquetas semánticas</strong>: pierdes accesibilidad y SEO.</li>
+</ul><h3 id="reto-adicional">Reto adicional<a class="headerlink" href="#ejercicios-02-html-basico-reto-adicional" title="Permanent link">¶</a></h3><p>Intenta crear una versión de la página que utilice solo etiquetas semánticas y sin ningún <code>&lt;div&gt;</code>. ¿Puedes hacerlo sin romper la estructura?</p><table>
+
+
+
+
 
 
 </table></li></ul></div></body></html></section><section class="print-page" id="ejercicios-03-css-basico" heading-number="3.4.3"><html><head>
@@ -24793,7 +24810,14 @@ body {
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-02-html-basico">← Ejercicio 02</a>
-<a class="md-button md-button--primary" href="#ejercicios-04-javascript">Ir al ejercicio 04 →</a></p></div></body></html></section><section class="print-page" id="ejercicios-04-javascript" heading-number="3.4.4"><html><head>
+<a class="md-button md-button--primary" href="#ejercicios-04-javascript">Ir al ejercicio 04 →</a></p>
+<h2 id="ejercicios-03-css-basico-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-03-css-basico-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Error 1:</strong> Olvidarte de cerrar las llaves (<code>{}</code>) después de la regla CSS, lo que provoca que el resto del estilo se ignore.</li>
+<li><strong>Error 2:</strong> Usar <code>em</code> en vez de <code>rem</code> para los tamaños de fuente cuando quieres que se escalen con la raíz y no con el elemento padre, lo que da resultados inesperados en la visualización.</li>
+</ul>
+<h3 id="ejercicios-03-css-basico-reto-extra">Reto extra<a class="headerlink" href="#ejercicios-03-css-basico-reto-extra" title="Permanent link">¶</a></h3>
+<p>Modifica el ejercicio para que utilice variables CSS (<code>--variable</code>) y crea una variante que cambie el color de fondo al hacer hover sobre el bloque principal. No entregues la solución aquí.</p></div></body></html></section><section class="print-page" id="ejercicios-04-javascript" heading-number="3.4.4"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -24924,7 +24948,14 @@ body {
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-04-javascript">← Ejercicio 04</a>
-<a class="md-button md-button--primary" href="#ejercicios">Volver al índice</a></p></div></body></html></section><section class="print-page" id="ejercicios-06-formularios" heading-number="3.4.6"><html><head>
+<a class="md-button md-button--primary" href="#ejercicios">Volver al índice</a></p>
+<h2 id="ejercicios-05-responsive-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-05-responsive-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Error 1:</strong> Olvidar incluir la regla <code>box-sizing: border-box;</code> y los márgenes/padding hacen que el layout se desborde.</li>
+<li><strong>Error 2:</strong> Usar <code>width</code> fijo en los ítems en lugar de <code>grid</code> flexible, provocando que no se adapten al número de columnas.</li>
+</ul>
+<h3 id="ejercicios-05-responsive-reto-adicional">Reto adicional<a class="headerlink" href="#ejercicios-05-responsive-reto-adicional" title="Permanent link">¶</a></h3>
+<p>Intenta crear una galería que, además de cambiar el número de columnas, ajuste automáticamente el tamaño de los ítems con <code>auto-fit</code> y <code>minmax</code>, sin modificar el HTML. No se incluye la solución.</p></div></body></html></section><section class="print-page" id="ejercicios-06-formularios" heading-number="3.4.6"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -24983,7 +25014,17 @@ body {
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-05-responsive">← Ejercicio 05</a>
-<a class="md-button md-button--primary" href="#ejercicios-07-git">Ir al ejercicio 07 →</a></p></div></body></html></section></section>
+<a class="md-button md-button--primary" href="#ejercicios-07-git">Ir al ejercicio 07 →</a></p>
+<h2 id="ejercicios-06-formularios-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-06-formularios-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<h3 id="ejercicios-06-formularios-errores-tipicos">Errores típicos<a class="headerlink" href="#ejercicios-06-formularios-errores-tipicos" title="Permanent link">¶</a></h3>
+<ol>
+<li>Olvidar asociar el <code>&lt;label&gt;</code> con el <code>id</code> del <code>&lt;input&gt;</code>, lo que afecta a la accesibilidad.</li>
+<li>No validar el campo de email con <code>type="email"</code> o no usar <code>required</code>, permitiendo envíos incompletos.</li>
+</ol>
+<h3 id="ejercicios-06-formularios-reto-adicional">Reto adicional<a class="headerlink" href="#ejercicios-06-formularios-reto-adicional" title="Permanent link">¶</a></h3>
+<ul>
+<li>Implementa validación en tiempo real que deshabilite el botón de envío hasta que todos los campos cumplan los requisitos.</li>
+</ul></div></body></html></section></section>
                     <section class='print-page md-section' id='section-3-5' heading-number='3.5'>
                         <h1>🟡 Bloque 2 (07–10)<a class='headerlink' href='#section-3-5' title='Permanent link'></a>
                         </h1>
@@ -25048,7 +25089,17 @@ git merge feature
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-06-formularios">← Ejercicio 06</a>
-<a class="md-button md-button--primary" href="#ejercicios-08-apis">Ir al ejercicio 08 →</a></p></div></body></html></section><section class="print-page" id="ejercicios-08-apis" heading-number="3.5.2"><html><head>
+<a class="md-button md-button--primary" href="#ejercicios-08-apis">Ir al ejercicio 08 →</a></p>
+<h2 id="ejercicios-07-git-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-07-git-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Error típico 1</strong>: Olvidar hacer <code>git add</code> antes de <code>git commit</code>, lo que provoca que el commit no incluya los cambios.</li>
+<li>
+<p><strong>Error típico 2</strong>: Cambiar a la rama equivocada antes de fusionar, lo que lleva a un merge con el historial incorrecto.</p>
+</li>
+<li>
+<p><strong>Reto adicional</strong>: Intenta crear un commit con un mensaje que no siga la convención de <em>Conventional Commits</em> y observa cómo afecta el flujo de trabajo.</p>
+</li>
+</ul></div></body></html></section><section class="print-page" id="ejercicios-08-apis" heading-number="3.5.2"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -25107,7 +25158,17 @@ git merge feature
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-07-git">← Ejercicio 07</a>
-<a class="md-button md-button--primary" href="#ejercicios-09-despliegue">Ir al ejercicio 09 →</a></p></div></body></html></section><section class="print-page" id="ejercicios-09-despliegue" heading-number="3.5.3"><html><head>
+<a class="md-button md-button--primary" href="#ejercicios-09-despliegue">Ir al ejercicio 09 →</a></p>
+<h2 id="ejercicios-08-apis-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-08-apis-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Olvidar el <code>await</code></strong> al llamar a <code>fetch()</code>. Sin <code>await</code> la variable <code>res</code> será una promesa y no podrás acceder a <code>res.ok</code> ni a <code>res.json()</code> correctamente.</li>
+<li>
+<p><strong>No comprobar <code>res.ok</code></strong> antes de procesar la respuesta. Si la petición falla (p.ej. 404) intentar leer <code>res.json()</code> provocará errores inesperados.</p>
+</li>
+<li>
+<p><strong>Reto adicional:</strong> Modifica la solución para que, al hacer clic en el título de un post, se muestren sus comentarios sin usar bucles <code>for</code> ni <code>forEach</code> (utiliza métodos de arrays o plantillas).</p>
+</li>
+</ul></div></body></html></section><section class="print-page" id="ejercicios-09-despliegue" heading-number="3.5.3"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -25164,7 +25225,11 @@ git push -u origin main
 <li>[ ] Configura un workflow de GitHub Actions para desplegar automáticamente.</li>
 </ul>
 <hr>
-<p><a class="md-button" href="#ejercicios-08-apis">← Ejercicio 08</a>
+<p><a class="md-button" href="#ejercicios-08-apis">← Ejercicio 08</a></p>
+<h2 id="ejercicios-09-despliegue-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-09-despliegue-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<p><strong>Error 1:</strong> Olvidar cambiar la rama a <code>main</code> antes de hacer <code>git push</code>, lo que lleva a que el repositorio remoto quede sin la rama esperada.</p>
+<p><strong>Error 2:</strong> No haber habilitado la opción <em>Source: Deploy from a branch</em> o haber seleccionado una carpeta equivocada, con lo que GitHub Pages no genera la web.</p>
+<p><strong>Reto adicional:</strong> Configura un dominio personalizado usando Cloudflare y verifica que el certificado SSL se renueve automáticamente, sin mostrar la solución paso a paso.
 <a class="md-button md-button--primary" href="#ejercicios-10-proyecto-final">Ir al ejercicio 10 →</a></p></div></body></html></section><section class="print-page" id="ejercicios-10-proyecto-final" heading-number="3.5.4"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
@@ -25272,7 +25337,13 @@ body {
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-09-despliegue">← Ejercicio 09</a>
-<a class="md-button md-button--primary" href="#ejercicios">Volver al índice</a></p></div></body></html></section></section>
+<a class="md-button md-button--primary" href="#ejercicios">Volver al índice</a></p>
+<h2 id="ejercicios-10-proyecto-final-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-10-proyecto-final-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Olvidar cerrar la etiqueta <code>&lt;header&gt;</code> o cualquier otra</strong>: provoca que el resto del documento quede dentro del encabezado y el estilo se rompe.</li>
+<li><strong>No enlazar correctamente el archivo CSS</strong>: usar una ruta absoluta o olvidar el atributo <code>rel="stylesheet"</code> hace que los estilos no se apliquen.</li>
+</ul>
+<p><strong>Reto adicional</strong>: Añade una sección “Testimonios” que cargue datos desde un archivo JSON usando JavaScript sin mostrar el código completo.</p></div></body></html></section></section>
                     <section class='print-page md-section' id='section-3-6' heading-number='3.6'>
                         <h1>🟠 Bloque 3 (11–15)<a class='headerlink' href='#section-3-6' title='Permanent link'></a>
                         </h1>
@@ -25348,7 +25419,14 @@ body {
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-10-proyecto-final">← Ejercicio 10</a>
-<a class="md-button md-button--primary" href="#ejercicios-12-javascript-asincrono">Ir al ejercicio 12 →</a></p></div></body></html></section><section class="print-page" id="ejercicios-12-javascript-asincrono" heading-number="3.6.2"><html><head>
+<a class="md-button md-button--primary" href="#ejercicios-12-javascript-asincrono">Ir al ejercicio 12 →</a></p>
+<h2 id="ejercicios-11-css-moderno-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-11-css-moderno-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Error 1</strong>: Olvidar declarar las variables CSS con <code>:root</code>, lo que hace que los colores no se apliquen correctamente.</li>
+<li><strong>Error 2</strong>: No incluir la propiedad <code>container-type: inline-size</code> en el contenedor, impidiendo que se activen las <code>@container</code>.</li>
+</ul>
+<h3 id="ejercicios-11-css-moderno-reto-adicional">Reto adicional<a class="headerlink" href="#ejercicios-11-css-moderno-reto-adicional" title="Permanent link">¶</a></h3>
+<p>Crea una variante de la tarjeta que, cuando su ancho sea inferior a 300 px, oculte el título <code>&lt;h3&gt;</code> usando <code>display: none</code>.</p></div></body></html></section><section class="print-page" id="ejercicios-12-javascript-asincrono" heading-number="3.6.2"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -25405,8 +25483,18 @@ async function cargarDatos() {
 <li>[ ] Muestra un estado de carga mientras se cargan los datos.</li>
 </ul>
 <hr>
-<p><a class="md-button" href="#ejercicios-11-css-moderno">← Ejercicio 11</a>
-<a class="md-button md-button--primary" href="#ejercicios-13-modulos-bundlers">Ir al ejercicio 13 →</a></p></div></body></html></section><section class="print-page" id="ejercicios-13-modulos-bundlers" heading-number="3.6.3"><html><head>
+<p><a class="md-button" href="#ejercicios-11-css-moderno">← Ejercicio 11</a></p>
+<h2 id="ejercicios-12-javascript-asincrono-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-12-javascript-asincrono-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Error 1:</strong> No usar <code>await</code> dentro de <code>Promise.all</code>, lo que devuelve un array de promesas en lugar de resultados.</li>
+<li>
+<p><strong>Error 2:</strong> No manejar el caso en que la respuesta <code>fetch</code> devuelve un estado de error (no 200), lo que provoca un <code>undefined</code> en el destructuring.</p>
+</li>
+<li>
+<p><strong>Reto adicional:</strong> Implementa una versión que use <code>fetch</code> con un timeout configurable, abortando la solicitud si tarda demasiado.  </p>
+</li>
+</ul>
+<p><a class="md-button md-button--primary" href="#ejercicios-13-modulos-bundlers">Ir al ejercicio 13 →</a></p></div></body></html></section><section class="print-page" id="ejercicios-13-modulos-bundlers" heading-number="3.6.3"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -25515,7 +25603,17 @@ console.log(PI);          // 3.1416
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-13-modulos-bundlers">← Ejercicio 13</a>
-<a class="md-button md-button--primary" href="#ejercicios-15-typescript">Ir al ejercicio 15 →</a></p></div></li></ul></div></body></html></section><section class="print-page" id="ejercicios-15-typescript" heading-number="3.6.5"><html><head>
+<a class="md-button md-button--primary" href="#ejercicios-15-typescript">Ir al ejercicio 15 →</a></p>
+<h2 id="ejercicios-14-accesibilidad-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-14-accesibilidad-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<h3 id="ejercicios-14-accesibilidad-errores-tipicos">Errores típicos<a class="headerlink" href="#ejercicios-14-accesibilidad-errores-tipicos" title="Permanent link">¶</a></h3>
+<ol>
+<li>Olvidar añadir <code>type="button"</code> a los botones que no envían formularios, provocando envíos inesperados.</li>
+<li>No proporcionar un <code>aria-label</code> cuando el contenido visual del botón es solo un ícono, lo que deja al lector de pantalla sin información.</li>
+</ol>
+<h3 id="ejercicios-14-accesibilidad-reto-adicional">Reto adicional<a class="headerlink" href="#ejercicios-14-accesibilidad-reto-adicional" title="Permanent link">¶</a></h3>
+<ul>
+<li>Implementa un botón de cierre que también cierre el modal con la tecla <code>Esc</code>, sin usar librerías externas.</li>
+</ul></div></li></ul></div></body></html></section><section class="print-page" id="ejercicios-15-typescript" heading-number="3.6.5"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -25634,7 +25732,17 @@ npx vitest run
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-15-typescript">← Ejercicio 15</a>
-<a class="md-button md-button--primary" href="#ejercicios-17-rendimiento">Ir al ejercicio 17 →</a></p></div></body></html></section><section class="print-page" id="ejercicios-17-rendimiento" heading-number="3.7.2"><html><head>
+<a class="md-button md-button--primary" href="#ejercicios-17-rendimiento">Ir al ejercicio 17 →</a></p>
+<h2 id="ejercicios-16-testing-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-16-testing-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<ul>
+<li>Error típico 1: Olvidar importar la función bajo test, lo que provoca que <code>esPar</code> sea <code>undefined</code>.</li>
+<li>
+<p>Error típico 2: Usar <code>toEqual</code> cuando se compara un número con <code>true</code>, lo que falla por mismísima referencia.</p>
+</li>
+<li>
+<p>Reto adicional: Escribe un test que verifique que <code>esPar</code> lanza una excepción cuando se pasa un valor que no es numérico (p.ej. una cadena). No se necesita la solución.</p>
+</li>
+</ul></div></body></html></section><section class="print-page" id="ejercicios-17-rendimiento" heading-number="3.7.2"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -25692,7 +25800,14 @@ npx vitest run
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-16-testing">← Ejercicio 16</a>
-<a class="md-button md-button--primary" href="#ejercicios-18-arquitectura">Ir al ejercicio 18 →</a></p></div></body></html></section><section class="print-page" id="ejercicios-18-arquitectura" heading-number="3.7.3"><html><head>
+<a class="md-button md-button--primary" href="#ejercicios-18-arquitectura">Ir al ejercicio 18 →</a></p>
+<h2 id="ejercicios-17-rendimiento-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-17-rendimiento-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>No usar <code>loading="lazy"</code></strong> en imágenes que se encuentran fuera del viewport, provocando que se carguen de inmediato y saturen la red.</li>
+<li><strong>Olvidar declarar <code>width</code> y <code>height</code></strong> en las etiquetas <code>&lt;img&gt;</code>, lo que hace que el navegador tenga que volver a calcular el layout cuando la imagen se descarga, generando CLS.</li>
+</ul>
+<h3 id="ejercicios-17-rendimiento-reto-adicional">Reto adicional<a class="headerlink" href="#ejercicios-17-rendimiento-reto-adicional" title="Permanent link">¶</a></h3>
+<p>Crea una página con 15 imágenes variadas y optimízalas empleando WebP, <code>srcset</code> y <code>loading="lazy"</code>. Mide el LCP antes y después de la optimización con Lighthouse y compara los resultados.</p></div></body></html></section><section class="print-page" id="ejercicios-18-arquitectura" heading-number="3.7.3"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -25754,7 +25869,21 @@ export { useAuth } from './hooks/useAuth';
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-17-rendimiento">← Ejercicio 17</a>
-<a class="md-button md-button--primary" href="#ejercicios-19-fullstack-node">Ir al ejercicio 19 →</a></p></div></body></html></section><section class="print-page" id="ejercicios-19-fullstack-node" heading-number="3.7.4"><html><head>
+<a class="md-button md-button--primary" href="#ejercicios-19-fullstack-node">Ir al ejercicio 19 →</a></p>
+<h2 id="ejercicios-18-arquitectura-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-18-arquitectura-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<ul>
+<li>
+<p><strong>Error 1:</strong> Colocar los archivos <code>api.js</code> dentro de <code>components/</code> en lugar de la raíz de la feature.
+  <em>Solución:</em> Mantén la estructura <code>feature/</code> con subcarpetas claras (<code>components/</code>, <code>hooks/</code>, <code>api.js</code>).</p>
+</li>
+<li>
+<p><strong>Error 2:</strong> Olvidar exportar los componentes en el <code>index.js</code> de la feature, lo que obliga a importaciones largas.
+  <em>Solución:</em> Usa barrel files para re‑exportar todo desde <code>feature/index.js</code>.</p>
+</li>
+<li>
+<p><strong>Reto extra:</strong> Refactoriza la feature <code>auth</code> para usar Context API en vez de hooks personalizados, manteniendo la API pública mediante el barrel file.</p>
+</li>
+</ul></div></body></html></section><section class="print-page" id="ejercicios-19-fullstack-node" heading-number="3.7.4"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -25826,7 +25955,13 @@ node server.js
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-18-arquitectura">← Ejercicio 18</a>
-<a class="md-button md-button--primary" href="#ejercicios-20-devops">Ir al ejercicio 20 →</a></p></div></body></html></section><section class="print-page" id="ejercicios-20-devops" heading-number="3.7.5"><html><head>
+<a class="md-button md-button--primary" href="#ejercicios-20-devops">Ir al ejercicio 20 →</a></p>
+<h2 id="ejercicios-19-fullstack-node-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-19-fullstack-node-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Error 1:</strong> Olvidar <code>app.use(express.json())</code>. Sin este middleware, <code>req.body</code> será <code>undefined</code> y no podrás crear tareas.</li>
+<li><strong>Error 2:</strong> No convertir <code>req.params.id</code> a número antes de comparar. Si lo comparas como cadena, la eliminación no funcionará.</li>
+<li><strong>Reto adicional:</strong> Implementa autenticación básica (usuario/contraseña) para proteger las rutas de la API. No entregues la solución.</li>
+</ul></div></body></html></section><section class="print-page" id="ejercicios-20-devops" heading-number="3.7.5"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -25888,7 +26023,13 @@ node server.js
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-19-fullstack-node">← Ejercicio 19</a>
-<a class="md-button md-button--primary" href="#ejercicios">Volver al índice</a></p></div></body></html></section></section>
+<a class="md-button md-button--primary" href="#ejercicios">Volver al índice</a></p>
+<h2 id="ejercicios-20-devops-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-20-devops-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>No especificar correctamente la versión de Node</strong>: al omitir <code>node-version</code> en <code>actions/setup-node</code>, el workflow falla al instalar Node y deja de ejecutar los tests.</li>
+<li><strong>Olvidar <code>actions/checkout</code></strong>: si el job no clona el repositorio, todos los pasos posteriores (install, test, build) se ejecutan sobre un árbol vacío y terminan fallando.</li>
+</ul>
+<p><strong>Desafío extra</strong>: Añade un paso que envíe una notificación a Slack con el estado del workflow (éxito o error).</p></div></body></html></section></section>
                     <section class='print-page md-section' id='section-3-8' heading-number='3.8'>
                         <h1>🟣 Bloque 5 (21–28)<a class='headerlink' href='#section-3-8' title='Permanent link'></a>
                         </h1>
@@ -25956,7 +26097,17 @@ class MiTarjeta extends HTMLElement {
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-20-devops">← Ejercicio 20</a>
-<a class="md-button md-button--primary" href="#ejercicios-22-pwa">Ir al ejercicio 22 →</a></p></div></body></html></section><section class="print-page" id="ejercicios-22-pwa" heading-number="3.8.2"><html><head>
+<a class="md-button md-button--primary" href="#ejercicios-22-pwa">Ir al ejercicio 22 →</a></p>
+<h2 id="ejercicios-21-web-components-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-21-web-components-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<h3 id="ejercicios-21-web-components-errores-tipicos">Errores típicos<a class="headerlink" href="#ejercicios-21-web-components-errores-tipicos" title="Permanent link">¶</a></h3>
+<ol>
+<li><strong>No cerrar la etiqueta <code>slot</code></strong>: Si se omite el cierre, el contenido se mostrará fuera del Shadow DOM.</li>
+<li><strong>Usar <code>this.getAttribute('titulo')</code> en lugar de <code>this.titulo</code></strong>: Al cambiar la propiedad directamente, el atributo no se sincroniza y se pierde el valor.</li>
+</ol>
+<h3 id="ejercicios-21-web-components-reto-adicional">Reto adicional<a class="headerlink" href="#ejercicios-21-web-components-reto-adicional" title="Permanent link">¶</a></h3>
+<ul>
+<li>Implementa un atributo <code>color</code> que permita cambiar el color de fondo de la tarjeta. No te quedes sin dar la solución completa.</li>
+</ul></div></body></html></section><section class="print-page" id="ejercicios-22-pwa" heading-number="3.8.2"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -26028,7 +26179,16 @@ const ASSETS = ['/', '/index.html', '/styles.css'];</p>
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-21-web-components">← Ejercicio 21</a>
-<a class="md-button md-button--primary" href="#ejercicios-23-websockets">Ir al ejercicio 23 →</a></p></div></body></html></section><section class="print-page" id="ejercicios-23-websockets" heading-number="3.8.3"><html><head>
+<a class="md-button md-button--primary" href="#ejercicios-23-websockets">Ir al ejercicio 23 →</a></p>
+<h2 id="ejercicios-22-pwa-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-22-pwa-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Error 1:</strong> Olvidar registrar el service worker en <code>index.html</code>, lo que impide que se active.</li>
+<li><strong>Error 2:</strong> No servir los archivos a través de HTTPS o localhost, haciendo que el navegador bloquee el service worker.</li>
+</ul>
+<h3 id="ejercicios-22-pwa-reto-adicional">Reto adicional<a class="headerlink" href="#ejercicios-22-pwa-reto-adicional" title="Permanent link">¶</a></h3>
+<ul>
+<li>[ ] Implementa una estrategia <strong>cache-first</strong> para los recursos estáticos y <strong>network-first</strong> para las API, sin usar bibliotecas externas.</li>
+</ul></div></body></html></section><section class="print-page" id="ejercicios-23-websockets" heading-number="3.8.3"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -26157,7 +26317,13 @@ const ASSETS = ['/', '/index.html', '/styles.css'];</p>
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-23-websockets">← Ejercicio 23</a>
-<a class="md-button md-button--primary" href="#ejercicios-25-design-systems">Ir al ejercicio 25 →</a></p></div></body></html></section><section class="print-page" id="ejercicios-25-design-systems" heading-number="3.8.5"><html><head>
+<a class="md-button md-button--primary" href="#ejercicios-25-design-systems">Ir al ejercicio 25 →</a></p>
+<h2 id="ejercicios-24-animaciones-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-24-animaciones-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Error típico 1:</strong> Utilizar <code>left</code> o <code>right</code> para mover el elemento en vez de <code>transform</code>, lo que evita la aceleración por GPU y rompe la animación.</li>
+<li><strong>Error típico 2:</strong> No incluir la regla <code>@media (prefers-reduced-motion: reduce)</code> y forzar la animación a usuarios que prefieren reducir el movimiento.</li>
+<li><strong>Reto extra:</strong> Crea una animación que cambie el color de fondo del cuadrado al pasar el ratón, sin usar JavaScript ni <code>@keyframes</code> (usa transiciones CSS).</li>
+</ul></div></body></html></section><section class="print-page" id="ejercicios-25-design-systems" heading-number="3.8.5"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -26226,7 +26392,13 @@ const ASSETS = ['/', '/index.html', '/styles.css'];</p>
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-24-animaciones">← Ejercicio 24</a>
-<a class="md-button md-button--primary" href="#ejercicios">Volver al índice</a></p></div></body></html></section><section class="print-page" id="ejercicios-26-seguridad" heading-number="3.8.6"><html><head>
+<a class="md-button md-button--primary" href="#ejercicios">Volver al índice</a></p>
+<h2 id="ejercicios-25-design-systems-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-25-design-systems-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Error 1:</strong> Olvidar usar <code>var(--color-…)</code> en los estilos del botón y escribir colores fijos, lo que rompe la consistencia del design system.</li>
+<li><strong>Error 2:</strong> No incluir la propiedad <code>border-radius</code> en la variante, lo que genera botones con bordes inconsistentes entre sí.</li>
+</ul>
+<p><strong>Reto adicional:</strong> Crea una variante de botón <code>--secondary</code> que utilice los tokens de color pero con un fondo transparente y borde coloreado. No proporciones la solución.</p></div></body></html></section><section class="print-page" id="ejercicios-26-seguridad" heading-number="3.8.6"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -26395,7 +26567,17 @@ async function cargarWasm() {
 </ul>
 <hr>
 <p><a class="md-button" href="#ejercicios-27-webassembly">← Ejercicio 27</a>
-<a class="md-button md-button--primary" href="#ejercicios-29-webxr">Ir al ejercicio 29 →</a></p></div></body></html></section></section>
+<a class="md-button md-button--primary" href="#ejercicios-29-webxr">Ir al ejercicio 29 →</a></p>
+<h2 id="ejercicios-28-ia-frontend-errores-frecuentes-y-variante-extra">Errores frecuentes y variante extra<a class="headerlink" href="#ejercicios-28-ia-frontend-errores-frecuentes-y-variante-extra" title="Permanent link">¶</a></h2>
+<p><strong>Errores típicos</strong></p>
+<ol>
+<li><strong>Olvidar esperar a que el modelo cargue</strong> – Si se llama a <code>modelo.classify</code> antes de que <code>mobilenet.load()</code> haya finalizado, se producirá un error porque <code>modelo</code> es <code>undefined</code>.</li>
+<li><strong>No revocar la URL del objeto</strong> – Cada vez que se selecciona una imagen se crea una URL con <code>URL.createObjectURL</code>. Si no se llama a <code>URL.revokeObjectURL</code> al cambiar la imagen, se acumulan recursos en memoria.</li>
+</ol>
+<p><strong>Reto adicional</strong></p>
+<ul>
+<li>Implementa una barra de progreso que indique visualmente el porcentaje de carga del modelo y la inferencia, sin usar librerías externas.</li>
+</ul></div></body></html></section></section>
                     <section class='print-page md-section' id='section-3-9' heading-number='3.9'>
                         <h1>🔴 Bloque 6 (29–30)<a class='headerlink' href='#section-3-9' title='Permanent link'></a>
                         </h1>
@@ -27593,7 +27775,13 @@ Más contenido.
 <p><code>HTML5</code> · <code>CSS3 moderno</code> · <code>JavaScript</code> · <code>Netlify</code></p>
 <h2 id="proyectos-proyecto-1-enlace">🔗 Enlace<a class="headerlink" href="#proyectos-proyecto-1-enlace" title="Permanent link">¶</a></h2>
 <p><a class="md-button md-button--primary" href="https://thriving-otter-cc1e25.netlify.app/" target="_blank">🎵 Abrir Urukais Music</a></p>
-<p><a class="md-button" href="#proyectos-lectores">Volver a Mis Proyectos</a></p></div></body></html></section><section class="print-page" id="proyectos-proyecto-2" heading-number="4.4"><html><head>
+<p><a class="md-button" href="#proyectos-lectores">Volver a Mis Proyectos</a></p>
+<h2 id="proyectos-proyecto-1-ideas-de-ampliacion-y-checklist-qa">Ideas de ampliación y checklist QA<a class="headerlink" href="#proyectos-proyecto-1-ideas-de-ampliacion-y-checklist-qa" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Mejora 1:</strong> Añadir integración con la API de Spotify para reproducir pistas directamente.</li>
+<li><strong>Mejora 2:</strong> Implementar pruebas automatizadas con Cypress para validar la UI responsiva.</li>
+<li><strong>Mejora 3:</strong> Optimizar la carga de assets usando lazy‑loading y compresión Brotli.</li>
+</ul></div></body></html></section><section class="print-page" id="proyectos-proyecto-2" heading-number="4.4"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -27624,7 +27812,17 @@ Más contenido.
 <p><code>HTML5</code> · <code>CSS3</code> · <code>JavaScript</code> · <code>Netlify</code></p>
 <h2 id="proyectos-proyecto-2-enlace">🔗 Enlace<a class="headerlink" href="#proyectos-proyecto-2-enlace" title="Permanent link">¶</a></h2>
 <p><a class="md-button md-button--primary" href="https://statuesque-khapse-0c2c91.netlify.app/" target="_blank">🌿 Abrir Remedios Naturales</a></p>
-<p><a class="md-button" href="#proyectos-lectores">Volver a Mis Proyectos</a></p></div></body></html></section><section class="print-page" id="proyectos-proyecto-3" heading-number="4.5"><html><head>
+<p><a class="md-button" href="#proyectos-lectores">Volver a Mis Proyectos</a></p>
+<h2 id="proyectos-proyecto-2-ideas-de-ampliacion-y-checklist-qa">Ideas de ampliación y checklist QA<a class="headerlink" href="#proyectos-proyecto-2-ideas-de-ampliacion-y-checklist-qa" title="Permanent link">¶</a></h2>
+<ol>
+<li><strong>Añadir sección de comentarios</strong>: permite a los usuarios dejar feedback y sugerencias.</li>
+<li><strong>Incluir una galería de fotos</strong>: muestra imágenes de los remedios, aumentando el atractivo visual.</li>
+<li><strong>Crear una página de FAQ</strong>: responde preguntas frecuentes sobre ingredientes y usos.</li>
+</ol>
+<p><strong>Checklist QA:</strong>
+- [ ] Todos los enlaces internos funcionan.
+- [ ] El sitio responde correctamente en móviles.
+- [ ] Se han optimizado las imágenes para la web.</p></div></body></html></section><section class="print-page" id="proyectos-proyecto-3" heading-number="4.5"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -27647,7 +27845,13 @@ Más contenido.
 <p><code>HTML5</code> · <code>CSS3</code> · <code>JavaScript</code> (cuenta atrás) · <code>Netlify</code></p>
 <h2 id="proyectos-proyecto-3-enlace">🔗 Enlace<a class="headerlink" href="#proyectos-proyecto-3-enlace" title="Permanent link">¶</a></h2>
 <p><a class="md-button md-button--primary" href="https://tranquil-taffy-3dbe57.netlify.app/" target="_blank">🎄 Abrir Felices Fiestas</a></p>
-<p><a class="md-button" href="#proyectos-lectores">Volver a Mis Proyectos</a></p></div></body></html></section><section class="print-page" id="proyectos-proyecto-4" heading-number="4.6"><html><head>
+<p><a class="md-button" href="#proyectos-lectores">Volver a Mis Proyectos</a></p>
+<h2 id="proyectos-proyecto-3-ideas-de-ampliacion-y-checklist-qa">Ideas de ampliación y checklist QA<a class="headerlink" href="#proyectos-proyecto-3-ideas-de-ampliacion-y-checklist-qa" title="Permanent link">¶</a></h2>
+<ul>
+<li>🛠️ <strong>Optimizar el rendimiento</strong>: Minificar JS y CSS, usar lazy loading para las imágenes de catálogo.</li>
+<li>📈 <strong>Añadir métricas de uso</strong>: Integrar Google Analytics o Plausible para saber cuántos usuarios llegan al contador y al cine navideño.</li>
+<li>🔐 <strong>Mejorar la accesibilidad</strong>: Añadir roles ARIA, contraste alto y navegación con teclado.</li>
+</ul></div></body></html></section><section class="print-page" id="proyectos-proyecto-4" heading-number="4.6"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -27671,7 +27875,13 @@ Más contenido.
 <p><code>HTML5</code> · <code>CSS3 avanzado (animaciones)</code> · <code>JavaScript</code> · <code>Netlify</code></p>
 <h2 id="proyectos-proyecto-4-enlace">🔗 Enlace<a class="headerlink" href="#proyectos-proyecto-4-enlace" title="Permanent link">¶</a></h2>
 <p><a class="md-button md-button--primary" href="https://benevolent-kitsune-a17d4d.netlify.app/#demo" target="_blank">🔀 Abrir Experiencia Git</a></p>
-<p><a class="md-button" href="#proyectos-lectores">Volver a Mis Proyectos</a></p></div></body></html></section><section class="print-page" id="proyectos-proyecto-5" heading-number="4.7"><html><head>
+<p><a class="md-button" href="#proyectos-lectores">Volver a Mis Proyectos</a></p>
+<h2 id="proyectos-proyecto-4-ideas-de-ampliacion-y-checklist-qa">Ideas de ampliación y checklist QA<a class="headerlink" href="#proyectos-proyecto-4-ideas-de-ampliacion-y-checklist-qa" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Mejora 1</strong>: Añadir una sección de testimonios de usuarios que hayan usado el portfolio.</li>
+<li><strong>Mejora 2</strong>: Implementar un modo oscuro con preferencia del sistema.</li>
+<li><strong>Mejora 3</strong>: Incluir pruebas automatizadas de accesibilidad (aXe) en el CI.</li>
+</ul></div></body></html></section><section class="print-page" id="proyectos-proyecto-5" heading-number="4.7"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -27697,7 +27907,13 @@ Más contenido.
 <p><code>HTML5</code> · <code>CSS3</code> · <code>JavaScript</code> · <code>PWA</code> · <code>localStorage</code> · <code>Netlify</code></p>
 <h2 id="proyectos-proyecto-5-enlace">🔗 Enlace<a class="headerlink" href="#proyectos-proyecto-5-enlace" title="Permanent link">¶</a></h2>
 <p><a class="md-button md-button--primary" href="https://pardo-agenda.netlify.app/" target="_blank">📅 Abrir Pardo Agenda</a></p>
-<p><a class="md-button" href="#proyectos-lectores">Volver a Mis Proyectos</a></p></div></body></html></section><section class="print-page" id="proyectos-proyecto-6" heading-number="4.8"><html><head>
+<p><a class="md-button" href="#proyectos-lectores">Volver a Mis Proyectos</a></p>
+<h2 id="proyectos-proyecto-5-ideas-de-ampliacion-y-checklist-qa">Ideas de ampliación y checklist QA<a class="headerlink" href="#proyectos-proyecto-5-ideas-de-ampliacion-y-checklist-qa" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Test unitarios</strong>: Añade Jest y escribe tests para las funciones clave.</li>
+<li><strong>Análisis estático</strong>: Configura ESLint + Prettier y comprueba antes de commit.</li>
+<li><strong>CI/CD</strong>: Crea un workflow de GitHub Actions que haga build, tests y despliegue automático.</li>
+</ul></div></body></html></section><section class="print-page" id="proyectos-proyecto-6" heading-number="4.8"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -27721,7 +27937,13 @@ Más contenido.
 <p><code>HTML5</code> · <code>CSS3</code> · <code>JavaScript</code> · <code>WebAssembly</code> · <code>Netlify</code></p>
 <h2 id="proyectos-proyecto-6-enlace">🔗 Enlace<a class="headerlink" href="#proyectos-proyecto-6-enlace" title="Permanent link">¶</a></h2>
 <p><a class="md-button md-button--primary" href="https://rad-dolphin-182dfb.netlify.app/" target="_blank">👾 Abrir Los Guardianes</a></p>
-<p><a class="md-button" href="#proyectos-lectores">Volver a Mis Proyectos</a></p></div></body></html></section><section class="print-page" id="proyectos-proyecto-7" heading-number="4.9"><html><head>
+<p><a class="md-button" href="#proyectos-lectores">Volver a Mis Proyectos</a></p>
+<h2 id="proyectos-proyecto-6-ideas-de-ampliacion-y-checklist-qa">Ideas de ampliación y checklist QA<a class="headerlink" href="#proyectos-proyecto-6-ideas-de-ampliacion-y-checklist-qa" title="Permanent link">¶</a></h2>
+<ul>
+<li>Añadir una sección de <strong>testimonios</strong> de usuarios que hayan probado el proyecto.</li>
+<li>Implementar <strong>tests unitarios</strong> para el código JavaScript y WebAssembly con Jest y wasm-bindgen.</li>
+<li>Mejorar la <strong>accesibilidad</strong> del editor en vivo (aria‑labels, contraste, soporte teclado).</li>
+</ul></div></body></html></section><section class="print-page" id="proyectos-proyecto-7" heading-number="4.9"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -27744,7 +27966,14 @@ Más contenido.
 <p><code>HTML5</code> · <code>CSS3</code> · <code>JavaScript</code> · <code>Netlify</code></p>
 <h2 id="proyectos-proyecto-7-enlace">🔗 Enlace<a class="headerlink" href="#proyectos-proyecto-7-enlace" title="Permanent link">¶</a></h2>
 <p><a class="md-button md-button--primary" href="https://unique-biscochitos-31bcea.netlify.app/" target="_blank">🤘 Abrir Urukais Klick</a></p>
-<p><a class="md-button" href="#proyectos-lectores">Volver a Mis Proyectos</a></p></div></body></html></section><section class="print-page" id="retos" heading-number="4.10"><html><head>
+<p><a class="md-button" href="#proyectos-lectores">Volver a Mis Proyectos</a></p>
+<h2 id="proyectos-proyecto-7-ideas-de-ampliacion-y-checklist-qa">Ideas de ampliación y checklist QA<a class="headerlink" href="#proyectos-proyecto-7-ideas-de-ampliacion-y-checklist-qa" title="Permanent link">¶</a></h2>
+<h3 id="proyectos-proyecto-7-1-anadir-un-sistema-de-votacion-de-proyectos">1. Añadir un sistema de votación de proyectos<a class="headerlink" href="#proyectos-proyecto-7-1-anadir-un-sistema-de-votacion-de-proyectos" title="Permanent link">¶</a></h3>
+<p>Permite que los usuarios califiquen cada aporte y resalten los más influyentes, creando un ranking dinámico.</p>
+<h3 id="proyectos-proyecto-7-2-implementar-filtros-avanzados">2. Implementar filtros avanzados<a class="headerlink" href="#proyectos-proyecto-7-2-implementar-filtros-avanzados" title="Permanent link">¶</a></h3>
+<p>Ofrece búsqueda por géneros, subgéneros y años para que los visitantes encuentren contenido relevante rápidamente.</p>
+<h3 id="proyectos-proyecto-7-3-generar-certificados-de-participacion">3. Generar certificados de participación<a class="headerlink" href="#proyectos-proyecto-7-3-generar-certificados-de-participacion" title="Permanent link">¶</a></h3>
+<p>Cuando un usuario complete un proyecto de la guía, emite un certificado digital que pueda compartir en redes sociales.</p></div></body></html></section><section class="print-page" id="retos" heading-number="4.10"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -28031,7 +28260,12 @@ const contador = document.getElementById('contador');</p>
 </ul>
 <hr>
 <p><a class="md-button" href="#retos">← Volver a retos</a>
-<a class="md-button md-button--primary" href="#retos-reto-2">🎯 Ir al Reto #2</a></p></div></body></html></section><section class="print-page" id="retos-reto-2" heading-number="4.12"><html><head>
+<a class="md-button md-button--primary" href="#retos-reto-2">🎯 Ir al Reto #2</a></p>
+<h2 id="retos-reto-1-pistas-y-criterios-de-evaluacion">Pistas y criterios de evaluación<a class="headerlink" href="#retos-reto-1-pistas-y-criterios-de-evaluacion" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Pistas</strong>: Revisa las pistas progresivas anteriores y el código de ejemplo para entender la lógica de eventos y estilos.</li>
+<li><strong>Criterios de evaluación</strong>: El botón debe cambiar de color con cada clic, la transición CSS debe ser fluida, y el contador debe reflejar el número exacto de pulsaciones.</li>
+</ul></div></body></html></section><section class="print-page" id="retos-reto-2" heading-number="4.12"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -28145,7 +28379,14 @@ document.getElementById('tema').addEventListener('click', () =&gt; {
 </ul>
 <hr>
 <p><a class="md-button" href="#retos">← Volver a retos</a>
-<a class="md-button md-button--primary" href="#retos-reto-3">🎯 Ir al Reto #3</a></p></div></body></html></section><section class="print-page" id="retos-reto-3" heading-number="4.13"><html><head>
+<a class="md-button md-button--primary" href="#retos-reto-3">🎯 Ir al Reto #3</a></p>
+<h2 id="retos-reto-2-pistas-y-criterios-de-evaluacion">Pistas y criterios de evaluación<a class="headerlink" href="#retos-reto-2-pistas-y-criterios-de-evaluacion" title="Permanent link">¶</a></h2>
+<ul>
+<li>El botón <code>#tema</code> debe alternar entre modo claro y oscuro sin recargar la página.</li>
+<li>La tarjeta conserva buen contraste y es responsive en diferentes tamaños de pantalla.</li>
+<li>No aparecen errores en la consola del navegador al interactuar con el reto.</li>
+<li>Se cumplen las pistas progresivas y la checklist anterior.</li>
+</ul></div></body></html></section><section class="print-page" id="retos-reto-3" heading-number="4.13"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -28222,6 +28463,12 @@ button { padding: .75rem 1.5rem; font-size: 1rem; margin: .25rem; border: none; 
 <li>
 <p>[ ] No hay errores en consola y el estado inicial se carga de forma fiable.</p>
 </li>
+</ul>
+<h2 id="retos-reto-3-pistas-y-criterios-de-evaluacion">Pistas y criterios de evaluación<a class="headerlink" href="#retos-reto-3-pistas-y-criterios-de-evaluacion" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Pistas</strong>: Sigue las indicaciones de la sección <em>Pistas progresivas</em> sin copiar el código completo.</li>
+<li><strong>Criterios</strong>: La solución debe cumplir los requisitos de persistencia, no permitir valores negativos y funcionar correctamente al recargar la página.</li>
+<li><strong>Revisión</strong>: Se revisará el código, la interacción en el playground y el uso correcto de <code>localStorage</code>.</li>
 </ul></div></body></html></section><section class="print-page" id="retos-reto-4" heading-number="4.14"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
@@ -28330,7 +28577,12 @@ document.querySelectorAll('.galeria img').forEach(img =&gt; {
 </ul>
 <hr>
 <p><a class="md-button" href="#retos">← Volver a retos</a>
-<a class="md-button md-button--primary" href="#retos-reto-5">🎯 Ir al Reto #5</a></p></div></body></html></section><section class="print-page" id="retos-reto-5" heading-number="4.15"><html><head>
+<a class="md-button md-button--primary" href="#retos-reto-5">🎯 Ir al Reto #5</a></p>
+<h2 id="retos-reto-4-pistas-y-criterios-de-evaluacion">Pistas y criterios de evaluación<a class="headerlink" href="#retos-reto-4-pistas-y-criterios-de-evaluacion" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Pistas</strong>: revisa las pistas progresivas y la checklist para guiarte.</li>
+<li><strong>Criterios</strong>: la galería debe ser responsive, los clics deben abrir la imagen en una nueva ventana y no deben aparecer errores en consola. El código debe estar estructurado y comentado.</li>
+</ul></div></body></html></section><section class="print-page" id="retos-reto-5" heading-number="4.15"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -28475,7 +28727,13 @@ const confirmar = document.getElementById('confirmar');</p>
 </ul>
 <hr>
 <p><a class="md-button" href="#retos">← Volver a retos</a>
-<a class="md-button md-button--primary" href="#retos">🎯 Ver todos los retos</a></p></div></body></html></section><section class="print-page" id="retos-comunidad" heading-number="4.16"><html><head>
+<a class="md-button md-button--primary" href="#retos">🎯 Ver todos los retos</a></p>
+<h2 id="retos-reto-5-pistas-y-criterios-de-evaluacion">Pistas y criterios de evaluación<a class="headerlink" href="#retos-reto-5-pistas-y-criterios-de-evaluacion" title="Permanent link">¶</a></h2>
+<ul>
+<li>Valida correctamente los campos y muestra mensajes claros.</li>
+<li>Usa la Constraint Validation API y accesibilidad ARIA.</li>
+<li>Evita que el formulario se envíe con errores.</li>
+</ul></div></body></html></section><section class="print-page" id="retos-comunidad" heading-number="4.16"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -28909,7 +29167,15 @@ git<span class="w"> </span>pull
 <td><code>&lt;a href="#"&gt;</code></td>
 </tr>
 </tbody>
-</table></div></body></html></section><section class="print-page" id="apendices-glosario" heading-number="5.3"><html><head>
+</table>
+<h2 id="apendices-chuletas-recursos-utiles">Recursos útiles<a class="headerlink" href="#apendices-chuletas-recursos-utiles" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>MDN Web Docs</strong> – documentación completa de HTML, CSS y JavaScript. <a href="https://developer.mozilla.org/es/">https://developer.mozilla.org/es/</a></li>
+<li><strong>Can I use</strong> – compatibilidad de features CSS/JS en navegadores. <a href="https://caniuse.com/">https://caniuse.com/</a></li>
+<li><strong>CSS‑Tricks</strong> – trucos y guías de CSS. <a href="https://css-tricks.com/">https://css-tricks.com/</a></li>
+<li><strong>GitHub Docs</strong> – guía oficial de Git y GitHub. <a href="https://docs.github.com/es">https://docs.github.com/es</a></li>
+<li><strong>Stack Overflow</strong> – comunidad para resolver dudas de programación. <a href="https://es.stackoverflow.com/">https://es.stackoverflow.com/</a></li>
+</ul></div></body></html></section><section class="print-page" id="apendices-glosario" heading-number="5.3"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -29445,7 +29711,15 @@ graph LR
     D --&gt; E[🟣 Experto]
     E --&gt; F[🔵 Élite]
     F --&gt; G[🚀 Vanguardia]
-    G --&gt; H[🎓 Graduado]</p></div></body></html></section><section class="print-page" id="diagramas" heading-number="5.5"><html><head>
+    G --&gt; H[🎓 Graduado]</p>
+<h3 id="apendices-recursos-por-nivel-recursos-adicionales">💡 Recursos adicionales<a class="headerlink" href="#apendices-recursos-por-nivel-recursos-adicionales" title="Permanent link">¶</a></h3>
+<ul>
+<li><a href="https://developer.mozilla.org/es/">MDN Web Docs</a> — documentación completa sobre HTML, CSS y JavaScript.</li>
+<li><a href="https://www.freecodecamp.org/learn">FreeCodeCamp</a> — cursos gratuitos con proyectos prácticos.</li>
+<li><a href="https://www.theodinproject.com/">The Odin Project</a> — ruta completa de desarrollo web full-stack.</li>
+<li><a href="https://lab.github.com/">GitHub Learning Lab</a> — tutoriales interactivos para Git y GitHub.</li>
+<li><a href="https://es.stackoverflow.com/">Stack Overflow en Español</a> — comunidad para resolver dudas técnicas.</li>
+</ul></div></body></html></section><section class="print-page" id="diagramas" heading-number="5.5"><html><head>
         <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
