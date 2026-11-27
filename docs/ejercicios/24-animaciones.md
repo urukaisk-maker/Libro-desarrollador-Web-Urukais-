@@ -69,3 +69,9 @@ Crea una animación que:
 
 [← Ejercicio 23](23-websockets.md){ .md-button }
 [Ir al ejercicio 25 →](25-design-systems.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+- **Error típico 1:** Utilizar `left` o `right` para mover el elemento en vez de `transform`, lo que evita la aceleración por GPU y rompe la animación.
+- **Error típico 2:** No incluir la regla `@media (prefers-reduced-motion: reduce)` y forzar la animación a usuarios que prefieren reducir el movimiento.
+- **Reto extra:** Crea una animación que cambie el color de fondo del cuadrado al pasar el ratón, sin usar JavaScript ni `@keyframes` (usa transiciones CSS).

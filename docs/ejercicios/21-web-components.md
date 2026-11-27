@@ -70,3 +70,12 @@ customElements.define('mi-tarjeta', MiTarjeta);
 
 [← Ejercicio 20](20-devops.md){ .md-button }
 [Ir al ejercicio 22 →](22-pwa.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+### Errores típicos
+1. **No cerrar la etiqueta `slot`**: Si se omite el cierre, el contenido se mostrará fuera del Shadow DOM.
+2. **Usar `this.getAttribute('titulo')` en lugar de `this.titulo`**: Al cambiar la propiedad directamente, el atributo no se sincroniza y se pierde el valor.
+
+### Reto adicional
+- Implementa un atributo `color` que permita cambiar el color de fondo de la tarjeta. No te quedes sin dar la solución completa.

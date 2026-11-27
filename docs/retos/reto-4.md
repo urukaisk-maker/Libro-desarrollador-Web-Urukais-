@@ -105,3 +105,9 @@ Crea una galería que:
 
 [← Volver a retos](../retos.md){ .md-button }
 [🎯 Ir al Reto #5](reto-5.md){ .md-button .md-button--primary }
+
+## Pistas y criterios de evaluación
+
+- **Pistas**: revisa las pistas progresivas y la checklist para guiarte.
+- **Criterios**: la galería debe ser responsive, los clics deben abrir la imagen en una nueva ventana y no deben aparecer errores en consola. El código debe estar estructurado y comentado.
+

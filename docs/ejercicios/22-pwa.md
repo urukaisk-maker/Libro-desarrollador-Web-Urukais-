@@ -79,3 +79,13 @@ self.addEventListener('fetch', (e) => {
 
 [← Ejercicio 21](21-web-components.md){ .md-button }
 [Ir al ejercicio 23 →](23-websockets.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+- **Error 1:** Olvidar registrar el service worker en `index.html`, lo que impide que se active.
+- **Error 2:** No servir los archivos a través de HTTPS o localhost, haciendo que el navegador bloquee el service worker.
+
+### Reto adicional
+
+- [ ] Implementa una estrategia **cache-first** para los recursos estáticos y **network-first** para las API, sin usar bibliotecas externas.
+

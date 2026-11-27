@@ -63,3 +63,12 @@ Crea un formulario de registro con:
 
 [← Ejercicio 05](05-responsive.md){ .md-button }
 [Ir al ejercicio 07 →](07-git.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+### Errores típicos
+1. Olvidar asociar el `<label>` con el `id` del `<input>`, lo que afecta a la accesibilidad.
+2. No validar el campo de email con `type="email"` o no usar `required`, permitiendo envíos incompletos.
+
+### Reto adicional
+- Implementa validación en tiempo real que deshabilite el botón de envío hasta que todos los campos cumplan los requisitos.

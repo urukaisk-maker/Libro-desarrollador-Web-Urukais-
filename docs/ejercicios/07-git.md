@@ -69,3 +69,11 @@ git merge feature
 
 [← Ejercicio 06](06-formularios.md){ .md-button }
 [Ir al ejercicio 08 →](08-apis.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+- **Error típico 1**: Olvidar hacer `git add` antes de `git commit`, lo que provoca que el commit no incluya los cambios.
+- **Error típico 2**: Cambiar a la rama equivocada antes de fusionar, lo que lleva a un merge con el historial incorrecto.
+
+- **Reto adicional**: Intenta crear un commit con un mensaje que no siga la convención de *Conventional Commits* y observa cómo afecta el flujo de trabajo.
+

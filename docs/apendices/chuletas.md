@@ -134,3 +134,11 @@ git pull
 | `ul>li*3` | `<ul>` con 3 `<li>` |
 | `div.clase` | `<div class="clase">` |
 | `a[href="#"]` | `<a href="#">` |
+
+## Recursos útiles
+
+- **MDN Web Docs** – documentación completa de HTML, CSS y JavaScript. <https://developer.mozilla.org/es/>
+- **Can I use** – compatibilidad de features CSS/JS en navegadores. <https://caniuse.com/>
+- **CSS‑Tricks** – trucos y guías de CSS. <https://css-tricks.com/>
+- **GitHub Docs** – guía oficial de Git y GitHub. <https://docs.github.com/es>
+- **Stack Overflow** – comunidad para resolver dudas de programación. <https://es.stackoverflow.com/>

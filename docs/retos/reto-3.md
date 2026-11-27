@@ -76,3 +76,10 @@ button { padding: .75rem 1.5rem; font-size: 1rem; margin: .25rem; border: none; 
 - [ ] El contador nunca baja de `0` al pulsar `-1`.
 
 - [ ] No hay errores en consola y el estado inicial se carga de forma fiable.
+
+## Pistas y criterios de evaluación
+
+- **Pistas**: Sigue las indicaciones de la sección *Pistas progresivas* sin copiar el código completo.
+- **Criterios**: La solución debe cumplir los requisitos de persistencia, no permitir valores negativos y funcionar correctamente al recargar la página.
+- **Revisión**: Se revisará el código, la interacción en el playground y el uso correcto de `localStorage`.
+

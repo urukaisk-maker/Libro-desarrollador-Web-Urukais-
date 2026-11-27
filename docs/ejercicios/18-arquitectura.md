@@ -68,3 +68,13 @@ export { useAuth } from './hooks/useAuth';
 
 [← Ejercicio 17](17-rendimiento.md){ .md-button }
 [Ir al ejercicio 19 →](19-fullstack-node.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+- **Error 1:** Colocar los archivos `api.js` dentro de `components/` en lugar de la raíz de la feature.
+  *Solución:* Mantén la estructura `feature/` con subcarpetas claras (`components/`, `hooks/`, `api.js`).
+
+- **Error 2:** Olvidar exportar los componentes en el `index.js` de la feature, lo que obliga a importaciones largas.
+  *Solución:* Usa barrel files para re‑exportar todo desde `feature/index.js`.
+
+- **Reto extra:** Refactoriza la feature `auth` para usar Context API en vez de hooks personalizados, manteniendo la API pública mediante el barrel file.

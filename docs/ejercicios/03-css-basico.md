@@ -69,3 +69,12 @@ body {
 
 [← Ejercicio 02](02-html-basico.md){ .md-button }
 [Ir al ejercicio 04 →](04-javascript.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+- **Error 1:** Olvidarte de cerrar las llaves (`{}`) después de la regla CSS, lo que provoca que el resto del estilo se ignore.
+- **Error 2:** Usar `em` en vez de `rem` para los tamaños de fuente cuando quieres que se escalen con la raíz y no con el elemento padre, lo que da resultados inesperados en la visualización.
+
+### Reto extra
+
+Modifica el ejercicio para que utilice variables CSS (`--variable`) y crea una variante que cambie el color de fondo al hacer hover sobre el bloque principal. No entregues la solución aquí.

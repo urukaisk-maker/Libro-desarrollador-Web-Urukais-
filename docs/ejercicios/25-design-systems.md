@@ -77,3 +77,10 @@ description: "Ejercicio resuelto 25: 25 — Design systems. Solución comentada 
 
 [← Ejercicio 24](24-animaciones.md){ .md-button }
 [Volver al índice](index.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+- **Error 1:** Olvidar usar `var(--color-…)` en los estilos del botón y escribir colores fijos, lo que rompe la consistencia del design system.
+- **Error 2:** No incluir la propiedad `border-radius` en la variante, lo que genera botones con bordes inconsistentes entre sí.
+
+**Reto adicional:** Crea una variante de botón `--secondary` que utilice los tokens de color pero con un fondo transparente y borde coloreado. No proporciones la solución.

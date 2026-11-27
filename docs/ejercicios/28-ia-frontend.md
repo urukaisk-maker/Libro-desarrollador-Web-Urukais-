@@ -66,3 +66,15 @@ description: "Ejercicio resuelto 28: 28 — IA en el frontend. Solución comenta
 
 [← Ejercicio 27](27-webassembly.md){ .md-button }
 [Ir al ejercicio 29 →](29-webxr.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+**Errores típicos**
+
+1. **Olvidar esperar a que el modelo cargue** – Si se llama a `modelo.classify` antes de que `mobilenet.load()` haya finalizado, se producirá un error porque `modelo` es `undefined`.
+2. **No revocar la URL del objeto** – Cada vez que se selecciona una imagen se crea una URL con `URL.createObjectURL`. Si no se llama a `URL.revokeObjectURL` al cambiar la imagen, se acumulan recursos en memoria.
+
+**Reto adicional**
+
+- Implementa una barra de progreso que indique visualmente el porcentaje de carga del modelo y la inferencia, sin usar librerías externas.
+

@@ -79,3 +79,12 @@ Crea una página con:
 
 [← Ejercicio 01](01-introduccion.md){ .md-button }
 [Ir al ejercicio 03 →](03-css-basico.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+- **Olvidar el atributo `lang` en `<html>`**: los lectores de pantalla y los motores de búsqueda no saben en qué idioma está el contenido.
+- **Usar `<div>` en vez de etiquetas semánticas**: pierdes accesibilidad y SEO.
+
+### Reto adicional
+
+Intenta crear una versión de la página que utilice solo etiquetas semánticas y sin ningún `<div>`. ¿Puedes hacerlo sin romper la estructura?

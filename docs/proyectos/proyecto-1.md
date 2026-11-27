@@ -24,3 +24,9 @@ description: "Proyecto 1: Urukais Music — plataforma musical con +150 APIs. Tu
 [🎵 Abrir Urukais Music](https://thriving-otter-cc1e25.netlify.app/){ .md-button .md-button--primary target=_blank }
 
 [Volver a Mis Proyectos](../proyectos-lectores.md){ .md-button }
+
+## Ideas de ampliación y checklist QA
+
+- **Mejora 1:** Añadir integración con la API de Spotify para reproducir pistas directamente.
+- **Mejora 2:** Implementar pruebas automatizadas con Cypress para validar la UI responsiva.
+- **Mejora 3:** Optimizar la carga de assets usando lazy‑loading y compresión Brotli.
