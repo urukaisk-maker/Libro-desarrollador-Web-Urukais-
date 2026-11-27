@@ -227,7 +227,6 @@ plugins:
       add_cover_page: true
 
 hooks:
-  - hooks/glightbox_defer.py
   - hooks/copy_sw.py
 
 
