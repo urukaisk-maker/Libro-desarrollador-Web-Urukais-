@@ -23,6 +23,19 @@
 ## [Unreleased]
 
 ### 🆕 Añadido
+- *Próximas mejoras en preparación.*
+
+---
+
+## [1.1.0] - 2026-11-27
+
+### 🆕 Añadido
+- Sistema de 5 agentes IA locales (`.claude/agents/`) junto con `CLAUDE.md` y `AGENTS.md` para mantenimiento a 0 €/mes.
+- Workflow de CI estricta en `.github/workflows/qa-pr.yml` (`mkdocs build --strict` obligatorio en cada Pull Request).
+- Hoja de estilos `docs/assets/css/efectos.css` con aparición suave y soporte `prefers-reduced-motion`.
+- Refuerzo práctico completo: errores comunes, ejemplos modernos, variantes extra y checklists QA en los **38 capítulos**, **30 ejercicios**, **5 retos**, **7 proyectos** y **apéndices**.
+
+### 🆕 Añadido
 - Página de Música para programar con playlists embebidas de YouTube.
 - Página de [Prensa y medios](prensa.md) con kit de prensa completo.
 - Página de [Contacto](contacto.md) con formulario y canales directos.
@@ -151,7 +164,8 @@ Primera versión pública del libro, con todo el contenido fundamental.
 
 | Versión | Fecha | Hitos |
 | :--- | :--- | :--- |
-| **1.1.0** | *Próximamente* | Traducción al inglés (i18n) |
+| **1.1.0** | 2026-11-27 | Refuerzo integral (83 archivos), CI QA estricta, agentes IA y `efectos.css` |
+| **1.1.x** | *Próximamente* | Traducción al inglés (i18n) |
 | **1.2.0** | *Próximamente* | Sistema de cuentas y sincronización de logros |
 | **1.3.0** | *Próximamente* | Certificados verificables con QR |
 | **2.0.0** | *Próximamente* | Rediseño completo del sitio |
