@@ -1,0 +1,35 @@
+/* Efecto 1: aparición suave de contenido */
+@keyframes aparicion-suave {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.md-content__inner > h1,
+.md-content__inner > h2,
+.md-content__inner > h3,
+.md-content__inner > p,
+.md-content__inner > ul,
+.md-content__inner > ol,
+.md-content__inner > .highlight,
+.md-content__inner > .admonition {
+  animation: aparicion-suave 0.45s ease-out both;
+}
+
+/* Escalonado ligero para que no aparezca todo a la vez */
+.md-content__inner > :nth-child(2) { animation-delay: 0.04s; }
+.md-content__inner > :nth-child(3) { animation-delay: 0.08s; }
+.md-content__inner > :nth-child(4) { animation-delay: 0.12s; }
+.md-content__inner > :nth-child(5) { animation-delay: 0.16s; }
+
+/* Accesibilidad: sin animación si el sistema lo pide */
+@media (prefers-reduced-motion: reduce) {
+  .md-content__inner > * {
+    animation: none !important;
+  }
+}
