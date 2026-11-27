@@ -177,7 +177,7 @@ nav:
       - 🎓 Certificado: certificado.md
       - 📅 Agenda: agenda.md
       - 📝 Diario: diario.md
-      - 🎧 Música: musica/index.md
+      - 🎧 Música: musica.md
       - 🤝 Contribuir: contribuir.md
       - ❤ Apoya el proyecto: apoya.md
       - 📰 Prensa: prensa.md
@@ -285,4 +285,4 @@ extra:
     property: G-61PDYH5BZN
     feedback: false
 
-copyright: © 2027  Manuel Casimiro Carrasco — Urukais
+copyright: © 2026  Manuel Casimiro Carrasco — Urukais

@@ -63,7 +63,7 @@ Escribe el nombre de una canción o artista y pulsa **▶ Escuchar** para reprod
 
 ## 🎧 Playlists de la comunidad
 
-¿Tienes una playlist que te funciona? Compártela en los [Retos de la comunidad](../retos-comunidad.md) o abre un [issue en GitHub](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues).
+¿Tienes una playlist que te funciona? Compártela en los [Retos de la comunidad](retos-comunidad.md) o abre un [issue en GitHub](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues).
 
 ---
 
@@ -91,5 +91,5 @@ Escribe el nombre de una canción o artista y pulsa **▶ Escuchar** para reprod
 
 ---
 
-➡️ Volver a la [portada](../index.md)
+➡️ Volver a la [portada](index.md)
 <<script src="/javascripts/music-search.js"></script>
