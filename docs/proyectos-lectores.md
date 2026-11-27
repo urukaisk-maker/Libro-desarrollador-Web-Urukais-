@@ -174,7 +174,7 @@ Un escaparate de los proyectos que los lectores del libro han creado mientras ap
 </form>
 
 !!! note "¿No funciona el formulario?"
-    Si el formulario no responde (porque Formspree está caído o el ID no es válido), escríbeme directamente a [contacto@urukais.com](mailto:contacto@urukais.com) con los datos del proyecto.
+    Si el formulario no responde (porque Formspree está caído o el ID no es válido), escríbeme directamente a [urukaisk@gmail.com](mailto:urukaisk@gmail.com) con los datos del proyecto.
 
 ---
 

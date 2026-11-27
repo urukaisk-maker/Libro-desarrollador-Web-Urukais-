@@ -226,7 +226,7 @@
 ## 📬 Contacto
 
 ??? question "¿Cómo puedo contactar contigo?"
-    - **Email**: [contacto@urukais.com](mailto:contacto@urukais.com)
+    - **Email**: [urukaisk@gmail.com](mailto:urukaisk@gmail.com)
     - **GitHub**: [@urukaisk-maker](https://github.com/urukaisk-maker)
     - **Formulario**: [Contacto](contacto.md)
     - **Newsletter**: [Substack](https://urukaisklick.substack.com)
@@ -235,7 +235,7 @@
     **Sí**, abre un issue con la etiqueta `enhancement` explicando qué tema propones y por qué. Las propuestas se revisan cada semana.
 
 ??? question "¿Das charlas o talleres?"
-    **Sí, cuando el tiempo lo permite.** Si te interesa que dé una charla o un taller sobre desarrollo web, escríbeme a [contacto@urukais.com](mailto:contacto@urukais.com) con los detalles (formato, duración, público objetivo).
+    **Sí, cuando el tiempo lo permite.** Si te interesa que dé una charla o un taller sobre desarrollo web, escríbeme a [urukaisk@gmail.com](mailto:urukaisk@gmail.com) con los detalles (formato, duración, público objetivo).
 
 ---
 
@@ -246,7 +246,7 @@ Si tu pregunta no está aquí:
 1. **Busca en el libro** con el buscador (arriba a la derecha).
 2. **Pregunta en la comunidad**: [GitHub Discussions](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/discussions).
 3. **Abre un issue**: [Nuevo issue](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new).
-4. **Escríbeme**: [contacto@urukais.com](mailto:contacto@urukais.com).
+4. **Escríbeme**: [urukaisk@gmail.com](mailto:urukaisk@gmail.com).
 
 ---
 

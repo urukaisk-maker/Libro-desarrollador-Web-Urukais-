@@ -147,7 +147,7 @@ He dado charlas y talleres sobre desarrollo web en:
 - **Talleres online** para principiantes
 - **Mentorías** uno a uno
 
-Si te interesa que dé una charla o un taller, escríbeme a [urukaisk@gmail.com](mailto:contacto@urukais.com) con los detalles.
+Si te interesa que dé una charla o un taller, escríbeme a [urukaisk@gmail.com](mailto:urukaisk@gmail.com) con los detalles.
 
 ---
 

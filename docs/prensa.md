@@ -170,7 +170,7 @@ Cifras actualizadas a **octubre de 2026**:
 >
 > *"Quería crear el recurso que me hubiera gustado encontrar cuando empecé. En español, sin anuncios, sin muros de pago y sin promesas de aprender en 24 horas"*, explica el autor.
 
-**Contacto de prensa**: [contacto@urukais.com](mailto:contacto@urukais.com)
+**Contacto de prensa**: [urukaisk@gmail.com](mailto:urukaisk@gmail.com)
 
 ---
 
@@ -180,7 +180,7 @@ Si eres periodista, blogger, creador de contenido o responsable de comunicación
 
 | Canal | Enlace |
 | :--- | :--- |
-| **Email** | [contacto@urukais.com](mailto:contacto@urukais.com) |
+| **Email** | [urukaisk@gmail.com](mailto:urukaisk@gmail.com) |
 | **GitHub** | [@urukaisk-maker](https://github.com/urukaisk-maker) |
 | **Formulario de contacto** | [Contacto](contacto.md) |
 | **Newsletter** | [Substack](https://urukaisklick.substack.com) |
@@ -226,4 +226,4 @@ Copiar enlace
 
 ---
 
-**Última actualización:** Octubre 2026 · **Contacto de prensa:** [contacto@urukais.com](mailto:contacto@urukais.com)
+**Última actualización:** Octubre 2026 · **Contacto de prensa:** [urukaisk@gmail.com](mailto:urukaisk@gmail.com)

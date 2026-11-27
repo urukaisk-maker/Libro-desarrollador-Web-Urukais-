@@ -128,7 +128,7 @@ Si has completado el libro y quieres aparecer en el Hall of Fame, rellena este f
 </form>
 
 !!! note \"¿No funciona el formulario?\"
-    Si el formulario no responde, escríbeme a [contacto@urukais.com](mailto:contacto@urukais.com) con los datos y lo añado manualmente.
+    Si el formulario no responde, escríbeme a [urukaisk@gmail.com](mailto:urukaisk@gmail.com) con los datos y lo añado manualmente.
 
 ---
 
