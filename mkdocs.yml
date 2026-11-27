@@ -220,7 +220,11 @@ plugins:
   # ⚠️ print-site SIEMPRE el último plugin
   - print-site:
       add_to_navigation: true
-      print_page_title: 'Versión imprimible'
+      print_page_title: 'Versión imprimible (PDF)'
+      add_print_site_banner: true
+      add_table_of_contents: true
+      toc_title: 'Índice del libro'
+      add_cover_page: true
 
 hooks:
   - hooks/glightbox_defer.py
@@ -254,6 +258,7 @@ extra_css:
   - assets/css/share.css
   - assets/css/custom.css
   - assets/css/efectos.css
+  - assets/css/certificado.css
 
 extra_javascript:
   - javascripts/external-links.js
@@ -263,6 +268,7 @@ extra_javascript:
   - javascripts/project-menu.js
   - javascripts/playground.js
   - javascripts/service-worker-registration.js
+  - assets/js/certificado.js
 
 extra:
   generator: false

@@ -86,7 +86,7 @@ Si quieres apoyar de forma recurrente, puedes suscribirte con una cantidad mensu
 
 ### 🏢 Patrocinio (empresas)
 
-Si tienes una empresa y quieres patrocinar el proyecto, escríbeme a [contacto@urukais.com](mailto:contacto@urukais.com) con el asunto **"Patrocinio"**. Las condiciones son:
+Si tienes una empresa y quieres patrocinar el proyecto, escríbeme a [urukaisk@gmail.com](mailto:urukaisk@gmail.com) con el asunto **"Patrocinio"**. Las condiciones son:
 
 - **Sin publicidad intrusiva**: nada de banners ni popups.
 - **Mención discreta**: tu logo en la página de agradecimientos y en el README.
@@ -195,10 +195,10 @@ Transparencia total. Esto es en lo que se gasta (o se gastaría) el apoyo econó
     **No.** Ninguna suscripción desbloquea contenido extra. El libro es el mismo para todos. Si alguien te ofrece una "versión premium", es un fraude.
 
 ??? question "¿Puedo donar de otra forma?"
-    Si prefieres otra forma de apoyo (transferencia, criptomonedas, etc.), escríbeme a [contacto@urukais.com](mailto:contacto@urukais.com) y buscamos una solución.
+    Si prefieres otra forma de apoyo (transferencia, criptomonedas, etc.), escríbeme a [urukaisk@gmail.com](mailto:urukaisk@gmail.com) y buscamos una solución.
 
 ??? question "¿Puedo patrocinar el proyecto con mi empresa?"
-    **Sí.** Escríbeme a [contacto@urukais.com](mailto:contacto@urukais.com) con el asunto "Patrocinio" y te cuento las condiciones.
+    **Sí.** Escríbeme a [urukaisk@gmail.com](mailto:urukaisk@gmail.com) con el asunto "Patrocinio" y te cuento las condiciones.
 
 ??? question "¿Qué pasa si el proyecto deja de existir?"
     Si algún día decido dejar el proyecto, el contenido seguirá disponible en GitHub bajo licencia MIT. Cualquiera podrá hacer un fork y continuarlo. El conocimiento no se pierde.

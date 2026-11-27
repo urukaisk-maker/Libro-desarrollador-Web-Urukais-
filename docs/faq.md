@@ -209,10 +209,10 @@
     **Parcialmente.** El libro está configurado como **PWA** (Progressive Web App), así que una vez que lo has visitado, algunas páginas se guardan en caché y puedes leerlas sin conexión. Pero no todas las funcionalidades están disponibles offline.
 
 ??? question "¿Puedo leer el libro en el kindle o en un e-reader?"
-    **Sí**, con la [versión imprimible](print_page/) puedes generar un PDF o un EPUB que puedes enviar a tu e-reader. Ten en cuenta que los quizzes y editores interactivos no funcionarán en el e-reader.
+    **Sí**, con la [versión imprimible](../print_page/) puedes generar un PDF o un EPUB que puedes enviar a tu e-reader. Ten en cuenta que los quizzes y editores interactivos no funcionarán en el e-reader.
 
 ??? question "¿Hay una versión en PDF?"
-    **Sí.** Puedes generar la versión imprimible desde el enlace [Versión imprimible](print_page/), que incluye todos los capítulos seguidos en una sola página. Desde el navegador puedes guardarla como PDF.
+    **Sí.** Puedes generar la versión imprimible desde el enlace [Versión imprimible](../print_page/), que incluye todos los capítulos seguidos en una sola página. Desde el navegador puedes guardarla como PDF.
 
 ??? question "¿Cómo reporto un problema de la web?"
     Si ves algo raro (un enlace roto, un estilo mal, un error en consola), abre un [issue en GitHub](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new) con:
@@ -226,7 +226,7 @@
 ## 📬 Contacto
 
 ??? question "¿Cómo puedo contactar contigo?"
-    - **Email**: [contacto@urukais.com](mailto:contacto@urukais.com)
+    - **Email**: [urukaisk@gmail.com](mailto:urukaisk@gmail.com)
     - **GitHub**: [@urukaisk-maker](https://github.com/urukaisk-maker)
     - **Formulario**: [Contacto](contacto.md)
     - **Newsletter**: [Substack](https://urukaisklick.substack.com)
@@ -235,7 +235,7 @@
     **Sí**, abre un issue con la etiqueta `enhancement` explicando qué tema propones y por qué. Las propuestas se revisan cada semana.
 
 ??? question "¿Das charlas o talleres?"
-    **Sí, cuando el tiempo lo permite.** Si te interesa que dé una charla o un taller sobre desarrollo web, escríbeme a [contacto@urukais.com](mailto:contacto@urukais.com) con los detalles (formato, duración, público objetivo).
+    **Sí, cuando el tiempo lo permite.** Si te interesa que dé una charla o un taller sobre desarrollo web, escríbeme a [urukaisk@gmail.com](mailto:urukaisk@gmail.com) con los detalles (formato, duración, público objetivo).
 
 ---
 
@@ -246,7 +246,7 @@ Si tu pregunta no está aquí:
 1. **Busca en el libro** con el buscador (arriba a la derecha).
 2. **Pregunta en la comunidad**: [GitHub Discussions](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/discussions).
 3. **Abre un issue**: [Nuevo issue](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new).
-4. **Escríbeme**: [contacto@urukais.com](mailto:contacto@urukais.com).
+4. **Escríbeme**: [urukaisk@gmail.com](mailto:urukaisk@gmail.com).
 
 ---
 
