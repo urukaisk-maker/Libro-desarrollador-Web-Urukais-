@@ -42,9 +42,9 @@
 
     // Ejecutar código
     function run() {
-      const html = container.querySelector(`[data-lang="html"]`).value;
-      const css = container.querySelector(`[data-lang="css"]`).value;
-      const js = container.querySelector(`[data-lang="js"]`).value;
+      const html = container.querySelector(`textarea[data-lang="html"]`).value;
+      const css = container.querySelector(`textarea[data-lang="css"]`).value;
+      const js = container.querySelector(`textarea[data-lang="js"]`).value;
 
       const content = `
 <!DOCTYPE html>
@@ -73,15 +73,15 @@
     // Reiniciar a valores por defecto (solo en playground principal)
     if (resetBtn) {
       const defaults = {
-        html: container.querySelector('[data-lang="html"]').getAttribute('data-default') || container.querySelector('[data-lang="html"]').value,
-        css: container.querySelector('[data-lang="css"]').getAttribute('data-default') || container.querySelector('[data-lang="css"]').value,
-        js: container.querySelector('[data-lang="js"]').getAttribute('data-default') || container.querySelector('[data-lang="js"]').value,
+        html: container.querySelector('textarea[data-lang="html"]').getAttribute('data-default') || container.querySelector('textarea[data-lang="html"]').value,
+        css: container.querySelector('textarea[data-lang="css"]').getAttribute('data-default') || container.querySelector('textarea[data-lang="css"]').value,
+        js: container.querySelector('textarea[data-lang="js"]').getAttribute('data-default') || container.querySelector('textarea[data-lang="js"]').value,
       };
 
       resetBtn.addEventListener('click', () => {
-        container.querySelector('[data-lang="html"]').value = defaults.html;
-        container.querySelector('[data-lang="css"]').value = defaults.css;
-        container.querySelector('[data-lang="js"]').value = defaults.js;
+        container.querySelector('textarea[data-lang="html"]').value = defaults.html;
+        container.querySelector('textarea[data-lang="css"]').value = defaults.css;
+        container.querySelector('textarea[data-lang="js"]').value = defaults.js;
         run();
       });
     }

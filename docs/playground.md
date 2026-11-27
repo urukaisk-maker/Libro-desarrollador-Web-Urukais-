@@ -14,10 +14,10 @@
 <button class="playground__tab" data-lang="css">CSS</button>
 <button class="playground__tab" data-lang="js">JS</button>
 </div>
-<textarea class="playground__textarea" id="pg-html" spellcheck="false"><h1>Hola, mundo 🌍</h1>
+<textarea class="playground__textarea" id="pg-html" data-lang="html" spellcheck="false"><h1>Hola, mundo 🌍</h1>
 <p>Este es mi primer playground.</p>
 <button id="btn">Haz clic</button></textarea>
-<textarea class="playground__textarea is-hidden" id="pg-css" spellcheck="false">body {
+<textarea class="playground__textarea is-hidden" id="pg-css" data-lang="css" spellcheck="false">body {
   font-family: system-ui, sans-serif;
   padding: 1.5rem;
   background: #f8f7fb;
@@ -32,7 +32,7 @@ button {
   border-radius: 6px;
   cursor: pointer;
 }</textarea>
-<textarea class="playground__textarea is-hidden" id="pg-js" spellcheck="false">document.getElementById('btn').addEventListener('click', () => {
+<textarea class="playground__textarea is-hidden" id="pg-js" data-lang="js" spellcheck="false">document.getElementById('btn').addEventListener('click', () => {
   alert('¡Hola desde el Playground! 👋');
 });</textarea>
 <div class="playground__actions">
