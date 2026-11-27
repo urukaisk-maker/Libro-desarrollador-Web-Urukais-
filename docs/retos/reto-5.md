@@ -149,3 +149,9 @@ button { padding: .75rem 1.5rem; background: #6a5acd; color: #fff; border: none;
 
 [← Volver a retos](../retos.md){ .md-button }
 [🎯 Ver todos los retos](../retos.md){ .md-button .md-button--primary }
+
+## Pistas y criterios de evaluación
+
+- Valida correctamente los campos y muestra mensajes claros.
+- Usa la Constraint Validation API y accesibilidad ARIA.
+- Evita que el formulario se envíe con errores.
