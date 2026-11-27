@@ -68,3 +68,10 @@ jobs:
 
 [← Ejercicio 19](19-fullstack-node.md){ .md-button }
 [Volver al índice](index.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+- **No especificar correctamente la versión de Node**: al omitir `node-version` en `actions/setup-node`, el workflow falla al instalar Node y deja de ejecutar los tests.
+- **Olvidar `actions/checkout`**: si el job no clona el repositorio, todos los pasos posteriores (install, test, build) se ejecutan sobre un árbol vacío y terminan fallando.
+
+**Desafío extra**: Añade un paso que envíe una notificación a Slack con el estado del workflow (éxito o error).

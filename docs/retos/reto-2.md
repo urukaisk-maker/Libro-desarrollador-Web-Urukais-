@@ -114,3 +114,11 @@ body.dark .card { background: #2a2342; color: #e8e5f5; }</textarea>
 
 [← Volver a retos](../retos.md){ .md-button }
 [🎯 Ir al Reto #3](reto-3.md){ .md-button .md-button--primary }
+
+## Pistas y criterios de evaluación
+
+- El botón `#tema` debe alternar entre modo claro y oscuro sin recargar la página.
+- La tarjeta conserva buen contraste y es responsive en diferentes tamaños de pantalla.
+- No aparecen errores en la consola del navegador al interactuar con el reto.
+- Se cumplen las pistas progresivas y la checklist anterior.
+

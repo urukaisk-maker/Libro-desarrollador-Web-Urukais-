@@ -61,5 +61,12 @@ Crea una página HTML que muestre:
 
 ---
 
+## Errores frecuentes y variante extra
+
+- **Error 1**: Olvidar cerrar la etiqueta `<button>` o usar un `id` repetido, lo que hace que el script no lo encuentre.
+- **Error 2**: Escribir `alert('¡Hola!')` con comillas simples dentro de comillas simples sin escape, provocando un error de sintaxis.
+
+- [ ] Crea una función que cambie el color del párrafo cuando pulses el botón.
+
 [← Volver al índice](index.md){ .md-button }
 [Ir al ejercicio 02 →](02-html-basico.md){ .md-button .md-button--primary }

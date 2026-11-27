@@ -62,4 +62,11 @@ cargarDatos().then(data => console.log(data));
 ---
 
 [← Ejercicio 11](11-css-moderno.md){ .md-button }
+## Errores frecuentes y variante extra
+
+- **Error 1:** No usar `await` dentro de `Promise.all`, lo que devuelve un array de promesas en lugar de resultados.
+- **Error 2:** No manejar el caso en que la respuesta `fetch` devuelve un estado de error (no 200), lo que provoca un `undefined` en el destructuring.
+
+- **Reto adicional:** Implementa una versión que use `fetch` con un timeout configurable, abortando la solicitud si tarda demasiado.  
+
 [Ir al ejercicio 13 →](13-modulos-bundlers.md){ .md-button .md-button--primary }

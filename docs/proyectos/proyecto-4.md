@@ -25,3 +25,9 @@ description: "Proyecto 4: Git & GitHub — Experiencia Inmersiva. Tutorial paso 
 [🔀 Abrir Experiencia Git](https://benevolent-kitsune-a17d4d.netlify.app/#demo){ .md-button .md-button--primary target=_blank }
 
 [Volver a Mis Proyectos](../proyectos-lectores.md){ .md-button }
+
+## Ideas de ampliación y checklist QA
+
+- **Mejora 1**: Añadir una sección de testimonios de usuarios que hayan usado el portfolio.
+- **Mejora 2**: Implementar un modo oscuro con preferencia del sistema.
+- **Mejora 3**: Incluir pruebas automatizadas de accesibilidad (aXe) en el CI.

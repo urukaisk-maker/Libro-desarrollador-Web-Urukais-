@@ -84,3 +84,9 @@ node server.js
 
 [← Ejercicio 18](18-arquitectura.md){ .md-button }
 [Ir al ejercicio 20 →](20-devops.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+- **Error 1:** Olvidar `app.use(express.json())`. Sin este middleware, `req.body` será `undefined` y no podrás crear tareas.
+- **Error 2:** No convertir `req.params.id` a número antes de comparar. Si lo comparas como cadena, la eliminación no funcionará.
+- **Reto adicional:** Implementa autenticación básica (usuario/contraseña) para proteger las rutas de la API. No entregues la solución.

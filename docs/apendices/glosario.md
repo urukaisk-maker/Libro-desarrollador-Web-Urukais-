@@ -310,3 +310,11 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
     Si echas en falta un término que debería estar aquí, abre un [issue en GitHub](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new) o envía un pull request con la definición. Los términos nuevos se añaden en orden alfabético.
 
 **Última actualización:** Octubre 2026
+
+## Recursos útiles
+
+- **MDN Web Docs** — Referencia completa de HTML, CSS y JavaScript. <https://developer.mozilla.org/es/>
+- **Can I use** — Compatibilidad de funcionalidades web en navegadores. <https://caniuse.com/>
+- **CSS‑Tricks** — Artículos, guías y ejemplos de CSS y front‑end. <https://css-tricks.com/>
+- **Frontend Masters** — Cursos avanzados de desarrollo front‑end. <https://frontendmasters.com/>
+- **Stack Overflow** — Preguntas y respuestas de la comunidad de programadores. <https://stackoverflow.com/>

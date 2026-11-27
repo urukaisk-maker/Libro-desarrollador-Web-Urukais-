@@ -106,3 +106,8 @@ button {
 
 [← Volver a retos](../retos.md){ .md-button }
 [🎯 Ir al Reto #2](reto-2.md){ .md-button .md-button--primary }
+
+## Pistas y criterios de evaluación
+
+- **Pistas**: Revisa las pistas progresivas anteriores y el código de ejemplo para entender la lógica de eventos y estilos.
+- **Criterios de evaluación**: El botón debe cambiar de color con cada clic, la transición CSS debe ser fluida, y el contador debe reflejar el número exacto de pulsaciones.

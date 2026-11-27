@@ -64,3 +64,10 @@ Consume la API pública de JSONPlaceholder (\`https://jsonplaceholder.typicode.c
 
 [← Ejercicio 07](07-git.md){ .md-button }
 [Ir al ejercicio 09 →](09-despliegue.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+- **Olvidar el `await`** al llamar a `fetch()`. Sin `await` la variable `res` será una promesa y no podrás acceder a `res.ok` ni a `res.json()` correctamente.
+- **No comprobar `res.ok`** antes de procesar la respuesta. Si la petición falla (p.ej. 404) intentar leer `res.json()` provocará errores inesperados.
+
+- **Reto adicional:** Modifica la solución para que, al hacer clic en el título de un post, se muestren sus comentarios sin usar bucles `for` ni `forEach` (utiliza métodos de arrays o plantillas).

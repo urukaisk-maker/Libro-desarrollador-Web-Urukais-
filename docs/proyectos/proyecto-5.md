@@ -27,3 +27,9 @@ description: "Proyecto 5: Pardo Agenda — calendario interactivo. Tutorial paso
 [📅 Abrir Pardo Agenda](https://pardo-agenda.netlify.app/){ .md-button .md-button--primary target=_blank }
 
 [Volver a Mis Proyectos](../proyectos-lectores.md){ .md-button }
+
+## Ideas de ampliación y checklist QA
+
+- **Test unitarios**: Añade Jest y escribe tests para las funciones clave.
+- **Análisis estático**: Configura ESLint + Prettier y comprueba antes de commit.
+- **CI/CD**: Crea un workflow de GitHub Actions que haga build, tests y despliegue automático.

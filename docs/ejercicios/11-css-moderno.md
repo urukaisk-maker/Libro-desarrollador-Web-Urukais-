@@ -81,3 +81,12 @@ Crea una tarjeta que:
 
 [← Ejercicio 10](10-proyecto-final.md){ .md-button }
 [Ir al ejercicio 12 →](12-javascript-asincrono.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+- **Error 1**: Olvidar declarar las variables CSS con `:root`, lo que hace que los colores no se apliquen correctamente.
+- **Error 2**: No incluir la propiedad `container-type: inline-size` en el contenedor, impidiendo que se activen las `@container`.
+
+### Reto adicional
+
+Crea una variante de la tarjeta que, cuando su ancho sea inferior a 300 px, oculte el título `<h3>` usando `display: none`.

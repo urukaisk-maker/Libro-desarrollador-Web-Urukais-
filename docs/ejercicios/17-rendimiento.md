@@ -62,3 +62,12 @@ Optimiza una página con 10 imágenes para que:
 
 [← Ejercicio 16](16-testing.md){ .md-button }
 [Ir al ejercicio 18 →](18-arquitectura.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+- **No usar `loading="lazy"`** en imágenes que se encuentran fuera del viewport, provocando que se carguen de inmediato y saturen la red.
+- **Olvidar declarar `width` y `height`** en las etiquetas `<img>`, lo que hace que el navegador tenga que volver a calcular el layout cuando la imagen se descarga, generando CLS.
+
+### Reto adicional
+
+Crea una página con 15 imágenes variadas y optimízalas empleando WebP, `srcset` y `loading="lazy"`. Mide el LCP antes y después de la optimización con Lighthouse y compara los resultados.
