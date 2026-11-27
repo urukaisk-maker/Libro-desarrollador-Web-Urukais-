@@ -72,3 +72,10 @@ npx vitest run
 
 [← Ejercicio 15](15-typescript.md){ .md-button }
 [Ir al ejercicio 17 →](17-rendimiento.md){ .md-button .md-button--primary }
+
+## Errores frecuentes y variante extra
+
+- Error típico 1: Olvidar importar la función bajo test, lo que provoca que `esPar` sea `undefined`.
+- Error típico 2: Usar `toEqual` cuando se compara un número con `true`, lo que falla por mismísima referencia.
+
+- Reto adicional: Escribe un test que verifique que `esPar` lanza una excepción cuando se pasa un valor que no es numérico (p.ej. una cadena). No se necesita la solución.
