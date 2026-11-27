@@ -253,6 +253,7 @@ markdown_extensions:
 extra_css:
   - assets/css/share.css
   - assets/css/custom.css
+  - assets/css/efectos.css
 
 extra_javascript:
   - javascripts/external-links.js
