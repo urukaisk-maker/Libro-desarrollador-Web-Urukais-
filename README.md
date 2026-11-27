@@ -8,7 +8,7 @@
 [![QA Build Estricto](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/actions/workflows/qa-pr.yml/badge.svg)](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/actions/workflows/qa-pr.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-live-success?logo=github)](https://libro.urukais.com)
-[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/releases)
+[![Version](https://img.shields.io/badge/version-1.1.0-blue)](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/releases)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white)](https://www.python.org/)
 
 [🌐 Ver el libro](https://libro.urukais.com) · [📖 Documentación](https://libro.urukais.com/introduccion/) · [🐛 Reportar error](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new) · [💬 Discussions](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/discussions)
@@ -29,10 +29,10 @@
 | **Diagramas Mermaid** | 14 ✅ |
 | **Páginas principales** | 25+ ✅ |
 | **Apéndices** | 4 ✅ |
-| **Commits desde v1.0.0** | ![GitHub commits since latest release](https://img.shields.io/github/commits-since/urukaisk-maker/Libro-desarrollador-Web-Urukais-/v1.0.0) |
+| **Commits desde v1.1.0** | ![GitHub commits since latest release](https://img.shields.io/github/commits-since/urukaisk-maker/Libro-desarrollador-Web-Urukais-/v1.1.0) |
 | **Licencia** | MIT |
 | **Coste mensual** | 0 € |
-| **Versión** | 1.0.0 🎉 |
+| **Versión** | 1.1.0 🎉 |
 
 > *"Aprender a programar es como aprender a tocar un instrumento: hace falta practicar, equivocarse y volver a intentarlo."*
 
