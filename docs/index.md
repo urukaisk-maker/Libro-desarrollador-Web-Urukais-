@@ -185,7 +185,7 @@ El manual abierto para aprender desarrollo web en español, desde los fundamento
 
 | Métrica | Valor |
 | :--- | :--- |
-| **Estado** | Completo (`v1.0.0`) |
+| **Estado** | Completo (`v1.1.0`) |
 | **Niveles y capítulos** | 7 niveles · 38 capítulos |
 | **Ejercicios resueltos** | 30 |
 | **Retos semanales** | 5 |
@@ -258,6 +258,7 @@ Libro-desarrollador-Web-Urukais-/
 ├── requirements.txt        # Dependencias de Python
 ├── README.md
 └── LICENSE                 # Licencia MIT
+```
 
 ---
 

@@ -2,7 +2,7 @@
 
 ## Qué es
 Libro educativo de desarrollo web en español. MkDocs Material + GitHub Pages.
-38 capítulos, 7 niveles, v1.0.0.
+38 capítulos, 7 niveles, v1.1.0.
 
 ## Comandos
     source .venv/bin/activate.fish
