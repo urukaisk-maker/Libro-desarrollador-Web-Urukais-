@@ -3895,3 +3895,18 @@ html body {
     flex-wrap: wrap;
   }
 }
+
+/* Muestra futurista: editor, avisos y botones */
+.playground__editor,
+.playground__output,
+.md-typeset .admonition {
+  border-color: rgba(106, 90, 205, 0.35);
+  box-shadow: 0 4px 18px rgba(106, 90, 205, 0.10);
+}
+.md-typeset .md-button:hover {
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.30);
+}
+.md-typeset .md-button:focus-visible {
+  outline: 2px solid var(--uru-accent);
+  outline-offset: 3px;
+}
