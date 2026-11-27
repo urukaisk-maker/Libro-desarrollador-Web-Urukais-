@@ -41,3 +41,9 @@
     transform: none !important;
   }
 }
+
+/* Menú espacial Urukais */
+[data-md-color-scheme="slate"] .uru-pm__inner { background: #151b35; border: 1px solid rgba(167,139,250,.45); border-radius: 16px; box-shadow: 0 12px 32px rgba(0,0,0,.3); }
+[data-md-color-scheme="slate"] .uru-pm__link, [data-md-color-scheme="slate"] .uru-pm__action { border: 1px solid rgba(167,139,250,.4); border-radius: 8px; color: #f0f2ff; }
+[data-md-color-scheme="slate"] .uru-pm__link:hover, [data-md-color-scheme="slate"] .uru-pm__action:hover { border-color: #22d3ee; box-shadow: 0 0 14px rgba(34,211,238,.2); }
+[data-md-color-scheme="slate"] .uru-pm__link:focus-visible, [data-md-color-scheme="slate"] .uru-pm__action:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }
