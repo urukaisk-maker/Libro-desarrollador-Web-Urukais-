@@ -92,4 +92,4 @@ Escribe el nombre de una canción o artista y pulsa **▶ Escuchar** para reprod
 ---
 
 ➡️ Volver a la [portada](index.md)
-<<script src="/javascripts/music-search.js"></script>
+<script src="/javascripts/music-search.js"></script>
