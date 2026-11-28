@@ -167,4 +167,13 @@ El proyecto incorpora un flujo de mantenimiento asistido por **5 agentes especia
 La política de seguridad completa (modelo de amenaza, mitigaciones y cómo
 reportar un fallo) está en [SECURITY.md](SECURITY.md).
 
+5. El proxy de IA, el buscador de iTunes y el audio viven en un Worker aparte:
+
+       cd workers/urukais-ai-proxy
+       npm install && npm test && npx wrangler deploy
+
+El despliegue del sitio en Cloudflare Pages (con las cabeceras de seguridad
+aplicadas de verdad) se explica en
+[docs/despliegue-cloudflare.md](docs/despliegue-cloudflare.md).
+
 ¡Cualquier mejora, corrección de errata o nuevo reto es bienvenida mediante Pull Request!

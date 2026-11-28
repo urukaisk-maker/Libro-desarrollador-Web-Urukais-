@@ -51,6 +51,15 @@
 - Eliminado el plugin `meta` duplicado en `mkdocs.yml` y la dependencia
   `mkdocs-static-i18n`, que no se usaba.
 
+### ☁️ Cloudflare
+- **Listo para Cloudflare Pages**: `wrangler.toml` en la raíz y guía paso a paso
+  en **[Desplegar en Cloudflare](despliegue-cloudflare.md)**. Al servir el sitio
+  desde Pages, las cabeceras de `_headers` (CSP incluida) **sí se aplican**.
+- `robots.txt` distinto en las builds de preview (`*.pages.dev`): `Disallow: /`
+  para no competir con el dominio real en Google.
+- El hook de la CSP avisa si la política se acerca al límite de 2.000 caracteres
+  por línea de Cloudflare Pages.
+
 ### 🐛 Corregido
 - **El conmutador de modo oscuro/claro no funcionaba**: `theme-toggle.js`
   llamaba a `preventDefault()` y volvía a disparar el `change` del radio,
@@ -71,6 +80,21 @@
   al servir el sitio en una subcarpeta.
 - Copias divergentes del Service Worker (`docs/sw.js`,
   `docs/javascripts/service-worker.js`); ahora hay una sola fuente.
+
+### 🔧 Worker del proxy (v2)
+- **Reescrito `urukais-ai-proxy`**: rutas `/ia`, `/itunes-search`, `/audio-proxy`
+  y `/salud`; ruta raíz `POST /` conservada por compatibilidad.
+- Lista blanca de hosts de audio (antes `startsWith`, que se podía esquivar),
+  **reenvío de `Range`** (el seek del reproductor no funcionaba), límite de
+  peticiones por IP, tope de tamaño de cuerpo y de prompt, y errores sin
+  detalles internos.
+- El prompt del profesor lo construye el servidor: el cliente solo envía el
+  código. Respuesta de `/ia` acotada con `max_tokens` y `temperature` saneados.
+- La búsqueda de iTunes pasa por el Worker (caché de 1 h y respuesta reducida):
+  el navegador ya no llama directamente a Apple.
+- El botón **✨ Explícame** muestra la explicación en un panel accesible en vez
+  de un `alert()`, con mensajes de error en español y botón de reintento.
+- **20 tests** del Worker con `node:test`, integrados en el CI.
 
 ### ⚡ Rendimiento
 - Eliminadas **8 capturas PNG huérfanas** (~4,5 MB): solo se usan las versiones

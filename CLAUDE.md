@@ -12,6 +12,9 @@ Libro educativo de desarrollo web en español. MkDocs Material + GitHub Pages.
     mkdocs build --strict                    # DEBE pasar sin warnings antes de cualquier commit
     python scripts/security-audit.py --strict  # 0 errores y 0 avisos
     python -m unittest discover -s tests       # tests del sitio compilado (requiere build)
+
+    # Worker del proxy (IA + iTunes + audio) — carpeta aparte
+    cd workers/urukais-ai-proxy && npm test    # 20 tests con node:test
 ```
 
 ## Reglas de oro
@@ -27,3 +30,5 @@ Libro educativo de desarrollo web en español. MkDocs Material + GitHub Pages.
    terceros lleva SRI o está justificado en `hooks/csp_headers.py`.
 10. Comprueba que los bloques de código están cerrados: un fence sin cerrar
     convierte el resto de la página en código (lo detectan los tests).
+11. El Worker nunca debe convertirse en proxy abierto: toda URL externa pasa por
+    lista blanca y todo texto del usuario por límite de tamaño.

@@ -35,6 +35,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -44,6 +45,10 @@ from pathlib import Path
 # Cada entrada está justificada: si añades uno nuevo, documenta por qué.
 # ---------------------------------------------------------------------------
 EXTERNAL = {
+    # El proxy propio: Worker de Cloudflare (¿fichero aparte? sí: workers/).
+    # Si algún día el sitio se sirve desde un único dominio con /api, cambia
+    # estas entradas por "'self'".
+    "proxy_worker": ["https://urukais-ai-proxy.urukaisk.workers.dev"],
     # Tipografías (Google Fonts)
     "style_fonts": ["https://fonts.googleapis.com"],
     "font_fonts": ["https://fonts.gstatic.com"],
@@ -51,12 +56,11 @@ EXTERNAL = {
     "script_giscus": ["https://giscus.app"],
     "frame_giscus": ["https://giscus.app"],
     # Buscador de música: API de iTunes + proxy propio en Cloudflare Workers
-    "connect_api": [
-        "https://itunes.apple.com",
-        "https://urukais-ai-proxy.urukaisk.workers.dev",
-    ],
+    # Ya no se llama a iTunes directamente: el Worker hace de intermediario,
+    # añade caché y reduce la respuesta. Menos terceros desde el navegador.
+    "connect_api": ["https://urukais-ai-proxy.urukaisk.workers.dev"],
     "media_api": ["https://urukais-ai-proxy.urukaisk.workers.dev"],
-    "img_api": ["https://*.mzstatic.com"],
+    "img_api": ["https://*.mzstatic.com"],  # carátulas de iTunes (las sirve Apple, no el Worker)
     # Google Analytics 4
     "script_ga": ["https://www.googletagmanager.com"],
     "connect_ga": [
@@ -170,6 +174,11 @@ def render_netlify(policy: str, headers: dict[str, str]) -> str:
     return "\n".join(lines)
 
 
+# Cloudflare Pages: cada línea de _headers admite como máximo 2.000 caracteres.
+# https://developers.cloudflare.com/pages/platform/limits/
+MAX_HEADER_LINE = 2000
+
+
 def write_outputs(site_dir: Path, policy: str, headers: dict[str, str], hashes: list[str]) -> None:
     site_dir.mkdir(parents=True, exist_ok=True)
     (site_dir / "_headers").write_text(render_netlify(policy, headers), encoding="utf-8")
@@ -187,6 +196,44 @@ def write_outputs(site_dir: Path, policy: str, headers: dict[str, str], hashes: 
     repo_security_dir.mkdir(exist_ok=True)
     (repo_security_dir / "headers.json").write_text(serialized, encoding="utf-8")
 
+    # Aviso temprano si la CSP se acerca al límite de Cloudflare Pages.
+    csp_line = f"  Content-Security-Policy: {policy}"
+    if len(csp_line) > MAX_HEADER_LINE:
+        print(
+            f"[csp_headers] ERROR: la CSP ocupa {len(csp_line)} caracteres y Cloudflare Pages "
+            f"admite {MAX_HEADER_LINE} por línea. Acórtala (ver hooks/csp_headers.py)."
+        )
+    elif len(csp_line) > MAX_HEADER_LINE * 0.9:
+        print(
+            f"[csp_headers] AVISO: la CSP ocupa {len(csp_line)}/{MAX_HEADER_LINE} caracteres; "
+            "queda poco margen en Cloudflare Pages."
+        )
+
+
+def write_preview_robots(site_dir: Path, site_url: str, is_preview: bool) -> None:
+    """
+    Las URLs de preview (*.pages.dev) no deben indexarse: competirían con el
+    dominio real en Google y son entornos de prueba.
+
+    · Si la build es del dominio real  -> robots.txt normal (Allow: /).
+    · Si es una preview/hosting alternativo -> Disallow: /.
+    """
+    robots = site_dir / "robots.txt"
+    base = (site_url or "https://libro.urukais.com").rstrip("/")
+    if is_preview:
+        robots.write_text(
+            "# Preview de Cloudflare Pages: no indexar. Dominio real: "
+            + base
+            + "\nUser-agent: *\nDisallow: /\n",
+            encoding="utf-8",
+        )
+        print("[csp_headers] robots.txt de preview escrito (Disallow: /)")
+        return
+    robots.write_text(
+        "User-agent: *\nAllow: /\n\nSitemap: " + base + "/sitemap.xml\n",
+        encoding="utf-8",
+    )
+
 
 def generate(site_dir: Path) -> tuple[str, list[str]]:
     hashes = collect_script_hashes(site_dir)
@@ -199,6 +246,12 @@ def on_post_build(config):
     """Hook de MkDocs: se ejecuta al terminar de compilar el sitio."""
     site_dir = Path(config["site_dir"])
     policy, hashes = generate(site_dir)
+    # CF_PAGES_BRANCH es la variable que define Cloudflare Pages: si la rama no
+    # es la de producción, estamos ante una preview.
+    is_preview = bool(os.environ.get("CF_PAGES_URL")) and not (
+        os.environ.get("CF_PAGES_BRANCH", "").lower() in {"master", "main"}
+    )
+    write_preview_robots(site_dir, config.get("site_url", ""), is_preview)
     print(
         f"[csp_headers] CSP generada con {len(hashes)} hashes de scripts inline "
         f"-> {site_dir / '_headers'}"

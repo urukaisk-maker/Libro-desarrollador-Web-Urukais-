@@ -18,7 +18,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!input || !results || !player) return;
 
-  const AUDIO_PROXY = 'https://urukais-ai-proxy.urukaisk.workers.dev/audio-proxy';
+  const PROXY_BASE = 'https://urukais-ai-proxy.urukaisk.workers.dev';
+  const AUDIO_PROXY = PROXY_BASE + '/audio-proxy';
+  const SEARCH_PROXY = PROXY_BASE + '/itunes-search';
   const HISTORY_KEY = 'uru-music-history';
   const HISTORY_MAX = 6;
 
@@ -142,10 +144,12 @@ document.addEventListener('DOMContentLoaded', () => {
   async function searchiTunes(query) {
     results.innerHTML = '<p>Buscando…</p>';
     try {
-      const url = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&limit=8`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`iTunes ${res.status}`);
-      const data = await res.json();
+      // La búsqueda pasa por el Worker propio: fija los parámetros, cachea una
+      // hora y devuelve solo los campos que se usan (sin exponer al navegador
+      // a la API de Apple ni a sus cabeceras CORS cambiantes).
+      const res = await fetch(`${SEARCH_PROXY}?term=${encodeURIComponent(query)}`);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data && data.mensaje ? data.mensaje : `búsqueda ${res.status}`);
       if (!data || !Array.isArray(data.results)) throw new Error('respuesta inesperada');
       const tracks = data.results.filter(t => t.previewUrl);
       if (!tracks.length) {

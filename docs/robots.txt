@@ -1,3 +1,8 @@
+# robots.txt del DOMINIO REAL (libro.urukais.com).
+#
+# En las builds de preview de Cloudflare Pages, el hook hooks/csp_headers.py
+# sustituye este fichero por uno que bloquea la indexación: las URLs
+# *.pages.dev no deben competir con el dominio real en Google.
 User-agent: *
 Allow: /
 

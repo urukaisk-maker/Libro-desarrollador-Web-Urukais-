@@ -72,9 +72,17 @@ siendo válidos con el plugin `minify` y bloquean cualquier script inyectado.
 
 !!! warning "GitHub Pages no aplica estas cabeceras"
     `_headers` solo lo leen Netlify/Cloudflare Pages. En GitHub Pages la CSP no
-    se aplica todavía: el fichero queda listo para una futura migración o para
-    el proxy que se ponga delante. Mientras tanto, el resto de defensas (DOM
-    seguro, consentimiento, iframe aislado) sí están activas.
+    se aplica todavía: el fichero queda listo para cuando el sitio se sirva
+    desde Cloudflare Pages (ver **[Desplegar en Cloudflare](despliegue-cloudflare.md)**).
+    Mientras tanto, el resto de defensas (DOM seguro, consentimiento, iframe
+    aislado) sí están activas.
+
+!!! info "El proxy de IA y audio es un Worker aparte"
+    `workers/urukais-ai-proxy/` contiene el Worker de Cloudflare que explica el
+    código con Workers AI, busca en iTunes y sirve los previews de audio. Tiene
+    su propia lista blanca de orígenes, límite de peticiones por IP y tope de
+    tamaño de prompt, y 20 tests automáticos. No comparte código ni secretos con
+    el sitio estático.
 
 ### 2. Auditoría automática
 

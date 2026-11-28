@@ -1,0 +1,61 @@
+# Configuración del Worker `urukais-ai-proxy`.
+#
+# Despliegue:
+#   cd workers/urukais-ai-proxy
+#   npm install            # instala wrangler (devDependency)
+#   npx wrangler login     # solo la primera vez
+#   npx wrangler deploy
+#
+# Entornos: `wrangler deploy --env staging` usa el bloque [env.staging].
+# Secretos (nunca en este fichero): `npx wrangler secret put ...`
+
+name = "urukais-ai-proxy"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Ajustes de comportamiento (variables públicas, no secretas).
+[vars]
+# Orígenes que pueden llamar al proxy, separados por comas.
+# Incluye el dominio propio y la URL de Cloudflare Pages.
+ALLOWED_ORIGINS = "https://libro.urukais.com,https://libro-urukais.pages.dev,http://127.0.0.1:8000,http://localhost:8000"
+# Modelo de Workers AI y límites de generación.
+AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+MAX_TOKENS = "400"
+TEMPERATURE = "0.6"
+
+# Workers AI: binding que da acceso a `env.AI`.
+[ai]
+binding = "AI"
+
+# Limitador de peticiones por IP (binding nativo de Cloudflare).
+# Free: 10 peticiones por minuto y por IP para /ia.
+[[unsafe.bindings]]
+name = "RATE_LIMITER"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+# Observabilidad: logs en el panel de Cloudflare (dashboard).
+[observability]
+enabled = true
+
+# --- Entorno de pruebas --------------------------------------------------
+[env.staging]
+name = "urukais-ai-proxy-staging"
+
+[env.staging.vars]
+ALLOWED_ORIGINS = "https://libro-urukais.pages.dev,http://localhost:8000,http://127.0.0.1:8000"
+AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+MAX_TOKENS = "400"
+TEMPERATURE = "0.6"
+
+# --- Entorno de producción explícito ------------------------------------
+[env.production]
+name = "urukais-ai-proxy"
+
+[env.production.vars]
+ALLOWED_ORIGINS = "https://libro.urukais.com,https://libro-urukais.pages.dev"
+AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+MAX_TOKENS = "400"
+TEMPERATURE = "0.6"

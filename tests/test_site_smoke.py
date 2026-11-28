@@ -92,6 +92,28 @@ class BuiltSiteSmokeTests(unittest.TestCase):
                 offenders.append(f"{html_file.relative_to(SITE)}: {tag[:120]}")
         self.assertEqual(offenders, [], "Enlaces target=_blank sin noopener:\n" + "\n".join(offenders[:20]))
 
+    def test_site_talks_to_its_own_proxy_not_to_apple(self):
+        """El navegador no debe llamar a iTunes directamente: lo hace el Worker."""
+        music = (SITE / "javascripts" / "music-search.js").read_text(encoding="utf-8")
+        self.assertIn("/itunes-search", music)
+        self.assertIn("/audio-proxy", music)
+        self.assertNotIn("itunes.apple.com/search", music)
+
+    def test_csp_allows_the_worker_and_nothing_extra(self):
+        import json
+
+        policy = json.loads((SITE / "_headers.json").read_text(encoding="utf-8"))
+        csp = policy["headers"]["Content-Security-Policy"]
+        self.assertIn("https://urukais-ai-proxy.urukaisk.workers.dev", csp)
+        self.assertNotIn("https://itunes.apple.com", csp)
+
+    def test_preview_robots_is_generated(self):
+        robots = (SITE / "robots.txt").read_text(encoding="utf-8")
+        if "Preview de Cloudflare Pages" in robots:
+            self.assertIn("Disallow: /", robots)
+        else:
+            self.assertIn("Sitemap: https://libro.urukais.com/sitemap.xml", robots)
+
     def test_security_headers_are_generated(self):
         headers = SITE / "_headers"
         self.assertTrue(headers.is_file(), "Falta site/_headers (hook csp_headers.py)")

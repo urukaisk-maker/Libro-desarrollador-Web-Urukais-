@@ -185,6 +185,7 @@ nav:
       - 🎤 Entrevistas / Agradecimientos: agradecimientos.md
       - 📄 Licencia: licencia.md
       - 🔒 Seguridad: seguridad.md
+      - ☁️ Desplegar en Cloudflare: despliegue-cloudflare.md
       - 👤 Sobre el autor: autor.md
 
 plugins:
