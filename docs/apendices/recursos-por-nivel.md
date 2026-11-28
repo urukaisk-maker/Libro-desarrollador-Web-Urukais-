@@ -281,8 +281,6 @@ graph LR
     F --> G[🚀 Vanguardia]
     G --> H[🎓 Graduado]
 
-```
-
 ### 💡 Recursos adicionales
 
 - [MDN Web Docs](https://developer.mozilla.org/es/) — documentación completa sobre HTML, CSS y JavaScript.

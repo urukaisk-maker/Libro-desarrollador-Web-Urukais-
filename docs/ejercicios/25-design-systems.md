@@ -11,14 +11,14 @@ description: "Ejercicio resuelto 25: 25 — Design systems. Solución comentada 
 ## 🎯 Objetivo
 
 1. Define tokens CSS para colores, espaciado y radios.
-2. Crea un componente `.btn` con variantes.
+2. Crea un componente \`.btn\` con variantes.
 3. Usa los tokens en el componente.
 
 ---
 
 ## 💡 Solución
 
-```css
+\`\`\`css
 :root {
   --color-primary: #6a5acd;
   --color-primary-hover: #7d6ce0;
@@ -50,27 +50,27 @@ description: "Ejercicio resuelto 25: 25 — Design systems. Solución comentada 
   background: var(--color-danger);
   color: white;
 }
-```
+\`\`\`
 
-```html
+\`\`\`html
 <button class="btn btn--primary">Guardar</button>
 <button class="btn btn--danger">Eliminar</button>
-```
+\`\`\`
 
 ---
 
 ## 🧠 Conceptos clave
 
 - Design tokens: variables CSS semánticas.
-- Componente con variantes (BEM: `.btn--primary`).
+- Componente con variantes (BEM: \`.btn--primary\`).
 - Consistencia visual en todo el producto.
 
 ---
 
 ## 🚀 Retos extra
 
-- [ ] Añade variantes de tamaño (`--sm`, `--lg`).
-- [ ] Añade estado `:disabled`.
+- [ ] Añade variantes de tamaño (\`--sm\`, \`--lg\`).
+- [ ] Añade estado \`:disabled\`.
 - [ ] Documenta el componente con Storybook.
 
 ---

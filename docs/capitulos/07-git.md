@@ -17,7 +17,7 @@ description: "Capítulo 07 del Libro del Desarrollador Web: 07 — Git y control
 **Git** es un sistema de control de versiones distribuido. Guarda un historial de todos los cambios de un proyecto, permite volver atrás, trabajar en paralelo con otras personas y fusionar cambios sin perder nada.
 
 !!! quote "Sin Git, estás perdido"
-    Si alguna vez has tenido archivos como `proyecto-final-v2-ahora-si-que-si.docx`, Git es la solución. Un solo historial, todos los cambios, sin duplicados.
+    Si alguna vez has tenido archivos como \`proyecto-final-v2-ahora-si-que-si.docx\`, Git es la solución. Un solo historial, todos los cambios, sin duplicados.
 
 ---
 
@@ -38,15 +38,15 @@ Esto se hace **una sola vez** en cada equipo.
 
 | Comando | Uso |
 | :--- | :--- |
-| `git init` | Inicializar un repositorio |
-| `git clone <url>` | Clonar un repositorio remoto |
-| `git status` | Ver el estado de los archivos |
-| `git add <file>` | Añadir al staging |
-| `git add .` | Añadir todo |
-| `git commit -m "mensaje"` | Crear un commit |
-| `git log --oneline` | Ver el historial compacto |
-| `git diff` | Ver cambios sin stage |
-| `git diff --staged` | Ver cambios en stage |
+| \`git init\` | Inicializar un repositorio |
+| \`git clone <url>\` | Clonar un repositorio remoto |
+| \`git status\` | Ver el estado de los archivos |
+| \`git add <file>\` | Añadir al staging |
+| \`git add .\` | Añadir todo |
+| \`git commit -m "mensaje"\` | Crear un commit |
+| \`git log --oneline\` | Ver el historial compacto |
+| \`git diff\` | Ver cambios sin stage |
+| \`git diff --staged\` | Ver cambios en stage |
 
 ---
 
@@ -67,18 +67,18 @@ git push origin main
 ```
 
 !!! tip "Buenos mensajes de commit"
-    - `feat:` nueva funcionalidad
-    - `fix:` corrección de bug
-    - `docs:` cambios en documentación
-    - `style:` cambios de formato (no afectan al comportamiento)
-    - `refactor:` reestructuración sin cambiar comportamiento
-    - `test:` añadir o modificar tests
+    - \`feat:\` nueva funcionalidad
+    - \`fix:\` corrección de bug
+    - \`docs:\` cambios en documentación
+    - \`style:\` cambios de formato (no afectan al comportamiento)
+    - \`refactor:\` reestructuración sin cambiar comportamiento
+    - \`test:\` añadir o modificar tests
 
 ---
 
 ## 🌿 Ramas
 
-Las **ramas** permiten trabajar en paralelo sin afectar a `main`.
+Las **ramas** permiten trabajar en paralelo sin afectar a \`main\`.
 
 ```bash
 # Crear y cambiar a una rama nueva
@@ -99,12 +99,12 @@ git branch -d feature/nueva-funcionalidad
 
 | Comando | Uso |
 | :--- | :--- |
-| `git branch` | Listar ramas |
-| `git branch nombre` | Crear rama |
-| `git checkout nombre` | Cambiar de rama |
-| `git checkout -b nombre` | Crear y cambiar |
-| `git merge rama` | Fusionar rama en la actual |
-| `git branch -d rama` | Eliminar rama |
+| \`git branch\` | Listar ramas |
+| \`git branch nombre\` | Crear rama |
+| \`git checkout nombre\` | Cambiar de rama |
+| \`git checkout -b nombre\` | Crear y cambiar |
+| \`git merge rama\` | Fusionar rama en la actual |
+| \`git branch -d rama\` | Eliminar rama |
 
 ---
 
@@ -146,12 +146,12 @@ versión de la otra rama
 Para resolverlo:
 
 1. Abre el archivo y elige la versión correcta (o combina ambas).
-2. Elimina las marcas `<<<<<<<`, `=======`, `>>>>>>>`.
-3. `git add archivo`
-4. `git commit`
+2. Elimina las marcas \`<<<<<<<\`, \`=======\`, \`>>>>>>>\`.
+3. \`git add archivo\`
+4. \`git commit\`
 
 !!! warning "No entres en pánico"
-    Los conflictos son normales. Léelos con calma, entiende qué cambió cada rama y decide. Git nunca pierde información: si algo sale mal, puedes volver atrás con `git merge --abort`.
+    Los conflictos son normales. Léelos con calma, entiende qué cambió cada rama y decide. Git nunca pierde información: si algo sale mal, puedes volver atrás con \`git merge --abort\`.
 
 ---
 
@@ -175,7 +175,7 @@ git revert <hash>
 ```
 
 !!! warning "Cuidado con --hard"
-    `git reset --hard` **borra** los cambios sin posibilidad de recuperarlos. Úsalo solo cuando estés seguro.
+    \`git reset --hard\` **borra** los cambios sin posibilidad de recuperarlos. Úsalo solo cuando estés seguro.
 
 ---
 
@@ -215,6 +215,10 @@ git push -u origin feat/edicion-perfil
 ```
 
 ### 3. Se abre el PR en GitHub con una plantilla
+
+```markdown
+## Cambio
+Añá
 
 ---
 

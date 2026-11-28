@@ -18,7 +18,7 @@ description: "Ejercicio resuelto 28: 28 — IA en el frontend. Solución comenta
 
 ## 💡 Solución
 
-```html
+\`\`\`html
 <input type="file" id="imagen" accept="image/*">
 <img id="preview" alt="Preview" style="max-width: 300px">
 <p id="resultado"></p>
@@ -40,11 +40,11 @@ description: "Ejercicio resuelto 28: 28 — IA en el frontend. Solución comenta
     const predicciones = await modelo.classify(preview);
 
     resultado.textContent = predicciones
-      .map(p => `${p.className}: ${(p.probability * 100).toFixed(1)}%`)
+      .map(p => \`${p.className}: ${(p.probability * 100).toFixed(1)}%\`)
       .join(' | ');
   });
 </script>
-```
+\`\`\`
 
 ---
 
@@ -52,14 +52,14 @@ description: "Ejercicio resuelto 28: 28 — IA en el frontend. Solución comenta
 
 - TensorFlow.js: ML en el navegador.
 - MobileNet: clasificación de imágenes.
-- `URL.createObjectURL`: muestra el archivo seleccionado.
+- \`URL.createObjectURL\`: muestra el archivo seleccionado.
 
 ---
 
 ## 🚀 Retos extra
 
 - [ ] Muestra las 3 predicciones más probables.
-- [ ] Usa la cámara con `getUserMedia`.
+- [ ] Usa la cámara con \`getUserMedia\`.
 - [ ] Prueba Transformers.js para clasificar texto.
 
 ---

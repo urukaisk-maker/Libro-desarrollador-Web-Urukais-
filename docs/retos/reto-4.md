@@ -22,7 +22,7 @@ Crea una galería que:
 - CSS Grid
 - Media queries
 - Eventos
-- `loading="lazy"`
+- \`loading="lazy"\`
 
 ## 🖥️ Editor
 
@@ -69,14 +69,14 @@ Crea una galería que:
 </div>
 
 ??? success "Solución"
-    ```javascript
+    \`\`\`javascript
     document.querySelectorAll('.galeria img').forEach(img => {
       img.addEventListener('click', () => {
         const w = window.open('');
         w.document.write('<img src="' + img.src + '" style="max-width:100%">');
       });
     });
-    ```
+    \`\`\`
 
 ## 💡 Pistas progresivas
 

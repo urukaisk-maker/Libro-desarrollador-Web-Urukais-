@@ -21,7 +21,7 @@ description: "Proyecto 3: Felices Fiestas 2025/26. Tutorial paso a paso del Libr
 
 ## 🔗 Enlace
 
-[🎄 Abrir Felices Fiestas](https://tranquil-taffy-3dbe57.netlify.app/){ .md-button .md-button--primary target=_blank rel=noopener}
+[🎄 Abrir Felices Fiestas](https://tranquil-taffy-3dbe57.netlify.app/){ .md-button .md-button--primary target=_blank }
 
 [Volver a Mis Proyectos](../proyectos-lectores.md){ .md-button }
 

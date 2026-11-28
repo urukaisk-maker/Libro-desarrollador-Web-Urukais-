@@ -20,7 +20,7 @@ Crea una galería que:
 
 ## 💡 Solución
 
-```html
+\`\`\`html
 <div class="galeria">
   <div class="item">1</div>
   <div class="item">2</div>
@@ -29,9 +29,9 @@ Crea una galería que:
   <div class="item">5</div>
   <div class="item">6</div>
 </div>
-```
+\`\`\`
 
-```css
+\`\`\`css
 .galeria {
   display: grid;
   grid-template-columns: 1fr;
@@ -58,22 +58,22 @@ Crea una galería que:
   text-align: center;
   border-radius: 8px;
 }
-```
+\`\`\`
 
 ---
 
 ## 🧠 Conceptos clave
 
-- **Mobile first**: empieza con 1 columna y amplía con `min-width`.
-- `grid-template-columns`: define las columnas.
-- `repeat(n, 1fr)`: repite n columnas de igual tamaño.
-- `@media (min-width: ...)`: aplica estilos a partir de ese ancho.
+- **Mobile first**: empieza con 1 columna y amplía con \`min-width\`.
+- \`grid-template-columns\`: define las columnas.
+- \`repeat(n, 1fr)\`: repite n columnas de igual tamaño.
+- \`@media (min-width: ...)\`: aplica estilos a partir de ese ancho.
 
 ---
 
 ## 🚀 Retos extra
 
-- [ ] Usa `auto-fit` con `minmax` para que se adapte automáticamente.
+- [ ] Usa \`auto-fit\` con \`minmax\` para que se adapte automáticamente.
 - [ ] Añade hover a cada item.
 - [ ] Añade imágenes en lugar de números.
 

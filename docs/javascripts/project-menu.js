@@ -19,26 +19,11 @@
       triggerBtn.setAttribute('aria-label', 'Abrir menú del proyecto');
       triggerBtn.setAttribute('aria-expanded', 'false');
       triggerBtn.setAttribute('aria-controls', 'uruProjectMenu');
-      // SVG construido con la API de DOM (sin innerHTML): más seguro y permite
-      // reutilizar exactamente el mismo icono en cualquier tema.
-      const SVG_NS = 'http://www.w3.org/2000/svg';
-      const svg = document.createElementNS(SVG_NS, 'svg');
-      svg.setAttribute('viewBox', '0 0 24 24');
-      svg.setAttribute('width', '20');
-      svg.setAttribute('height', '20');
-      svg.setAttribute('aria-hidden', 'true');
-      svg.setAttribute('focusable', 'false');
-
-      const path = document.createElementNS(SVG_NS, 'path');
-      path.setAttribute('fill', 'currentColor');
-      path.setAttribute(
-        'd',
-        'M16 12a2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2 2 2 0 0 1-2-2' +
-          'm-6 0a2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2 2 2 0 0 1-2-2' +
-          'm-6 0a2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2 2 2 0 0 1-2-2z'
-      );
-      svg.appendChild(path);
-      triggerBtn.appendChild(svg);
+      triggerBtn.innerHTML =
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">' +
+        '<path fill="currentColor" d="M16 12a2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2 2 2 0 0 1-2-2' +
+        'm-6 0a2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2 2 2 0 0 1-2-2' +
+        'm-6 0a2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2 2 2 0 0 1-2-2z"/></svg>';
       searchBtn.parentNode.insertBefore(triggerBtn, searchBtn);
     }
 

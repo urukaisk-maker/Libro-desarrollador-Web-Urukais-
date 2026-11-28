@@ -12,16 +12,16 @@ description: "Ejercicio resuelto 26: 26 — Seguridad. Solución comentada paso 
 
 Dado este código vulnerable, corrígelo:
 
-```javascript
+\`\`\`javascript
 const input = document.getElementById('comentario').value;
 document.getElementById('resultado').innerHTML = input;
-```
+\`\`\`
 
 ---
 
 ## 💡 Solución
 
-```javascript
+\`\`\`javascript
 const input = document.getElementById('comentario').value;
 
 // Opción 1: textContent (escapa HTML)
@@ -30,14 +30,14 @@ document.getElementById('resultado').textContent = input;
 // Opción 2: si necesitas HTML, sanitiza con DOMPurify
 // import DOMPurify from 'dompurify';
 // document.getElementById('resultado').innerHTML = DOMPurify.sanitize(input);
-```
+\`\`\`
 
 ---
 
 ## 🧠 Conceptos clave
 
-- `innerHTML` con datos del usuario → XSS.
-- `textContent` escapa el HTML.
+- \`innerHTML\` con datos del usuario → XSS.
+- \`textContent\` escapa el HTML.
 - DOMPurify para HTML seguro.
 - Valida y sanitiza **siempre** la entrada del usuario.
 

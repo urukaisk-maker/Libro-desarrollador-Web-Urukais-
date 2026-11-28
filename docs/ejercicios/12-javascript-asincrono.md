@@ -20,7 +20,7 @@ Crea una función que:
 
 ## 💡 Solución
 
-```javascript
+\`\`\`javascript
 async function cargarDatos() {
   try {
     const [usuarios, posts] = await Promise.all([
@@ -40,23 +40,23 @@ async function cargarDatos() {
 }
 
 cargarDatos().then(data => console.log(data));
-```
+\`\`\`
 
 ---
 
 ## 🧠 Conceptos clave
 
-- `Promise.all()`: espera a que todas las promesas se resuelvan.
-- `async/await`: sintaxis más legible.
-- `try/catch`: manejo de errores.
+- \`Promise.all()\`: espera a que todas las promesas se resuelvan.
+- \`async/await\`: sintaxis más legible.
+- \`try/catch\`: manejo de errores.
 - Desestructuración de arrays.
 
 ---
 
 ## 🚀 Retos extra
 
-- [ ] Usa `Promise.allSettled` para que un error no cancele todo.
-- [ ] Añade un timeout con `Promise.race`.
+- [ ] Usa \`Promise.allSettled\` para que un error no cancele todo.
+- [ ] Añade un timeout con \`Promise.race\`.
 - [ ] Muestra un estado de carga mientras se cargan los datos.
 
 ---

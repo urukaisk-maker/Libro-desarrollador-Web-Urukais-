@@ -10,13 +10,13 @@ description: "Ejercicio resuelto 18: 18 — Arquitectura. Solución comentada pa
 
 ## 🎯 Objetivo
 
-Organiza una app con features `auth` y `carrito` en estructura feature-first.
+Organiza una app con features \`auth\` y \`carrito\` en estructura feature-first.
 
 ---
 
 ## 💡 Solución
 
-```
+\`\`\`
 src/
 ├── app/
 │   ├── App.jsx
@@ -40,28 +40,28 @@ src/
     │   └── Button.jsx
     └── utils/
         └── format.js
-```
+\`\`\`
 
-```javascript
+\`\`\`javascript
 // features/auth/index.js
 export { LoginForm } from './components/LoginForm';
 export { useAuth } from './hooks/useAuth';
-```
+\`\`\`
 
 ---
 
 ## 🧠 Conceptos clave
 
 - Cada feature tiene sus componentes, hooks y api.
-- `shared/` para lo reutilizable.
-- Barrel files (`index.js`) para simplificar imports.
+- \`shared/\` para lo reutilizable.
+- Barrel files (\`index.js\`) para simplificar imports.
 
 ---
 
 ## 🚀 Retos extra
 
-- [ ] Añade una feature `productos`.
-- [ ] Crea un barrel file en `shared/components`.
+- [ ] Añade una feature \`productos\`.
+- [ ] Crea un barrel file en \`shared/components\`.
 - [ ] Añade tests junto a cada componente.
 
 ---

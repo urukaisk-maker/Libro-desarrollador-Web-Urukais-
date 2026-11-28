@@ -4,7 +4,7 @@ description: "Ejercicio resuelto 11: 11 — CSS moderno. Solución comentada pas
 # 11 — CSS moderno
 
 !!! quote "Ejercicio resuelto"
-    Practica variables CSS, `:has()` y container queries.
+    Practica variables CSS, \`:has()\` y container queries.
 
 ---
 
@@ -13,23 +13,23 @@ description: "Ejercicio resuelto 11: 11 — CSS moderno. Solución comentada pas
 Crea una tarjeta que:
 
 1. Use variables CSS para colores.
-2. Cambie de estilo si contiene una imagen (`:has()`).
+2. Cambie de estilo si contiene una imagen (\`:has()\`).
 3. Se adapte al tamaño del contenedor (container query).
 
 ---
 
 ## 💡 Solución
 
-```html
+\`\`\`html
 <div class="card-container">
   <div class="card">
     <img src="https://picsum.photos/200" alt="Ejemplo">
     <h3>Tarjeta con imagen</h3>
   </div>
 </div>
-```
+\`\`\`
 
-```css
+\`\`\`css
 :root {
   --primario: #6a5acd;
   --fondo: #f8f7fb;
@@ -58,24 +58,24 @@ Crea una tarjeta que:
     padding: 2rem;
   }
 }
-```
+\`\`\`
 
 ---
 
 ## 🧠 Conceptos clave
 
-- `:has(img)`: aplica estilos si contiene una imagen.
-- `container-type: inline-size`: activa container queries.
-- `@container card (min-width: 400px)`: aplica estilos según el contenedor.
+- \`:has(img)\`: aplica estilos si contiene una imagen.
+- \`container-type: inline-size\`: activa container queries.
+- \`@container card (min-width: 400px)\`: aplica estilos según el contenedor.
 - Variables CSS para tematización.
 
 ---
 
 ## 🚀 Retos extra
 
-- [ ] Cambia las variables en modo oscuro con `prefers-color-scheme`.
-- [ ] Añade `:focus-within` para resaltar la tarjeta al enfocar un input.
-- [ ] Usa `clamp()` para el tamaño de la fuente.
+- [ ] Cambia las variables en modo oscuro con \`prefers-color-scheme\`.
+- [ ] Añade \`:focus-within\` para resaltar la tarjeta al enfocar un input.
+- [ ] Usa \`clamp()\` para el tamaño de la fuente.
 
 ---
 

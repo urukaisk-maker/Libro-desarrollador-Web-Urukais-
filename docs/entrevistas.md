@@ -26,58 +26,58 @@
 
     **const**: Tiene alcance de bloque. No se puede redeclarar ni reasignar. Requiere inicialización.
 
-    ```javascript
+    \`\`\`javascript
     var x = 1;
     let y = 2;
     const z = 3;
-    ```
+    \`\`\`
 
 ??? question \"¿Qué es el DOM y para qué sirve?\"
     El **DOM** (*Document Object Model*) es una representación en forma de árbol del documento HTML que el navegador construye en memoria. Permite a JavaScript acceder y manipular los elementos de la página.
 
-    ```javascript
+    \`\`\`javascript
     const titulo = document.querySelector('h1');
     titulo.textContent = 'Nuevo título';
-    ```
+    \`\`\`
 
 ??? question \"¿Qué es un evento y cómo se maneja en JavaScript?\"
     Un **evento** es una acción que ocurre en el navegador: un clic, una tecla, el envío de un formulario, el scroll, la carga de la página… JavaScript puede **escuchar** esos eventos y ejecutar código cuando ocurren.
 
-    ```javascript
+    \`\`\`javascript
     const boton = document.querySelector('button');
     boton.addEventListener('click', (event) => {
       console.log('Se hizo clic', event.target);
     });
-    ```
+    \`\`\`
 
 ??? question \"¿Qué diferencia hay entre == y ===?\"
     - **==** compara solo el valor después de una coerción de tipos.
     - **===** compara valor y tipo (igualdad estricta).
 
-    ```javascript
+    \`\`\`javascript
     5 == '5';   // true
     5 === '5';  // false
     null == undefined;   // true
     null === undefined;  // false
-    ```
+    \`\`\`
 
     **Siempre usa ===** salvo que tengas una razón muy justificada para lo contrario.
 
 ??? question \"¿Qué es el hoisting?\"
     Es el comportamiento de JavaScript que **eleva las declaraciones de variables y funciones al inicio de su scope**. Las funciones declaradas se pueden usar antes de su definición; las variables var se elevan pero su valor es undefined hasta la asignación.
 
-    ```javascript
+    \`\`\`javascript
     console.log(nombre); // undefined (no error)
     var nombre = 'Ana';
 
     saludar(); // 'Hola' (funciona)
     function saludar() { console.log('Hola'); }
-    ```
+    \`\`\`
 
 ??? question \"¿Qué es un closure y para qué sirve?\"
     Un **closure** es una función que \"recuerda\" el entorno en el que fue creada, incluso después de que ese entorno haya dejado de existir. Se usa para encapsular estado privado.
 
-    ```javascript
+    \`\`\`javascript
     function crearContador() {
       let contador = 0;
       return function () {
@@ -90,7 +90,7 @@
     console.log(contador()); // 1
     console.log(contador()); // 2
     console.log(contador()); // 3
-    ```
+    \`\`\`
 
 ---
 
@@ -105,18 +105,18 @@
 
     El event loop vacía la pila, luego las microtareas, luego las macrotareas, una por una.
 
-    ```javascript
+    \`\`\`javascript
     console.log('1');
     setTimeout(() => console.log('2'), 0);
     Promise.resolve().then(() => console.log('3'));
     console.log('4');
     // Salida: 1, 4, 3, 2
-    ```
+    \`\`\`
 
 ??? question \"¿Qué diferencia hay entre una promesa y async/await?\"
     **Ambas son la misma cosa por debajo**: async/await es azúcar sintáctico sobre promesas. La diferencia es de estilo:
 
-    ```javascript
+    \`\`\`javascript
     // Con promesas
     fetch('/api/user')
       .then(res => res.json())
@@ -133,20 +133,20 @@
         console.error(err);
       }
     }
-    ```
+    \`\`\`
 
     async/await es más legible, especialmente cuando hay varias operaciones encadenadas.
 
 ??? question \"¿Qué es la delegación de eventos y por qué es útil?\"
     Es una técnica que consiste en **añadir un único event listener a un elemento padre** en lugar de añadirlo a cada uno de los hijos. Se basa en el bubbling de los eventos.
 
-    ```javascript
+    \`\`\`javascript
     document.querySelector('ul').addEventListener('click', (e) => {
       if (e.target.matches('li')) {
         console.log('Click en li:', e.target.textContent);
       }
     });
-    ```
+    \`\`\`
 
     **Ventajas**: menos listeners (mejor rendimiento), funciona con elementos añadidos dinámicamente, código más limpio.
 
@@ -159,11 +159,11 @@
     | **Accesible desde JS** | Sí | Sí | Sí (salvo HttpOnly) |
     | **Usos típicos** | Preferencias, logros | Formularios temporales | Autenticación, tracking |
 
-    ```javascript
+    \`\`\`javascript
     localStorage.setItem('tema', 'oscuro');
     sessionStorage.setItem('carrito', JSON.stringify(items));
     document.cookie = 'usuario=ana; max-age=3600; path=/';
-    ```
+    \`\`\`
 
 ??? question \"¿Qué es la propagación de eventos (bubbling y capturing)?\"
     Cuando ocurre un evento en un elemento, se propaga en tres fases:
@@ -172,7 +172,7 @@
     2. **Target**: el evento llega al elemento objetivo.
     3. **Bubbling**: del elemento objetivo hacia la raíz.
 
-    ```javascript
+    \`\`\`javascript
     // Bubbling (por defecto)
     hijo.addEventListener('click', () => console.log('hijo'));
     padre.addEventListener('click', () => console.log('padre'));
@@ -181,12 +181,12 @@
     // Capturing
     padre.addEventListener('click', () => console.log('padre'), true);
     // Click en hijo → 'padre', 'hijo'
-    ```
+    \`\`\`
 
 ??? question \"¿Cómo funciona this en JavaScript?\"
     this depende de **cómo se llama la función**, no de dónde se define. Hay 4 reglas principales:
 
-    ```javascript
+    \`\`\`javascript
     // 1. Método de objeto → el objeto
     const obj = { nombre: 'Ana', saludar() { console.log(this.nombre); } };
     obj.saludar(); // 'Ana'
@@ -204,12 +204,12 @@
     // 4. call/apply/bind → el objeto que se pasa
     function saludar() { console.log(this.nombre); }
     saludar.call({ nombre: 'Luis' }); // 'Luis'
-    ```
+    \`\`\`
 
 ??? question \"¿Qué es el patrón módulo?\"
     Es un patrón para encapsular código y exponer solo lo que necesitas, usando closures o módulos ES6.
 
-    ```javascript
+    \`\`\`javascript
     // Con closure
     const contador = (() => {
       let valor = 0;
@@ -225,7 +225,7 @@
     // Con módulos ES6
     export const PI = 3.14;
     export function sumar(a, b) { return a + b; }
-    ```
+    \`\`\`
 
 ---
 
@@ -237,7 +237,7 @@
 ??? question \"¿Qué es un debounce y un throttle?\"
     **Debounce**: retrasa la ejecución de una función hasta que pase un tiempo sin que ocurra el evento. Útil en inputs de búsqueda.
 
-    ```javascript
+    \`\`\`javascript
     function debounce(fn, ms = 300) {
       let timer;
       return (...args) => {
@@ -245,11 +245,11 @@
         timer = setTimeout(() => fn(...args), ms);
       };
     }
-    ```
+    \`\`\`
 
     **Throttle**: ejecuta la función como máximo una vez cada X ms. Útil en scroll o resize.
 
-    ```javascript
+    \`\`\`javascript
     function throttle(fn, ms = 200) {
       let last = 0;
       return (...args) => {
@@ -257,23 +257,23 @@
         if (now - last >= ms) { last = now; fn(...args); }
       };
     }
-    ```
+    \`\`\`
 
 ??? question \"¿Qué es el renderizado condicional en React?\"
     Es mostrar u ocultar partes de la interfaz según el estado o las props.
 
-    ```jsx
+    \`\`\`jsx
     function Saludo({ usuario }) {
       return usuario ? <p>Hola, {usuario.nombre}</p> : <p>Hola, visitante</p>;
     }
-    ```
+    \`\`\`
 
 ??? question \"¿Qué es el Context API de React?\"
     Es una forma de **pasar datos a través del árbol de componentes sin tener que pasar props manualmente en cada nivel**.
 
-    ```jsx
+    \`\`\`jsx
     const TemaContext = React.createContext('claro');
-    ```
+    \`\`\`
 
 ??? question \"¿Qué son los hooks y cuáles son los más usados?\"
     Los **hooks** son funciones de React que permiten usar estado y otras características en componentes funcionales.
@@ -318,9 +318,9 @@
 ??? question \"¿Qué es CORS y por qué da errores?\"
     **CORS** es un mecanismo de seguridad que permite o bloquea peticiones entre dominios. El servidor debe incluir Access-Control-Allow-Origin.
 
-    ```http
+    \`\`\`http
     Access-Control-Allow-Origin: https://libro.urukais.com
-    ```
+    \`\`\`
 
 ??? question \"¿Qué es una Content Security Policy (CSP)?\"
     Cabecera HTTP que restringe qué recursos puede cargar una página (scripts, estilos, imágenes). Defensa contra XSS.

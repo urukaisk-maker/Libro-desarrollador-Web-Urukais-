@@ -58,4 +58,3 @@ Si encuentras un enlace roto, una errata, un código que no funciona o una expli
     **Entorno**
     - Navegador: Firefox 121
     - Sistema: Garuda Linux
-    ```

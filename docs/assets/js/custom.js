@@ -224,18 +224,7 @@
 
   // ─────────────────────────────────────────────────────────
   // 5. AI EXPLAIN en bloques de código (solo capítulos)
-  //    Llama al Worker `urukais-ai-proxy` (Workers AI). El prompt del
-  //    profesor lo construye el servidor: aquí solo se envía el código.
   // ─────────────────────────────────────────────────────────
-  const AI_PROXY = 'https://urukais-ai-proxy.urukaisk.workers.dev/ia';
-  const AI_MAX_CODE = 6000;
-  const AI_MENSAJES = {
-    demasiadas_peticiones: 'Has pedido muchas explicaciones seguidas. Espera un minuto y vuelve a intentarlo.',
-    demasiado_largo: 'Este fragmento es muy largo para explicarlo de una vez. Copia solo la parte que te interesa.',
-    ia_no_disponible: 'El profesor virtual no responde ahora mismo. Inténtalo en unos segundos.',
-    sin_conexion: 'No hay conexión con el servicio de explicaciones. Comprueba tu red e inténtalo de nuevo.',
-  };
-
   function initAiExplain() {
     if (window.location.pathname.indexOf('/capitulos/') === -1) return;
 
@@ -243,80 +232,39 @@
       if (block.querySelector('.ai-explain-btn')) return;
 
       var btn = document.createElement('button');
-      btn.type = 'button';
       btn.className = 'ai-explain-btn';
       btn.textContent = '✨ Explícame';
       btn.title = 'Explicar este código con IA (gratis)';
+      btn.style.cssText = 'position: absolute; top: 0.5rem; right: 0.5rem; background: linear-gradient(135deg, #a78bfa, #22d3ee); color: #0f172a; border: none; padding: 0.3rem 0.7rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; z-index: 10; opacity: 0.9;';
       block.style.position = 'relative';
       block.appendChild(btn);
-
-      // Panel de respuesta: se reutiliza uno por bloque, con aria-live para
-      // que los lectores de pantalla anuncien la explicación.
-      var panel = null;
-
-      function mostrarPanel(texto, esError) {
-        if (!panel) {
-          panel = document.createElement('div');
-          panel.className = 'ai-explain-panel';
-          panel.setAttribute('aria-live', 'polite');
-          block.insertAdjacentElement('afterend', panel);
-        }
-        panel.classList.toggle('is-error', !!esError);
-        panel.textContent = texto;
-        panel.hidden = false;
-      }
-
-      function restaurar() {
-        btn.textContent = '✨ Explícame';
-        btn.disabled = false;
-        btn.removeAttribute('aria-busy');
-      }
 
       btn.addEventListener('click', function () {
         var codeEl = block.querySelector('code');
         var codigo = codeEl ? codeEl.textContent : '';
         if (!codigo.trim()) return;
 
-        if (codigo.length > AI_MAX_CODE) {
-          mostrarPanel(AI_MENSAJES.demasiado_largo, true);
-          return;
-        }
-
         btn.textContent = '⏳ Pensando...';
         btn.disabled = true;
-        btn.setAttribute('aria-busy', 'true');
-        if (panel) panel.hidden = true;
 
-        var lang = '';
-        var codeClass = codeEl && codeEl.className ? codeEl.className : '';
-        var match = codeClass.match(/language-([\w+#-]+)/);
-        if (match) lang = match[1];
-
-        fetch(AI_PROXY, {
+        fetch('https://urukais-ai-proxy.urukaisk.workers.dev', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ code: codigo, lang: lang })
+          body: JSON.stringify({ prompt: 'Explica este código de forma clara y breve en español:\n\n' + codigo })
         })
           .then(function (res) {
-            return res.json().catch(function () { return {}; }).then(function (data) {
-              if (!res.ok) {
-                var conocido = AI_MENSAJES[data && data.error];
-                throw new Error(conocido || (data && data.mensaje) || 'No se pudo generar la explicación.');
-              }
-              return data;
-            });
+            if (!res.ok) throw new Error('Error en el proxy de IA');
+            return res.json();
           })
           .then(function (data) {
-            mostrarPanel(data.respuesta || 'No se recibió explicación.', false);
-            restaurar();
+            alert('✨ Explicación:\n\n' + (data.respuesta || 'No se recibió respuesta de la IA.'));
+            btn.textContent = '✨ Explícame';
+            btn.disabled = false;
           })
           .catch(function (error) {
-            var mensaje = error && error.message ? error.message : AI_MENSAJES.sin_conexion;
-            if (mensaje === 'Failed to fetch' || /network/i.test(mensaje)) {
-              mensaje = AI_MENSAJES.sin_conexion;
-            }
-            mostrarPanel('❌ ' + mensaje, true);
-            restaurar();
+            alert('❌ Error: ' + error.message);
+            btn.textContent = '✨ Explícame';
+            btn.disabled = false;
           });
       });
     });

@@ -22,94 +22,8 @@
 
 ## [Unreleased]
 
-### 🔒 Seguridad
-- **CSP con hashes** generada en cada build (`hooks/csp_headers.py`) y cabeceras
-  de endurecimiento (`HSTS`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`,
-  `frame-ancestors`). Publicadas en `site/_headers` para Netlify/Cloudflare Pages.
-- **Consentimiento real de cookies**: Google Analytics y Giscus ya no se cargan
-  hasta que el visitante los acepta. Se elimina el banner casero que no tenía
-  lógica asociada.
-- **XSS corregido en el buscador de música**: los datos de iTunes se pintan con
-  DOM API (`textContent`), no con `innerHTML`, y las carátulas se validan contra
-  dominios de Apple.
-- **`innerHTML` dinámico eliminado** también en el menú de proyecto y en el
-  command palette.
-- **Playground aislado**: el iframe usa `sandbox="allow-scripts allow-modals
-  allow-forms allow-popups"` (sin `allow-same-origin`); los errores se muestran
-  dentro del propio iframe sin tocar el DOM del libro.
-- **Service Worker endurecido**: solo cachea respuestas del mismo origen e `ok`,
-  ignora `Range`/no-GET, HTML con Network First y actualizaciones con aviso
-  accesible en lugar de `confirm()`.
-- **`rel="noopener noreferrer"`** en todos los enlaces externos del Markdown y
-  endurecimiento automático vía `external-links.js`.
-- **`scripts/security-audit.py`**: auditoría estática integrada en CI y en el
-  despliegue (0 errores y 0 avisos).
-- Nueva página **[Seguridad](seguridad.md)** con el modelo de amenaza, las
-  mitigaciones aplicadas y cómo reportar un fallo.
-- Eliminado **FullCalendar** de la agenda: se cargaba un CDN de terceros sin SRI
-  y sin inicialización alguna.
-- Eliminado el plugin `meta` duplicado en `mkdocs.yml` y la dependencia
-  `mkdocs-static-i18n`, que no se usaba.
-
-### ☁️ Cloudflare
-- **Listo para Cloudflare Pages**: `wrangler.toml` en la raíz y guía paso a paso
-  en **[Desplegar en Cloudflare](despliegue-cloudflare.md)**. Al servir el sitio
-  desde Pages, las cabeceras de `_headers` (CSP incluida) **sí se aplican**.
-- `robots.txt` distinto en las builds de preview (`*.pages.dev`): `Disallow: /`
-  para no competir con el dominio real en Google.
-- El hook de la CSP avisa si la política se acerca al límite de 2.000 caracteres
-  por línea de Cloudflare Pages.
-
-### 🐛 Corregido
-- **El conmutador de modo oscuro/claro no funcionaba**: `theme-toggle.js`
-  llamaba a `preventDefault()` y volvía a disparar el `change` del radio,
-  dejando el tema bloqueado. Ahora solo añade la animación circular y, si la
-  API de transiciones falla, el tema cambia igualmente.
-- **36 ficheros con los bloques de código escapados** (con la secuencia de
-  escape delante de cada backtick): se mostraban como texto plano en vez de
-  bloques resaltados.
-- **Bloques de código sin cerrar** en `introduccion.md`, `roadmap.md`,
-  `recursos-por-nivel.md`, `changelog.md`, `contribuir.md`, `diario.md`,
-  `07-git.md` y `17-rendimiento.md`: convertían media página en código.
-- **El capítulo 17 cortaba un ejemplo CSS a mitad de línea** (`font-ox:`); ahora
-  tiene un ejemplo completo y real de `size-adjust`.
-- **`quiz.js` no se cargaba en ninguna página**: los quizzes no eran
-  interactivos. Además se reescriben con botones accesibles (`role="radio"`,
-  navegación con flechas, `aria-live` para el resultado).
-- Rutas absolutas (`/javascripts/…`) en `musica.md` y `logros.md` que fallaban
-  al servir el sitio en una subcarpeta.
-- Copias divergentes del Service Worker (`docs/sw.js`,
-  `docs/javascripts/service-worker.js`); ahora hay una sola fuente.
-
-### 🔧 Worker del proxy (v2)
-- **Reescrito `urukais-ai-proxy`**: rutas `/ia`, `/itunes-search`, `/audio-proxy`
-  y `/salud`; ruta raíz `POST /` conservada por compatibilidad.
-- Lista blanca de hosts de audio (antes `startsWith`, que se podía esquivar),
-  **reenvío de `Range`** (el seek del reproductor no funcionaba), límite de
-  peticiones por IP, tope de tamaño de cuerpo y de prompt, y errores sin
-  detalles internos.
-- El prompt del profesor lo construye el servidor: el cliente solo envía el
-  código. Respuesta de `/ia` acotada con `max_tokens` y `temperature` saneados.
-- La búsqueda de iTunes pasa por el Worker (caché de 1 h y respuesta reducida):
-  el navegador ya no llama directamente a Apple.
-- El botón **✨ Explícame** muestra la explicación en un panel accesible en vez
-  de un `alert()`, con mensajes de error en español y botón de reintento.
-- **20 tests** del Worker con `node:test`, integrados en el CI.
-
-### ⚡ Rendimiento
-- Eliminadas **8 capturas PNG huérfanas** (~4,5 MB): solo se usan las versiones
-  WebP.
-- Imágenes de proyecto limitadas a 420 px con `content-visibility: auto`.
-- Menos peticiones: FullCalendar fuera, un solo Service Worker, un solo
-  `share.js`.
-- Fuentes con `preload` + carga no bloqueante y `preconnect`.
-
-### 🎨 Interfaz y accesibilidad
-- Aviso «se abre en una pestaña nueva» para lectores de pantalla.
-- Foco visible en el conmutador de tema y en las opciones de los quizzes.
-- Respeto de `prefers-reduced-motion` en la animación del tema y en el toast del
-  Service Worker.
-- Metadatos `og:site_name`, `og:locale`, `color-scheme` y `apple-touch-icon`.
+### 🆕 Añadido
+- *Próximas mejoras en preparación.*
 
 ---
 
@@ -278,4 +192,3 @@ Si haces un cambio importante (nuevo capítulo, corrección de bug, mejora de di
 ```markdown
 ### 🆕 Añadido
 - Descripción breve del cambio.
-```

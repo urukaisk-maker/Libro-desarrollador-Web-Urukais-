@@ -13,18 +13,18 @@ description: "Ejercicio resuelto 14: 14 — Accesibilidad. Solución comentada p
 Crea un botón de "Cerrar" que:
 
 1. Sea accesible (teclado + lector de pantalla).
-2. Tenga `aria-label` descriptivo.
+2. Tenga \`aria-label\` descriptivo.
 3. Muestre feedback visual al enfocarse.
 
 ---
 
 ## 💡 Solución
 
-```html
+\`\`\`html
 <button class="cerrar" aria-label="Cerrar modal">✕</button>
-```
+\`\`\`
 
-```css
+\`\`\`css
 .cerrar {
   background: transparent;
   border: 1px solid #ddd;
@@ -38,23 +38,23 @@ Crea un botón de "Cerrar" que:
   outline: 2px solid #6a5acd;
   outline-offset: 2px;
 }
-```
+\`\`\`
 
 ---
 
 ## 🧠 Conceptos clave
 
-- `<button>` nativo es accesible por defecto (teclado + lector de pantalla).
-- `aria-label`: describe el botón a lectores de pantalla.
-- `:focus-visible`: estilo de foco solo cuando se navega con teclado.
-- **Nunca** uses `<div onclick>` para botones.
+- \`<button>\` nativo es accesible por defecto (teclado + lector de pantalla).
+- \`aria-label\`: describe el botón a lectores de pantalla.
+- \`:focus-visible\`: estilo de foco solo cuando se navega con teclado.
+- **Nunca** uses \`<div onclick>\` para botones.
 
 ---
 
 ## 🚀 Retos extra
 
-- [ ] Añade un modal con `<dialog>` nativo.
-- [ ] Añade `aria-hidden` a los elementos decorativos.
+- [ ] Añade un modal con \`<dialog>\` nativo.
+- [ ] Añade \`aria-hidden\` a los elementos decorativos.
 - [ ] Prueba con un lector de pantalla (Orca, NVDA o VoiceOver).
 
 ---

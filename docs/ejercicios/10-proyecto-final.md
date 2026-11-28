@@ -21,7 +21,7 @@ Crea un portfolio con:
 
 ## 💡 Solución
 
-```html
+\`\`\`html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -71,9 +71,9 @@ Crea un portfolio con:
   </footer>
 </body>
 </html>
-```
+\`\`\`
 
-```css
+\`\`\`css
 body {
   font-family: system-ui, sans-serif;
   max-width: 900px;
@@ -92,15 +92,15 @@ article {
   border: 1px solid #ddd;
   border-radius: 8px;
 }
-```
+\`\`\`
 
 ---
 
 ## 🧠 Conceptos clave
 
-- HTML semántico (`header`, `main`, `section`, `article`, `footer`).
-- CSS Grid con `auto-fit` para responsive.
-- Enlaces `mailto`.
+- HTML semántico (\`header\`, \`main\`, \`section\`, \`article\`, \`footer\`).
+- CSS Grid con \`auto-fit\` para responsive.
+- Enlaces \`mailto\`.
 
 ---
 

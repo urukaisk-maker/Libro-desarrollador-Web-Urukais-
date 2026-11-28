@@ -3,7 +3,6 @@
 <div class="share-buttons">
   <p class="share-buttons__title">{{ '📢 Share this chapter' if is_en else '📢 Comparte este capítulo' }}</p>
   <div class="share-buttons__list">
-    <button class="share-btn share-native" type="button" hidden aria-label="{{ 'Share' if is_en else 'Compartir' }}">{{ '📲 Share' if is_en else '📲 Compartir' }}</button>
     <button class="share-btn share-twitter" type="button" aria-label="Twitter">𝕏 Twitter</button>
     <button class="share-btn share-linkedin" type="button" aria-label="LinkedIn">💼 LinkedIn</button>
     <button class="share-btn share-whatsapp" type="button" aria-label="WhatsApp">💬 WhatsApp</button>
@@ -15,51 +14,12 @@
 
 <div class="giscus" style="margin-top: 2rem;"></div>
 
-{# Aviso que se muestra si el usuario ha rechazado los comentarios en el banner de cookies #}
-<div class="giscus-consent-note" hidden>
-  <p>
-    {{ 'Comments are disabled until you accept them in the privacy settings.' if is_en
-       else 'Los comentarios están desactivados porque rechazaste las cookies de GitHub.' }}
-  </p>
-  <button type="button" class="giscus-consent-note__btn" data-open-consent>
-    {{ 'Change privacy settings' if is_en else 'Cambiar preferencias de privacidad' }}
-  </button>
-</div>
-
 <script>
 (function () {
   'use strict';
   var isEn = {{ 'true' if is_en else 'false' }};
 
-  // ===== Consentimiento =====
-  // Los comentarios (Giscus) cargan un iframe de giscus.app, que pone cookies de
-  // GitHub. Solo se cargan si el visitante ha aceptado "github" en el banner.
-  // Si rechazó todo, se muestra un aviso con un botón para cambiar la decisión.
-  function hasGithubConsent() {
-    try {
-      var raw = localStorage.getItem(__md_scope.pathname + '.__consent');
-      if (!raw) return false;
-      var consent = JSON.parse(raw);
-      return !!(consent && consent.github);
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function hasDecided() {
-    try {
-      return localStorage.getItem(__md_scope.pathname + '.__consent') !== null;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function openConsentSettings() {
-    var dialog = document.querySelector('[data-md-component="consent"]');
-    if (dialog) dialog.hidden = false;
-  }
-
-  // ===== Botones de compartir =====
+  // ===== Share buttons =====
   function initShare() {
     var box = document.querySelector('.share-buttons');
     if (!box || box.dataset.init === 'true') return;
@@ -87,16 +47,6 @@
       });
     });
 
-    // Web Share API nativa (móvil): sustituye a la fila de botones sociales.
-    var nativeBtn = box.querySelector('.share-native');
-    if (nativeBtn && navigator.share) {
-      nativeBtn.hidden = false;
-      nativeBtn.addEventListener('click', function () {
-        navigator.share({ title: document.title, text: prefix, url: window.location.href })
-          .catch(function () { /* el usuario canceló: no hacemos nada */ });
-      });
-    }
-
     var copy = box.querySelector('.share-copy');
     if (copy) copy.addEventListener('click', function () {
       if (!navigator.clipboard || !navigator.clipboard.writeText) return;
@@ -108,21 +58,19 @@
           copy.textContent = orig;
           copy.classList.remove('copied');
         }, 2000);
-      }).catch(function () { /* sin permiso de portapapeles */ });
+      });
     });
   }
 
-  // ===== Giscus: carga diferida + gate de consentimiento =====
+  // ===== Giscus: carga diferida con gate de interacción REAL del usuario =====
   var giscusObserver = null;
   var giscusUserInteracted = false;
 
   function loadGiscus(container) {
     if (!container || container.dataset.loaded === 'true') return;
-    if (!hasGithubConsent()) return;
     container.dataset.loaded = 'true';
     if (giscusObserver) giscusObserver.unobserve(container);
 
-    var isDark = document.body.getAttribute('data-md-color-scheme') === 'slate';
     var script = document.createElement('script');
     script.src = 'https://giscus.app/client.js';
     script.setAttribute('data-repo', 'urukaisk-maker/Libro-desarrollador-Web-Urukais-');
@@ -134,7 +82,7 @@
     script.setAttribute('data-reactions-enabled', '1');
     script.setAttribute('data-emit-metadata', '0');
     script.setAttribute('data-input-position', 'bottom');
-    script.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    script.setAttribute('data-theme', 'preferred_color_scheme');
     script.setAttribute('data-lang', isEn ? 'en' : 'es');
     script.setAttribute('data-loading', 'lazy');
     script.setAttribute('crossorigin', 'anonymous');
@@ -155,30 +103,7 @@
 
   function initGiscus() {
     var container = document.querySelector('.giscus');
-    if (!container) return;
-
-    var note = document.querySelector('.giscus-consent-note');
-    var noteBtn = note ? note.querySelector('[data-open-consent]') : null;
-    if (noteBtn && noteBtn.dataset.bound !== 'true') {
-      noteBtn.dataset.bound = 'true';
-      noteBtn.addEventListener('click', openConsentSettings);
-    }
-
-    // Recién llegado (sin decidir): no mostramos nada; el banner de Material
-    // aparece y, si acepta, recargamos la página y esto se reevalúa.
-    if (!hasDecided()) {
-      if (note) note.hidden = true;
-      return;
-    }
-
-    // Ha rechazado: no cargamos terceros, pero le damos una salida visible.
-    if (!hasGithubConsent()) {
-      if (note) note.hidden = false;
-      return;
-    }
-
-    if (note) note.hidden = true;
-    if (container.dataset.attached === 'true') return;
+    if (!container || container.dataset.attached === 'true') return;
     container.dataset.attached = 'true';
 
     if (!giscusObserver && 'IntersectionObserver' in window) {
@@ -191,7 +116,9 @@
       }, { rootMargin: '200px' });
     }
 
-    if (giscusObserver) giscusObserver.observe(container);
+    if (giscusObserver) {
+      giscusObserver.observe(container);
+    }
   }
 
   // Bind user-interaction listeners ONCE per page session (sin leak en SPA)
@@ -200,20 +127,6 @@
     ['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(function (evt) {
       document.addEventListener(evt, markGiscusInteraction, { once: true, passive: true });
     });
-  }
-
-  // Si el usuario cambia el tema, avisamos a Giscus para que se adapte.
-  if (!window.__giscusThemeBound && window.MutationObserver) {
-    window.__giscusThemeBound = true;
-    new MutationObserver(function () {
-      var frame = document.querySelector('iframe.giscus-frame');
-      if (!frame) return;
-      var isDark = document.body.getAttribute('data-md-color-scheme') === 'slate';
-      frame.contentWindow.postMessage(
-        { giscus: { setConfig: { theme: isDark ? 'dark' : 'light' } } },
-        'https://giscus.app'
-      );
-    }).observe(document.body, { attributes: true, attributeFilter: ['data-md-color-scheme'] });
   }
 
   function run() {
@@ -265,10 +178,6 @@
   font-family: inherit;
 }
 
-.share-btn[hidden] {
-  display: none;
-}
-
 .share-btn:hover {
   background: var(--md-primary-fg-color);
   color: white;
@@ -285,42 +194,6 @@
   background: #16a34a !important;
   color: white !important;
   border-color: #16a34a !important;
-}
-
-.giscus-consent-note {
-  margin-top: 2rem;
-  padding: 1rem 1.2rem;
-  border: 1px dashed var(--md-default-fg-color--lightest);
-  border-radius: 12px;
-  text-align: center;
-  font-size: 0.9rem;
-  color: var(--md-default-fg-color--light);
-}
-
-.giscus-consent-note p {
-  margin: 0 0 0.75rem;
-}
-
-.giscus-consent-note__btn {
-  background: none;
-  border: 1px solid var(--md-primary-fg-color);
-  color: var(--md-primary-fg-color);
-  border-radius: 8px;
-  padding: 0.4rem 0.9rem;
-  font: inherit;
-  font-size: 0.85rem;
-  cursor: pointer;
-}
-
-.giscus-consent-note__btn:hover {
-  background: var(--md-primary-fg-color);
-  color: white;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .share-btn:hover {
-    transform: none;
-  }
 }
 </style>
 {% endif %}

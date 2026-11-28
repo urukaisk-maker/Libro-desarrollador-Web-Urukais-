@@ -30,15 +30,15 @@ Un **formulario** es la forma principal de recoger datos del usuario. Puede ser 
 
 | Etiqueta | Uso |
 | :--- | :--- |
-| `<form>` | Contenedor del formulario |
-| `<input>` | Campo de entrada |
-| `<label>` | Etiqueta asociada a un campo |
-| `<textarea>` | Texto largo (multilínea) |
-| `<select>` | Desplegable |
-| `<option>` | Opción dentro de un select |
-| `<button>` | Botón (submit o reset) |
-| `<fieldset>` | Agrupa campos relacionados |
-| `<legend>` | Título del fieldset |
+| \`<form>\` | Contenedor del formulario |
+| \`<input>\` | Campo de entrada |
+| \`<label>\` | Etiqueta asociada a un campo |
+| \`<textarea>\` | Texto largo (multilínea) |
+| \`<select>\` | Desplegable |
+| \`<option>\` | Opción dentro de un select |
+| \`<button>\` | Botón (submit o reset) |
+| \`<fieldset>\` | Agrupa campos relacionados |
+| \`<legend>\` | Título del fieldset |
 
 ---
 
@@ -64,7 +64,7 @@ Un **formulario** es la forma principal de recoger datos del usuario. Puede ser 
 ```
 
 !!! tip "Usa el tipo correcto"
-    Los móviles cambian el teclado según el tipo de input: `email` muestra la @, `tel` muestra el teclado numérico, `date` muestra el selector de fecha. Es una mejora gratuita de UX.
+    Los móviles cambian el teclado según el tipo de input: \`email\` muestra la @, \`tel\` muestra el teclado numérico, \`date\` muestra el selector de fecha. Es una mejora gratuita de UX.
 
 ---
 
@@ -86,7 +86,7 @@ Un **formulario** es la forma principal de recoger datos del usuario. Puede ser 
 ```
 
 !!! warning "El placeholder NO sustituye al label"
-    El placeholder desaparece al escribir y no es leído por todos los lectores de pantalla. Siempre usa un `<label>` visible.
+    El placeholder desaparece al escribir y no es leído por todos los lectores de pantalla. Siempre usa un \`<label>\` visible.
 
 ---
 
@@ -180,14 +180,14 @@ Cuando el usuario envía el formulario, el navegador valida y muestra un mensaje
 
 ## 🎯 Buenas prácticas
 
-- ✅ **Siempre** asocia cada input con un `<label>`.
-- ✅ Usa el **tipo correcto** de input (`email`, `tel`, `date`…).
-- ✅ Añade **validación nativa** (`required`, `minlength`, `pattern`).
-- ✅ Agrupa campos relacionados con `<fieldset>` y `<legend>`.
+- ✅ **Siempre** asocia cada input con un \`<label>\`.
+- ✅ Usa el **tipo correcto** de input (\`email\`, \`tel\`, \`date\`…).
+- ✅ Añade **validación nativa** (\`required\`, \`minlength\`, \`pattern\`).
+- ✅ Agrupa campos relacionados con \`<fieldset>\` y \`<legend>\`.
 - ✅ Da feedback claro cuando algo falla.
 - ❌ **No** uses el placeholder como sustituto del label.
 - ❌ **No** bloquees el pegado en el campo de contraseña (mala UX).
-- ❌ **No** uses `autocomplete="off"` sin razón.
+- ❌ **No** uses \`autocomplete="off"\` sin razón.
 
 ---
 
