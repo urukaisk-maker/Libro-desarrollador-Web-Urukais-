@@ -14,18 +14,18 @@ Crea una animación que:
 
 1. Mueva un cuadrado de izquierda a derecha.
 2. Cambie su opacidad.
-3. Use `transform` y `opacity` (no `left`).
-4. Respete `prefers-reduced-motion`.
+3. Use \`transform\` y \`opacity\` (no \`left\`).
+4. Respete \`prefers-reduced-motion\`.
 
 ---
 
 ## 💡 Solución
 
-```html
+\`\`\`html
 <div class="cuadrado"></div>
-```
+\`\`\`
 
-```css
+\`\`\`css
 .cuadrado {
   width: 100px;
   height: 100px;
@@ -47,15 +47,15 @@ Crea una animación que:
 @media (prefers-reduced-motion: reduce) {
   .cuadrado { animation: none; }
 }
-```
+\`\`\`
 
 ---
 
 ## 🧠 Conceptos clave
 
-- `transform` y `opacity` son GPU-friendly.
-- `@keyframes`: define la animación.
-- `prefers-reduced-motion`: respeta la accesibilidad.
+- \`transform\` y \`opacity\` son GPU-friendly.
+- \`@keyframes\`: define la animación.
+- \`prefers-reduced-motion\`: respeta la accesibilidad.
 
 ---
 

@@ -80,6 +80,3 @@ Un poco de **JavaScript y CSS puro**. Cada quiz es un bloque HTML con `data-answ
     });
   });
 });</script>
-```
-
-La gracia es que el mismo script sirve para **todos** los capítulos: el HTML solo declara `data-answer` y `data-opt`, y el JS se encarga del resto. Así el contenido y la lógica quedan separados.

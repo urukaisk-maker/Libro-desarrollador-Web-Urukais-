@@ -22,7 +22,7 @@ description: "Proyecto 4: Git & GitHub — Experiencia Inmersiva. Tutorial paso 
 
 ## 🔗 Enlace
 
-[🔀 Abrir Experiencia Git](https://benevolent-kitsune-a17d4d.netlify.app/#demo){ .md-button .md-button--primary target=_blank rel=noopener}
+[🔀 Abrir Experiencia Git](https://benevolent-kitsune-a17d4d.netlify.app/#demo){ .md-button .md-button--primary target=_blank }
 
 [Volver a Mis Proyectos](../proyectos-lectores.md){ .md-button }
 

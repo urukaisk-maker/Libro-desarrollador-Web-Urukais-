@@ -100,7 +100,7 @@ Una página de una sola columna con **6 secciones obligatorias**:
 
 ### 🔗 Enlaces
 
-[Ver plantilla de ejemplo](https://github.com/brayandiazc/portfolio-template-basic){ .md-button target=_blank rel=noopener}
+[Ver plantilla de ejemplo](https://github.com/brayandiazc/portfolio-template-basic){ .md-button target=_blank }
 [Ver ejercicio resuelto](ejercicios/10-proyecto-final.md){ .md-button }
 
 ### 📚 Capítulos relacionados
@@ -311,7 +311,7 @@ render();
 
 ### 🔗 Enlaces
 
-[Ver ejemplo en vivo](https://github.com/urukaisk-maker){ .md-button target=_blank rel=noopener}
+[Ver ejemplo en vivo](https://github.com/urukaisk-maker){ .md-button target=_blank }
 [Ver ejercicio resuelto](ejercicios/04-javascript.md){ .md-button }
 
 ### 📚 Capítulos relacionados
@@ -354,7 +354,7 @@ Un buscador de películas con:
 
 ### 📋 Requisitos mínimos
 
-- [ ] Registro en [OMDb API](https://www.omdbapi.com/apikey.aspx){ target=_blank rel=noopener} para una API key gratuita.
+- [ ] Registro en [OMDb API](https://www.omdbapi.com/apikey.aspx){ target=_blank } para una API key gratuita.
 - [ ] `fetch` a `https://www.omdbapi.com/?apikey=XXX&s=…`.
 - [ ] Debounce en el input.
 - [ ] Loading visible mientras se busca.
@@ -445,7 +445,7 @@ document.getElementById('input-busqueda').addEventListener(
 
 ### 🔗 Enlaces
 
-[Ver ejemplo en vivo](https://github.com/urukaisk-maker){ .md-button target=_blank rel=noopener}
+[Ver ejemplo en vivo](https://github.com/urukaisk-maker){ .md-button target=_blank }
 [Ver ejercicio resuelto](ejercicios/08-apis.md){ .md-button }
 
 ### 📚 Capítulos relacionados
@@ -536,7 +536,7 @@ mi-blog/
 
 ### 🚀 Pasos
 
-1. Elige generador: [Astro](https://astro.build){ target=_blank rel=noopener} es la opción más moderna.
+1. Elige generador: [Astro](https://astro.build){ target=_blank } es la opción más moderna.
 2. `npm create astro@latest` y configura el proyecto.
 3. Escribe 3 posts en `src/content/blog/`.
 4. Crea `index.astro` con el listado.
@@ -574,7 +574,7 @@ mi-blog/
 
 ### 🔗 Enlaces
 
-[Ver ejemplo en vivo](https://github.com/urukaisk-maker){ .md-button target=_blank rel=noopener}
+[Ver ejemplo en vivo](https://github.com/urukaisk-maker){ .md-button target=_blank }
 [Ver ejercicio resuelto](ejercicios/09-despliegue.md){ .md-button }
 
 ### 📚 Capítulos relacionados
@@ -713,7 +713,7 @@ export default router;
 
 ### 🔗 Enlaces
 
-[Ver ejemplo en vivo](https://github.com/urukaisk-maker){ .md-button target=_blank rel=noopener}
+[Ver ejemplo en vivo](https://github.com/urukaisk-maker){ .md-button target=_blank }
 [Ver ejercicio resuelto](ejercicios/19-fullstack-node.md){ .md-button }
 
 ### 📚 Capítulos relacionados

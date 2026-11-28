@@ -11,7 +11,7 @@ description: "Ejercicio resuelto 09: 09 — Despliegue. Solución comentada paso
 ## 🎯 Objetivo
 
 1. Crea un repositorio en GitHub.
-2. Sube un `index.html` con un "Hola, mundo".
+2. Sube un \`index.html\` con un "Hola, mundo".
 3. Activa GitHub Pages.
 4. Verifica que la web es accesible.
 
@@ -19,7 +19,7 @@ description: "Ejercicio resuelto 09: 09 — Despliegue. Solución comentada paso
 
 ## 💡 Solución
 
-```bash
+\`\`\`bash
 # 1. Crear repo local
 mkdir mi-web && cd mi-web
 echo "<h1>Hola, mundo</h1>" > index.html
@@ -33,7 +33,7 @@ git commit -m "feat: primera versión"
 git remote add origin https://github.com/tu-usuario/mi-web.git
 git branch -M main
 git push -u origin main
-```
+\`\`\`
 
 **En GitHub**:
 
@@ -42,7 +42,7 @@ git push -u origin main
 3. Branch: main, carpeta / (root).
 4. Save.
 
-Tu web estará en `https://tu-usuario.github.io/mi-web/`.
+Tu web estará en \`https://tu-usuario.github.io/mi-web/\`.
 
 ---
 
@@ -57,7 +57,7 @@ Tu web estará en `https://tu-usuario.github.io/mi-web/`.
 ## 🚀 Retos extra
 
 - [ ] Añade un dominio personalizado.
-- [ ] Añade un archivo `CNAME`.
+- [ ] Añade un archivo \`CNAME\`.
 - [ ] Configura un workflow de GitHub Actions para desplegar automáticamente.
 
 ---

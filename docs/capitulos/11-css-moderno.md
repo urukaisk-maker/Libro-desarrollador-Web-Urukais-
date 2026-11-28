@@ -41,7 +41,7 @@ CSS ha evolucionado muchísimo en los últimos años. Lo que antes requería Jav
 ### Ventajas
 
 - **Tematización**: cambia una variable y se actualiza todo.
-- **Modo oscuro**: redefine las variables en `[data-theme="dark"]`.
+- **Modo oscuro**: redefine las variables en \`[data-theme="dark"]\`.
 - **Legibilidad**: nombres descriptivos en lugar de valores mágicos.
 
 ```css
@@ -72,7 +72,7 @@ h1 {
 }
 ```
 
-`clamp(min, ideal, max)` es perfecto para tipografía fluida.
+\`clamp(min, ideal, max)\` es perfecto para tipografía fluida.
 
 ### min() y max()
 
@@ -105,7 +105,7 @@ h1 {
 
 ### :where()
 
-Igual que `:is()`, pero con **especificidad 0**:
+Igual que \`:is()\`, pero con **especificidad 0**:
 
 ```css
 :where(h1, h2, h3) {
@@ -128,7 +128,7 @@ Selecciona un elemento que **contiene** otro:
 ```
 
 !!! tip ":has() es un cambio de juego"
-    Antes necesitabas JavaScript para aplicar estilos a un padre según sus hijos. Con `:has()` es CSS puro. Ya está soportado en todos los navegadores modernos.
+    Antes necesitabas JavaScript para aplicar estilos a un padre según sus hijos. Con \`:has()\` es CSS puro. Ya está soportado en todos los navegadores modernos.
 
 ### :not()
 
@@ -288,7 +288,7 @@ Las **container queries** permiten aplicar estilos según el tamaño del **conte
 ```
 
 !!! warning "Accesibilidad en animaciones"
-    Algunas personas sufren mareos con animaciones. Respeta `prefers-reduced-motion` siempre que puedas.
+    Algunas personas sufren mareos con animaciones. Respeta \`prefers-reduced-motion\` siempre que puedas.
 
 ---
 

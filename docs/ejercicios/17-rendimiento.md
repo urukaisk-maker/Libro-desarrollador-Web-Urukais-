@@ -14,21 +14,21 @@ Optimiza una página con 10 imágenes para que:
 
 1. Solo carguen cuando se acerquen al viewport.
 2. Usen formatos modernos.
-3. Tengan `width` y `height` para evitar CLS.
+3. Tengan \`width\` y \`height\` para evitar CLS.
 
 ---
 
 ## 💡 Solución
 
-```html
+\`\`\`html
 <div class="galeria">
   <img src="img1.webp" alt="Imagen 1" loading="lazy" width="400" height="300">
   <img src="img2.webp" alt="Imagen 2" loading="lazy" width="400" height="300">
   <!-- ... -->
 </div>
-```
+\`\`\`
 
-```html
+\`\`\`html
 <!-- Con srcset para responsive -->
 <img
   src="foto-800.webp"
@@ -39,15 +39,15 @@ Optimiza una página con 10 imágenes para que:
   width="800"
   height="600"
 >
-```
+\`\`\`
 
 ---
 
 ## 🧠 Conceptos clave
 
-- `loading="lazy"`: carga diferida.
-- `width` y `height`: reservan espacio, evitan CLS.
-- `srcset` y `sizes`: imágenes responsive.
+- \`loading="lazy"\`: carga diferida.
+- \`width\` y \`height\`: reservan espacio, evitan CLS.
+- \`srcset\` y \`sizes\`: imágenes responsive.
 - WebP/AVIF: formatos modernos más ligeros.
 
 ---
@@ -55,7 +55,7 @@ Optimiza una página con 10 imágenes para que:
 ## 🚀 Retos extra
 
 - [ ] Convierte las imágenes a WebP con [Squoosh](https://squoosh.app/).
-- [ ] Añade `<picture>` con fallback JPG.
+- [ ] Añade \`<picture>\` con fallback JPG.
 - [ ] Mide el LCP antes y después con Lighthouse.
 
 ---

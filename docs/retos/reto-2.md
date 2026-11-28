@@ -72,11 +72,11 @@ body.dark .card { background: #2a2342; color: #e8e5f5; }</textarea>
 </div>
 
 ??? success "Solución"
-    ```javascript
+    \`\`\`javascript
     document.getElementById('tema').addEventListener('click', () => {
       document.body.classList.toggle('dark');
     });
-    ```
+    \`\`\`
 
 ## 💡 Pistas progresivas
 
@@ -106,9 +106,9 @@ body.dark .card { background: #2a2342; color: #e8e5f5; }</textarea>
 
 ## 🚀 Retos extra
 
-- [ ] Que la foto sea una **imagen real** con `border-radius: 50%`.
+- [ ] Que la foto sea una **imagen real** con \`border-radius: 50%\`.
 - [ ] Que el modo oscuro se **guarde** en localStorage.
-- [ ] Que respete la preferencia del sistema con `prefers-color-scheme`.
+- [ ] Que respete la preferencia del sistema con \`prefers-color-scheme\`.
 
 ---
 

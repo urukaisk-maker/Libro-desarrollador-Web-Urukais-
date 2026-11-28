@@ -54,7 +54,7 @@
 
 ## 📆 Calendario completo
 
-<p class="agenda-calendario-nota">📅 El calendario interactivo está en desarrollo. Mientras tanto, los eventos están en las tablas de esta página.</p>
+<div id="agenda-calendario" class="agenda-calendario"></div>
 
 !!! tip "Suscríbete al calendario"
     Puedes suscribirte a este calendario desde tu app de calendario favorita (Google Calendar, Apple Calendar, Outlook…) para no perderte ningún evento.
@@ -249,7 +249,7 @@ Si quieres organizar un evento conmigo o proponer uno:
 
 ## 📆 Calendario completo
 
-<p class="agenda-calendario-nota">📅 El calendario interactivo está en desarrollo. Mientras tanto, los eventos están en las tablas de esta página.</p>
+<div id="agenda-calendario" class="agenda-calendario"></div>
 
 !!! tip "Suscríbete al calendario"
     Puedes suscribirte a este calendario desde tu app de calendario favorita (Google Calendar, Apple Calendar, Outlook…) para no perderte ningún evento.
@@ -391,3 +391,7 @@ Si quieres organizar un evento conmigo o proponer uno:
 [📖 Volver al índice](index.md){ .md-button }
 
 
+<div markdown="0">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.css">
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js"></script>
+</div>
