@@ -21,14 +21,14 @@ Crea una tarjeta con:
 
 ## 💡 Solución
 
-\`\`\`html
+```html
 <div class="tarjeta">
   <h2>Ana García</h2>
   <p>Desarrolladora frontend</p>
 </div>
-\`\`\`
+```
 
-\`\`\`css
+```css
 body {
   font-family: system-ui, sans-serif;
   display: flex;
@@ -46,23 +46,23 @@ body {
   text-align: center;
   max-width: 300px;
 }
-\`\`\`
+```
 
 ---
 
 ## 🧠 Conceptos clave
 
-- \`border-radius\`: redondea las esquinas.
-- \`box-shadow\`: añade sombra (\`x y blur color\`).
-- \`linear-gradient\`: fondo con degradado.
-- \`text-align: center\`: centra el texto.
+- `border-radius`: redondea las esquinas.
+- `box-shadow`: añade sombra (`x y blur color`).
+- `linear-gradient`: fondo con degradado.
+- `text-align: center`: centra el texto.
 
 ---
 
 ## 🚀 Retos extra
 
 - [ ] Añade una animación al hacer hover.
-- [ ] Cambia el color según el tema del sistema con \`prefers-color-scheme\`.
+- [ ] Cambia el color según el tema del sistema con `prefers-color-scheme`.
 - [ ] Convierte la tarjeta en un componente reutilizable.
 
 ---

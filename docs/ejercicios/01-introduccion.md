@@ -14,13 +14,13 @@ Crea una página HTML que muestre:
 
 1. Un título con tu nombre.
 2. Un párrafo con una breve presentación.
-3. Un botón que, al pulsarlo, muestre un \`alert\` con un saludo.
+3. Un botón que, al pulsarlo, muestre un `alert` con un saludo.
 
 ---
 
 ## 💡 Solución
 
-\`\`\`html
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -39,25 +39,25 @@ Crea una página HTML que muestre:
   </script>
 </body>
 </html>
-\`\`\`
+```
 
 ---
 
 ## 🧠 Conceptos clave
 
-- \`<!DOCTYPE html>\`: indica al navegador que es HTML5.
-- \`<h1>\`: título principal (solo uno por página).
-- \`<button id="saludo">\`: el \`id\` permite seleccionarlo desde JS.
-- \`document.getElementById()\`: selecciona un elemento por su id.
-- \`addEventListener('click', ...)\`: escucha el evento de clic.
+- `<!DOCTYPE html>`: indica al navegador que es HTML5.
+- `<h1>`: título principal (solo uno por página).
+- `<button id="saludo">`: el `id` permite seleccionarlo desde JS.
+- `document.getElementById()`: selecciona un elemento por su id.
+- `addEventListener('click', ...)`: escucha el evento de clic.
 
 ---
 
 ## 🚀 Retos extra
 
 - [ ] Añade un segundo botón que cambie el color del título.
-- [ ] Pide el nombre al usuario con \`prompt()\` y salúdalo.
-- [ ] Añade una imagen con \`<img>\`.
+- [ ] Pide el nombre al usuario con `prompt()` y salúdalo.
+- [ ] Añade una imagen con `<img>`.
 
 ---
 

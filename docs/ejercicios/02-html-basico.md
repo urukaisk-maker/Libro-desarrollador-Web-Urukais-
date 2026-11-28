@@ -12,15 +12,15 @@ description: "Ejercicio resuelto 02: 02 — HTML básico. Solución comentada pa
 
 Crea una página con:
 
-1. \`<header>\` con un título y un \`<nav>\` con 3 enlaces.
-2. \`<main>\` con un \`<article>\` y un \`<aside>\`.
-3. \`<footer>\` con un copyright.
+1. `<header>` con un título y un `<nav>` con 3 enlaces.
+2. `<main>` con un `<article>` y un `<aside>`.
+3. `<footer>` con un copyright.
 
 ---
 
 ## 💡 Solución
 
-\`\`\`html
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -57,22 +57,22 @@ Crea una página con:
   </footer>
 </body>
 </html>
-\`\`\`
+```
 
 ---
 
 ## 🧠 Conceptos clave
 
 - **Etiquetas semánticas**: describen qué es cada parte.
-- \`<header>\`, \`<nav>\`, \`<main>\`, \`<article>\`, \`<aside>\`, \`<footer>\`.
+- `<header>`, `<nav>`, `<main>`, `<article>`, `<aside>`, `<footer>`.
 - Cada una tiene un propósito y mejora accesibilidad + SEO.
 
 ---
 
 ## 🚀 Retos extra
 
-- [ ] Añade una imagen con \`<figure>\` y \`<figcaption>\`.
-- [ ] Añade una tabla con \`<table>\`.
+- [ ] Añade una imagen con `<figure>` y `<figcaption>`.
+- [ ] Añade una tabla con `<table>`.
 - [ ] Añade un formulario de contacto.
 
 ---

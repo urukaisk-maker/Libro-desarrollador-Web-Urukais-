@@ -131,7 +131,7 @@ Cada reto incluye el nombre del autor (o alias) y una descripción. Si quieres p
 </form>
 
 !!! note \"¿No funciona el formulario?\"
-    Si el formulario no responde, abre un [issue en GitHub](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new) con la etiqueta \`reto\`.
+    Si el formulario no responde, abre un [issue en GitHub](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new) con la etiqueta `reto`.
 
 ---
 
@@ -153,7 +153,7 @@ Cada reto incluye el nombre del autor (o alias) y una descripción. Si quieres p
 Si has resuelto un reto, comparte tu solución:
 
 - **GitHub Discussions**: [Ir a Discussions](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/discussions)
-- **Twitter/X**: usa el hashtag \`#LibroDelDesarrolladorWeb\`
+- **Twitter/X**: usa el hashtag `#LibroDelDesarrolladorWeb`
 - **CodePen/StackBlitz**: pega el enlace en el hilo del reto
 
 Las soluciones más creativas aparecerán destacadas en esta página.

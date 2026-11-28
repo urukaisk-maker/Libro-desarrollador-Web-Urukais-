@@ -5,10 +5,14 @@ on:
     - cron: "0 6 * * 0"   # Cada domingo a las 06:00 UTC
   workflow_dispatch:       # También se puede lanzar a mano desde Actions
 
+permissions:
+  contents: read
+
 jobs:
   linkChecker:
     name: Comprobar enlaces en docs/
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -16,5 +20,17 @@ jobs:
       - name: Revisar enlaces con Lychee
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --verbose --no-progress --exclude "127.0.0.1" --exclude "localhost" --exclude "api.example.com" "docs/**/*.md" "README.md"
+          args: >-
+            --verbose --no-progress
+            --accept 200,206,301,302,403,429
+            --max-retries 3
+            --timeout 20
+            --exclude-path site
+            --exclude-path .venv
+            --exclude "127.0.0.1"
+            --exclude "localhost"
+            --exclude "api.example.com"
+            --exclude "giscus.app"
+            --exclude "substack.com"
+            "docs/**/*.md" "README.md"
           fail: false

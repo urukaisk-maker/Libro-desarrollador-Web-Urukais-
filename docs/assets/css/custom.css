@@ -631,186 +631,6 @@ body {
 }
 
 /* ============================================
-12. NEWSLETTER MODAL
-   ============================================ */
-.newsletter-modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(6px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 99999;
-  padding: 1rem;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.newsletter-modal-overlay.active {
-  display: flex;
-  opacity: 1;
-}
-
-.newsletter-modal {
-  background: linear-gradient(135deg, #1e293b, #0f172a);
-  border-radius: 20px;
-  padding: 2.5rem;
-  max-width: 480px;
-  width: 100%;
-  border: 1px solid rgba(167, 139, 250, 0.3);
-  box-shadow: var(--uru-shadow-lg);
-  position: relative;
-  transform: scale(0.9);
-  transition: transform 0.3s ease;
-}
-
-.newsletter-modal-overlay.active .newsletter-modal {
-  transform: scale(1);
-}
-
-.newsletter-modal__close {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  background: transparent;
-  border: none;
-  color: #94a3b8;
-  font-size: 1.5rem;
-  cursor: pointer;
-  line-height: 1;
-  padding: 0.25rem 0.5rem;
-  transition: color 0.2s;
-}
-
-.newsletter-modal__close:hover {
-  color: white;
-}
-
-.newsletter-modal__icon {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-}
-
-.newsletter-modal__title {
-  font-size: 1.5rem;
-  font-weight: 800;
-  margin: 0 0 0.75rem;
-  background: var(--uru-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.newsletter-modal__text {
-  color: #cbd5e1;
-  margin: 0 0 1.5rem;
-  line-height: 1.6;
-}
-
-.newsletter-modal__cta {
-  display: block;
-  background: var(--uru-gradient);
-  color: #0f172a;
-  padding: 0.9rem;
-  border-radius: 12px;
-  font-weight: 700;
-  text-decoration: none;
-  text-align: center;
-  transition: transform 0.2s;
-}
-
-.newsletter-modal__cta:hover {
-  transform: translateY(-2px);
-  color: #0f172a;
-}
-
-.newsletter-modal__skip {
-  display: block;
-  text-align: center;
-  margin-top: 1rem;
-  color: #64748b;
-  font-size: 0.85rem;
-  text-decoration: none;
-}
-
-.newsletter-modal__skip:hover {
-  color: #94a3b8;
-}
-
-/* ============================================
-13. BANNER DE COOKIES
-   ============================================ */
-.cookie-banner {
-  position: fixed;
-  bottom: 1rem;
-  left: 1rem;
-  right: 1rem;
-  max-width: 480px;
-  background: var(--md-default-bg-color);
-  border: 1px solid var(--md-default-fg-color--lightest);
-  border-radius: 12px;
-  box-shadow: var(--uru-shadow-md);
-  padding: 1.25rem;
-  display: none;
-  flex-direction: column;
-  gap: 1rem;
-  z-index: 9998;
-  animation: slideUp 400ms ease-out;
-}
-
-@keyframes slideUp {
-  from { transform: translateY(100%); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
-}
-
-.cookie-banner p {
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--md-default-fg-color);
-  line-height: 1.5;
-}
-
-.cookie-banner a {
-  color: var(--md-primary-fg-color);
-  text-decoration: underline;
-}
-
-.cookie-banner__actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.5rem;
-}
-
-.cookie-banner__btn {
-  background: var(--md-primary-fg-color);
-  color: white;
-  border: none;
-  padding: 0.6rem 1.5rem;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 0.85rem;
-  transition: background 0.15s;
-}
-
-.cookie-banner__btn:hover {
-  background: var(--md-accent-fg-color);
-}
-
-.cookie-banner__btn--secondary {
-  background: transparent;
-  color: var(--md-default-fg-color);
-  border: 1px solid var(--md-default-fg-color--lightest);
-}
-
-.cookie-banner__btn--secondary:hover {
-  background: var(--md-default-fg-color--lightest);
-  color: var(--md-default-fg-color);
-}
-
-/* ============================================
 14. GAMIFICACIÓN (botón completado, badge toast)
    ============================================ */
 .chapter-complete-wrapper {
@@ -908,6 +728,11 @@ body {
   font-weight: 500;
 }
 
+/* El feedback va DESPUÉS de las opciones: sin margen superior duplicado. */
+.quiz-question p.quiz-feedback {
+  margin-bottom: 0;
+}
+
 .quiz-option {
   display: block;
   width: 100%;
@@ -983,9 +808,48 @@ body {
 }
 
 .quiz-feedback {
-  margin-top: 1rem;
+  margin: 0.6rem 0 0;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+}
+
+.quiz-feedback.is-correct {
+  color: #15803d;
+}
+
+.quiz-feedback.is-wrong {
+  color: #b91c1c;
+}
+
+[data-md-color-scheme="slate"] .quiz-feedback.is-correct {
+  color: #86efac;
+}
+
+[data-md-color-scheme="slate"] .quiz-feedback.is-wrong {
+  color: #fca5a5;
+}
+
+.quiz-question.answered .quiz-option {
+  cursor: default;
+}
+
+.quiz-question.answered .quiz-option:not(.is-correct):not(.is-wrong) {
+  opacity: 0.55;
+}
+
+.quiz-question__number {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--md-primary-fg-color);
+}
+
+.quiz-option:focus-visible {
+  outline: 3px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
 }
 
 /* ============================================
@@ -2627,31 +2491,74 @@ label.md-header__button[for="__drawer"] {
   pointer-events: none;
 }
 
-/* ---------- Dark mode con animación circular ---------- */
-@supports (view-transition-name: root) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
-    mix-blend-mode: normal;
-  }
-
-  ::view-transition-old(root) {
-    z-index: 1;
-  }
-
-  ::view-transition-new(root) {
-    z-index: 9999;
-    animation: circle-reveal 600ms cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  @keyframes circle-reveal {
-    from {
-      clip-path: circle(0% at var(--theme-toggle-x, 90%) var(--theme-toggle-y, 5%));
+/* ---------- Dark mode con animación circular ----------
+   El conmutador real es el <form data-md-component="palette"> de Material:
+   dos radios ocultos con <label> visibles. Solo uno de los dos labels se
+   muestra a la vez, así que el cambio de tema funciona sin JavaScript.
+   La animación de "círculo que se expande" la aplica theme-toggle.js con la
+   View Transitions API, pero el cambio de tema no depende de ella.
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (view-transition-name: root) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
     }
-    to {
-      clip-path: circle(150% at var(--theme-toggle-x, 90%) var(--theme-toggle-y, 5%));
+
+    ::view-transition-old(root) {
+      z-index: 1;
+    }
+
+    ::view-transition-new(root) {
+      z-index: 9999;
+      animation: circle-reveal 600ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes circle-reveal {
+      from {
+        clip-path: circle(0% at var(--theme-toggle-x, 90%) var(--theme-toggle-y, 5%));
+      }
+      to {
+        clip-path: circle(150% at var(--theme-toggle-x, 90%) var(--theme-toggle-y, 5%));
+      }
     }
   }
+}
+
+/* Los radios del conmutador son invisibles (clase .md-option) y no reciben
+   foco de forma cómoda: hacemos que el label muestre un anillo de foco. */
+.md-header__option .md-option:focus-visible + label {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------- Banner de consentimiento (Material) ---------- */
+.md-consent__inner {
+  border-top: 3px solid var(--md-primary-fg-color);
+}
+
+.md-consent__form {
+  font-size: 0.8rem;
+}
+
+.md-consent__form h4 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.md-consent__controls .md-button {
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* Enlace permanente para reabrir las preferencias de privacidad desde el
+   footer (los navegadores no permiten "reabrir" el banner sin JS, así que
+   el footer enlaza a #__consent y lo destapamos con CSS :target). */
+.md-consent:target,
+.md-consent:has(a[href="#__consent"]:target) {
+  display: block;
 }
 
 /* ---------- Footer enriquecido ---------- */
@@ -3726,8 +3633,7 @@ label.md-header__button[for="__drawer"] {
   .md-footer,
   .md-top,
   .reading-progress,
-  .newsletter-modal-overlay,
-  .cookie-banner,
+  .md-consent,
   .badge-toast,
   .uru-logro-toast,
   .uru-pm,
@@ -3853,8 +3759,7 @@ html body {
 @media screen and (max-width: 59.9375em) {
   .md-header__button,
   .md-search__icon,
-  .newsletter-modal__close,
-  .cookie-banner__btn,
+  .md-consent__controls .md-button,
   .uru-pm__link,
   .uru-pm__action,
   .md-tabs__link {
@@ -4039,4 +3944,95 @@ html body {
 .md-typeset .grid.cards.tilt-cards > ul > li a span {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Aviso de accesibilidad: "se abre en una pestaña nueva" para lectores de
+   pantalla, añadido por external-links.js. No ocupa espacio visual. */
+.visually-hidden-newtab {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Aviso de actualización del Service Worker (toast inferior accesible). */
+.sw-update-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: min(94vw, 30rem);
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: var(--md-default-fg-color);
+  color: var(--md-default-bg-color);
+  box-shadow: var(--uru-shadow-md);
+  font-size: 0.85rem;
+  z-index: 100000;
+  animation: sw-toast-in 240ms ease-out;
+}
+
+@keyframes sw-toast-in {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.sw-update-toast__btn {
+  border: none;
+  border-radius: 8px;
+  padding: 0.4rem 0.85rem;
+  background: var(--md-primary-fg-color);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sw-update-toast__close {
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.15rem;
+  opacity: 0.7;
+}
+
+.sw-update-toast__close:hover {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-update-toast { animation: none; }
+}
+
+
+/* ---------- Imágenes de proyecto: no descargar de más ----------
+   Las capturas móviles (1820px) se muestran como mucho a 420px. Con
+   `content-visibility` el navegador se ahorra pintarlas fuera de pantalla,
+   y `max-width` evita que se estiren en pantallas grandes. */
+.md-typeset img[src*="/img/"] {
+  max-width: 100%;
+  height: auto;
+}
+
+.md-typeset img[src*="gaming"],
+.md-typeset img[src*="guardianes"],
+.md-typeset img[src*="musica"],
+.md-typeset img[src*="navidad"],
+.md-typeset img[src*="soloist"],
+.md-typeset img[src*="tecnometal"] {
+  max-width: 420px;
+  content-visibility: auto;
+  contain-intrinsic-size: 420px 260px;
 }

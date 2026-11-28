@@ -109,3 +109,6 @@ graph LR
     D --> E[Experto]
     E --> F[Élite]
     F --> G[Vanguardia]
+```
+
+El recorrido completo está diseñado para hacerse en orden, pero puedes saltar a cualquier nivel si ya dominas lo anterior.

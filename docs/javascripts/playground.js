@@ -11,6 +11,11 @@
    * Inicializa un editor playground individual
    * @param {HTMLElement} container - Elemento contenedor .playground o .playground-ejercicio
    */
+  // Permisos del iframe: solo lo imprescindible para que el ejemplo funcione.
+  // Nada de allow-same-origin (eso permitiría al código del usuario leer el DOM
+  // del libro y su localStorage). Sin allow-top-navigation no puede redirigir.
+  const SANDBOX = 'allow-scripts allow-modals allow-forms allow-popups';
+
   function initPlayground(container) {
     // Detectar tipo de playground
     const isExercise = container.classList.contains('playground-ejercicio');
@@ -42,9 +47,9 @@
 
     // Ejecutar código
     function run() {
-      const html = container.querySelector(`textarea[data-lang="html"]`).value;
-      const css = container.querySelector(`textarea[data-lang="css"]`).value;
-      const js = container.querySelector(`textarea[data-lang="js"]`).value;
+      const html = (container.querySelector('textarea[data-lang="html"]') || {}).value || '';
+      const css = (container.querySelector('textarea[data-lang="css"]') || {}).value || '';
+      const js = (container.querySelector('textarea[data-lang="js"]') || {}).value || '';
 
       const content = `
 <!DOCTYPE html>
@@ -57,31 +62,50 @@
 <body>
   ${html}
   <script>
-    try {
-      ${js}
-    } catch (e) {
-      console.error(e);
-      document.body.innerHTML += '<pre style="color:red;padding:1rem;background:#fee;">' + e.message + '</pre>';
-    }
+    'use strict';
+    (function () {
+      // Muestra el error en el propio iframe sin tocar el DOM del libro.
+      function mostrarError(mensaje) {
+        var pre = document.createElement('pre');
+        pre.style.cssText = 'color:#b91c1c;background:#fee2e2;padding:.75rem 1rem;' +
+                            'border-radius:6px;margin:1rem;white-space:pre-wrap;font-size:.85rem';
+        pre.textContent = 'Error en tu código: ' + mensaje;
+        document.body.appendChild(pre);
+      }
+      window.addEventListener('error', function (e) {
+        mostrarError(e.message || 'error desconocido');
+      });
+      try {
+        ${js}
+      } catch (e) {
+        mostrarError(e && e.message ? e.message : String(e));
+      }
+    })();
   <\/script>
 </body>
 </html>`;
 
+      output.setAttribute('sandbox', SANDBOX);
+      output.removeAttribute('allow');
       output.srcdoc = content;
     }
 
     // Reiniciar a valores por defecto (solo en playground principal)
     if (resetBtn) {
+      const taHtml = container.querySelector('textarea[data-lang="html"]');
+      const taCss = container.querySelector('textarea[data-lang="css"]');
+      const taJs = container.querySelector('textarea[data-lang="js"]');
+
       const defaults = {
-        html: container.querySelector('textarea[data-lang="html"]').getAttribute('data-default') || container.querySelector('textarea[data-lang="html"]').value,
-        css: container.querySelector('textarea[data-lang="css"]').getAttribute('data-default') || container.querySelector('textarea[data-lang="css"]').value,
-        js: container.querySelector('textarea[data-lang="js"]').getAttribute('data-default') || container.querySelector('textarea[data-lang="js"]').value,
+        html: (taHtml && (taHtml.getAttribute('data-default') || taHtml.value)) || '',
+        css: (taCss && (taCss.getAttribute('data-default') || taCss.value)) || '',
+        js: (taJs && (taJs.getAttribute('data-default') || taJs.value)) || '',
       };
 
       resetBtn.addEventListener('click', () => {
-        container.querySelector('textarea[data-lang="html"]').value = defaults.html;
-        container.querySelector('textarea[data-lang="css"]').value = defaults.css;
-        container.querySelector('textarea[data-lang="js"]').value = defaults.js;
+        if (taHtml) taHtml.value = defaults.html;
+        if (taCss) taCss.value = defaults.css;
+        if (taJs) taJs.value = defaults.js;
         run();
       });
     }

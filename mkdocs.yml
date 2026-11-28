@@ -184,12 +184,14 @@ nav:
       - 💬 Contacto: contacto.md
       - 🎤 Entrevistas / Agradecimientos: agradecimientos.md
       - 📄 Licencia: licencia.md
+      - 🔒 Seguridad: seguridad.md
       - 👤 Sobre el autor: autor.md
 
 plugins:
-  - search
+  - search:
+      lang: es
+      separator: '[\s\-]+'
   - mkdocs-video
-  - meta
 
   - glightbox:
       touchNavigation: true
@@ -227,7 +229,9 @@ plugins:
       add_cover_page: true
 
 hooks:
+  - hooks/copy_js.py
   - hooks/copy_sw.py
+  - hooks/csp_headers.py
 
 
 markdown_extensions:
@@ -266,12 +270,28 @@ extra_javascript:
   - javascripts/theme-toggle.js
   - javascripts/project-menu.js
   - javascripts/playground.js
+  - javascripts/quiz.js
   - javascripts/service-worker-registration.js
   - assets/js/certificado.js
 
 extra:
   generator: false
   comments: true
+
+  # Consentimiento de cookies nativo de Material for MkDocs.
+  # Google Analytics y Giscus NO se cargan hasta que el visitante lo acepta.
+  consent:
+    title: Tu privacidad
+    description: >-
+      Este sitio carga Google Analytics para saber qué capítulos se leen más y
+      Giscus para los comentarios. Ambos son opcionales: el libro funciona
+      igual de bien si los rechazas.
+    actions:
+      - accept
+      - reject
+    cookies:
+      analytics: Google Analytics
+      github: Comentarios (GitHub Giscus)
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/urukaisk-maker

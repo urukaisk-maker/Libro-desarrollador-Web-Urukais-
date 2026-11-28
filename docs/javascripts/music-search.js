@@ -51,15 +51,29 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderHistory() {
     if (!historyEl) return;
     const history = getHistory();
-    if (!history.length) {
-      historyEl.innerHTML = '';
-      return;
-    }
-    historyEl.innerHTML = `
-      <span class="music-history__label">Recientes:</span>
-      ${history.map(q => `<button class="music-history__chip" data-history="${q.replace(/"/g, '&quot;')}">${q}</button>`).join('')}
-      <button class="music-history__clear" data-clear-history>Limpiar</button>
-    `;
+    historyEl.replaceChildren();
+    if (!history.length) return;
+
+    const label = document.createElement('span');
+    label.className = 'music-history__label';
+    label.textContent = 'Recientes:';
+    historyEl.appendChild(label);
+
+    history.forEach((q) => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'music-history__chip';
+      chip.dataset.history = q;          // dataset escapa solo; no hay HTML
+      chip.textContent = q;              // texto, nunca interpretado como HTML
+      historyEl.appendChild(chip);
+    });
+
+    const clear = document.createElement('button');
+    clear.type = 'button';
+    clear.className = 'music-history__clear';
+    clear.dataset.clearHistory = '';
+    clear.textContent = 'Limpiar';
+    historyEl.appendChild(clear);
   }
 
   if (historyEl) {
@@ -78,6 +92,21 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ---------- Utilidades ----------
+  // Solo aceptamos carátulas https de dominios de iTunes/Apple: una URL
+  // maliciosa en artworkUrl podría cargar contenido de un tercero.
+  const ALLOWED_ARTWORK_HOST = /(^|\.)(mzstatic\.com|apple\.com)$/i;
+
+  function safeArtwork(url) {
+    try {
+      const parsed = new URL(String(url), window.location.href);
+      if (parsed.protocol !== 'https:') return 'assets/favicon.svg';
+      if (!ALLOWED_ARTWORK_HOST.test(parsed.hostname)) return 'assets/favicon.svg';
+      return parsed.href;
+    } catch {
+      return 'assets/favicon.svg';
+    }
+  }
+
   const fmt = (s) => {
     if (!isFinite(s) || s < 0) return '0:00';
     const m = Math.floor(s / 60);
@@ -115,7 +144,9 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const url = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&limit=8`;
       const res = await fetch(url);
+      if (!res.ok) throw new Error(`iTunes ${res.status}`);
       const data = await res.json();
+      if (!data || !Array.isArray(data.results)) throw new Error('respuesta inesperada');
       const tracks = data.results.filter(t => t.previewUrl);
       if (!tracks.length) {
         results.innerHTML = '<p>Sin resultados con preview disponible.</p>';
@@ -126,22 +157,48 @@ document.addEventListener('DOMContentLoaded', () => {
 
       playlist = tracks.map(t => ({
         preview: `${AUDIO_PROXY}?url=${encodeURIComponent(t.previewUrl)}`,
-        title: t.trackName,
-        artist: t.artistName,
-        artwork: t.artworkUrl100 || t.artworkUrl60
+        title: String(t.trackName || 'Sin título'),
+        artist: String(t.artistName || 'Artista desconocido'),
+        artwork: safeArtwork(t.artworkUrl100 || t.artworkUrl60)
       }));
       currentIndex = -1;
 
-      results.innerHTML = tracks.map((t, i) => `
-        <div class="music-result" data-track-index="${i}">
-          <img src="${t.artworkUrl60}" alt="" width="40" height="40" style="border-radius:6px;">
-          <div class="music-result__info">
-            <strong>${t.trackName}</strong>
-            <span>${t.artistName}</span>
-          </div>
-          <button class="md-button md-button--primary" data-index="${i}">▶ Escuchar</button>
-        </div>
-      `).join('');
+      // Pintamos con DOM API: los nombres de canción/artista vienen de una API
+      // externa y NUNCA deben interpretarse como HTML (riesgo de XSS).
+      const fragment = document.createDocumentFragment();
+      playlist.forEach((track, i) => {
+        const row = document.createElement('div');
+        row.className = 'music-result';
+        row.dataset.trackIndex = String(i);
+
+        const img = document.createElement('img');
+        img.src = track.artwork;
+        img.alt = '';                     // decorativa: el título está al lado
+        img.width = 40;
+        img.height = 40;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.className = 'music-result__art';
+
+        const info = document.createElement('div');
+        info.className = 'music-result__info';
+        const strong = document.createElement('strong');
+        strong.textContent = track.title;
+        const span = document.createElement('span');
+        span.textContent = track.artist;
+        info.append(strong, span);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'md-button md-button--primary';
+        btn.dataset.index = String(i);
+        btn.textContent = '▶ Escuchar';
+        btn.setAttribute('aria-label', `Escuchar ${track.title} de ${track.artist}`);
+
+        row.append(img, info, btn);
+        fragment.appendChild(row);
+      });
+      results.replaceChildren(fragment);
     } catch (e) {
       console.error('[music] error búsqueda:', e);
       results.innerHTML = '<p>Error al buscar. Inténtalo de nuevo.</p>';

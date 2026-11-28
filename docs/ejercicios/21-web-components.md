@@ -10,22 +10,22 @@ description: "Ejercicio resuelto 21: 21 — Web Components. Solución comentada 
 
 ## 🎯 Objetivo
 
-Crea un componente \`<mi-tarjeta>\` que:
+Crea un componente `<mi-tarjeta>` que:
 
 1. Use Shadow DOM para encapsular estilos.
-2. Reciba un atributo \`titulo\`.
-3. Use un \`<slot>\` para el contenido.
+2. Reciba un atributo `titulo`.
+3. Use un `<slot>` para el contenido.
 
 ---
 
 ## 💡 Solución
 
-\`\`\`javascript
+```javascript
 class MiTarjeta extends HTMLElement {
   constructor() {
     super();
     const shadow = this.attachShadow({ mode: 'open' });
-    shadow.innerHTML = \`
+    shadow.innerHTML = `
       <style>
         .card {
           background: #6a5acd;
@@ -38,33 +38,33 @@ class MiTarjeta extends HTMLElement {
         <h3>${this.getAttribute('titulo') || 'Tarjeta'}</h3>
         <slot></slot>
       </div>
-    \`;
+    `;
   }
 }
 
 customElements.define('mi-tarjeta', MiTarjeta);
-\`\`\`
+```
 
-\`\`\`html
+```html
 <mi-tarjeta titulo="Hola">Contenido del slot</mi-tarjeta>
-\`\`\`
+```
 
 ---
 
 ## 🧠 Conceptos clave
 
-- \`attachShadow({ mode: 'open' })\`: crea el Shadow DOM.
-- \`<slot>\`: inyecta contenido externo.
-- \`customElements.define()\`: registra el componente.
+- `attachShadow({ mode: 'open' })`: crea el Shadow DOM.
+- `<slot>`: inyecta contenido externo.
+- `customElements.define()`: registra el componente.
 - Los estilos del Shadow DOM no se filtran fuera.
 
 ---
 
 ## 🚀 Retos extra
 
-- [ ] Añade un atributo observado con \`observedAttributes\`.
+- [ ] Añade un atributo observado con `observedAttributes`.
 - [ ] Añade un evento personalizado al hacer clic.
-- [ ] Usa un \`<template>\` para el markup.
+- [ ] Usa un `<template>` para el markup.
 
 ---
 

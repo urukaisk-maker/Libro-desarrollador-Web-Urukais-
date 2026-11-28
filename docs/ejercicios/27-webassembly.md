@@ -10,14 +10,14 @@ description: "Ejercicio resuelto 27: 27 — WebAssembly. Solución comentada pas
 
 ## 🎯 Objetivo
 
-1. Carga un módulo \`.wasm\` con \`WebAssembly.instantiateStreaming\`.
+1. Carga un módulo `.wasm` con `WebAssembly.instantiateStreaming`.
 2. Llama a una función exportada.
 
 ---
 
 ## 💡 Solución
 
-\`\`\`javascript
+```javascript
 async function cargarWasm() {
   const { instance } = await WebAssembly.instantiateStreaming(
     fetch('modulo.wasm')
@@ -28,21 +28,21 @@ async function cargarWasm() {
 }
 
 cargarWasm().catch(console.error);
-\`\`\`
+```
 
 ---
 
 ## 🧠 Conceptos clave
 
-- \`instantiateStreaming\`: carga y compila en un paso.
-- \`instance.exports\`: funciones exportadas por el módulo.
+- `instantiateStreaming`: carga y compila en un paso.
+- `instance.exports`: funciones exportadas por el módulo.
 - Los tipos en Wasm son números (i32, i64, f32, f64).
 
 ---
 
 ## 🚀 Retos extra
 
-- [ ] Compila Rust a Wasm con \`wasm-pack\`.
+- [ ] Compila Rust a Wasm con `wasm-pack`.
 - [ ] Mide el rendimiento vs JS.
 - [ ] Integra Wasm con un Service Worker.
 

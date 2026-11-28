@@ -10,20 +10,20 @@ description: "Ejercicio resuelto 16: 16 — Testing. Solución comentada paso a 
 
 ## 🎯 Objetivo
 
-Escribe tests para una función \`esPar(n)\` que devuelve \`true\` si \`n\` es par.
+Escribe tests para una función `esPar(n)` que devuelve `true` si `n` es par.
 
 ---
 
 ## 💡 Solución
 
-\`\`\`javascript
+```javascript
 // esPar.js
 export function esPar(n) {
   return n % 2 === 0;
 }
-\`\`\`
+```
 
-\`\`\`javascript
+```javascript
 // esPar.test.js
 import { describe, it, expect } from 'vitest';
 import { esPar } from './esPar.js';
@@ -45,28 +45,28 @@ describe('esPar', () => {
     expect(esPar(-4)).toBe(true);
   });
 });
-\`\`\`
+```
 
-\`\`\`bash
+```bash
 npx vitest run
-\`\`\`
+```
 
 ---
 
 ## 🧠 Conceptos clave
 
-- \`describe\`: agrupa tests.
-- \`it\`: define un test.
-- \`expect(...).toBe(...)\`: aserción.
+- `describe`: agrupa tests.
+- `it`: define un test.
+- `expect(...).toBe(...)`: aserción.
 - Casos límite: 0, negativos.
 
 ---
 
 ## 🚀 Retos extra
 
-- [ ] Añade un test para \`null\` y \`undefined\`.
-- [ ] Usa \`toThrow\` para una función que lance error.
-- [ ] Mide la cobertura con \`npx vitest run --coverage\`.
+- [ ] Añade un test para `null` y `undefined`.
+- [ ] Usa `toThrow` para una función que lance error.
+- [ ] Mide la cobertura con `npx vitest run --coverage`.
 
 ---
 

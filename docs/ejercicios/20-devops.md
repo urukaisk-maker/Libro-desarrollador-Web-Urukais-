@@ -10,7 +10,7 @@ description: "Ejercicio resuelto 20: 20 — DevOps. Solución comentada paso a p
 
 ## 🎯 Objetivo
 
-Crea un workflow que se ejecute en cada push a \`main\` y:
+Crea un workflow que se ejecute en cada push a `main` y:
 
 1. Instale dependencias.
 2. Ejecute tests.
@@ -20,7 +20,7 @@ Crea un workflow que se ejecute en cada push a \`main\` y:
 
 ## 💡 Solución
 
-\`\`\`yaml
+```yaml
 # .github/workflows/ci.yml
 name: CI
 
@@ -44,17 +44,17 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-\`\`\`
+```
 
 ---
 
 ## 🧠 Conceptos clave
 
-- \`on\`: eventos que disparan el workflow.
-- \`jobs\`: tareas que se ejecutan.
-- \`steps\`: pasos dentro de un job.
-- \`actions/checkout\`: clona el repo.
-- \`actions/setup-node\`: instala Node.js.
+- `on`: eventos que disparan el workflow.
+- `jobs`: tareas que se ejecutan.
+- `steps`: pasos dentro de un job.
+- `actions/checkout`: clona el repo.
+- `actions/setup-node`: instala Node.js.
 
 ---
 

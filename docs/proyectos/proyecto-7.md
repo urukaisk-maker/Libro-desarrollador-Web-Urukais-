@@ -21,7 +21,7 @@ description: "Proyecto 7: Urukais Klick — Metal & Tech. Tutorial paso a paso d
 
 ## 🔗 Enlace
 
-[🤘 Abrir Urukais Klick](https://unique-biscochitos-31bcea.netlify.app/){ .md-button .md-button--primary target=_blank }
+[🤘 Abrir Urukais Klick](https://unique-biscochitos-31bcea.netlify.app/){ .md-button .md-button--primary target=_blank rel=noopener}
 
 [Volver a Mis Proyectos](../proyectos-lectores.md){ .md-button }
 

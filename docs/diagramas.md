@@ -31,7 +31,7 @@
 
 [Ver en el capítulo original](capitulos/01-introduccion.md)
 
-\`\`\`mermaid
+```mermaid
 sequenceDiagram
     participant U as Usuario
     participant N as Navegador
@@ -44,7 +44,7 @@ sequenceDiagram
     B-->>S: Datos
     S-->>N: Respuesta HTML
     N-->>U: Página renderizada
-\`\`\`
+```
 
 **Explicación**: el flujo básico de cualquier aplicación web. El usuario hace una petición, el servidor consulta la base de datos y devuelve el HTML renderizado.
 
@@ -54,14 +54,14 @@ sequenceDiagram
 
 [Ver en el capítulo original](capitulos/07-git.md)
 
-\`\`\`mermaid
+```mermaid
 flowchart LR
     A[main] --> B[feature/nueva]
     B --> C[commits]
     C --> D[Pull Request]
     D --> E[merge a main]
     E --> F[main actualizado]
-\`\`\`
+```
 
 **Explicación**: el flujo típico de trabajo con Git en equipo. Se crea una rama, se hacen commits, se abre un Pull Request y se fusiona a main tras la revisión.
 
@@ -71,7 +71,7 @@ flowchart LR
 
 [Ver en el capítulo original](capitulos/11-css-moderno.md)
 
-\`\`\`mermaid
+```mermaid
 flowchart TB
     A[Navegador] --> B[Estilos del usuario]
     B --> C[!important]
@@ -79,7 +79,7 @@ flowchart TB
     D --> E[Media queries]
     E --> F[Especificidad y @layer]
     F --> G[Estilos del navegador]
-\`\`\`
+```
 
 **Explicación**: el orden de prioridad de la cascada CSS, de menor a mayor. Los estilos del navegador son los más débiles; !important es el más fuerte.
 
@@ -89,7 +89,7 @@ flowchart TB
 
 [Ver en el capítulo original](capitulos/13-modulos-bundlers.md)
 
-\`\`\`mermaid
+```mermaid
 flowchart LR
     A[módulo1.js] --> D[Bundler]
     B[módulo2.js] --> D
@@ -97,7 +97,7 @@ flowchart LR
     D --> E[Tree shaking]
     E --> F[Minificación]
     F --> G[app.min.js único]
-\`\`\`
+```
 
 **Explicación**: un bundler (Vite, Webpack, esbuild) coge todos los módulos, elimina el código no usado (tree shaking), minifica y genera un único archivo optimizado.
 
@@ -107,7 +107,7 @@ flowchart LR
 
 [Ver en el capítulo original](capitulos/16-testing.md)
 
-\`\`\`mermaid
+```mermaid
 flowchart TB
     A[E2E<br/>pocos, lentos] --> B[Integración<br/>algunos]
     B --> C[Unitarios<br/>muchos, rápidos]
@@ -115,7 +115,7 @@ flowchart TB
     style A fill:#dc2626,color:white
     style B fill:#f59e0b,color:white
     style C fill:#16a34a,color:white
-\`\`\`
+```
 
 **Explicación**: la pirámide de testing clásica. Muchos tests unitarios (rápidos), algunos de integración, pocos E2E (lentos).
 
@@ -125,7 +125,7 @@ flowchart TB
 
 [Ver en el capítulo original](capitulos/18-arquitectura.md)
 
-\`\`\`mermaid
+```mermaid
 flowchart TB
     A[src/] --> B[features/]
     A --> C[shared/]
@@ -134,7 +134,7 @@ flowchart TB
     B --> F[carrito/]
     C --> G[components genéricos]
     D --> H[rutas, layouts]
-\`\`\`
+```
 
 **Explicación**: en arquitecturas feature-first, cada funcionalidad vive en su propia carpeta con todo lo que necesita.
 
@@ -144,13 +144,13 @@ flowchart TB
 
 [Ver en el capítulo original](capitulos/19-fullstack-node.md)
 
-\`\`\`mermaid
+```mermaid
 flowchart LR
     A[Cliente<br/>Navegador] -->|HTTPS| B[Servidor<br/>Node.js + Express]
     B -->|Prisma| C[(PostgreSQL)]
     B -->|JWT| A
     B -->|API REST| D[Servicios externos]
-\`\`\`
+```
 
 **Explicación**: una arquitectura full-stack típica con Node.js + Express, base de datos PostgreSQL, autenticación con JWT y conexión a servicios externos.
 
@@ -160,7 +160,7 @@ flowchart LR
 
 [Ver en el capítulo original](capitulos/22-pwa.md)
 
-\`\`\`mermaid
+```mermaid
 sequenceDiagram
     participant U as Usuario
     participant N as Navegador
@@ -181,7 +181,7 @@ sequenceDiagram
         SW-->>N: Sirve respuesta
     end
     N-->>U: Muestra la página
-\`\`\`
+```
 
 **Explicación**: el Service Worker intercepta las peticiones y decide si sirve desde caché (rápido, offline) o desde la red.
 
@@ -191,7 +191,7 @@ sequenceDiagram
 
 [Ver en el capítulo original](capitulos/23-websockets.md)
 
-\`\`\`mermaid
+```mermaid
 sequenceDiagram
     participant C as Cliente
     participant S as Servidor
@@ -209,7 +209,7 @@ sequenceDiagram
     S-->>C: Mensaje
     S-->>C: Mensaje push
     C->>S: Mensaje
-\`\`\`
+```
 
 **Explicación**: HTTP abre una conexión nueva por cada petición. WebSocket abre una conexión persistente y bidireccional.
 
@@ -219,7 +219,7 @@ sequenceDiagram
 
 [Ver en el capítulo original](capitulos/24-animaciones.md)
 
-\`\`\`mermaid
+```mermaid
 flowchart LR
     A[JavaScript] --> B[Style]
     B --> C[Layout]
@@ -228,7 +228,7 @@ flowchart LR
 
     style A fill:#dc2626,color:white
     style E fill:#16a34a,color:white
-\`\`\`
+```
 
 **Explicación**: cuando JavaScript cambia algo, el navegador recalcula estilos, layout, paint y composite. Las animaciones con transform y opacity se saltan layout y paint.
 
@@ -238,7 +238,7 @@ flowchart LR
 
 [Ver en el capítulo original](capitulos/26-seguridad.md)
 
-\`\`\`mermaid
+```mermaid
 flowchart TB
     A[Usuario] -->|HTTPS| B[CDN / Firewall]
     B --> C[Servidor]
@@ -247,7 +247,7 @@ flowchart TB
 
     style A fill:#a78bfa,color:white
     style E fill:#dc2626,color:white
-\`\`\`
+```
 
 **Explicación**: la seguridad es defensa en profundidad. HTTPS en tránsito, firewall/CDN en el borde, validación de entrada en el backend, sanitización antes de guardar.
 
@@ -257,7 +257,7 @@ flowchart TB
 
 [Ver en el capítulo original](capitulos/27-webassembly.md)
 
-\`\`\`mermaid
+```mermaid
 sequenceDiagram
     participant U as Usuario
     participant N as Navegador
@@ -272,7 +272,7 @@ sequenceDiagram
     JS->>W: Llama función exportada
     W-->>JS: Resultado
     JS-->>U: Actualiza la UI
-\`\`\`
+```
 
 **Explicación**: JavaScript pide el binario .wasm, lo instancia y llama a las funciones exportadas.
 
@@ -282,7 +282,7 @@ sequenceDiagram
 
 [Ver en el capítulo original](capitulos/29-webxr.md)
 
-\`\`\`mermaid
+```mermaid
 flowchart TB
     A[Navegador] --> B[navigator.xr]
     B --> C{Session?}
@@ -292,7 +292,7 @@ flowchart TB
     D --> G[Renderizado 3D]
     E --> G
     F --> G
-\`\`\`
+```
 
 **Explicación**: WebXR expone navigator.xr, que permite pedir sesiones de VR, AR o 3D inline.
 
@@ -302,7 +302,7 @@ flowchart TB
 
 [Ver en el capítulo original](capitulos/30-web3.md)
 
-\`\`\`mermaid
+```mermaid
 sequenceDiagram
     participant U as Usuario
     participant W as Wallet
@@ -320,7 +320,7 @@ sequenceDiagram
     B-->>C: Confirmación
     C-->>D: Evento emitido
     D-->>U: Actualiza UI
-\`\`\`
+```
 
 **Explicación**: una dApp se conecta a la wallet del usuario, que firma las transacciones. La transacción viaja a la blockchain y la dApp actualiza la interfaz.
 

@@ -169,3 +169,4 @@ gantt
     Certificados verificables   :p4, 2026-12-01, 2027-01-31
     Sistema de cuentas          :p5, 2027-01-01, 2027-03-31
     Rediseño v2.0               :p6, 2027-04-01, 2027-06-30
+```

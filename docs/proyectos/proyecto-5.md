@@ -24,7 +24,7 @@ description: "Proyecto 5: Pardo Agenda — calendario interactivo. Tutorial paso
 
 ## 🔗 Enlace
 
-[📅 Abrir Pardo Agenda](https://pardo-agenda.netlify.app/){ .md-button .md-button--primary target=_blank }
+[📅 Abrir Pardo Agenda](https://pardo-agenda.netlify.app/){ .md-button .md-button--primary target=_blank rel=noopener}
 
 [Volver a Mis Proyectos](../proyectos-lectores.md){ .md-button }
 
