@@ -1,0 +1,16 @@
+{
+  "name": "urukais-ai-proxy",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Proxy de IA (Workers AI), buscador de iTunes y proxy de audio para el Libro del Desarrollador Web",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:staging": "wrangler deploy --env staging",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

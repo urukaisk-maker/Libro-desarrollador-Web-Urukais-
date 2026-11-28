@@ -21,7 +21,7 @@ description: "Proyecto 1: Urukais Music — plataforma musical con +150 APIs. Tu
 
 ## 🔗 Enlace
 
-[🎵 Abrir Urukais Music](https://thriving-otter-cc1e25.netlify.app/){ .md-button .md-button--primary target=_blank }
+[🎵 Abrir Urukais Music](https://thriving-otter-cc1e25.netlify.app/){ .md-button .md-button--primary target=_blank rel=noopener}
 
 [Volver a Mis Proyectos](../proyectos-lectores.md){ .md-button }
 

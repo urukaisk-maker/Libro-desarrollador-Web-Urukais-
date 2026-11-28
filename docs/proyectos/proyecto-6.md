@@ -22,7 +22,7 @@ description: "Proyecto 6: Los Guardianes Silenciosos. Tutorial paso a paso del L
 
 ## 🔗 Enlace
 
-[👾 Abrir Los Guardianes](https://rad-dolphin-182dfb.netlify.app/){ .md-button .md-button--primary target=_blank }
+[👾 Abrir Los Guardianes](https://rad-dolphin-182dfb.netlify.app/){ .md-button .md-button--primary target=_blank rel=noopener}
 
 [Volver a Mis Proyectos](../proyectos-lectores.md){ .md-button }
 

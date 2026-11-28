@@ -193,11 +193,29 @@ La primera imagen visible (sobre la dobladura) **nunca** debe cargar de forma di
 Con `swap`, el texto salta de lo ancho de la fuente de respaldo a la custom. Esos micro saltos se acumulan en **CLS**.
 
 ```css
-/* ALIJO: reserva el espacio aproximado de Inter antes de que cargue */
+/* BIEN: size-adjust y metric-override acercan las métricas de la fuente de
+   respaldo a las de Inter, así el texto no salta al llegar la fuente real */
 @font-face {
-  font-family: "Inter";
-  src: url("/fonts/inter.woff2") format("woff2");
-  font-ox:
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+body {
+  font-family: "Inter", "Inter Fallback", system-ui, sans-serif;
+}
+```
+
+!!! warning "El error típico"
+    Reservar el espacio de la fuente cambiando `line-height` a mano suele empeorar el problema: el salto aparece en cuanto llega la fuente real. Lo correcto es corregir las **métricas** de la fuente de respaldo con `size-adjust` y `*-override`.
+
+---
+
+## 🧠 Pon a prueba tus conocimientos
+
 <div class="quiz" data-quiz="capitulo-17">
 <div class="quiz-question" data-answer="b">
 <p><strong>1.</strong> ¿Qué mide LCP?</p>

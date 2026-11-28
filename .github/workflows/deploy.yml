@@ -6,12 +6,18 @@ on:
       - master
   workflow_dispatch:
 
+# Permisos mínimos para publicar en Pages.
 permissions:
   contents: write
+
+concurrency:
+  group: deploy-pages
+  cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -35,7 +41,15 @@ jobs:
           pip install -r requirements.txt
 
       - name: Build site
+        env:
+          CI: "true"
+          NO_MKDOCS_2_WARNING: "1"
         run: mkdocs build
+
+      # Un despliegue nunca debe publicar un sitio con enlaces target=_blank
+      # sin noopener o con la CSP rota. La auditoría es la última puerta.
+      - name: Auditoría de seguridad (bloqueante)
+        run: python scripts/security-audit.py --strict
 
       - name: Deploy to GitHub Pages
         run: mkdocs gh-deploy --force

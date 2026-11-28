@@ -1,0 +1,15 @@
+{
+  "generated_by": "hooks/csp_headers.py",
+  "inline_script_hashes": 17,
+  "headers": {
+    "Content-Security-Policy": "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' sha256-/8wPdzX9q0NNJXyA5lzsLojXFpkeaXVxhbfkUOQaWy8= sha256-/K9p2JtEqCycL2fSbEonMakkteWpAHv57x2wndLqMNo= sha256-/nhm8p50KJxvwWLggwJ1OF8Xgq5W/b3iKECITLASfOg= sha256-13LFhE8qFVoZq4DF8NRxOU/d6KvS//wpzJxrBIUP2wA= sha256-2GPaaXANYmbmRfXT99N7pxNcoNqBxQ3XdIqQV1wC32s= sha256-5HNHqJSEG91uLQsc8CxtW7b3RdN7mH1aO5R3V28O2fQ= sha256-8DI24woRHr2Za7X3CYG/KeviqMzstv5yQOf96ylvGJs= sha256-Dby4QDnLE6g2EWfprt8lSUASJ/rMctUNEhjTSPXhNbc= sha256-DrEMJJ29sL7vIloQzly+VUGMxKcBTMII+OfW7Y8AkG4= sha256-OQfXfBx48mWMT++xwMuKTK+eZkee2urOZcbB4hP0cQc= sha256-S1WgpN6ioCKZBAdsXAB0cd8MuyN+o36VEDpcEphxq+E= sha256-apoQPHefCNWjxbCm+HzVDOAW4CSVWhY7VylQjgOFyfk= sha256-bXw+tlMaDpeC+wds7+KfRSd4HWkEGN24fqFKCtiVy64= sha256-exqRXrW/0laiImCrTE8a70vxyyY10FJVIppytLf/dbY= sha256-ppMapdXPIFI2gP+LvBsEW2hyw1bDkoppemYWYJpzj/I= sha256-sTpFaC7B6KqxbJ8GT4z0SgvIyBrDCN7mJUapgAS6Cxs= sha256-xeQ3urDEFdVhHWYKOgIJ12NeNBQArZZ3bFenWZCg/ZM= https://giscus.app https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.mzstatic.com https://*.google-analytics.com https://www.googletagmanager.com; media-src 'self' blob: https://urukais-ai-proxy.urukaisk.workers.dev; connect-src 'self' https://urukais-ai-proxy.urukaisk.workers.dev https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src 'self' https://giscus.app https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; form-action 'self' https://formspree.io; frame-ancestors 'self'; upgrade-insecure-requests",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-XSS-Protection": "0",
+    "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
+    "Cross-Origin-Resource-Policy": "same-origin",
+    "Permissions-Policy": "accelerometer=(), autoplay=(self), camera=(), display-capture=(), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=()"
+  }
+}

@@ -350,8 +350,8 @@ Sigue los pasos del [capítulo 09](09-despliegue.md) para desplegar en GitHub Pa
 
 Tu portfolio estará en:
 
-- \`https://tu-usuario.github.io/portfolio/\` (GitHub Pages)
-- \`https://tu-portfolio.netlify.app\` (Netlify)
+- `https://tu-usuario.github.io/portfolio/` (GitHub Pages)
+- `https://tu-portfolio.netlify.app` (Netlify)
 
 ---
 
@@ -359,11 +359,11 @@ Tu portfolio estará en:
 
 Antes de dar el proyecto por terminado:
 
-- [ ] El **HTML es semántico** (\`header\`, \`nav\`, \`main\`, \`section\`, \`footer\`).
+- [ ] El **HTML es semántico** (`header`, `nav`, `main`, `section`, `footer`).
 - [ ] El **CSS usa variables** y es responsive.
 - [ ] El **modo oscuro** funciona y se guarda en localStorage.
 - [ ] Las **imágenes tienen alt** descriptivo.
-- [ ] Los **enlaces funcionan** (no hay \`href="#"\` vacíos).
+- [ ] Los **enlaces funcionan** (no hay `href="#"` vacíos).
 - [ ] El **contraste** cumple WCAG AA.
 - [ ] **Lighthouse** da más de 90 en Performance, Accessibility, Best Practices y SEO.
 - [ ] El proyecto está **desplegado** y accesible públicamente.

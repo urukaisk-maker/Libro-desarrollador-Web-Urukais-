@@ -21,7 +21,7 @@ Crea un formulario de registro con:
 ## 🧠 Conceptos
 
 - Constraint Validation API
-- Eventos \`input\` y \`blur\`
+- Eventos `input` y `blur`
 - Accesibilidad
 
 ## 🖥️ Editor
@@ -71,7 +71,7 @@ button { padding: .75rem 1.5rem; background: #6a5acd; color: #fff; border: none;
 </div>
 
 ??? success "Solución"
-    \`\`\`javascript
+    ```javascript
     const form = document.getElementById('registro');
     const email = document.getElementById('email');
     const password = document.getElementById('password');
@@ -111,7 +111,7 @@ button { padding: .75rem 1.5rem; background: #6a5acd; color: #fff; border: none;
       const ok = validar(email) && validar(password) && validar(confirmar, () => password.value !== confirmar.value);
       if (ok) alert('¡Registro exitoso!');
     });
-    \`\`\`
+    ```
 
 ## 💡 Pistas progresivas
 

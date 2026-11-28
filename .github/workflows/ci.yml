@@ -5,10 +5,21 @@ on:
     branches: [master, main]
   pull_request:
     branches: [master, main]
+  workflow_dispatch:
+
+# Permisos mínimos: solo necesitamos leer el código.
+permissions:
+  contents: read
+
+# Si llega un push nuevo, cancelamos la ejecución antigua del mismo ref.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -21,8 +32,47 @@ jobs:
 
       - name: Install dependencies
         run: |
+          python -m pip install --upgrade pip
           pip install -r requirements.txt
 
       - name: Build (strict)
-        run: |
-          mkdocs build --strict
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+        run: mkdocs build --strict
+
+      - name: Auditoría de seguridad estática
+        run: python scripts/security-audit.py --strict
+
+      - name: Tests del sitio compilado
+        run: python -m unittest discover -s tests -v
+
+      - name: Guardar informe de auditoría
+        if: always()
+        run: python scripts/security-audit.py --json > security-report.json
+
+      - name: Subir informe como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-report
+          path: security-report.json
+          retention-days: 30
+
+  worker:
+    name: Worker · Proxy IA y audio
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: workers/urukais-ai-proxy
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Tests del Worker (node:test)
+        run: node --test test/*.test.js

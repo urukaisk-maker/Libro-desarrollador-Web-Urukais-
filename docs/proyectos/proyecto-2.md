@@ -27,7 +27,7 @@ description: "Proyecto 2: Remedios Naturales — Urukais Klick. Tutorial paso a 
 
 ## 🔗 Enlace
 
-[🌿 Abrir Remedios Naturales](https://statuesque-khapse-0c2c91.netlify.app/){ .md-button .md-button--primary target=_blank }
+[🌿 Abrir Remedios Naturales](https://statuesque-khapse-0c2c91.netlify.app/){ .md-button .md-button--primary target=_blank rel=noopener}
 
 [Volver a Mis Proyectos](../proyectos-lectores.md){ .md-button }
 

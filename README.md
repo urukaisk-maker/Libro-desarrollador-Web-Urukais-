@@ -59,10 +59,11 @@ No es solo un libro de texto; es un **entorno de aprendizaje interactivo** con q
 - **📁 7 proyectos guiados**: tutoriales paso a paso (Lista de Tareas, Portfolio, El Niño…) con checklist QA.
 - **📊 14 diagramas de arquitectura**: creados con Mermaid.js.
 - **💬 Comentarios (Giscus)**: debate en cada capítulo usando GitHub Discussions.
+- **🔒 Seguridad por defecto**: consentimiento de cookies real (GA y Giscus solo tras aceptar), CSP con hashes, enlaces externos endurecidos y playground aislado en iframe.
 - **🌙 Modo oscuro/claro**: con diseño adaptativo, micro-interacciones accesibles (`prefers-reduced-motion`) y efectos suaves.
 - **📱 PWA**: instalable y funcional sin conexión.
 - **🌍 Comunidad activa**: Diario, Agenda, Retos Semanales y Hall of Fame.
-- **🤖 Calidad y mantenimiento continuo**: validación automática en cada PR (`mkdocs build --strict`) y equipo de agentes IA locales a coste 0 €.
+- **🤖 Calidad y mantenimiento continuo**: validación automática en cada PR (`mkdocs build --strict`, auditoría de seguridad estática y tests del sitio) y equipo de agentes IA locales a coste 0 €.
 
 ---
 
@@ -157,5 +158,22 @@ El proyecto incorpora un flujo de mantenimiento asistido por **5 agentes especia
 3. Antes de abrir un Pull Request hacia `master`, comprueba que la compilación estricta pasa sin errores:
 
        mkdocs build --strict
+
+4. Pasa la auditoría de seguridad y los tests del sitio compilado:
+
+       python scripts/security-audit.py --strict
+       python -m unittest discover -s tests
+
+La política de seguridad completa (modelo de amenaza, mitigaciones y cómo
+reportar un fallo) está en [SECURITY.md](SECURITY.md).
+
+5. El proxy de IA, el buscador de iTunes y el audio viven en un Worker aparte:
+
+       cd workers/urukais-ai-proxy
+       npm install && npm test && npx wrangler deploy
+
+El despliegue del sitio en Cloudflare Pages (con las cabeceras de seguridad
+aplicadas de verdad) se explica en
+[docs/despliegue-cloudflare.md](docs/despliegue-cloudflare.md).
 
 ¡Cualquier mejora, corrección de errata o nuevo reto es bienvenida mediante Pull Request!

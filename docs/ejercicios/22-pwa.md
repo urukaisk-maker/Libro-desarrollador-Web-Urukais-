@@ -10,15 +10,15 @@ description: "Ejercicio resuelto 22: 22 — PWA. Solución comentada paso a paso
 
 ## 🎯 Objetivo
 
-1. Crea un \`manifest.json\` con nombre, iconos y color.
-2. Crea un \`sw.js\` que cachee el HTML y CSS.
-3. Registra el SW en \`index.html\`.
+1. Crea un `manifest.json` con nombre, iconos y color.
+2. Crea un `sw.js` que cachee el HTML y CSS.
+3. Registra el SW en `index.html`.
 
 ---
 
 ## 💡 Solución
 
-\`\`\`json
+```json
 // manifest.json
 {
   "name": "Mi PWA",
@@ -32,9 +32,9 @@ description: "Ejercicio resuelto 22: 22 — PWA. Solución comentada paso a paso
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }
-\`\`\`
+```
 
-\`\`\`javascript
+```javascript
 // sw.js
 const CACHE = 'mi-pwa-v1';
 const ASSETS = ['/', '/index.html', '/styles.css'];
@@ -48,23 +48,23 @@ self.addEventListener('fetch', (e) => {
     caches.match(e.request).then(r => r || fetch(e.request))
   );
 });
-\`\`\`
+```
 
-\`\`\`html
+```html
 <link rel="manifest" href="/manifest.json">
 <script>
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js');
   }
 </script>
-\`\`\`
+```
 
 ---
 
 ## 🧠 Conceptos clave
 
-- \`manifest.json\`: define cómo se instala la PWA.
-- \`service worker\`: intercepta peticiones y cachea.
+- `manifest.json`: define cómo se instala la PWA.
+- `service worker`: intercepta peticiones y cachea.
 - HTTPS obligatorio (o localhost).
 
 ---

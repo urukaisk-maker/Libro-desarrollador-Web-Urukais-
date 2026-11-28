@@ -2,23 +2,19 @@
 
 {% block extrahead %}
 {{ super() }}
-<link rel="stylesheet" href="{{ base_url }}/assets/css/dropdown.css">
-<link rel="stylesheet" href="{{ base_url }}/assets/css/footer.css">
-<link rel="manifest" href="{{ base_url }}/manifest.json">
+<link rel="stylesheet" href="{{ 'assets/css/dropdown.css' | url }}">
+<link rel="stylesheet" href="{{ 'assets/css/footer.css' | url }}">
+<link rel="manifest" href="{{ 'manifest.json' | url }}">
 <meta name="theme-color" content="#6a5acd">
+<meta name="color-scheme" content="light dark">
 
-{# ---------- Fuentes: preconnect + carga no-bloqueante ---------- #}
+{# ---------- Fuentes: preconnect + carga no bloqueante ---------- #}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      media="print" onload="this.media='all'">
-<noscript>
-  <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
-</noscript>
+{% set fuentes = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" %}
+<link rel="preload" as="style" href="{{ fuentes }}">
+<link rel="stylesheet" href="{{ fuentes }}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{{ fuentes }}"></noscript>
 
 {# ---------- LCP: precarga portada WebP solo en la home ---------- #}
 {% if page and page.is_homepage %}
@@ -26,22 +22,32 @@
 {% endif %}
 
 {# ---------- Open Graph / Twitter ---------- #}
+{% set og_title = (page.title ~ ' - ' ~ config.site_name) if page and page.title else config.site_name %}
+{% set og_desc = page.meta.description if page and page.meta and page.meta.description else config.site_description %}
+{% set og_url = page.canonical_url if page else config.site_url %}
+{% set og_image = (page.meta.image if page and page.meta and page.meta.image else 'assets/portada.png') | url %}
+{% set og_image_abs = og_image if og_image.startswith('http') else config.site_url.rstrip('/') ~ '/' ~ og_image.lstrip('/') %}
 <meta property="og:type" content="website">
-<meta property="og:title" content="{{ page.title if page else config.site_name }} - {{ config.site_name }}">
-<meta property="og:description" content="{{ config.site_description }}">
-<meta property="og:url" content="{{ page.canonical_url if page else config.site_url }}">
-<meta property="og:image" content="https://libro.urukais.com/assets/portada.png">
+<meta property="og:site_name" content="{{ config.site_name }}">
+<meta property="og:title" content="{{ og_title }}">
+<meta property="og:description" content="{{ og_desc }}">
+<meta property="og:url" content="{{ og_url }}">
+<meta property="og:image" content="{{ og_image_abs }}">
+<meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ page.title if page else config.site_name }} - {{ config.site_name }}">
-<meta name="twitter:description" content="{{ config.site_description }}">
-<meta name="twitter:image" content="https://libro.urukais.com/assets/portada.png">
+<meta name="twitter:title" content="{{ og_title }}">
+<meta name="twitter:description" content="{{ og_desc }}">
+<meta name="twitter:image" content="{{ og_image_abs }}">
 
-<meta name="description" content="{{ page.meta.description if page and page.meta and page.meta.description else config.site_description }}">
+<meta name="description" content="{{ og_desc }}">
 <meta name="author" content="{{ config.site_author }}">
-<link rel="canonical" href="{{ page.canonical_url if page else config.site_url }}">
-<meta name="google-site-verification" content="iyoQTiCncmOuxAaleg0Ch9Y1zVNbizkgHqX86SWojOM" />
+<link rel="canonical" href="{{ og_url }}">
+<meta name="google-site-verification" content="iyoQTiCncmOuxAaleg0Ch9Y1zVNbizkgHqX86SWojOM">
 
-{# ---------- hreflang (solo español, sin i18n) ---------- #}
+{# Imagen para iOS cuando se instala como PWA #}
+<link rel="apple-touch-icon" href="{{ 'assets/logo.svg' | url }}">
+
+{# ---------- hreflang (sitio monolingüe en español) ---------- #}
 {% if page and page.canonical_url %}
 <link rel="alternate" hreflang="es" href="{{ page.canonical_url }}">
 <link rel="alternate" hreflang="x-default" href="{{ page.canonical_url }}">
@@ -50,11 +56,10 @@
 
 {% block scripts %}
 {{ super() }}
-<script src="{{ base_url }}/assets/js/share.js" defer></script>
-<script src="{{ base_url }}/assets/js/custom.js" defer></script>
-<script src="{{ base_url }}/assets/js/dropdown.js" defer></script>
+<script src="{{ 'assets/js/custom.js' | url }}" defer></script>
+<script src="{{ 'assets/js/dropdown.js' | url }}" defer></script>
 
-  {# A11Y: forzar aria-label al search dialog de Material #}
+  {# A11Y: Material renderiza el diálogo de búsqueda sin aria-label #}
   <script>
     (function () {
       function fixSearchAria() {
@@ -64,17 +69,11 @@
           }
         });
       }
-      // Ejecutar tras 100ms (Material renderiza async)
       setTimeout(fixSearchAria, 100);
-      // Y en cada navegación
       if (typeof document$ !== 'undefined') {
-        document$.subscribe(function () {
-          setTimeout(fixSearchAria, 100);
-        });
+        document$.subscribe(function () { setTimeout(fixSearchAria, 100); });
       } else {
-        document.addEventListener('DOMContentLoaded', function () {
-          setTimeout(fixSearchAria, 100);
-        });
+        document.addEventListener('DOMContentLoaded', function () { setTimeout(fixSearchAria, 100); });
       }
     })();
   </script>
@@ -83,47 +82,9 @@
 {% block content %}
 {{ super() }}
 
-<div class="reading-progress" id="readingProgress"></div>
+<div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
 
-
-
-{# Newsletter modal #}
-<div class="newsletter-modal-overlay"
-     id="newsletterModal"
-     role="dialog"
-     aria-modal="true"
-     aria-labelledby="newsletterTitle">
-  <div class="newsletter-modal">
-    <button class="newsletter-modal__close" id="closeModal" aria-label="Cerrar">×</button>
-    <div class="newsletter-modal__icon" aria-hidden="true">📬</div>
-    <h2 class="newsletter-modal__title" id="newsletterTitle">¿Te está gustando el libro?</h2>
-    <p class="newsletter-modal__text">
-      Suscríbete a la newsletter y recibe un email cuando publique nuevos capítulos, ejemplos o recursos.
-      Sin spam, cancela cuando quieras.
-    </p>
-    <a href="https://urukaisklick.substack.com/subscribe" target="_blank" rel="noopener" class="newsletter-modal__cta">
-      Suscribirme gratis
-    </a>
-    <a href="#" class="newsletter-modal__skip" id="skipModal">No, gracias</a>
-  </div>
-</div>
-
-{# Cookie banner #}
-<div id="cookieBanner"
-     class="cookie-banner"
-     role="dialog"
-     aria-modal="true"
-     aria-label="Aviso de cookies">
-  <p>
-    🍪 Este sitio usa cookies para analíticas (Google Analytics) y comentarios (Giscus).
-    Al continuar navegando, aceptas su uso.
-  </p>
-  <div class="cookie-banner__actions">
-    <button id="acceptCookies" class="cookie-banner__btn">Aceptar</button>
-  </div>
-</div>
-
-{# Menú del proyecto (overlay) — AHORA BIEN ANIDADO #}
+{# Menú del proyecto (overlay) #}
 <div class="uru-pm"
      id="uruProjectMenu"
      role="dialog"
@@ -174,9 +135,9 @@
     <div class="uru-pm__footer">
       <a href="https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-"
          target="_blank"
-         rel="noopener"
+         rel="noopener noreferrer"
          class="uru-pm__action"
-         aria-label="Ver en GitHub">
+         aria-label="Ver el repositorio en GitHub (se abre en una pestaña nueva)">
         ⭐ GitHub
       </a>
       <a href="{{ 'apoya/' | url }}" class="uru-pm__action uru-pm__action--primary">

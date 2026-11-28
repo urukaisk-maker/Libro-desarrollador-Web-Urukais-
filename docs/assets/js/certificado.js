@@ -33,6 +33,8 @@
     }[c]));
     const safeFecha = String(fechaTexto).replace(/[<>&"]/g, '');
 
+    // Se escribe SOLO en la ventana about:blank recién abierta (no en el sitio)
+    // y con todos los datos del usuario escapados antes (safeNombre/safeFecha).
     win.document.write(`<!DOCTYPE html>
 <html lang="es">
 <head>

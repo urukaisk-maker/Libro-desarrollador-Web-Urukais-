@@ -10,7 +10,7 @@ description: "Ejercicio resuelto 23: 23 — WebSockets. Solución comentada paso
 
 ## 🎯 Objetivo
 
-1. Cliente que se conecta a \`wss://echo.websocket.org\`.
+1. Cliente que se conecta a `wss://echo.websocket.org`.
 2. Envía un mensaje al pulsar un botón.
 3. Muestra los mensajes recibidos.
 
@@ -18,7 +18,7 @@ description: "Ejercicio resuelto 23: 23 — WebSockets. Solución comentada paso
 
 ## 💡 Solución
 
-\`\`\`html
+```html
 <input id="mensaje" placeholder="Escribe un mensaje">
 <button id="enviar">Enviar</button>
 <ul id="mensajes"></ul>
@@ -38,23 +38,23 @@ description: "Ejercicio resuelto 23: 23 — WebSockets. Solución comentada paso
     if (texto) ws.send(texto);
   });
 </script>
-\`\`\`
+```
 
 ---
 
 ## 🧠 Conceptos clave
 
-- \`new WebSocket(url)\`: abre conexión.
-- \`ws.send()\`: envía mensaje.
-- \`message\`: evento al recibir.
-- \`wss://\` es la versión segura.
+- `new WebSocket(url)`: abre conexión.
+- `ws.send()`: envía mensaje.
+- `message`: evento al recibir.
+- `wss://` es la versión segura.
 
 ---
 
 ## 🚀 Retos extra
 
 - [ ] Añade reconexión automática con backoff.
-- [ ] Implementa un servidor WebSocket con \`ws\` en Node.js.
+- [ ] Implementa un servidor WebSocket con `ws` en Node.js.
 - [ ] Añade salas (rooms).
 
 ---

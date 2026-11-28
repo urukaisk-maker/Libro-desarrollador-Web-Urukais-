@@ -10,7 +10,7 @@ description: "Ejercicio resuelto 15: 15 — TypeScript. Solución comentada paso
 
 ## 🎯 Objetivo
 
-Crea una función \`identidad<T>\` que:
+Crea una función `identidad<T>` que:
 
 1. Reciba cualquier tipo.
 2. Devuelva el mismo tipo.
@@ -20,7 +20,7 @@ Crea una función \`identidad<T>\` que:
 
 ## 💡 Solución
 
-\`\`\`typescript
+```typescript
 function identidad<T>(valor: T): T {
   return valor;
 }
@@ -32,13 +32,13 @@ const objeto = identidad({ nombre: "Ana", edad: 30 });
 
 console.log(texto.toUpperCase()); // "HOLA"
 console.log(numero.toFixed(2));   // "42.00"
-\`\`\`
+```
 
 ---
 
 ## 🧠 Conceptos clave
 
-- \`<T>\`: parámetro de tipo genérico.
+- `<T>`: parámetro de tipo genérico.
 - TypeScript infiere el tipo automáticamente en muchos casos.
 - Los genéricos permiten reutilizar funciones sin perder tipado.
 
@@ -46,9 +46,9 @@ console.log(numero.toFixed(2));   // "42.00"
 
 ## 🚀 Retos extra
 
-- [ ] Crea un tipo \`Respuesta<T>\` con \`data\` y \`error\`.
-- [ ] Crea una función \`primero<T>(arr: T[]): T | undefined\`.
-- [ ] Usa \`Partial<Usuario>\` para hacer un tipo con todas las propiedades opcionales.
+- [ ] Crea un tipo `Respuesta<T>` con `data` y `error`.
+- [ ] Crea una función `primero<T>(arr: T[]): T | undefined`.
+- [ ] Usa `Partial<Usuario>` para hacer un tipo con todas las propiedades opcionales.
 
 ---
 

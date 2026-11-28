@@ -118,11 +118,11 @@ async function cargarDatos() {
 }
 ```
 
-- \`async\` marca la función como asíncrona (siempre devuelve una promesa).
-- \`await\` pausa la ejecución hasta que la promesa se resuelva.
+- `async` marca la función como asíncrona (siempre devuelve una promesa).
+- `await` pausa la ejecución hasta que la promesa se resuelva.
 
 !!! tip "async/await no bloquea"
-    Aunque parezca que \`await\` bloquea, no lo hace: solo pausa **esa función**. El resto del programa sigue ejecutándose.
+    Aunque parezca que `await` bloquea, no lo hace: solo pausa **esa función**. El resto del programa sigue ejecutándose.
 
 ---
 
@@ -144,13 +144,13 @@ console.log('4');
 
 1. **1** y **4** son síncronos → se ejecutan primero.
 2. **3** es una microtarea (promesa) → se ejecuta antes que las macrotareas.
-3. **2** es una macrotarea (\`setTimeout\`) → se ejecuta al final.
+3. **2** es una macrotarea (`setTimeout`) → se ejecuta al final.
 
 | Tipo | Ejemplos | Prioridad |
 | :--- | :--- | :--- |
 | **Call stack** | Código síncrono | 1 |
-| **Microtareas** | Promesas, \`queueMicrotask\` | 2 |
-| **Macrotareas** | \`setTimeout\`, \`setInterval\`, eventos | 3 |
+| **Microtareas** | Promesas, `queueMicrotask` | 2 |
+| **Macrotareas** | `setTimeout`, `setInterval`, eventos | 3 |
 
 !!! quote "El event loop en una frase"
     El event loop vacía la pila, luego todas las microtareas, luego una macrotarea. Y vuelve a empezar.
@@ -172,7 +172,7 @@ const [usuarios, posts] = await Promise.all([
 
 ### Promise.allSettled
 
-Espera a todas, **aunque algunas fallen**. Devuelve un array con \`status\` y \`value\`/\`reason\`.
+Espera a todas, **aunque algunas fallen**. Devuelve un array con `status` y `value`/`reason`.
 
 ```javascript
 const resultados = await Promise.allSettled([p1, p2, p3]);
@@ -221,7 +221,7 @@ async function cargar() {
 ```
 
 !!! warning "No olvides el catch"
-    Si no capturas los errores de una promesa, se convierten en **unhandled rejections** y pueden romper la app. Siempre añade \`.catch()\` o \`try/catch\`.
+    Si no capturas los errores de una promesa, se convierten en **unhandled rejections** y pueden romper la app. Siempre añade `.catch()` o `try/catch`.
 
 ---
 
