@@ -92,6 +92,38 @@ class InternalLinksTests(unittest.TestCase):
         self.assertIn("BreadcrumbList", portada)
 
 
+class DonacionesTests(unittest.TestCase):
+    """La página de apoyo no puede volver a ofrecer un pago que no existe.
+
+    Durante meses enlazó a buymeacoffee.com/urukais, que devuelve 404, y además
+    prometía cuotas mensuales en Substack que no existen. Una página que pide
+    dinero y no lo puede cobrar es peor que una que no pide nada.
+    """
+
+    def setUp(self):
+        self.apoya = (Path(__file__).resolve().parents[1] / "docs" / "apoya.md").read_text(
+            encoding="utf-8"
+        )
+
+    def test_no_hay_pasarela_muerta(self):
+        self.assertNotIn("buymeacoffee.com", self.apoya.lower())
+
+    def test_no_promete_precios_ni_cuotas(self):
+        for promesa in ("3 € —", "5 € —", "15 € —", "3 €/mes", "10 €/mes", "25 €/mes"):
+            with self.subTest(promesa=promesa):
+                self.assertNotIn(
+                    promesa,
+                    self.apoya,
+                    f"Cobrar «{promesa}» sin pasarela de pago es prometer lo que no se puede cumplir",
+                )
+
+    def test_la_tabla_de_transparencia_dice_que_hoy_no_entra_dinero(self):
+        self.assertIn("Hoy no entra dinero por esta página", self.apoya)
+
+    def test_el_camino_alternativo_es_el_correo(self):
+        self.assertIn("mailto:urukaisk@gmail.com", self.apoya)
+
+
 if __name__ == "__main__":
     unittest.main()
 

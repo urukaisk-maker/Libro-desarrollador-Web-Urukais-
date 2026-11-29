@@ -16,5 +16,18 @@ jobs:
       - name: Revisar enlaces con Lychee
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --verbose --no-progress --exclude "127.0.0.1" --exclude "localhost" --exclude "api.example.com" "docs/**/*.md" "README.md"
-          fail: false
+          # Reglas acordadas:
+          #  - fail: true. Antes era false y por eso el 404 del "invítame a un café"
+          #    vivió meses en la página de apoyo sin que nadie se enterara.
+          #  - Se excluyen solo los hosts que comprobamos que no responden a
+          #    peticiones automatizadas (bot protection), no los que fallan.
+          args: >-
+            --verbose --no-progress
+            --accept 200,206,429
+            --exclude "127.0.0.1"
+            --exclude "localhost"
+            --exclude "api.example.com"
+            --exclude "silly-boba-dc057e.netlify.app"
+            --exclude "urukaisklick.substack.com"
+            "docs/**/*.md" "README.md"
+          fail: true

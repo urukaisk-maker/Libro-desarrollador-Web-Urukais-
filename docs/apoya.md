@@ -12,8 +12,8 @@ Este libro nació de una frustración: la falta de material de calidad en españ
 Mantenerlo requiere:
 
 - **Tiempo**: escribir, revisar y actualizar capítulos.
-- **Infraestructura**: aunque GitHub Pages es gratis, hay servicios externos (dominio, analíticas, etc.).
-- **Herramientas**: editores, tipografías, servicios de email.
+- **Infraestructura**: GitHub Pages es gratis, pero el dominio (`urukais.com`) y su correo no.
+- **Herramientas**: editores, tipografías, servicios varios.
 - **Café**: mucho café. ☕
 
 !!! info "El apoyo es opcional"
@@ -25,64 +25,46 @@ Mantenerlo requiere:
 
 ### ☕ Invítame a un café
 
-La forma más directa y simbólica. Un café cuesta poco, pero suma.
+No hay pasarela de pago. Y es a propósito: aceptar dinero exige resolver antes la
+parte aburrida —facturas, datos fiscales, quién responde de qué— y todavía no
+está resuelta. Antes de pedirte un euro prefiero tener eso en orden.
+
+Así que hoy el café se invita de otra forma: **si el libro te ha ahorrado más de
+una hora de buscar tutoriales, escríbeme y cuéntame qué estabas intentando
+construir**. Eso vale más que 3 €, y me ayuda a saber qué capítulo falta.
 
 <div class="apoya-cards">
 
 <div class="apoya-card">
-<div class="apoya-card__icon">☕</div>
-<h3>Un café</h3>
-<p>3 € — el precio de un café con leche en cualquier bar.</p>
-<a href="https://www.buymeacoffee.com/urukais" target="_blank" rel="noopener" class="md-button md-button--primary">Invitar a un café</a>
+<div class="apoya-card__icon">✉️</div>
+<h3>Cuéntame qué construyes</h3>
+<p>La historia más útil que puedo recibir: qué intentabas hacer y dónde te atascaste.</p>
+<a href="mailto:urukaisk@gmail.com?subject=El%20libro%20me%20ayud%C3%B3%20con..." class="md-button md-button--primary">Escribir un correo</a>
 </div>
 
 <div class="apoya-card">
-<div class="apoya-card__icon">🍰</div>
-<h3>Un café y algo dulce</h3>
-<p>5 € — un café y una porción de tarta. Un lujo.</p>
-<a href="https://www.buymeacoffee.com/urukais" target="_blank" rel="noopener" class="md-button">Invitar</a>
+<div class="apoya-card__icon">🐛</div>
+<h3>Reporta una errata</h3>
+<p>Un enlace roto, un ejemplo que no compila, una frase que confunde. Se arregla en días.</p>
+<a href="https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new/choose" target="_blank" rel="noopener" class="md-button">Abrir una incidencia</a>
 </div>
 
 <div class="apoya-card">
-<div class="apoya-card__icon">🍕</div>
-<h3>Una cena</h3>
-<p>15 € — una pizza y una cerveza. Una noche de escritura.</p>
-<a href="https://www.buymeacoffee.com/urukais" target="_blank" rel="noopener" class="md-button">Invitar</a>
+<div class="apoya-card__icon">📣</div>
+<h3>Compártelo</h3>
+<p>Si alguien que empieza lo necesita, mandarle el enlace hace más que cualquier donación.</p>
+<a href="#comparte-el-libro" class="md-button">Ver cómo compartir</a>
 </div>
 
 </div>
 
 ### 💳 Suscripción mensual (opcional)
 
-Si quieres apoyar de forma recurrente, puedes suscribirte con una cantidad mensual. **No desbloquea contenido extra**: el libro es el mismo para todos. Solo es una forma de decir "sigue así".
+Igual que arriba: hoy no hay cuotas. Si en algún momento las hay, será con las
+mismas condiciones que el resto del proyecto.
 
-<div class="apoya-cards">
-
-<div class="apoya-card">
-<div class="apoya-card__icon">🌱</div>
-<h3>Semilla</h3>
-<p>3 €/mes — para cubrir los costes básicos de infraestructura.</p>
-<a href="https://urukaisklick.substack.com/subscribe" target="_blank" rel="noopener" class="md-button">Suscribirme</a>
-</div>
-
-<div class="apoya-card">
-<div class="apoya-card__icon">🌳</div>
-<h3>Árbol</h3>
-<p>10 €/mes — para dedicar más tiempo al proyecto.</p>
-<a href="https://urukaisklick.substack.com/subscribe" target="_blank" rel="noopener" class="md-button">Suscribirme</a>
-</div>
-
-<div class="apoya-card">
-<div class="apoya-card__icon">🏔️</div>
-<h3>Montaña</h3>
-<p>25 €/mes — para acelerar el roadmap y las traducciones.</p>
-<a href="https://urukaisklick.substack.com/subscribe" target="_blank" rel="noopener" class="md-button">Suscribirme</a>
-</div>
-
-</div>
-
-!!! warning "Sin contenido premium"
-    Ninguna suscripción desbloquea contenido extra. El libro es **100% abierto y gratuito** para todos. Si alguien te ofrece una "versión premium" del libro, es un fraude.
+!!! warning "Sin contenido premium, hoy y siempre"
+    Ninguna suscripción desbloqueará contenido extra. El libro es **100% abierto y gratuito** para todos. Si alguien te ofrece una "versión premium" del libro, es un fraude.
 
 ### 🏢 Patrocinio (empresas)
 
@@ -152,11 +134,11 @@ Si tienes un blog o una newsletter, escribe una reseña del libro. Con un enlace
 
 ## 📊 ¿En qué se usa el dinero?
 
-Transparencia total. Esto es en lo que se gasta (o se gastaría) el apoyo económico:
+Transparencia total. **Hoy no entra dinero por esta página**: la tabla describe en qué se invertiría si algún día lo hubiera, no un reparto en curso.
 
 | Categoría | Porcentaje | Detalle |
 | :--- | :--- | :--- |
-| ☕ **Tiempo del autor** | 60% | Dedicar más horas al proyecto |
+| ⏱️ **Tiempo del autor** | 60% | Dedicar más horas al proyecto |
 | 🌐 **Infraestructura** | 20% | Dominio, servicios externos, herramientas |
 | 🎨 **Diseño y recursos** | 10% | Tipografías, iconos, imágenes de stock |
 | 🎁 **Sorteos y comunidad** | 10% | Libros, cursos, merchandising para lectores |
@@ -168,7 +150,7 @@ Transparencia total. Esto es en lo que se gasta (o se gastaría) el apoyo econó
 
 ## 🏆 Agradecimiento a quienes apoyan
 
-*(Aún no hay patrocinadores ni suscriptores. ¿Quieres ser el primero?)*
+*(Aún no hay patrocinadores ni suscriptores.)*
 
 <div class="apoya-thanks">
 <p>Gracias a todas las personas que, de una forma u otra, hacen posible este proyecto:</p>
@@ -176,7 +158,7 @@ Transparencia total. Esto es en lo que se gasta (o se gastaría) el apoyo econó
 <li>⭐ A quienes dan una estrella en GitHub</li>
 <li>📣 A quienes comparten el libro en redes</li>
 <li>🐛 A quienes reportan errores y sugieren mejoras</li>
-<li>☕ A quienes invitan a un café</li>
+<li>✉️ A quienes cuentan qué construyen y qué les falta</li>
 <li>💬 A quienes participan en la comunidad</li>
 </ul>
 </div>
@@ -217,6 +199,6 @@ Gracias por estar aquí. Gracias por leer. Gracias por aprender.
 
 ## ➡️ Siguientes pasos
 
-[☕ Invitar a un café](https://www.buymeacoffee.com/urukais){ .md-button .md-button--primary }
+[✉️ Contarme qué construyes](mailto:urukaisk@gmail.com){ .md-button .md-button--primary }
 [⭐ Dar una estrella en GitHub](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-){ .md-button }
 [🤝 Contribuir al proyecto](contribuir.md){ .md-button }
