@@ -29,8 +29,9 @@
 
           newWorker.addEventListener('statechange', function () {
             if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-              // No bloqueamos la navegación con un confirm(): el SW ya sirve
-              // la versión antigua hasta que la lea en la siguiente visita.
+              // No bloqueamos la navegación con un confirm(): el SW nuevo toma el
+              // control y el listener de `controllerchange` recarga una sola vez,
+              // ya con el HTML y el CSS de la misma versión.
               console.log('[SW] Nueva versión disponible.');
               newWorker.postMessage({ type: 'SKIP_WAITING' });
             }
