@@ -23,6 +23,21 @@
 ## [Unreleased]
 
 ### 🐛 Corregido
+- **Código generador pegado en 5 páginas** (Retos, Diagramas, Entrevistas, Hall of Fame y Retos de la comunidad): al final de cada fichero quedó el script de Python que las generó (`open('docs/...').write(contenido)`), y se publicaba como texto en la web.
+- **Página imprimible rota**: `mkdocs-print-site-plugin` no resuelve los enlaces "¶" ni los botones de Material. Sus 114 anclas apuntaban a IDs inexistentes y además generaba 1 etiqueta corrupta (`<h2 iapendientes-...>`), porque su función `update_anchor_ids()` sustituye el ID dentro de `id=` cuando el ID tiene una sola letra. Nuevo hook `hooks/print_page_anclas.py` que repara los IDs y reescribe 114 anclas + 47 enlaces a páginas. Verificado: 0 anclas rotas en las 1.612 de la página imprimible.
+- **Glosario**: el índice A–Z no funcionaba en la página imprimible (los IDs de una sola letra se perdían). Ahora las 26 letras llevan ID explícito (`## A {#a}`).
+- **Enlaces muertos a `#`**: 12 tarjetas de *Proyectos de lectores*, los botones *Reservar plaza* / *Enviar pregunta* de la Agenda y los enlaces de calendario. Ahora apuntan a secciones reales o a un issue de GitHub.
+- **Enlaces a `ejemplo.html`** desde *Ejemplos*: en modo `navigation.instant` de Material abrían el HTML en la propia pestaña perdiendo el sitio. Ahora abren en pestaña nueva.
+- **Hook `glightbox_defer.py`** existía pero no estaba registrado en `mkdocs.yml`: el script de GLightbox se cargaba bloqueando el parseo. Registrado (defer en 114 páginas).
+- `mkdocs-static-i18n` figuraba en `requirements.txt` pero no se usaba (0 referencias en la configuración). Eliminada.
+
+### 🆕 Añadido
+- Tests nuevos: anclas rotas, etiquetas corruptas en la página imprimible y código Python pegado en las páginas.
+- `beautifulsoup4` declarado explícitamente en `requirements.txt` (antes era dependencia transitiva).
+
+---
+
+### 🐛 Corregido
 - **Doble escapado en 54 ficheros de `docs/`**: se colaron barras invertidas delante de comillas dobles, backticks y apóstrofos (restos de pasar los ficheros por una cadena JSON). Rompían las tablas del capítulo 07, los avisos (`!!! quote/tip`) de Retos, Hall of Fame, Entrevistas y Diagramas, todos los bloques de código de los 30 ejercicios, y dejaban el HTML de las tarjetas en crudo sin renderizar. Nuevo script `scripts/corregir-escapado.py` (con modo `--check` para CI) y nuevo test que lo vigila.
 - **Entidades HTML escapadas dentro de bloques de código** (`&lt;`, `&gt;`) en los capítulos 14, 17, 21, 22, 26, 27 y 29: los ejemplos de HTML se veían como `&lt;button&gt;` en lugar de `<button>`.
 - **Service Worker descuadrado**: el hook copiaba `javascripts/service-worker.js` mientras el registro esperaba un SW con `navigator.serviceWorker.register`. Ahora `docs/sw.js` es la única fuente de verdad (verificado por test), usa rutas relativas (funciona en subdirectorios) y estrena estrategia *stale-while-revalidate* para assets.

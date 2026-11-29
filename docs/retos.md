@@ -134,7 +134,3 @@ Si se te ocurre un reto que podría gustar a la comunidad, abre un [issue en Git
 [🤝 Ver retos de la comunidad](retos-comunidad.md){ .md-button .md-button--primary }
 [🎮 Ir al Playground](playground.md){ .md-button }
 [🏆 Ver mis logros](logros.md){ .md-button }
-'''
-open('docs/retos.md', 'w', encoding='utf-8').write(contenido)
-print('OK:', len(contenido.splitlines()), 'líneas escritas')
-"

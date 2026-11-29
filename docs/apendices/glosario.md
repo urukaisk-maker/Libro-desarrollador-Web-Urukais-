@@ -14,7 +14,7 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## A
+## A {#a}
 
 **Accesibilidad (a11y)** — Práctica de diseñar webs que cualquier persona pueda usar, incluyendo quienes tienen discapacidades visuales, auditivas o motoras. Se mide con las pautas **WCAG**. → [Capítulo 14](../capitulos/14-accesibilidad.md)
 
@@ -26,7 +26,7 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## B
+## B {#b}
 
 **Backend** — Parte del desarrollo web que corre en el servidor (lógica, base de datos, autenticación). → [Capítulo 19](../capitulos/19-fullstack-node.md)
 
@@ -36,7 +36,7 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## C
+## C {#c}
 
 **Callback** — Función que se pasa como argumento a otra función y se ejecuta después de que ocurra algo. Muy usada en JavaScript antes de las promesas.
 
@@ -54,7 +54,7 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## D
+## D {#d}
 
 **Debounce** — Técnica para retrasar la ejecución de una función hasta que pase un tiempo sin que ocurra un evento. Muy útil en inputs de búsqueda.
 
@@ -66,7 +66,7 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## E
+## E {#e}
 
 **ES6** — Sexta versión de ECMAScript (2015), que introdujo `let`, `const`, arrow functions, clases, promesas, módulos y más.
 
@@ -78,7 +78,7 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## F
+## F {#f}
 
 **Fetch** — API del navegador para hacer peticiones HTTP de forma nativa. Devuelve promesas. → [Capítulo 8](../capitulos/08-apis.md)
 
@@ -90,7 +90,7 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## G
+## G {#g}
 
 **Git** — Sistema de control de versiones distribuido, creado por Linus Torvalds en 2005. → [Capítulo 7](../capitulos/07-git.md)
 
@@ -102,7 +102,7 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## H
+## H {#h}
 
 **Hash** — En Git, identificador único de un commit (40 caracteres hexadecimales). También se usa en URLs para saltar a una sección.
 
@@ -116,7 +116,7 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## I
+## I {#i}
 
 **i18n** — Abreviatura de *internationalization*. Proceso de preparar una aplicación para múltiples idiomas.
 
@@ -126,7 +126,7 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## J
+## J {#j}
 
 **JavaScript** — Lenguaje de programación que corre en el navegador (y también en Node.js). Es el único lenguaje que entienden todos los navegadores. → [Capítulo 4](../capitulos/04-javascript.md)
 
@@ -136,13 +136,13 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## K
+## K {#k}
 
 **Keyword** — Palabra reservada del lenguaje. En JavaScript: `const`, `let`, `function`, `return`, `if`, `for`…
 
 ---
 
-## L
+## L {#l}
 
 **Layout** — Disposición de los elementos en una página.
 
@@ -152,7 +152,7 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## M
+## M {#m}
 
 **Markdown** — Lenguaje de marcado ligero para escribir documentación. Es el que usa este libro.
 
@@ -166,7 +166,7 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## N
+## N {#n}
 
 **Node.js** — Entorno que permite ejecutar JavaScript fuera del navegador, en el servidor. → [Capítulo 19](../capitulos/19-fullstack-node.md)
 
@@ -174,7 +174,7 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## O
+## O {#o}
 
 **OAuth** — Protocolo de autorización que permite a una aplicación acceder a recursos de otra sin compartir contraseñas.
 
@@ -182,7 +182,7 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## P
+## P {#p}
 
 **PNG / JPG / SVG / WebP / AVIF** — Formatos de imagen. **SVG** es vectorial; el resto son mapas de bits. **WebP** y **AVIF** son los más modernos y ligeros.
 
@@ -194,7 +194,7 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## Q
+## Q {#q}
 
 **Query** — Consulta. En bases de datos, sentencia SQL. En URLs, la parte después de `?` con parámetros (`?q=hola&page=2`).
 
@@ -202,7 +202,7 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## R
+## R {#r}
 
 **React** — Librería de JavaScript para construir interfaces de usuario. Creada por Facebook en 2013.
 
@@ -220,7 +220,7 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## S
+## S {#s}
 
 **SCSS / Sass** — Preprocesador de CSS con variables, anidamiento, mixins y funciones. Se compila a CSS puro.
 
@@ -238,7 +238,7 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## T
+## T {#t}
 
 **Tailwind CSS** — Framework de CSS basado en clases utilitarias. Se usa directamente en el HTML, sin escribir CSS aparte.
 
@@ -250,7 +250,7 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## U
+## U {#u}
 
 **UI** — *User Interface*. Interfaz de usuario: lo que el usuario ve y con lo que interactúa.
 
@@ -260,7 +260,7 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## V
+## V {#v}
 
 **Viewport** — Área visible de la página en el dispositivo. Se controla con `<meta name="viewport" content="...">`.
 
@@ -270,7 +270,7 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## W
+## W {#w}
 
 **WCAG** — *Web Content Accessibility Guidelines*. Pautas internacionales de accesibilidad web. Niveles: A, AA, AAA. → [Capítulo 14](../capitulos/14-accesibilidad.md)
 
@@ -286,7 +286,7 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## X
+## X {#x}
 
 **XSS** — *Cross-Site Scripting*. Ataque que inyecta código malicioso en una web. Se previene escapando la entrada del usuario.
 
@@ -294,13 +294,13 @@ description: "Apéndice: 📖 Glosario. Recurso de referencia del Libro del Desa
 
 ---
 
-## Y
+## Y {#y}
 
 **YAML** — Formato de serialización legible por humanos. Es el que usa `mkdocs.yml`.
 
 ---
 
-## Z
+## Z {#z}
 
 **Zeitgeist** — (No es un término técnico, pero nos gusta.) El espíritu de la época. Lo que está de moda ahora mismo en el ecosistema.
 

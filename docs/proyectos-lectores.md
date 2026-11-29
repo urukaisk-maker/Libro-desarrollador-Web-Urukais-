@@ -32,8 +32,8 @@ Un escaparate de los proyectos que los lectores del libro han creado mientras ap
 <span class="proyecto-tag">HTML</span>
 <span class="proyecto-tag">CSS</span>
 </div>
-<a href="#" class="proyecto-card__link">Ver proyecto →</a>
-<div class="proyecto-card__autor">por <a href="#">@urukaisk</a></div>
+<a href="#enviar-proyecto" class="proyecto-card__link">Ver proyecto →</a>
+<div class="proyecto-card__autor">por <a href="https://github.com/urukaisk-maker" target="_blank" rel="noopener">@urukaisk</a></div>
 </div>
 
 <div class="proyecto-card">
@@ -45,8 +45,8 @@ Un escaparate de los proyectos que los lectores del libro han creado mientras ap
 <span class="proyecto-tag">CSS</span>
 <span class="proyecto-tag">JavaScript</span>
 </div>
-<a href="#" class="proyecto-card__link">Ver proyecto →</a>
-<div class="proyecto-card__autor">por <a href="#">@urukaisk</a></div>
+<a href="#enviar-proyecto" class="proyecto-card__link">Ver proyecto →</a>
+<div class="proyecto-card__autor">por <a href="https://github.com/urukaisk-maker" target="_blank" rel="noopener">@urukaisk</a></div>
 </div>
 
 <div class="proyecto-card">
@@ -58,8 +58,8 @@ Un escaparate de los proyectos que los lectores del libro han creado mientras ap
 <span class="proyecto-tag">API</span>
 <span class="proyecto-tag">Vite</span>
 </div>
-<a href="#" class="proyecto-card__link">Ver proyecto →</a>
-<div class="proyecto-card__autor">por <a href="#">@urukaisk</a></div>
+<a href="#enviar-proyecto" class="proyecto-card__link">Ver proyecto →</a>
+<div class="proyecto-card__autor">por <a href="https://github.com/urukaisk-maker" target="_blank" rel="noopener">@urukaisk</a></div>
 </div>
 
 <div class="proyecto-card">
@@ -71,8 +71,8 @@ Un escaparate de los proyectos que los lectores del libro han creado mientras ap
 <span class="proyecto-tag">Express</span>
 <span class="proyecto-tag">PostgreSQL</span>
 </div>
-<a href="#" class="proyecto-card__link">Ver proyecto →</a>
-<div class="proyecto-card__autor">por <a href="#">@urukaisk</a></div>
+<a href="#enviar-proyecto" class="proyecto-card__link">Ver proyecto →</a>
+<div class="proyecto-card__autor">por <a href="https://github.com/urukaisk-maker" target="_blank" rel="noopener">@urukaisk</a></div>
 </div>
 
 <div class="proyecto-card">
@@ -84,8 +84,8 @@ Un escaparate de los proyectos que los lectores del libro han creado mientras ap
 <span class="proyecto-tag">Service Worker</span>
 <span class="proyecto-tag">Vite</span>
 </div>
-<a href="#" class="proyecto-card__link">Ver proyecto →</a>
-<div class="proyecto-card__autor">por <a href="#">@urukaisk</a></div>
+<a href="#enviar-proyecto" class="proyecto-card__link">Ver proyecto →</a>
+<div class="proyecto-card__autor">por <a href="https://github.com/urukaisk-maker" target="_blank" rel="noopener">@urukaisk</a></div>
 </div>
 
 <div class="proyecto-card">
@@ -97,8 +97,8 @@ Un escaparate de los proyectos que los lectores del libro han creado mientras ap
 <span class="proyecto-tag">Module Federation</span>
 <span class="proyecto-tag">Edge</span>
 </div>
-<a href="#" class="proyecto-card__link">Ver proyecto →</a>
-<div class="proyecto-card__autor">por <a href="#">@urukaisk</a></div>
+<a href="#enviar-proyecto" class="proyecto-card__link">Ver proyecto →</a>
+<div class="proyecto-card__autor">por <a href="https://github.com/urukaisk-maker" target="_blank" rel="noopener">@urukaisk</a></div>
 </div>
 
 </div>

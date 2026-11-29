@@ -372,7 +372,3 @@
 [🎮 Ir al Playground](playground.md){ .md-button .md-button--primary }
 [📝 Ver los ejercicios resueltos](ejercicios/index.md){ .md-button }
 [🏆 Ver mis logros](logros.md){ .md-button }
-'''
-open('docs/entrevistas.md', 'w', encoding='utf-8').write(contenido)
-print('OK:', len(contenido.splitlines()), 'líneas escritas')
-"

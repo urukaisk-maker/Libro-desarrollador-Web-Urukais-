@@ -1,9 +1,9 @@
 mkdocs>=1.6,<2
 mkdocs-material[imaging]>=9.5,<10
-mkdocs-static-i18n>=1.2
 mkdocs-video>=1.4
 mkdocs-print-site-plugin>=2.8
 mkdocs-glightbox>=0.5
 mkdocs-minify-plugin>=0.8
 pymdown-extensions>=11.0
 pillow>=10.0
+beautifulsoup4>=4.12
