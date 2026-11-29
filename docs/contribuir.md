@@ -25,6 +25,9 @@ Contribuir a un proyecto open source tiene muchos beneficios:
 !!! tip "¿Poco tiempo? Empieza por aquí"
     La página [**Tu primera contribución en 15 minutos**](contribuir-primera-vez.md) tiene el camino corto: una errata, un enlace roto o una propuesta de ejercicio, con los comandos copiables y el mensaje de commit ya escrito.
 
+!!! tip "¿Quieres promocionar el libro?"
+    Tienes un [póster listo para compartir](#promocionar-el-libro) al final de esta página: una imagen de 1080 × 1350 con código QR, pensada para enviar por WhatsApp, Telegram o mailing.
+
 ## 🎯 Formas de contribuir
 
 ### 1. Reportar un error 🐛
@@ -61,3 +64,28 @@ Si encuentras un enlace roto, una errata, un código que no funciona o una expli
     **Entorno**
     - Navegador: Firefox 121
     - Sistema: Garuda Linux
+
+---
+
+## 📣 Promocionar el libro {#poster-promocional}
+
+<p markdown>
+<a href="../assets/poster-libro.png" download="poster-libro-urukais.png" class="md-button md-button--primary" target="_blank" rel="noopener">⬇️ Descargar el póster</a>
+<a href="presentacion.html" class="md-button" target="_blank" rel="noopener">🎬 Ver la presentación</a>
+</p>
+
+El póster es una imagen de **1080 × 1350** (formato vertical de chat: WhatsApp y Telegram
+no la recortan) con la portada, las cifras del libro y un QR a `libro.urukais.com`.
+
+Sirve para:
+
+- Enviarlo a un compañero o a un grupo de clase.
+- Imprimirlo para una charla o una feria.
+- Compartirlo en redes: se lee en el móvil sin abrir el enlace.
+
+!!! question "¿Por qué no un PDF?"
+    Un PDF se abre con otra app, pesa más y muchos móviles lo comprimen hasta dejarlo
+    ilegible. Una imagen se ve directamente en el chat y el QR se escanea desde ahí.
+
+El póster se regenera con `python scripts/poster/generar_poster.py` (necesita
+`pip install -r requirements-dev.txt`). Si compartes el enlace directo, es `https://libro.urukais.com/assets/poster-libro.png`.

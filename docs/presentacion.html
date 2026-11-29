@@ -7,6 +7,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Dentro del sitio, Material ya carga estas fuentes desde overrides/main.html -->
+  <meta property="mkdocs:skip-fonts" content="1" />
+  <link rel="canonical" href="https://libro.urukais.com/presentacion/" />
+  <meta name="description" content="Presentación del Libro del Desarrollador Web: 38 capítulos en 7 niveles, 30 ejercicios resueltos y 0 € de coste, en español." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Libro del Desarrollador Web — presentación" />
+  <meta property="og:description" content="Aprende desarrollo web en español, desde HTML hasta arquitecturas modernas." />
+  <meta property="og:url" content="https://libro.urukais.com/presentacion/" />
+  <meta property="og:image" content="https://libro.urukais.com/assets/portada.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <style>
     :root {
       --bg-base: #090d16;
@@ -261,6 +271,31 @@
       .hint { display: none; }
       .deck { padding: 18px 18px 72px; }
     }
+
+    /* --- Móvil: la diapositiva 3 (7 niveles) no cabía y el pie tapaba el nivel 7 --- */
+    @media (max-width: 600px) {
+      body { overflow: hidden; }
+      .topbar { height: 50px; padding: 0 14px; }
+      .brand span:last-child { font-size: 0.68rem; letter-spacing: 0.06em; }
+      .deck {
+        margin-top: 50px; height: calc(100% - 50px);
+        padding: 14px 14px 92px; align-items: flex-start;
+      }
+      .slide { max-height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+      .slide h1 { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+      .slide h2 { font-size: clamp(1.25rem, 5.5vw, 1.6rem); }
+      .subtitle { font-size: 0.92rem; }
+      .grid-2, .grid-3, .grid-4 { gap: 10px; margin-top: 14px; }
+      .card { padding: 14px; }
+      .badge-row { gap: 6px; }
+      .badge { font-size: 0.72rem; }
+      .level-item { padding: 10px 12px; }
+      /* Controles: dos filas y sin que tapen el contenido */
+      .controls { height: auto; min-height: 84px; padding: 8px 12px; flex-wrap: wrap; gap: 8px; }
+      .nav-buttons { width: 100%; justify-content: space-between; gap: 6px; }
+      .nav-btn { flex: 1; padding: 10px 0; font-size: 0.85rem; text-align: center; }
+      .dots { order: 3; margin: 0 auto; }
+    }
   </style>
 </head>
 <body>
@@ -284,7 +319,7 @@
 
   <main class="deck">
     <section class="slide active" data-slide="0">
-      <div class="kicker">v1.0.0 · Estado: Completo</div>
+      <div class="kicker">v1.1.0 · Estado: completo</div>
       <h1>Libro del Desarrollador Web</h1>
       <p class="subtitle">El manual interactivo y de código abierto para aprender desarrollo web en español: desde los cimientos hasta la vanguardia tecnológica.</p>
       <div class="grid-4">
@@ -295,8 +330,8 @@
       </div>
       <div class="badge-row">
         <span class="badge highlight">5 Retos semanales</span>
-        <span class="badge">14 Diagramas Mermaid</span>
-        <span class="badge">25+ Páginas principales</span>
+        <span class="badge">33 diagramas Mermaid</span>
+        <span class="badge">114 páginas</span>
         <span class="badge">4 Apéndices</span>
       </div>
     </section>
@@ -346,7 +381,7 @@
       <div class="grid-3">
         <div class="card"><div class="card-title">Generación y UI</div><p class="card-text"><strong>MkDocs + Material for MkDocs</strong>, <strong>Python 3.12</strong> y scripts propios en <strong>HTML/CSS/JS</strong> para quizzes, sandboxes y logros.</p></div>
         <div class="card"><div class="card-title">CI/CD y Hosting</div><p class="card-text">Despliegue automatizado mediante <strong>GitHub Actions</strong> hacia <strong>GitHub Pages</strong> con soporte de dominio personalizado.</p></div>
-        <div class="card"><div class="card-title">Visualización y Comunidad</div><p class="card-text"><strong>Mermaid.js</strong> (14 diagramas), <strong>FullCalendar</strong>, <strong>Giscus</strong> y <strong>Google Analytics 4</strong>.</p></div>
+        <div class="card"><div class="card-title">Visualización y Comunidad</div><p class="card-text"><strong>Mermaid.js</strong> (33 diagramas), <strong>FullCalendar</strong>, <strong>Giscus</strong> y <strong>Google Analytics 4</strong>.</p></div>
       </div>
     </section>
 
@@ -466,7 +501,11 @@
 
     init() {
       if (this.audio) return;
-      this.audio = new Audio(this.src);
+      // En el sitio, la música vive en assets/audio/ (fuera de docs/): carga
+      // perezosa para no pedir un fichero inexistente en cada visita.
+      this.audio = new Audio();
+      this.audio.preload = 'none';
+      this.audio.src = this.src;
       this.audio.loop = true;
       this.audio.volume = this.volume;
       this.audio.addEventListener('error', () => {
