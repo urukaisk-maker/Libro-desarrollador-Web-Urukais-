@@ -41,7 +41,7 @@ Rellena los campos y elige cómo enviarlo. **No se guarda nada en servidores de 
 
   <div class="contact-field contact-checkbox">
     <input type="checkbox" id="privacidad" name="privacidad" required>
-    <label for="privacidad">He leído y acepto la <a href="../#licencia">política de privacidad</a>.</label>
+    <label for="privacidad">He leído y acepto la <a href="../licencia/#privacidad">política de privacidad</a>.</label>
   </div>
 
   <div class="contact-actions">
@@ -122,8 +122,12 @@ document.addEventListener("DOMContentLoaded", function () {
       "**Página:** " + window.location.href + "\n\n" +
       "---\n\n" + c.mensaje;
 
+    // La etiqueta errata solo se pone si el asunto lo justifica: así el
+    // issue llega clasificado sin que el lector tenga que saberlo.
+    var labels = c.asunto === "Reportar un error" ? "&labels=errata" : "";
+
     window.open(
-      ISSUE_URL + "?title=" + encodeURIComponent(titulo) + "&body=" + encodeURIComponent(cuerpo),
+      ISSUE_URL + "?title=" + encodeURIComponent(titulo) + "&body=" + encodeURIComponent(cuerpo) + labels,
       "_blank",
       "noopener,noreferrer"
     );
@@ -232,7 +236,7 @@ Soy de España 🇪🇸, pero colaboro con gente de todo el mundo. Tenlo en cuen
 
 Tus datos **solo se usan para responderte**. No se venden, ni se comparten con terceros, ni se usan para spam. Si quieres que elimine tu mensaje después de responderte, solo tienes que pedírmelo.
 
-Para más información, consulta la [política de privacidad](index.md#licencia).
+Para más información, consulta la [política de privacidad](licencia.md#privacidad).
 
 ---
 

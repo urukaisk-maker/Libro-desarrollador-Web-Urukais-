@@ -4574,3 +4574,55 @@ html body {
 .contact-feedback:empty {
   display: none;
 }
+
+/* ============================================================
+   Enlace «Reportar una errata» por página (assets/js/errata.js)
+   ============================================================ */
+.errata-reportar {
+  margin: 2rem 0 0;
+}
+
+.errata-reportar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--md-default-fg-color--light);
+  background-color: transparent;
+  border: 1px dashed var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: color 150ms ease-out, border-color 150ms ease-out, background-color 150ms ease-out;
+}
+
+.errata-reportar__link:hover,
+.errata-reportar__link:focus-visible {
+  color: var(--md-primary-fg-color);
+  border-color: var(--md-primary-fg-color);
+  background-color: color-mix(in srgb, var(--md-primary-fg-color) 8%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .errata-reportar__link {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   Aviso de privacidad: opt-in.
+   La clase base lo deja en display:none; solo se muestra si el JS
+   confirma que el navegador puede guardar la preferencia (si no,
+   se muestra siempre, sin persistencia). Evita el parpadeo de un
+   aviso que no se puede descartar.
+   ============================================================ */
+.cookie-banner--visible {
+  display: flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cookie-banner {
+    animation: none;
+  }
+}
