@@ -12,20 +12,20 @@ description: "Ejercicio resuelto 19: 19 — Full-stack con Node.js. Solución co
 
 Crea una API REST con:
 
-1. \`GET /api/tareas\`: devuelve todas las tareas.
-2. \`POST /api/tareas\`: crea una tarea.
-3. \`DELETE /api/tareas/:id\`: elimina una tarea.
+1. `GET /api/tareas`: devuelve todas las tareas.
+2. `POST /api/tareas`: crea una tarea.
+3. `DELETE /api/tareas/:id`: elimina una tarea.
 
 ---
 
 ## 💡 Solución
 
-\`\`\`bash
+```bash
 npm init -y
 npm install express
-\`\`\`
+```
 
-\`\`\`javascript
+```javascript
 // server.js
 import express from 'express';
 
@@ -57,26 +57,26 @@ app.delete('/api/tareas/:id', (req, res) => {
 });
 
 app.listen(3000, () => console.log('http://localhost:3000'));
-\`\`\`
+```
 
-\`\`\`bash
+```bash
 node server.js
-\`\`\`
+```
 
 ---
 
 ## 🧠 Conceptos clave
 
-- \`express.json()\`: middleware para parsear JSON.
-- \`req.body\`: datos enviados en el body.
-- \`req.params\`: parámetros de la URL.
+- `express.json()`: middleware para parsear JSON.
+- `req.body`: datos enviados en el body.
+- `req.params`: parámetros de la URL.
 - Códigos HTTP: 200, 201, 204.
 
 ---
 
 ## 🚀 Retos extra
 
-- [ ] Añade un \`PUT /api/tareas/:id\` para actualizar.
+- [ ] Añade un `PUT /api/tareas/:id` para actualizar.
 - [ ] Persiste las tareas en un archivo JSON.
 - [ ] Conecta con PostgreSQL y Prisma.
 

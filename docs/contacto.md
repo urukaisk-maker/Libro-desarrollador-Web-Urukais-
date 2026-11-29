@@ -41,7 +41,7 @@ Rellena los campos y se abrirá tu aplicación o gestor de correo con el mensaje
 
   <div class="contact-field contact-checkbox">
     <input type="checkbox" id="privacidad" name="privacidad" required>
-    <label for="privacidad">He leído y acepto la <a href="index.md#licencia">política de privacidad</a>.</label>
+    <label for="privacidad">He leído y acepto la <a href="../#licencia">política de privacidad</a>.</label>
   </div>
 
   <button type="submit" class="md-button md-button--primary">✉️ Abrir en mi correo</button>

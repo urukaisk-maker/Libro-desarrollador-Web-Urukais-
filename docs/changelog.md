@@ -22,8 +22,20 @@
 
 ## [Unreleased]
 
+### 🐛 Corregido
+- **Doble escapado en 54 ficheros de `docs/`**: se colaron barras invertidas delante de comillas dobles, backticks y apóstrofos (restos de pasar los ficheros por una cadena JSON). Rompían las tablas del capítulo 07, los avisos (`!!! quote/tip`) de Retos, Hall of Fame, Entrevistas y Diagramas, todos los bloques de código de los 30 ejercicios, y dejaban el HTML de las tarjetas en crudo sin renderizar. Nuevo script `scripts/corregir-escapado.py` (con modo `--check` para CI) y nuevo test que lo vigila.
+- **Entidades HTML escapadas dentro de bloques de código** (`&lt;`, `&gt;`) en los capítulos 14, 17, 21, 22, 26, 27 y 29: los ejemplos de HTML se veían como `&lt;button&gt;` en lugar de `<button>`.
+- **Service Worker descuadrado**: el hook copiaba `javascripts/service-worker.js` mientras el registro esperaba un SW con `navigator.serviceWorker.register`. Ahora `docs/sw.js` es la única fuente de verdad (verificado por test), usa rutas relativas (funciona en subdirectorios) y estrena estrategia *stale-while-revalidate* para assets.
+- **Página 404 vacía**: `overrides/404.html` era una plantilla Jinja que envolvía a `docs/404.md`, pero `404.html` es una *static template* del tema Material: se renderizaba la plantilla y se descartaba el Markdown, así que la 404 se publicaba con el título del sitio y sin contenido. Ahora el contenido vive en `overrides/404.html` con enlaces absolutos (funciona desde cualquier URL inexistente) y se ha eliminado el `docs/404.md` duplicado.
+- **`quiz.js` y `landing.js` no se cargaban**: los quizzes de 39 páginas y el contador de la portada eran HTML muerto. Se han añadido a `extra_javascript` y ahora soportan `navigation.instant`.
+- **`logros.js`, `logros-page.js` y `music-search.js`** solo se inicializaban en la primera carga: al navegar con `navigation.instant` dejaban de funcionar. Reinicialización en cada navegación.
+- **Enlaces internos rotos**: `retos.md` desde Agenda, `retos/reto-*.md` desde Retos, `index.md#licencia` en Contacto y `../print_page/` en FAQ (404 en ese contexto).
+- **Iconos PWA**: el manifest solo declaraba un SVG, así que la app no era instalable en Android/Chrome. Añadidos `icon-192.png`, `icon-512.png` (+ variante `maskable`), generados con `scripts/generar-iconos-pwa.py`.
+- **Duplicados eliminados**: scripts de `javascripts/` en la raíz del repo que eran copias divergentes y sin uso de los de `docs/javascripts/`.
+
 ### 🆕 Añadido
-- *Próximas mejoras en preparación.*
+- Test `tests/test_links.py`: falla si queda cualquier enlace interno roto o escapado sin reparar en el sitio generado.
+- CI: comprobación de escapado, tests de humo y artefacto con el sitio construido.
 
 ---
 

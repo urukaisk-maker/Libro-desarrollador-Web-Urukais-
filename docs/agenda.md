@@ -31,7 +31,7 @@
 <h3>Reto del mes: La Galería Responsive</h3>
 <p>🗣️ Online · 🕒 Todo el mes · 💬 GitHub Discussions</p>
 <p>Construye una galería de imágenes responsive con CSS Grid. Comparte tu solución y recibe feedback de la comunidad.</p>
-<a href="retos.md" class="md-button">Ver reto</a>
+<a href="../retos/" class="md-button">Ver reto</a>
 </div>
 </div>
 
@@ -191,7 +191,7 @@ Si quieres organizar un evento conmigo o proponer uno:
 
 ## ➡️ Siguientes pasos
 
-[📝 Ver los retos semanales](retos.md){ .md-button .md-button--primary }
+[📝 Ver los retos semanales](../retos/){ .md-button .md-button--primary }
 [🎓 Ver mi progreso](logros.md){ .md-button }
 [📖 Volver al índice](index.md){ .md-button }# 📅 Agenda de Eventos
 
@@ -226,7 +226,7 @@ Si quieres organizar un evento conmigo o proponer uno:
 <h3>Reto del mes: La Galería Responsive</h3>
 <p>🗣️ Online · 🕒 Todo el mes · 💬 GitHub Discussions</p>
 <p>Construye una galería de imágenes responsive con CSS Grid. Comparte tu solución y recibe feedback de la comunidad.</p>
-<a href="retos.md" class="md-button">Ver reto</a>
+<a href="../retos/" class="md-button">Ver reto</a>
 </div>
 </div>
 
@@ -386,7 +386,7 @@ Si quieres organizar un evento conmigo o proponer uno:
 
 ## ➡️ Siguientes pasos
 
-[📝 Ver los retos semanales](retos.md){ .md-button .md-button--primary }
+[📝 Ver los retos semanales](../retos/){ .md-button .md-button--primary }
 [🎓 Ver mi progreso](logros.md){ .md-button }
 [📖 Volver al índice](index.md){ .md-button }
 

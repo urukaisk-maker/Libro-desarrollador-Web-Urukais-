@@ -306,4 +306,4 @@ Este proyecto se distribuye bajo la **Licencia MIT**, una licencia de código ab
 * **Modificación y distribución:** puedes adaptar, ampliar, traducir o redistribuir el contenido y el código fuente, ya sea en su forma original o modificada.
 * **Atribución:** es necesario mantener el aviso de copyright original y el texto de la licencia MIT en las copias o redistribuciones sustanciales del proyecto.
 
-Consulta el texto íntegro en el archivo [`LICENSE`](LICENSE) del repositorio.
+Consulta el texto íntegro en el archivo [`LICENSE`](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/blob/master/LICENSE) del repositorio.

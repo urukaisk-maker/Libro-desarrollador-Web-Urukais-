@@ -1,6 +1,6 @@
 # 🎯 Retos 
 
-!!! quote \"Aprende resolviendo problemas reales\"
+!!! quote "Aprende resolviendo problemas reales"
     Cada semana se publica un reto de código corto para poner a prueba lo que has aprendido. Puedes resolverlo a tu ritmo, compartir tu solución y comparar con otras personas de la comunidad.
 
 ---
@@ -14,7 +14,7 @@ Un **reto semanal** es un problema de código acotado que se puede resolver en 1
 - **Pistas**: si te atascas, puedes mirarlas.
 - **Soluciones**: cuando el reto termina, se publican las soluciones de la comunidad.
 
-!!! tip \"¿Cómo participar?\"
+!!! tip "¿Cómo participar?"
     1. Lee el reto de la semana.
     2. Resuélvelo en tu editor (o en el [Playground](playground.md)).
     3. Comparte tu solución en [GitHub Discussions](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/discussions).
@@ -24,66 +24,66 @@ Un **reto semanal** es un problema de código acotado que se puede resolver en 1
 
 ## 📅 Retos activos
 
-<div class=\"retos-grid\">
+<div class="retos-grid">
 
-<div class=\"reto-card\">
-<div class=\"reto-card__badge\">🎯 Reto #5</div>
-<h3 class=\"reto-card__title\">Validador de formulario</h3>
-<p class=\"reto-card__desc\">Construye un formulario de registro con validación en tiempo real usando la Constraint Validation API.</p>
-<div class=\"reto-card__meta\">
-<span class=\"reto-tag\">JavaScript</span>
-<span class=\"reto-tag\">Formularios</span>
-<span class=\"reto-tag\">🟡 Intermedio</span>
+<div class="reto-card">
+<div class="reto-card__badge">🎯 Reto #5</div>
+<h3 class="reto-card__title">Validador de formulario</h3>
+<p class="reto-card__desc">Construye un formulario de registro con validación en tiempo real usando la Constraint Validation API.</p>
+<div class="reto-card__meta">
+<span class="reto-tag">JavaScript</span>
+<span class="reto-tag">Formularios</span>
+<span class="reto-tag">🟡 Intermedio</span>
 </div>
-<a href=\"retos/reto-5.md\" class=\"md-button md-button--primary\">Ver reto</a>
-</div>
-
-<div class=\"reto-card\">
-<div class=\"reto-card__badge\">🎯 Reto #4</div>
-<h3 class=\"reto-card__title\">Galería responsive</h3>
-<p class=\"reto-card__desc\">Crea una galería de imágenes responsive con CSS Grid, lightbox y lazy loading.</p>
-<div class=\"reto-card__meta\">
-<span class=\"reto-tag\">CSS</span>
-<span class=\"reto-tag\">Grid</span>
-<span class=\"reto-tag\">🟡 Intermedio</span>
-</div>
-<a href=\"retos/reto-4.md\" class=\"md-button\">Ver reto</a>
+<a href="../retos/reto-5/" class="md-button md-button--primary">Ver reto</a>
 </div>
 
-<div class=\"reto-card\">
-<div class=\"reto-card__badge\">🎯 Reto #3</div>
-<h3 class=\"reto-card__title\">Contador de clics</h3>
-<p class=\"reto-card__desc\">Un botón que cuenta clics, con persistencia en localStorage y botón de reset.</p>
-<div class=\"reto-card__meta\">
-<span class=\"reto-tag\">JavaScript</span>
-<span class=\"reto-tag\">localStorage</span>
-<span class=\"reto-tag\">🟢 Principiante</span>
+<div class="reto-card">
+<div class="reto-card__badge">🎯 Reto #4</div>
+<h3 class="reto-card__title">Galería responsive</h3>
+<p class="reto-card__desc">Crea una galería de imágenes responsive con CSS Grid, lightbox y lazy loading.</p>
+<div class="reto-card__meta">
+<span class="reto-tag">CSS</span>
+<span class="reto-tag">Grid</span>
+<span class="reto-tag">🟡 Intermedio</span>
 </div>
-<a href=\"retos/reto-3.md\" class=\"md-button\">Ver reto</a>
-</div>
-
-<div class=\"reto-card\">
-<div class=\"reto-card__badge\">🎯 Reto #2</div>
-<h3 class=\"reto-card__title\">Tarjeta de presentación</h3>
-<p class=\"reto-card__desc\">Diseña una tarjeta de presentación personal con HTML y CSS, con modo oscuro y responsive.</p>
-<div class=\"reto-card__meta\">
-<span class=\"reto-tag\">HTML</span>
-<span class=\"reto-tag\">CSS</span>
-<span class=\"reto-tag\">🟢 Principiante</span>
-</div>
-<a href=\"retos/reto-2.md\" class=\"md-button\">Ver reto</a>
+<a href="../retos/reto-4/" class="md-button">Ver reto</a>
 </div>
 
-<div class=\"reto-card\">
-<div class=\"reto-card__badge\">🎯 Reto #1</div>
-<h3 class=\"reto-card__title\">El botón camaleón</h3>
-<p class=\"reto-card__desc\">Un botón que cambia de color cada vez que se pulsa, con una animación suave.</p>
-<div class=\"reto-card__meta\">
-<span class=\"reto-tag\">CSS</span>
-<span class=\"reto-tag\">JavaScript</span>
-<span class=\"reto-tag\">🟢 Principiante</span>
+<div class="reto-card">
+<div class="reto-card__badge">🎯 Reto #3</div>
+<h3 class="reto-card__title">Contador de clics</h3>
+<p class="reto-card__desc">Un botón que cuenta clics, con persistencia en localStorage y botón de reset.</p>
+<div class="reto-card__meta">
+<span class="reto-tag">JavaScript</span>
+<span class="reto-tag">localStorage</span>
+<span class="reto-tag">🟢 Principiante</span>
 </div>
-<a href=\"retos/reto-1.md\" class=\"md-button\">Ver reto</a>
+<a href="../retos/reto-3/" class="md-button">Ver reto</a>
+</div>
+
+<div class="reto-card">
+<div class="reto-card__badge">🎯 Reto #2</div>
+<h3 class="reto-card__title">Tarjeta de presentación</h3>
+<p class="reto-card__desc">Diseña una tarjeta de presentación personal con HTML y CSS, con modo oscuro y responsive.</p>
+<div class="reto-card__meta">
+<span class="reto-tag">HTML</span>
+<span class="reto-tag">CSS</span>
+<span class="reto-tag">🟢 Principiante</span>
+</div>
+<a href="../retos/reto-2/" class="md-button">Ver reto</a>
+</div>
+
+<div class="reto-card">
+<div class="reto-card__badge">🎯 Reto #1</div>
+<h3 class="reto-card__title">El botón camaleón</h3>
+<p class="reto-card__desc">Un botón que cambia de color cada vez que se pulsa, con una animación suave.</p>
+<div class="reto-card__meta">
+<span class="reto-tag">CSS</span>
+<span class="reto-tag">JavaScript</span>
+<span class="reto-tag">🟢 Principiante</span>
+</div>
+<a href="../retos/reto-1/" class="md-button">Ver reto</a>
 </div>
 
 </div>

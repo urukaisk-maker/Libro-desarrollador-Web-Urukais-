@@ -46,8 +46,8 @@ El **manifest** es un archivo JSON que le dice al navegador cómo instalar la ap
 ```
 
 ```html
-&lt;link rel="manifest" href="/manifest.json"&gt;
-&lt;meta name="theme-color" content="#6a5acd"&gt;
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#6a5acd">
 ```
 
 ### Propiedades clave
@@ -176,7 +176,7 @@ F12 -> Lighthouse -> Analizar
 
 | Requisito PWA | Cómo cumplirlo |
 | :--- | :--- |
-| HTTPS | Certificado SSL (Let\x27s Encrypt gratis) |
+| HTTPS | Certificado SSL (Let's Encrypt gratis) |
 | Manifest | Archivo manifest.json enlazado |
 | Service Worker | Registrado y con caché |
 | Iconos | 192x192 y 512x512 |

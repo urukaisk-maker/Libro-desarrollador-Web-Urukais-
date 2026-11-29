@@ -1,9 +1,56 @@
+{#
+  Página 404.
+
+  Nota: `404.html` es una *static template* del tema Material, así que se
+  renderiza SIEMPRE desde aquí (MkDocs sobreescribe el 404 que generaría
+  `docs/404.md`). Por eso el contenido vive en esta plantilla y no en Markdown.
+
+  Los enlaces son absolutos a propósito: GitHub Pages sirve este fichero tal
+  cual para cualquier URL inexistente (`/capitulos/loquesea/`), y en ese caso
+  las rutas relativas apuntarían al directorio equivocado.
+#}
 {% extends "base.html" %}
 
 {% block content %}
-  {{ super() }}
-  {% set is_en = config.theme.language == 'en' %}
-  <p style="text-align:center;margin-top:2rem;">
-    <a href="{{ nav.homepage.url | url }}">{{ '← Back to home' if is_en else '← Volver al inicio' }}</a>
+<article class="md-content__inner md-typeset" style="text-align: center;">
+
+  <div style="font-size: 6rem; margin: 3rem 0 1rem;">🛸</div>
+  <h1 style="color: var(--md-primary-fg-color);">404 — Página no encontrada</h1>
+  <p style="font-size: 1.2rem; font-weight: 600;">¡Te has perdido en el ciberespacio! 🛸</p>
+
+  <p style="color: var(--md-default-fg-color--light); max-width: 34rem; margin: 0 auto 2rem;">
+    La página que buscas no existe, ha sido movida o está en construcción.
+    Pero no te preocupes: siempre puedes volver al inicio y seguir aprendiendo.
   </p>
+
+  <p style="margin-bottom: 2.5rem;">
+    <a href="/" class="md-button md-button--primary">Volver al inicio</a>
+    <a href="/capitulos/01-introduccion/" class="md-button">Ir a la Introducción</a>
+  </p>
+
+  <h2 style="text-align: left;">🔍 ¿Buscabas algo en concreto?</h2>
+  <p style="text-align: left;">
+    Usa el buscador de la barra superior (o pulsa <kbd>Ctrl</kbd>+<kbd>K</kbd>)
+    o explora los accesos directos:
+  </p>
+
+  <ul style="text-align: left; display: inline-block;">
+    <li><a href="/capitulos/01-introduccion/">🟢 Nivel principiante</a></li>
+    <li><a href="/capitulos/11-css-moderno/">🟠 Nivel avanzado</a></li>
+    <li><a href="/introduccion/">📚 Índice de capítulos</a></li>
+    <li><a href="/playground/">💻 Playground</a></li>
+    <li><a href="/ejercicios/">🏋 Ejercicios</a></li>
+    <li><a href="/faq/">❓ Preguntas frecuentes</a></li>
+  </ul>
+
+  <div class="admonition tip" style="text-align: left; margin-top: 2rem;">
+    <p class="admonition-title">¿Sigues perdido?</p>
+    <p>
+      Abre un
+      <a href="https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new">issue en GitHub</a>
+      indicando qué enlace te trajo hasta aquí. Así podemos arreglarlo.
+    </p>
+  </div>
+
+</article>
 {% endblock %}

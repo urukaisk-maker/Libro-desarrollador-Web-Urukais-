@@ -22,7 +22,7 @@ Crea un formulario de registro con:
 
 ## 💡 Solución
 
-\`\`\`html
+```html
 <form action="/registro" method="POST">
   <label for="nombre">Nombre:</label>
   <input type="text" id="nombre" name="nombre" required minlength="2">
@@ -40,22 +40,22 @@ Crea un formulario de registro con:
 
   <button type="submit">Registrarse</button>
 </form>
-\`\`\`
+```
 
 ---
 
 ## 🧠 Conceptos clave
 
-- Cada input debe tener un \`<label>\` con \`for\` igual al \`id\` del input.
-- \`required\`: obligatorio.
-- \`minlength\`: longitud mínima.
-- \`type="email"\`: valida formato de email.
+- Cada input debe tener un `<label>` con `for` igual al `id` del input.
+- `required`: obligatorio.
+- `minlength`: longitud mínima.
+- `type="email"`: valida formato de email.
 
 ---
 
 ## 🚀 Retos extra
 
-- [ ] Añade un campo de teléfono con \`type="tel"\`.
+- [ ] Añade un campo de teléfono con `type="tel"`.
 - [ ] Añade un select de país.
 - [ ] Valida la contraseña con JS en tiempo real.
 

@@ -1,37 +1,59 @@
 // theme-toggle.js — Cambio de tema con animación circular (View Transitions API)
-document.addEventListener('DOMContentLoaded', () => {
-  const palette = document.querySelector('[data-md-component="palette"]');
-  if (!palette) return;
+//
+// No interceptamos el evento `change`: eso peleaba con el gestor de paletas de
+// Material (doble aplicación del tema y el radio quedaba desmarcado). En su
+// lugar envolvemos el click del label en `startViewTransition`, de modo que
+// Material reciba un único `change` nativo pero el repintado ocurra dentro de
+// la transición.
+(function () {
+  'use strict';
 
-  // Si el navegador no soporta View Transitions, no hacemos nada
-  if (!document.startViewTransition) return;
+  function initThemeToggle() {
+    const palette = document.querySelector('[data-md-component="palette"]');
+    if (!palette || palette.dataset.viewTransition === 'true') return;
 
-  const toggle = palette.querySelector('input[type="checkbox"]');
-  if (!toggle) return;
+    // Sin View Transitions dejamos el comportamiento normal de Material.
+    if (!document.startViewTransition) return;
 
-  // Añadir clase al body para que el CSS sepa que estamos en transición
-  document.documentElement.style.setProperty('--theme-toggle-x', '0px');
-  document.documentElement.style.setProperty('--theme-toggle-y', '0px');
+    palette.dataset.viewTransition = 'true';
 
-  // Capturar la posición del toggle para que el círculo salga de ahí
-  palette.addEventListener('click', (e) => {
-    const rect = palette.getBoundingClientRect();
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height / 2;
-    document.documentElement.style.setProperty('--theme-toggle-x', `${x}px`);
-    document.documentElement.style.setProperty('--theme-toggle-y', `${y}px`);
-  });
+    const setOrigin = (event) => {
+      const rect = palette.getBoundingClientRect();
+      const x = event && event.clientX ? event.clientX : rect.left + rect.width / 2;
+      const y = event && event.clientY ? event.clientY : rect.top + rect.height / 2;
+      document.documentElement.style.setProperty('--theme-toggle-x', `${x}px`);
+      document.documentElement.style.setProperty('--theme-toggle-y', `${y}px`);
+    };
 
-  toggle.addEventListener('change', (e) => {
-    // Cancelar la transición por defecto de Material
-    e.preventDefault();
-    const x = getComputedStyle(document.documentElement).getPropertyValue('--theme-toggle-x').trim() || '0px';
-    const y = getComputedStyle(document.documentElement).getPropertyValue('--theme-toggle-y').trim() || '0px';
+    setOrigin(null);
 
-    document.startViewTransition(() => {
-      // Cambiar el tema manualmente (Material lo hace con el checkbox)
-      toggle.checked = !toggle.checked;
-      toggle.dispatchEvent(new Event('change', { bubbles: true }));
-    });
-  });
-});
+    // Click en cualquiera de los dos labels del toggle.
+    palette.addEventListener(
+      'click',
+      (event) => {
+        const label = event.target.closest('label');
+        if (!label) return;
+
+        // `label.control` resuelve el radio asociado vía el atributo `for`.
+        const input =
+          (label.control instanceof HTMLInputElement && label.control) ||
+          document.getElementById(label.getAttribute('for') || '');
+        if (!input) return;
+
+        event.preventDefault();
+        setOrigin(event);
+
+        document.startViewTransition(() => {
+          input.click(); // un único change nativo para Material
+        });
+      },
+      true
+    );
+  }
+
+  if (typeof document$ !== 'undefined') {
+    document$.subscribe(initThemeToggle);
+  } else {
+    document.addEventListener('DOMContentLoaded', initThemeToggle);
+  }
+})();

@@ -95,13 +95,13 @@ Esto genera una carpeta `pkg/` con el `.wasm` y los bindings de JavaScript.
 ## 🔗 Integrar con JavaScript
 
 ```html
-&lt;script type="module"&gt;
+<script type="module">
   import init, { sumar, fibonacci } from "./pkg/mi_wasm.js";
 
   await init();
   console.log(sumar(2, 3));      // 5
   console.log(fibonacci(40));    // 102334155 (rápido)
-&lt;/script&gt;
+</script>
 ```
 
 !!! tip "async init"

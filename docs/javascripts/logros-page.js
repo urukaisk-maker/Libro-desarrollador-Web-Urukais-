@@ -1,5 +1,9 @@
 // logros-page.js — Sincroniza el anillo circular con el progreso de logros.js
-document.addEventListener('DOMContentLoaded', () => {
+// Compatible con navigation.instant: se reinicializa en cada navegación.
+(function () {
+  'use strict';
+
+  function initLogrosRing() {
   const ring = document.getElementById('logros-ring-fill');
   const percentEl = document.getElementById('logros-ring-percent');
   const legacyFill = document.getElementById('logros-progreso-fill');
@@ -35,4 +39,11 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) updateRing();
   });
-});
+  }
+
+  if (typeof document$ !== 'undefined') {
+    document$.subscribe(initLogrosRing);
+  } else {
+    document.addEventListener('DOMContentLoaded', initLogrosRing);
+  }
+})();

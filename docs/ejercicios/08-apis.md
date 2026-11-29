@@ -4,19 +4,19 @@ description: "Ejercicio resuelto 08: 08 — APIs. Solución comentada paso a pas
 # 08 — APIs
 
 !!! quote "Ejercicio resuelto"
-    Practica el consumo de APIs con \`fetch\`.
+    Practica el consumo de APIs con `fetch`.
 
 ---
 
 ## 🎯 Objetivo
 
-Consume la API pública de JSONPlaceholder (\`https://jsonplaceholder.typicode.com/posts\`) y muestra los títulos de los primeros 5 posts.
+Consume la API pública de JSONPlaceholder (`https://jsonplaceholder.typicode.com/posts`) y muestra los títulos de los primeros 5 posts.
 
 ---
 
 ## 💡 Solución
 
-\`\`\`html
+```html
 <h1>Posts</h1>
 <ul id="posts"></ul>
 
@@ -40,17 +40,17 @@ Consume la API pública de JSONPlaceholder (\`https://jsonplaceholder.typicode.c
 
   cargarPosts();
 </script>
-\`\`\`
+```
 
 ---
 
 ## 🧠 Conceptos clave
 
-- \`fetch()\`: hace peticiones HTTP.
-- \`await\`: espera la respuesta.
-- \`res.ok\`: comprueba si la respuesta es exitosa.
-- \`res.json()\`: convierte la respuesta a objeto JS.
-- \`try/catch\`: maneja errores de red.
+- `fetch()`: hace peticiones HTTP.
+- `await`: espera la respuesta.
+- `res.ok`: comprueba si la respuesta es exitosa.
+- `res.json()`: convierte la respuesta a objeto JS.
+- `try/catch`: maneja errores de red.
 
 ---
 
@@ -58,7 +58,7 @@ Consume la API pública de JSONPlaceholder (\`https://jsonplaceholder.typicode.c
 
 - [ ] Muestra también el cuerpo del post.
 - [ ] Añade un botón para recargar.
-- [ ] Maneja el estado de carga con un \`<p>Cargando...</p>\`.
+- [ ] Maneja el estado de carga con un `<p>Cargando...</p>`.
 
 ---
 
