@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Libro del Desarrollador Web — Urukais | Presentación</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Dentro del sitio, Material ya carga estas fuentes desde overrides/main.html -->
+  <meta property="mkdocs:skip-fonts" content="1" />
+  <link rel="canonical" href="https://libro.urukais.com/presentacion/" />
+  <meta name="description" content="Presentación del Libro del Desarrollador Web: 38 capítulos en 7 niveles, 30 ejercicios resueltos y 0 € de coste, en español." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Libro del Desarrollador Web — presentación" />
+  <meta property="og:description" content="Aprende desarrollo web en español, desde HTML hasta arquitecturas modernas." />
+  <meta property="og:url" content="https://libro.urukais.com/presentacion/" />
+  <meta property="og:image" content="https://libro.urukais.com/assets/portada.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg-base: #090d16;
+      --bg-elevated: #111827;
+      --bg-card: rgba(17, 24, 39, 0.78);
+      --bg-card-hover: rgba(30, 41, 59, 0.88);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-accent: rgba(56, 189, 248, 0.45);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-sky: #38bdf8;
+      --accent-indigo: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-glow: 0 24px 60px -15px rgba(2, 6, 23, 0.85);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background-color: var(--bg-base); color: var(--text-primary);
+      font-family: var(--font-sans); -webkit-font-smoothing: antialiased;
+    }
+    .ambient-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.09), transparent 42%),
+        radial-gradient(circle at 85% 78%, rgba(129, 140, 248, 0.09), transparent 45%),
+        linear-gradient(to bottom, rgba(9, 13, 22, 0.96), rgba(9, 13, 22, 1));
+    }
+    .grid-overlay {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
+    }
+    #particleCanvas { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.7; }
+    .cursor-glow {
+      position: fixed; width: 280px; height: 280px; border-radius: 50%;
+      pointer-events: none; z-index: 2;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.10), transparent 65%);
+      transform: translate(-50%, -50%); transition: opacity 0.3s ease; opacity: 0;
+    }
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; height: 58px; padding: 0 28px;
+      display: flex; align-items: center; justify-content: space-between; z-index: 20;
+      backdrop-filter: blur(14px); background: rgba(9, 13, 22, 0.72);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600;
+      color: var(--text-secondary); letter-spacing: 0.02em;
+    }
+    .brand-dot {
+      width: 9px; height: 9px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent-sky), var(--accent-emerald));
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+    }
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .slide-counter {
+      font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-primary);
+      background: rgba(30, 41, 59, 0.75); border: 1px solid var(--border-subtle);
+      padding: 5px 12px; border-radius: 999px;
+    }
+    .music-toggle {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid var(--border-subtle); background: rgba(30, 41, 59, 0.75);
+      color: var(--text-primary); cursor: pointer; font-size: 1.05rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.25s ease;
+    }
+    .music-toggle:hover { border-color: var(--accent-sky); transform: scale(1.06); }
+    .music-toggle.playing {
+      border-color: var(--accent-sky);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+      animation: musicPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes musicPulse {
+      0%, 100% { box-shadow: 0 0 14px rgba(56, 189, 248, 0.4); }
+      50%      { box-shadow: 0 0 26px rgba(56, 189, 248, 0.75); }
+    }
+    .deck {
+      position: relative; z-index: 10; width: 100%;
+      height: calc(100% - 58px); margin-top: 58px;
+      display: flex; align-items: center; justify-content: center;
+      padding: 28px 36px 76px;
+    }
+    .slide {
+      display: none; width: 100%; max-width: 1120px; max-height: 100%;
+      overflow-y: auto; animation: slideEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide.active { display: block; }
+    @keyframes slideEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--accent-sky); background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 6px 12px; border-radius: 999px; margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.35rem); font-weight: 800;
+      line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 14px;
+      background: linear-gradient(135deg, #ffffff 10%, #bae6fd 55%, #a5b4fc 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.25rem); font-weight: 700;
+      line-height: 1.18; letter-spacing: -0.025em; margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+    .subtitle {
+      font-size: clamp(1rem, 1.45vw, 1.22rem); line-height: 1.55;
+      color: var(--text-secondary); max-width: 780px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 20px;
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      will-change: transform; transform-style: preserve-3d;
+    }
+    .card:hover { border-color: var(--border-accent); background: var(--bg-card-hover); }
+    .card-title {
+      font-size: 1.02rem; font-weight: 700; margin-bottom: 8px;
+      color: var(--text-primary); display: flex; align-items: center; gap: 8px;
+    }
+    .card-text { font-size: 0.92rem; line-height: 1.52; color: var(--text-secondary); }
+    .metric-val { font-family: var(--font-mono); font-size: 1.55rem; font-weight: 700; color: var(--accent-emerald); margin-bottom: 4px; }
+    .metric-label { font-size: 0.85rem; color: var(--text-secondary); }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .badge {
+      font-family: var(--font-mono); font-size: 0.8rem; padding: 6px 12px;
+      border-radius: var(--radius-sm); background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--border-subtle); color: var(--text-primary);
+    }
+    .badge.highlight {
+      border-color: rgba(52, 211, 153, 0.45); color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .level-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+    .level-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 14px 16px;
+    }
+    .level-code {
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+      padding: 4px 8px; border-radius: 6px; background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-sky); white-space: nowrap; margin-top: 2px;
+    }
+    .level-name { font-weight: 700; font-size: 0.96rem; color: var(--text-primary); }
+    .level-desc { font-size: 0.86rem; color: var(--text-secondary); margin-top: 2px; line-height: 1.4; }
+    .code-box {
+      font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.58;
+      background: #060911; border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: var(--radius-md); padding: 18px 20px;
+      color: #e2e8f0; overflow-x: auto; white-space: pre;
+    }
+    .code-comment { color: #64748b; }
+    .code-cmd { color: #38bdf8; }
+    .code-ok { color: #34d399; }
+    .quote-box {
+      margin-top: 20px; padding: 18px 22px;
+      border-left: 3px solid var(--accent-indigo);
+      background: rgba(129, 140, 248, 0.08);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-style: italic; color: #e2e8f0; font-size: 1.02rem; line-height: 1.5;
+    }
+    .cta-panel {
+      margin-top: 22px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between;
+      gap: 16px; padding: 20px 24px; border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .cta-btn {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      font-family: var(--font-mono); font-size: 0.88rem; font-weight: 700;
+      color: #060911; background: linear-gradient(135deg, var(--accent-sky), var(--accent-emerald));
+      padding: 12px 20px; border-radius: var(--radius-sm);
+      box-shadow: 0 10px 25px -8px rgba(56, 189, 248, 0.65);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .cta-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .cta-btn.secondary {
+      background: rgba(15, 23, 42, 0.85); color: var(--text-primary);
+      border: 1px solid var(--border-accent); box-shadow: none;
+    }
+    .controls {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 62px;
+      padding: 0 28px; display: flex; align-items: center; justify-content: space-between;
+      z-index: 20; backdrop-filter: blur(14px);
+      background: rgba(9, 13, 22, 0.78); border-top: 1px solid var(--border-subtle);
+    }
+    .nav-buttons { display: flex; gap: 10px; }
+    .nav-btn {
+      font-family: var(--font-mono); font-size: 0.84rem; font-weight: 600;
+      color: var(--text-primary); background: rgba(30, 41, 59, 0.8);
+      border: 1px solid var(--border-subtle); padding: 8px 14px;
+      border-radius: var(--radius-sm); cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: rgba(51, 65, 85, 0.9); border-color: var(--accent-sky);
+    }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .nav-btn.auto-btn.active {
+      border-color: var(--accent-emerald); color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.12);
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.35);
+    }
+    .auto-progress-line {
+      position: fixed; bottom: 62px; left: 0; right: 0; height: 3px;
+      background: transparent; z-index: 21; pointer-events: none;
+      opacity: 0; transition: opacity 0.3s ease;
+    }
+    .auto-progress-line.active { opacity: 1; }
+    .auto-progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--accent-sky), var(--accent-emerald));
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+      transition: width 0.1s linear;
+    }
+    .dots { display: flex; gap: 8px; align-items: center; }
+    .dot {
+      width: 9px; height: 9px; border-radius: 999px; border: none;
+      background: rgba(148, 163, 184, 0.3); cursor: pointer;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+    .dot.active { width: 24px; background: var(--accent-sky); }
+    .hint { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); }
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .grid-2, .level-list { grid-template-columns: 1fr; }
+      .hint { display: none; }
+      .deck { padding: 18px 18px 72px; }
+    }
+
+    /* --- Móvil: la diapositiva 3 (7 niveles) no cabía y el pie tapaba el nivel 7 --- */
+    @media (max-width: 600px) {
+      body { overflow: hidden; }
+      .topbar { height: 50px; padding: 0 14px; }
+      .brand span:last-child { font-size: 0.68rem; letter-spacing: 0.06em; }
+      .deck {
+        margin-top: 50px; height: calc(100% - 50px);
+        padding: 14px 14px 92px; align-items: flex-start;
+      }
+      .slide { max-height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+      .slide h1 { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+      .slide h2 { font-size: clamp(1.25rem, 5.5vw, 1.6rem); }
+      .subtitle { font-size: 0.92rem; }
+      .grid-2, .grid-3, .grid-4 { gap: 10px; margin-top: 14px; }
+      .card { padding: 14px; }
+      .badge-row { gap: 6px; }
+      .badge { font-size: 0.72rem; }
+      .level-item { padding: 10px 12px; }
+      /* Controles: dos filas y sin que tapen el contenido */
+      .controls { height: auto; min-height: 84px; padding: 8px 12px; flex-wrap: wrap; gap: 8px; }
+      .nav-buttons { width: 100%; justify-content: space-between; gap: 6px; }
+      .nav-btn { flex: 1; padding: 10px 0; font-size: 0.85rem; text-align: center; }
+      .dots { order: 3; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+  <div class="grid-overlay"></div>
+  <canvas id="particleCanvas"></canvas>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>URUKAIS · LIBRO DEL DESARROLLADOR WEB</span>
+    </div>
+    <div class="topbar-right">
+      <div class="slide-counter" id="slideCounter">01 / 08</div>
+      <button class="music-toggle" id="musicToggle" type="button" aria-label="Activar música ambiental" title="Música ambiental">
+        <span id="musicIcon">🔇</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="deck">
+    <section class="slide active" data-slide="0">
+      <div class="kicker">v1.1.0 · Estado: completo</div>
+      <h1>Libro del Desarrollador Web</h1>
+      <p class="subtitle">El manual interactivo y de código abierto para aprender desarrollo web en español: desde los cimientos hasta la vanguardia tecnológica.</p>
+      <div class="grid-4">
+        <div class="card"><div class="metric-val">38 / 38</div><div class="metric-label">Capítulos en 7 niveles</div></div>
+        <div class="card"><div class="metric-val">30 / 30</div><div class="metric-label">Ejercicios resueltos</div></div>
+        <div class="card"><div class="metric-val">0 € / mes</div><div class="metric-label">Acceso libre y gratuito</div></div>
+        <div class="card"><div class="metric-val">MIT</div><div class="metric-label">Licencia de código abierto</div></div>
+      </div>
+      <div class="badge-row">
+        <span class="badge highlight">5 Retos semanales</span>
+        <span class="badge">33 diagramas Mermaid</span>
+        <span class="badge">114 páginas</span>
+        <span class="badge">4 Apéndices</span>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="1">
+      <div class="kicker">02 · Propuesta de valor</div>
+      <h2>Más que un manual estático</h2>
+      <p class="subtitle">Diseñado para pasar de leer teoría a construir código real desde el navegador, con seguimiento de progreso y certificación.</p>
+      <div class="grid-3">
+        <div class="card"><div class="card-title">💻 Editores y StackBlitz</div><p class="card-text">Sandboxes de HTML, CSS y JS en vivo junto a entornos Node.js reales en el navegador para experimentar sin fricción.</p></div>
+        <div class="card"><div class="card-title">🧠 Quizzes y Logros</div><p class="card-text">Evaluaciones al cierre de cada capítulo, sistema de logros y generación de certificado en PDF al avanzar.</p></div>
+        <div class="card"><div class="card-title">📱 PWA y Modo Dual</div><p class="card-text">Tema claro y oscuro adaptativo, instalable como aplicación y funcional sin conexión en cualquier dispositivo.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="2">
+      <div class="kicker">03 · Itinerario formativo</div>
+      <h2>38 capítulos distribuidos en 7 niveles</h2>
+      <p class="subtitle">Una progresión escalonada que acompaña desde las bases del lenguaje hasta arquitecturas distribuidas y modernas.</p>
+      <div class="level-list">
+        <div class="level-item"><span class="level-code">01–06</span><div><div class="level-name">🟢 Principiante</div><div class="level-desc">HTML, CSS, JavaScript, diseño responsive y formularios.</div></div></div>
+        <div class="level-item"><span class="level-code">07–10</span><div><div class="level-name">🟡 Intermedio</div><div class="level-desc">Git, consumo de APIs, despliegue y proyecto de portfolio.</div></div></div>
+        <div class="level-item"><span class="level-code">11–18</span><div><div class="level-name">🟠 Avanzado</div><div class="level-desc">CSS moderno, JS asíncrono, TypeScript, testing y arquitectura.</div></div></div>
+        <div class="level-item"><span class="level-code">19–20</span><div><div class="level-name">🔴 Profesional</div><div class="level-desc">Desarrollo full-stack con Node.js y prácticas DevOps para frontend.</div></div></div>
+        <div class="level-item"><span class="level-code">21–25</span><div><div class="level-name">🟣 Experto</div><div class="level-desc">Web Components, PWA, WebSockets, animaciones y design systems.</div></div></div>
+        <div class="level-item"><span class="level-code">26–30</span><div><div class="level-name">🔵 Élite</div><div class="level-desc">Seguridad web, WebAssembly, inteligencia artificial, WebXR y Web3.</div></div></div>
+        <div class="level-item" style="grid-column: 1 / -1;"><span class="level-code">31–38</span><div><div class="level-name">🚀 Vanguardia</div><div class="level-desc">Testing E2E, Server Components, Edge Computing, Docker, GraphQL, Micro-frontends, IA Generativa y Seguridad Avanzada.</div></div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="3">
+      <div class="kicker">04 · Aprendizaje activo</div>
+      <h2>Práctica guiada, retos y comunidad</h2>
+      <p class="subtitle">Consolidar conceptos requiere resolver problemas reales, construir proyectos completos y debatir soluciones.</p>
+      <div class="grid-2">
+        <div class="card"><div class="card-title">✅ 30 Ejercicios Resueltos y 5 Retos Semanales</div><p class="card-text">Soluciones comentadas paso a paso y desafíos periódicos para poner a prueba la lógica, la maquetación y la resolución de bugs.</p></div>
+        <div class="card"><div class="card-title">📁 Proyectos Guiados</div><p class="card-text">Tutoriales prácticos como <strong>Lista de Tareas</strong>, <strong>Portfolio</strong> y <strong>El Niño</strong> para integrar piezas en aplicaciones completas.</p></div>
+        <div class="card"><div class="card-title">💬 Debates con Giscus</div><p class="card-text">Comentarios enlazados a GitHub Discussions en cada capítulo para resolver dudas y compartir enfoques.</p></div>
+        <div class="card"><div class="card-title">🌍 Diario, Agenda y Hall of Fame</div><p class="card-text">Espacios comunitarios con calendario de eventos (FullCalendar), seguimiento de avances y reconocimiento a participantes.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="4">
+      <div class="kicker">05 · Ingeniería y stack</div>
+      <h2>Arquitectura estática con capacidades interactivas</h2>
+      <p class="subtitle">Construido sobre documentación estática rápida y mantenible, potenciada con componentes web y automatización continua.</p>
+      <div class="grid-3">
+        <div class="card"><div class="card-title">Generación y UI</div><p class="card-text"><strong>MkDocs + Material for MkDocs</strong>, <strong>Python 3.12</strong> y scripts propios en <strong>HTML/CSS/JS</strong> para quizzes, sandboxes y logros.</p></div>
+        <div class="card"><div class="card-title">CI/CD y Hosting</div><p class="card-text">Despliegue automatizado mediante <strong>GitHub Actions</strong> hacia <strong>GitHub Pages</strong> con soporte de dominio personalizado.</p></div>
+        <div class="card"><div class="card-title">Visualización y Comunidad</div><p class="card-text"><strong>Mermaid.js</strong> (33 diagramas), <strong>FullCalendar</strong>, <strong>Giscus</strong> y <strong>Google Analytics 4</strong>.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="5">
+      <div class="kicker">06 · Organización del código</div>
+      <h2>Estructura modular del repositorio</h2>
+      <p class="subtitle">Separación clara entre contenido editorial, personalización del tema, automatización CI/CD y configuración global.</p>
+      <div class="code-box">Libro-desarrollador-Web-Urukais-/
+├── docs/                  <span class="code-comment"># index.md, capitulos/, ejercicios/, retos/, apendices/</span>
+│   └── assets/            <span class="code-comment"># css/, js/ (quizzes, mega-menú, logros), favicon.svg</span>
+├── overrides/             <span class="code-comment"># main.html y parciales del tema Material</span>
+├── .github/workflows/     <span class="code-comment"># deploy.yml (CI/CD hacia GitHub Pages)</span>
+├── mkdocs.yml             <span class="code-comment"># Configuración principal del sitio</span>
+└── requirements.txt       <span class="code-comment"># Dependencias de Python</span></div>
+    </section>
+
+    <section class="slide" data-slide="6">
+      <div class="kicker">07 · Desarrollo en local</div>
+      <h2>Puesta en marcha y convención de commits</h2>
+      <p class="subtitle">Requisitos sencillos: Python 3.12+ (compatible con 3.10+), Git y un editor como VS Code.</p>
+      <div class="grid-2">
+        <div class="code-box"><span class="code-comment"># 1. Clonar y entrar al proyecto</span>
+<span class="code-cmd">git clone https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-.git</span>
+<span class="code-cmd">cd Libro-desarrollador-Web-Urukais-</span>
+
+<span class="code-comment"># 2. Entorno virtual y dependencias</span>
+<span class="code-cmd">python3 -m venv .venv</span>
+<span class="code-cmd">source .venv/bin/activate</span>  <span class="code-comment"># o activate.fish</span>
+<span class="code-cmd">python -m pip install -r requirements.txt</span>
+
+<span class="code-comment"># 3. Servidor local con live-reload</span>
+<span class="code-cmd">mkdocs serve</span>  <span class="code-ok"># http://127.0.0.1:8000</span></div>
+        <div class="card">
+          <div class="card-title">Comandos y Conventional Commits</div>
+          <p class="card-text" style="margin-bottom: 12px;"><strong>Build & deploy:</strong> <code>mkdocs build</code>, <code>mkdocs build --clean</code> y <code>mkdocs gh-deploy</code>.</p>
+          <p class="card-text"><strong>Commits:</strong> <code>feat:</code>, <code>fix:</code>, <code>docs:</code>, <code>style:</code>, <code>perf:</code>, <code>refactor:</code> y <code>chore:</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="7">
+      <div class="kicker">08 · Proyecto abierto</div>
+      <h2>Cómo contribuir y explorar el libro</h2>
+      <p class="subtitle">Abierto a issues, mejoras, pull requests, traducción al inglés, difusión o una ⭐ en GitHub.</p>
+      <div class="quote-box">
+        “Aprender a programar es como aprender a tocar un instrumento: hace falta practicar, equivocarse y volver a intentarlo.”
+      </div>
+      <div class="cta-panel">
+        <div>
+          <div class="card-title" style="margin-bottom: 4px;">📘 Libro del Desarrollador Web — Urukais</div>
+          <div class="card-text">Accede al libro en línea, revisa el Roadmap/Changelog o explora el repositorio en GitHub.</div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a class="cta-btn" href="https://libro.urukais.com" target="_blank" rel="noopener noreferrer">🌐 Abrir el libro</a>
+          <a class="cta-btn secondary" href="https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-" target="_blank" rel="noopener noreferrer">📦 Ver repositorio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="auto-progress-line" id="autoProgressLine">
+    <div class="auto-progress-bar" id="autoProgressBar"></div>
+  </div>
+
+  <footer class="controls">
+    <div class="nav-buttons">
+      <button class="nav-btn" id="prevBtn" type="button">← Anterior</button>
+      <button class="nav-btn" id="nextBtn" type="button">Siguiente →</button>
+      <button class="nav-btn auto-btn" id="autoBtn" type="button" title="Reproducción automática (Espacio)">▶ Auto</button>
+    </div>
+    <div class="dots" id="dotsContainer" aria-label="Selector de diapositivas"></div>
+    <div class="hint">← / → navegar · Espacio auto</div>
+  </footer>
+
+<script>
+(function () {
+  /* ============================================================
+     0. REFERENCIAS Y ESTADO GLOBAL
+     ============================================================ */
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counterEl = document.getElementById('slideCounter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const dotsContainer = document.getElementById('dotsContainer');
+  let currentIndex = 0;
+
+  /* Flag global: ¿el audio (música o SFX) está activado? */
+  let audioEnabled = false;
+
+  /* ============================================================
+     1. DOTS
+     ============================================================ */
+  slides.forEach((_, idx) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'dot' + (idx === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', `Ir a la diapositiva ${idx + 1}`);
+    dot.addEventListener('click', () => goToSlide(idx));
+    dotsContainer.appendChild(dot);
+  });
+  const dots = Array.from(dotsContainer.querySelectorAll('.dot'));
+
+  prevBtn.disabled = true;
+  nextBtn.disabled = slides.length <= 1;
+
+  /* ============================================================
+     2. REPRODUCTOR DE MÚSICA DE FONDO (MP3)
+     ------------------------------------------------------------
+     Coloca tu archivo en: audio/musica.mp3
+     Cambia la ruta en MusicPlayer.init() si usas otro nombre.
+     ============================================================ */
+  const MusicPlayer = {
+    audio: null,
+    playing: false,
+    volume: 0.35,
+    src: 'audio/musica.mp3',   // ⬅️ Cambia aquí la ruta/nombre del archivo
+
+    init() {
+      if (this.audio) return;
+      // En el sitio, la música vive en assets/audio/ (fuera de docs/): carga
+      // perezosa para no pedir un fichero inexistente en cada visita.
+      this.audio = new Audio();
+      this.audio.preload = 'none';
+      this.audio.src = this.src;
+      this.audio.loop = true;
+      this.audio.volume = this.volume;
+      this.audio.addEventListener('error', () => {
+        console.warn(`[Música] No se encontró "${this.src}". La presentación sigue sin fondo musical.`);
+      });
+    },
+
+    start() {
+      this.init();
+      const p = this.audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(err => {
+          console.warn('[Música] Reproducción bloqueada o archivo ausente:', err.message || err);
+        });
+      }
+      this.playing = true;
+    },
+
+    stop() {
+      if (!this.audio) return;
+      this.audio.pause();
+      this.playing = false;
+    },
+
+    setVolume(v) {
+      this.volume = Math.max(0, Math.min(1, v));
+      if (this.audio) this.audio.volume = this.volume;
+    }
+  };
+
+  /* ============================================================
+     3. MOTOR DE EFECTOS DE SONIDO (Web Audio API)
+     ------------------------------------------------------------
+     Solo genera los tone() y sweep() de cada diapositiva.
+     No depende de que exista el MP3.
+     ============================================================ */
+  const AudioEngine = {
+    ctx: null,
+    master: null,
+    init() {
+      if (this.ctx) return;
+      try {
+        this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        this.master = this.ctx.createGain();
+        this.master.gain.value = 0.9;
+        this.master.connect(this.ctx.destination);
+      } catch (e) {
+        console.warn('[SFX] Web Audio API no disponible:', e);
+      }
+    },
+    resume() {
+      this.init();
+      if (this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume();
+      }
+    }
+  };
+
+  function tone(freq, dur, type, vol, delay) {
+    if (!audioEnabled || !AudioEngine.ctx) return;
+    const ctx = AudioEngine.ctx;
+    const when = ctx.currentTime + (delay || 0);
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0, when);
+    gain.gain.linearRampToValueAtTime(vol, when + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, when + dur);
+    osc.connect(gain);
+    gain.connect(AudioEngine.master);
+    osc.start(when);
+    osc.stop(when + dur + 0.05);
+  }
+
+  function sweep(f1, f2, dur, vol, delay) {
+    if (!audioEnabled || !AudioEngine.ctx) return;
+    const ctx = AudioEngine.ctx;
+    const when = ctx.currentTime + (delay || 0);
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(f1, when);
+    osc.frequency.exponentialRampToValueAtTime(f2, when + dur);
+    gain.gain.setValueAtTime(0, when);
+    gain.gain.linearRampToValueAtTime(vol, when + dur * 0.3);
+    gain.gain.exponentialRampToValueAtTime(0.001, when + dur);
+    osc.connect(gain);
+    gain.connect(AudioEngine.master);
+    osc.start(when);
+    osc.stop(when + dur + 0.05);
+  }
+
+  function playSlideSound(index) {
+    if (!audioEnabled) return;
+    AudioEngine.resume();
+    switch (index) {
+      case 0:
+        tone(523.25, 0.7, 'sine', 0.08, 0);
+        tone(783.99, 0.9, 'sine', 0.06, 0.12);
+        break;
+      case 1:
+        sweep(320, 900, 0.45, 0.045, 0);
+        break;
+      case 2:
+        tone(523.25, 0.25, 'triangle', 0.055, 0);
+        tone(659.25, 0.25, 'triangle', 0.055, 0.09);
+        tone(783.99, 0.45, 'triangle', 0.055, 0.18);
+        break;
+      case 3:
+        tone(1318.51, 0.30, 'triangle', 0.075, 0);
+        tone(1567.98, 0.55, 'triangle', 0.055, 0.07);
+        break;
+      case 4:
+        tone(800, 0.10, 'square', 0.035, 0);
+        tone(1000, 0.10, 'square', 0.035, 0.15);
+        break;
+      case 5:
+        tone(2000, 0.05, 'square', 0.025, 0);
+        tone(2400, 0.05, 'square', 0.020, 0.08);
+        break;
+      case 6:
+        tone(600, 0.14, 'square', 0.035, 0);
+        tone(800, 0.14, 'square', 0.035, 0.20);
+        break;
+      case 7:
+        sweep(220, 1400, 0.65, 0.06, 0);
+        tone(523.25, 0.85, 'sine', 0.07, 0.22);
+        tone(659.25, 0.85, 'sine', 0.07, 0.22);
+        tone(783.99, 0.85, 'sine', 0.07, 0.22);
+        break;
+    }
+  }
+
+  /* ============================================================
+     4. BOTÓN DE AUDIO (controla MP3 + SFX a la vez)
+     ============================================================ */
+  const musicToggle = document.getElementById('musicToggle');
+  const musicIcon = document.getElementById('musicIcon');
+
+  musicToggle.addEventListener('click', () => {
+    if (audioEnabled) {
+      // Desactivar todo
+      audioEnabled = false;
+      MusicPlayer.stop();
+      musicToggle.classList.remove('playing');
+      musicIcon.textContent = '🔇';
+      musicToggle.setAttribute('aria-label', 'Activar audio');
+    } else {
+      // Activar todo
+      audioEnabled = true;
+      AudioEngine.resume();
+      MusicPlayer.start();
+      musicToggle.classList.add('playing');
+      musicIcon.textContent = '🎵';
+      musicToggle.setAttribute('aria-label', 'Desactivar audio');
+    }
+  });
+
+  /* ============================================================
+     5. AUTOPLAY — CORREGIDO
+     ============================================================ */
+  const AutoPlay = {
+    enabled: false,
+    duration: 8000, // ⬅️ 8 s por diapositiva
+    timer: null,
+    rafId: null,
+    startTime: 0,
+    btn: null,
+    line: null,
+    bar: null,
+
+    init() {
+      this.btn = document.getElementById('autoBtn');
+      this.line = document.getElementById('autoProgressLine');
+      this.bar = document.getElementById('autoProgressBar');
+      if (!this.btn || !this.line || !this.bar) return;
+
+      this.btn.addEventListener('click', () => this.toggle());
+      document.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && !['BUTTON','A','INPUT','TEXTAREA'].includes(e.target.tagName)) {
+          e.preventDefault();
+          this.toggle();
+        }
+      });
+    },
+
+    toggle() {
+      if (this.enabled) this.stop();
+      else this.start();
+    },
+
+    start() {
+      if (this.enabled) return;
+      if (currentIndex >= slides.length - 1) {
+        slides[currentIndex].classList.remove('active');
+        dots[currentIndex].classList.remove('active');
+        currentIndex = 0;
+        slides[0].classList.add('active');
+        dots[0].classList.add('active');
+        counterEl.textContent = `01 / ${String(slides.length).padStart(2, '0')}`;
+        prevBtn.disabled = true;
+        nextBtn.disabled = slides.length <= 1;
+        initCardTilt();
+      }
+      this.enabled = true;
+      this.btn.textContent = '⏸ Auto';
+      this.btn.classList.add('active');
+      this.line.classList.add('active');
+      this.scheduleNext();
+    },
+
+    stop() {
+      this.enabled = false;
+      if (this.btn) { this.btn.textContent = '▶ Auto'; this.btn.classList.remove('active'); }
+      if (this.line) this.line.classList.remove('active');
+      if (this.bar) this.bar.style.width = '0%';
+      clearTimeout(this.timer);
+      cancelAnimationFrame(this.rafId);
+    },
+
+    scheduleNext() {
+      if (!this.enabled) return;
+      clearTimeout(this.timer);
+      cancelAnimationFrame(this.rafId);
+      this.startTime = Date.now();
+      if (this.bar) this.bar.style.width = '0%';
+
+      const self = this;
+      const tick = () => {
+        if (!self.enabled) return;
+        const pct = Math.min(100, ((Date.now() - self.startTime) / self.duration) * 100);
+        if (self.bar) self.bar.style.width = pct + '%';
+        if (pct < 100) self.rafId = requestAnimationFrame(tick);
+      };
+      tick();
+
+      this.timer = setTimeout(() => {
+        if (!self.enabled) return;
+        const next = currentIndex + 1;
+        if (next >= slides.length) { self.stop(); return; }
+        slides[currentIndex].classList.remove('active');
+        dots[currentIndex].classList.remove('active');
+        currentIndex = next;
+        slides[currentIndex].classList.add('active');
+        dots[currentIndex].classList.add('active');
+        counterEl.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === slides.length - 1;
+        playSlideSound(currentIndex);
+        initCardTilt();
+        if (currentIndex === slides.length - 1) launchConfetti();
+        self.scheduleNext();
+      }, this.duration);
+    }
+  };
+  AutoPlay.init();
+
+  /* ============================================================
+     6. NAVEGACIÓN MANUAL
+     ============================================================ */
+  function goToSlide(index) {
+    if (index < 0 || index >= slides.length) return;
+    if (index === currentIndex) return;
+
+    slides[currentIndex].classList.remove('active');
+    dots[currentIndex].classList.remove('active');
+    currentIndex = index;
+    slides[currentIndex].classList.add('active');
+    dots[currentIndex].classList.add('active');
+    counterEl.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    prevBtn.disabled = currentIndex === 0;
+    nextBtn.disabled = currentIndex === slides.length - 1;
+
+    playSlideSound(currentIndex);
+    initCardTilt();
+
+    if (currentIndex === slides.length - 1) launchConfetti();
+
+    if (AutoPlay.enabled) AutoPlay.scheduleNext();
+  }
+
+  prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+  nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight' || event.key === 'PageDown') goToSlide(currentIndex + 1);
+    else if (event.key === 'ArrowLeft' || event.key === 'PageUp') goToSlide(currentIndex - 1);
+  });
+
+  /* ============================================================
+     7. PARTÍCULAS
+     ============================================================ */
+  const canvas = document.getElementById('particleCanvas');
+  const pctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  class Particle {
+    constructor() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.vx = (Math.random() - 0.5) * 0.35;
+      this.vy = (Math.random() - 0.5) * 0.35;
+      this.r = Math.random() * 1.6 + 0.6;
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+      if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+    }
+    draw() {
+      pctx.beginPath();
+      pctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      pctx.fillStyle = 'rgba(56, 189, 248, 0.55)';
+      pctx.fill();
+    }
+  }
+
+  const PARTICLE_COUNT = Math.min(90, Math.floor(window.innerWidth / 18));
+  for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+
+  function animateParticles() {
+    pctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = 0; i < particles.length; i++) {
+      particles[i].update();
+      particles[i].draw();
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 130) {
+          pctx.beginPath();
+          pctx.moveTo(particles[i].x, particles[i].y);
+          pctx.lineTo(particles[j].x, particles[j].y);
+          pctx.strokeStyle = `rgba(56, 189, 248, ${0.12 * (1 - dist / 130)})`;
+          pctx.lineWidth = 0.6;
+          pctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(animateParticles);
+  }
+  animateParticles();
+
+  /* ============================================================
+     8. TILT 3D
+     ============================================================ */
+  function initCardTilt() {
+    const cards = document.querySelectorAll('.slide.active .card');
+    cards.forEach(card => {
+      if (card.dataset.tiltBound) return;
+      card.dataset.tiltBound = '1';
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rx = ((y / rect.height) - 0.5) * -7;
+        const ry = ((x / rect.width) - 0.5) * 7;
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+  }
+  initCardTilt();
+
+  /* ============================================================
+     9. CURSOR GLOW
+     ============================================================ */
+  const glow = document.getElementById('cursorGlow');
+  let glowX = 0, glowY = 0, targetX = 0, targetY = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    targetX = e.clientX;
+    targetY = e.clientY;
+    glow.style.opacity = '1';
+  });
+  document.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
+
+  (function animateGlow() {
+    glowX += (targetX - glowX) * 0.15;
+    glowY += (targetY - glowY) * 0.15;
+    glow.style.left = glowX + 'px';
+    glow.style.top = glowY + 'px';
+    requestAnimationFrame(animateGlow);
+  })();
+
+  /* ============================================================
+     10. CONFETTI
+     ============================================================ */
+  function launchConfetti() {
+    const colors = ['#38bdf8', '#818cf8', '#34d399', '#fbbf24', '#fb7185', '#f8fafc'];
+    for (let i = 0; i < 80; i++) {
+      const el = document.createElement('div');
+      const size = Math.random() * 8 + 5;
+      el.style.cssText = `
+        position: fixed;
+        width: ${size}px; height: ${size}px;
+        background: ${colors[i % colors.length]};
+        top: ${Math.random() * 40 + 20}%;
+        left: ${Math.random() * 100}%;
+        border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+        pointer-events: none;
+        z-index: 100;
+        opacity: 1;
+        transition: transform 2.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 2.6s ease;
+      `;
+      document.body.appendChild(el);
+      requestAnimationFrame(() => {
+        el.style.transform = `translate(${(Math.random() - 0.5) * 500}px, ${window.innerHeight * 0.9}px) rotate(${Math.random() * 900}deg)`;
+        el.style.opacity = '0';
+      });
+      setTimeout(() => el.remove(), 2700);
+    }
+  }
+})();
+</script>
+</body>
+</html>
