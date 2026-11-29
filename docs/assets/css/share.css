@@ -51,6 +51,16 @@
   border-color: #16a34a !important;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .share-btn {
+    transition: none;
+  }
+
+  .share-btn:hover {
+    transform: none;
+  }
+}
+
 
 /* Mejoras visuales para header y pestañas de navegación en Material for MkDocs */
 .md-header {

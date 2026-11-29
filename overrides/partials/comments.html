@@ -1,66 +1,16 @@
 {% if config.extra.comments %}
 {% set is_en = config.theme.language == 'en' %}
-<div class="share-buttons">
-  <p class="share-buttons__title">{{ '📢 Share this chapter' if is_en else '📢 Comparte este capítulo' }}</p>
-  <div class="share-buttons__list">
-    <button class="share-btn share-twitter" type="button" aria-label="Twitter">𝕏 Twitter</button>
-    <button class="share-btn share-linkedin" type="button" aria-label="LinkedIn">💼 LinkedIn</button>
-    <button class="share-btn share-whatsapp" type="button" aria-label="WhatsApp">💬 WhatsApp</button>
-    <button class="share-btn share-reddit" type="button" aria-label="Reddit">👽 Reddit</button>
-    <button class="share-btn share-email" type="button" aria-label="Email">📧 Email</button>
-    <button class="share-btn share-copy" type="button" aria-label="{{ 'Copy link' if is_en else 'Copiar enlace' }}">{{ '🔗 Copy link' if is_en else '🔗 Copiar enlace' }}</button>
-  </div>
-</div>
-
+{#
+  Compartir: los botones los inyecta assets/js/share.js (cargado desde main.html).
+  No duplicar aquí el markup ni la lógica: share.js ya crea .share-buttons en
+  .md-content__inner. Este partial solo se encarga de giscus.
+#}
 <div class="giscus" style="margin-top: 2rem;"></div>
 
 <script>
 (function () {
   'use strict';
   var isEn = {{ 'true' if is_en else 'false' }};
-
-  // ===== Share buttons =====
-  function initShare() {
-    var box = document.querySelector('.share-buttons');
-    if (!box || box.dataset.init === 'true') return;
-    box.dataset.init = 'true';
-
-    var url = encodeURIComponent(window.location.href);
-    var title = encodeURIComponent(document.title);
-    var prefix = isEn
-      ? 'Check out this chapter from the Web Developer Book: '
-      : 'Mira este capítulo del Libro del Desarrollador Web: ';
-    var text = encodeURIComponent(prefix + document.title);
-
-    var links = {
-      '.share-twitter':  'https://twitter.com/intent/tweet?text=' + text + '&url=' + url,
-      '.share-linkedin': 'https://www.linkedin.com/sharing/share-offsite/?url=' + url,
-      '.share-whatsapp': 'https://api.whatsapp.com/send?text=' + text + '%20' + url,
-      '.share-reddit':   'https://www.reddit.com/submit?url=' + url + '&title=' + title,
-      '.share-email':    'mailto:?subject=' + title + '&body=' + text + '%20' + url
-    };
-
-    Object.keys(links).forEach(function (sel) {
-      var btn = box.querySelector(sel);
-      if (btn) btn.addEventListener('click', function () {
-        window.open(links[sel], '_blank', 'noopener,noreferrer,width=600,height=500');
-      });
-    });
-
-    var copy = box.querySelector('.share-copy');
-    if (copy) copy.addEventListener('click', function () {
-      if (!navigator.clipboard || !navigator.clipboard.writeText) return;
-      navigator.clipboard.writeText(window.location.href).then(function () {
-        var orig = copy.textContent;
-        copy.textContent = isEn ? '✅ Copied' : '✅ Copiado';
-        copy.classList.add('copied');
-        setTimeout(function () {
-          copy.textContent = orig;
-          copy.classList.remove('copied');
-        }, 2000);
-      });
-    });
-  }
 
   // ===== Giscus: carga diferida con gate de interacción REAL del usuario =====
   var giscusObserver = null;
@@ -75,6 +25,8 @@
     script.src = 'https://giscus.app/client.js';
     script.setAttribute('data-repo', 'urukaisk-maker/Libro-desarrollador-Web-Urukais-');
     script.setAttribute('data-repo-id', 'R_kgDOVF4YjQ');
+    // Announcements (tipo Announcement) es lo recomendado por giscus: solo los
+    // mantenedores y la app pueden crear discusiones; el público comenta dentro.
     script.setAttribute('data-category', 'Announcements');
     script.setAttribute('data-category-id', 'DIC_kwDOVF4Yjc4DIHN2');
     script.setAttribute('data-mapping', 'pathname');
@@ -129,71 +81,11 @@
     });
   }
 
-  function run() {
-    initShare();
-    initGiscus();
-  }
-
   if (typeof document$ !== 'undefined') {
-    document$.subscribe(run);
+    document$.subscribe(initGiscus);
   } else {
-    document.addEventListener('DOMContentLoaded', run);
+    document.addEventListener('DOMContentLoaded', initGiscus);
   }
 })();
 </script>
-
-<style>
-.share-buttons {
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--md-default-fg-color--lightest);
-}
-
-.share-buttons__title {
-  font-weight: 600;
-  font-size: 0.9rem;
-  margin: 0 0 0.75rem;
-  color: var(--md-default-fg-color--light);
-}
-
-.share-buttons__list {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.share-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.5rem 0.9rem;
-  border: 1px solid var(--md-default-fg-color--lightest);
-  background: var(--md-default-bg-color);
-  color: var(--md-default-fg-color);
-  border-radius: 8px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 150ms ease-out;
-  font-family: inherit;
-}
-
-.share-btn:hover {
-  background: var(--md-primary-fg-color);
-  color: white;
-  border-color: var(--md-primary-fg-color);
-  transform: translateY(-2px);
-}
-
-.share-btn:focus-visible {
-  outline: 3px solid var(--md-accent-fg-color);
-  outline-offset: 2px;
-}
-
-.share-btn.copied {
-  background: #16a34a !important;
-  color: white !important;
-  border-color: #16a34a !important;
-}
-</style>
 {% endif %}

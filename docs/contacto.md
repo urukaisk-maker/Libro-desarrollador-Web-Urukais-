@@ -7,7 +7,7 @@
 
 ## 📬 Formulario de contacto
 
-Rellena los campos y se abrirá tu aplicación o gestor de correo con el mensaje preparado para `urukaisk@gmail.com`.
+Rellena los campos y elige cómo enviarlo. **No se guarda nada en servidores de terceros**: el mensaje sale desde tu propio correo o se publica como issue en GitHub, según el botón que pulses.
 
 <form id="mailto-contact-form" class="contact-form">
   <div class="contact-field">
@@ -44,37 +44,99 @@ Rellena los campos y se abrirá tu aplicación o gestor de correo con el mensaje
     <label for="privacidad">He leído y acepto la <a href="../#licencia">política de privacidad</a>.</label>
   </div>
 
-  <button type="submit" class="md-button md-button--primary">✉️ Abrir en mi correo</button>
+  <div class="contact-actions">
+    <button type="submit" class="md-button md-button--primary" id="btn-email">✉️ Enviar por correo</button>
+    <button type="button" class="md-button" id="btn-issue">🐛 Publicar como issue</button>
+  </div>
+
+  <p class="contact-feedback" id="contact-feedback" role="status" aria-live="polite"></p>
 </form>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-  const form = document.getElementById("mailto-contact-form");
+  var form = document.getElementById("mailto-contact-form");
   if (!form) return;
 
+  var feedback = document.getElementById("contact-feedback");
+  var ISSUE_URL = "https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new";
+
+  function leerCampos() {
+    return {
+      nombre: document.getElementById("nombre").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      asunto: document.getElementById("asunto").value.trim(),
+      mensaje: document.getElementById("mensaje").value.trim()
+    };
+  }
+
+  function validar() {
+    if (!form.reportValidity()) return null;
+    var c = leerCampos();
+    if (!c.nombre || !c.email || !c.asunto || !c.mensaje) {
+      if (feedback) feedback.textContent = "Rellena todos los campos obligatorios.";
+      return null;
+    }
+    return c;
+  }
+
+  // Salida 1: correo. Usamos un enlace temporal en vez de window.location.href
+  // para poder decirle al usuario qué ha pasado si no hay gestor de correo.
   form.addEventListener("submit", function (event) {
     event.preventDefault();
+    var c = validar();
+    if (!c) return;
 
-    const nombre = document.getElementById("nombre").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const asunto = document.getElementById("asunto").value.trim();
-    const mensaje = document.getElementById("mensaje").value.trim();
-
-    const subject = encodeURIComponent(`[Libro Web] ${asunto} — ${nombre}`);
-    const body = encodeURIComponent(
-      `Nombre: ${nombre}\n` +
-      `Email: ${email}\n` +
-      `Asunto: ${asunto}\n\n` +
-      `Mensaje:\n${mensaje}`
+    var subject = encodeURIComponent("[Libro Web] " + c.asunto + " — " + c.nombre);
+    var body = encodeURIComponent(
+      "Nombre: " + c.nombre + "\n" +
+      "Email: " + c.email + "\n" +
+      "Asunto: " + c.asunto + "\n\n" +
+      "Mensaje:\n" + c.mensaje
     );
 
-    window.location.href = `mailto:urukaisk@gmail.com?subject=${subject}&body=${body}`;
+    var a = document.createElement("a");
+    a.href = "mailto:urukaisk@gmail.com?subject=" + subject + "&body=" + body;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    if (feedback) {
+      feedback.innerHTML = 'Se ha abierto tu gestor de correo. ¿No ha pasado nada? ' +
+        'Copia el texto y <a href="mailto:urukaisk@gmail.com">escríbeme directamente</a>, ' +
+        'o pulsa <strong>Publicar como issue</strong>.';
+    }
+  });
+
+  // Salida 2: issue prerrellenado. No requiere cliente de correo y deja el
+  // mensaje con contexto (página + navegador) para poder reproducirlo.
+  var btnIssue = document.getElementById("btn-issue");
+  if (btnIssue) btnIssue.addEventListener("click", function () {
+    var c = validar();
+    if (!c) return;
+
+    var titulo = "[Contacto] " + c.asunto + " — " + c.nombre;
+    var cuerpo = "**Asunto:** " + c.asunto + "\n" +
+      "**Nombre:** " + c.nombre + "\n" +
+      "**Email:** " + c.email + "\n" +
+      "**Página:** " + window.location.href + "\n\n" +
+      "---\n\n" + c.mensaje;
+
+    window.open(
+      ISSUE_URL + "?title=" + encodeURIComponent(titulo) + "&body=" + encodeURIComponent(cuerpo),
+      "_blank",
+      "noopener,noreferrer"
+    );
+
+    if (feedback) {
+      feedback.textContent = "Se ha abierto GitHub con el mensaje preparado. Necesitas una cuenta de GitHub para publicarlo.";
+    }
   });
 });
 </script>
 
-!!! note "¿No se abre tu gestor de correo?"
-    Si no tienes un cliente de correo configurado o prefieres escribir directamente desde tu webmail, envía tu mensaje a [urukaisk@gmail.com](mailto:urukaisk@gmail.com).
+!!! note "¿Prefieres no usar el formulario?"
+    Escribe directamente a [urukaisk@gmail.com](mailto:urukaisk@gmail.com), abre un [issue](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new) o pregunta en [Discussions](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/discussions).
 
 ---
 
@@ -125,7 +187,6 @@ Soy una persona, no una empresa. Estos son los tiempos orientativos:
 | **GitHub Issues** | 24–72 h (laborables) |
 | **GitHub Discussions** | 24–72 h (laborables) |
 | **Email** | 2–5 días laborables |
-| **Formulario** | 2–5 días laborables |
 | **Twitter / X** | Variable (no lo reviso a diario) |
 | **LinkedIn** | 3–7 días laborables |
 
