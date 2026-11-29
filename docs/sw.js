@@ -11,7 +11,17 @@
  *   - Navegación offline → página de respaldo cacheada.
  */
 
-const CACHE_NAME = 'libro-urukais-v1.1.0';
+// El nombre lleva la huella del contenido de los assets: la calcula el hook
+// hooks/copy_sw.py durante el build y sustituye el marcador de abajo.
+//
+// Por qué no basta con subirlo a mano: el sitio usa `navigation.instant`
+// (Material pide el HTML por fetch y sustituye el <body> sin recargar ni
+// revalidar el CSS) y los assets se sirven con Stale While Revalidate. Con un
+// nombre congelado, un visitante podía quedarse con el HTML nuevo y el CSS de
+// hace meses; el formulario de contacto aparecía a medio maquetar aunque el
+// CSS desplegado fuese correcto. Con la huella, cualquier cambio de CSS o JS
+// invalida la caché por sí solo.
+const CACHE_NAME = 'libro-urukais-__HUELLA_ASSETS__';
 
 // Rutas absolutas desde la raíz del sitio.
 const PRECACHE_ASSETS = [

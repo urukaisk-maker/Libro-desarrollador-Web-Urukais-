@@ -1,5 +1,6 @@
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import unittest
 
 
@@ -68,6 +69,38 @@ class BuiltSiteSmokeTests(unittest.TestCase):
             sw,
             r"['\"]/(?:assets|index\.html|manifest\.json)[^'\"]*['\"]",
             "El Service Worker usa rutas absolutas; deberían ser relativas (./...).",
+        )
+
+    def test_cache_name_lleva_huella_de_los_assets(self):
+        """El CACHE_NAME tiene que cambiar cuando cambian los assets.
+
+        Con `navigation.instant` Material sustituye el <body> sin recargar y
+        los assets se sirven con Stale While Revalidate. Si el nombre de la
+        caché no cambia, el visitante ve el HTML nuevo con el CSS viejo: eso
+        es lo que dejó el formulario de contacto sin estilos.
+        """
+        sw = (SITE / "sw.js").read_text(encoding="utf-8")
+        copia = (SITE / "javascripts" / "service-worker.js").read_text(encoding="utf-8")
+
+        self.assertNotIn("__HUELLA_ASSETS__", sw, "El hook no sustituyó la huella en sw.js")
+        self.assertNotIn("__HUELLA_ASSETS__", copia, "El hook no sustituyó la huella en javascripts/")
+        self.assertEqual(sw, copia, "Las dos copias del SW deben ser idénticas")
+
+        m = re.search(r"CACHE_NAME\s*=\s*['\"]libro-urukais-([0-9a-f]{12})['\"]", sw)
+        self.assertIsNotNone(m, "CACHE_NAME no lleva la huella de 12 caracteres")
+
+        # La huella del build tiene que coincidir con el contenido actual.
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "copy_sw", ROOT / "hooks" / "copy_sw.py"
+        )
+        modulo = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(modulo)
+        self.assertEqual(
+            m.group(1),
+            modulo._huella(SITE),
+            "CACHE_NAME no corresponde a los assets construidos",
         )
 
     def test_404_page_is_not_empty(self):
