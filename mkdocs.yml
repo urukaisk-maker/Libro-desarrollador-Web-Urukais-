@@ -206,11 +206,17 @@ plugins:
 
   # Fecha de última revisión real, sacada del último commit de cada página.
   # Necesita historial completo: actions/checkout con fetch-depth: 0.
+  # enable_git_follow: si un fichero se movió, la fecha de creación sigue el
+  # renombrado en vez de dar la del día que se movió. Es lo correcto, pero
+  # explica que un capítulo «creado en octubre» tenga commits de hoy: se
+  # creó en octubre y se ha editado hoy.
   - git-revision-date-localized:
       enable_creation_date: true
+      enable_git_follow: true
       type: date
       locale: es
       fallback_to_build_date: false
+      strict: true
 
   - glightbox:
       touchNavigation: true
