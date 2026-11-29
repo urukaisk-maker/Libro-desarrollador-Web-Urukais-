@@ -135,7 +135,7 @@ git remote -v
 
 Un **conflicto** ocurre cuando dos ramas modifican la misma línea de un archivo. Git no sabe cuál elegir y te pide que decidas tú.
 
-```
+```text
 <<<<<<< HEAD
 tu versión
 =======

@@ -16,7 +16,7 @@ description: "Capítulo 28 del Libro del Desarrollador Web: 28 — IA en el fron
 
 La **IA en el frontend** permite ejecutar modelos de machine learning **directamente en el navegador**, sin enviar datos a un servidor. Esto mejora la privacidad, reduce la latencia y funciona offline.
 
-```
+```text
 Antes:  navegador → servidor → modelo → respuesta
 Ahora:  navegador → modelo → respuesta (todo local)
 ```

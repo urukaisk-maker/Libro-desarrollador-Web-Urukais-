@@ -16,7 +16,7 @@ description: "Capítulo 23 del Libro del Desarrollador Web: 23 — WebSockets y 
 
 Un **WebSocket** es un protocolo de comunicación **bidireccional** y **persistente** entre cliente y servidor. A diferencia de HTTP, la conexión no se cierra después de cada petición: queda abierta para enviar y recibir mensajes en tiempo real.
 
-```
+```text
 HTTP:     petición → respuesta → cerrar
 WebSocket: conexión persistente ↔ mensajes en ambos sentidos
 ```

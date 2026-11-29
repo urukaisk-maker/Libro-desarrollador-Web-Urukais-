@@ -16,7 +16,7 @@ description: "Capítulo 22 del Libro del Desarrollador Web: 22 — Progressive W
 
 Una **PWA** (*Progressive Web App*) es una web que se comporta como una app nativa: se puede **instalar**, funciona **offline** y envía **notificaciones push**. Todo con HTML, CSS y JavaScript.
 
-```
+```text
 Web normal + manifest + service worker = PWA
 ```
 

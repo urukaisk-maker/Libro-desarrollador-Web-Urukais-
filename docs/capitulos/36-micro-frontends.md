@@ -16,7 +16,7 @@ description: "Capítulo 36 del Libro del Desarrollador Web: 36 — Micro-fronten
 
 Los **micro-frontends** dividen una aplicación frontend grande en **aplicaciones más pequeñas e independientes**, que se pueden desarrollar, desplegar y escalar por separado. Es el equivalente frontend de los microservicios.
 
-```
+```text
 Monolito frontend:  1 app gigante, 1 equipo, 1 despliegue
 Micro-frontends:    N apps pequeñas, N equipos, N despliegues
 ```
@@ -169,7 +169,7 @@ A continuación tienes un ejemplo mínimo de cómo montar un host y dos remotos 
 
 ### 1. Estructura del proyecto
 
-```
+```text
 my-microfrontend/
 ├─ host/
 │  └─ src/main.jsx

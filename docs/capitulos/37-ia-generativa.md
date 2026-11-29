@@ -16,7 +16,7 @@ description: "Capítulo 37 del Libro del Desarrollador Web: 37 — Introducción
 
 La **IA generativa** es un tipo de inteligencia artificial que **crea contenido nuevo**: texto, imágenes, código, audio o vídeo. Los **LLMs** (*Large Language Models*) son los modelos que generan texto.
 
-```
+```text
 Prompt  →  Modelo  →  Respuesta generada
 ```
 
@@ -144,7 +144,7 @@ export function useChat() {
 
 La diferencia entre una buena y una mala respuesta está en el prompt.
 
-```
+```text
 ❌ Malo: "Hazme una web"
 ✅ Bueno: "Crea una landing page para una app de finanzas personales,
    con hero, features y CTA. Usa React, Tailwind y un diseño
@@ -166,7 +166,7 @@ La diferencia entre una buena y una mala respuesta está en el prompt.
 
 **RAG** combina un LLM con una base de conocimiento propia. El modelo busca información relevante y la usa para responder.
 
-```
+```text
 Pregunta → Buscar en tu base de datos → LLM con contexto → Respuesta precisa
 ```
 

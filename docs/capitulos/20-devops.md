@@ -215,7 +215,7 @@ jobs:
 
 ---
 
-```
+```text
 MAJOR.MINOR.PATCH
 1.2.3
 ```

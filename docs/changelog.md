@@ -34,6 +34,15 @@
 ### 🆕 Añadido
 - Tests nuevos: anclas rotas, etiquetas corruptas en la página imprimible y código Python pegado en las páginas.
 - `beautifulsoup4` declarado explícitamente en `requirements.txt` (antes era dependencia transitiva).
+- **Orquestador de agentes** (`scripts/orquestador.py`): lanza en paralelo cinco auditores en Python —`qa`, `seo`, `seguridad`, `practica` y `analista`— sin claves de API ni conexión. Solo `qa` puede bloquear un PR. Nuevo workflow `Agentes · Auditoría de contenido` que publica el informe como comentario en cada Pull Request.
+- **Contratos de contenido** (`scripts/agentes/contratos.py`): lo mínimo que debe cumplir un capítulo (descripción, objetivos, práctica, lenguaje en el código) y un ejercicio (plantilla de cinco secciones). Las reglas son datos, no código escondido.
+- Página [**Tu primera contribución en 15 minutos**](contribuir-primera-vez.md) y página de [**Gobernanza del contenido**](gobernanza.md): qué hace cada agente, qué decide una persona y qué pruebas pasa un cambio.
+- `CODE_OF_CONDUCT.md` y cuatro plantillas de issue nuevas (errata, ejercicio, capítulo, bug de UI), con selector ordenado y `config.yml`.
+- README reescrito: qué es, para quién, cómo empezar y cómo contribuir en la primera pantalla.
+
+### 🔧 Cambiado
+- **Navegación de capítulos**: 10 capítulos (01, 02, 05, 09, 10, 13, 30, 31, 32, 33) terminaban en los botones de compartir, sin enlace al siguiente. Ahora todos cierran con «Siguiente paso».
+- **Roadmap** con el estado real medido por los agentes: 8 capítulos sin ejercicio, 38 sin resumen, 29 sin diagrama.
 
 ---
 

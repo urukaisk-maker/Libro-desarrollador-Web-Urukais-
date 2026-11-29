@@ -16,7 +16,7 @@ description: "Capítulo 35 del Libro del Desarrollador Web: 35 — GraphQL. Apre
 
 **GraphQL** es un lenguaje de consulta para APIs creado por Facebook. A diferencia de REST, el cliente pide **exactamente los datos que necesita**, ni más ni menos.
 
-```
+```text
 REST:     GET /usuarios/1 → devuelve TODO el usuario
 GraphQL:  query { usuario(id: 1) { nombre } } → solo el nombre
 ```

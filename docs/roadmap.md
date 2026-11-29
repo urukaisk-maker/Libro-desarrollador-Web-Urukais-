@@ -72,11 +72,26 @@ Todo lo que ya está disponible en el libro:
 Lo que está actualmente en desarrollo:
 
 ### Contenido
+
+Estado medido el 29 de noviembre de 2026 con `python scripts/orquestador.py`:
+
+| Hueco | Dato | Agente que lo detecta |
+| :--- | :--- | :--- |
+| Capítulos sin ejercicio | 8 (los capítulos 31–38) | `practica` |
+| Capítulos sin «Resumen» final | 38 | `qa` |
+| Capítulos sin fecha de revisión | 38 | `qa` |
+| Capítulos sin diagrama Mermaid | 29 | `analista` |
+
+- [ ] **Ejercicios para los capítulos 31–38** (el 31: E2E, 34: Docker y 35: GraphQL son los de mayor demanda)
+- [ ] **Resumen y fecha de revisión** en cada capítulo, empezando por los que más cambian (26, 37, 38)
 - [ ] **Ampliación de páginas vacías**: `logros.md`, `agenda.md`, `entrevistas.md`, `musica.md`, `proyectos-guiados.md`, `hall-of-fame.md`, `certificado.md`, `apoya.md`, `recursos.md`
 - [ ] **Revisión de los 38 capítulos** para corregir erratas y actualizar ejemplos
 - [ ] **Más ejercicios resueltos** (objetivo: 50)
 
 ### Funcionalidades
+- [ ] **Rutas de aprendizaje guiadas** (30 días, cambio a frontend, full-stack, por proyecto) con prerrequisitos, tiempo y entregable
+- [ ] **Página «Mi progreso»** con capítulos completados, quizzes superados y proyectos entregados
+- [ ] **Datos estructurados JSON-LD** (`Course` + `LearningResource`) para mejorar la indexación
 - [ ] **Búsqueda semántica** con embeddings (experimental)
 - [ ] **Comentarios anidados** en Giscus (actualmente planos)
 - [ ] **Modo "solo lectura"** para imprimir sin distracciones

@@ -16,7 +16,7 @@ description: "Capítulo 34 del Libro del Desarrollador Web: 34 — Docker para f
 
 **Docker** empaqueta tu aplicación con **todas sus dependencias** en un contenedor. Ese contenedor funciona igual en tu portátil, en el servidor de tu empresa y en producción.
 
-```
+```text
 Sin Docker: "en mi máquina funciona" 🤷
 Con Docker: "funciona en todas partes" ✅
 ```

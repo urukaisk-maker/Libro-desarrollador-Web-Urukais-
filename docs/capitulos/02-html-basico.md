@@ -374,3 +374,10 @@ En esta sección repasamos algunos errores típicos al escribir HTML y buenas pr
 <a class="share-btn share-btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F02-html-basico%2F" target="_blank" rel="noopener">LinkedIn</a>
 <button class="share-btn share-btn--copy" data-copy-url="https://libro.urukais.com/capitulos/02-html-basico/" aria-label="Copiar enlace">Copiar enlace</button>
 </div>
+
+---
+
+## ➡️ Siguiente paso
+
+[Ir al Capítulo 03 — CSS básico](03-css-basico.md){ .md-button .md-button--primary }
+[Volver al índice](../index.md){ .md-button }

@@ -16,7 +16,7 @@ Organiza una app con features `auth` y `carrito` en estructura feature-first.
 
 ## 💡 Solución
 
-```
+```text
 src/
 ├── app/
 │   ├── App.jsx

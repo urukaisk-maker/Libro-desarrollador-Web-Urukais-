@@ -407,3 +407,10 @@ console.log(`Hoy es ${today}`);
 <a class="share-btn share-btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F13-modulos-bundlers%2F" target="_blank" rel="noopener">LinkedIn</a>
 <button class="share-btn share-btn--copy" data-copy-url="https://libro.urukais.com/capitulos/13-modulos-bundlers/" aria-label="Copiar enlace">Copiar enlace</button>
 </div>
+
+---
+
+## ➡️ Siguiente paso
+
+[Ir al Capítulo 14 — Accesibilidad web](14-accesibilidad.md){ .md-button .md-button--primary }
+[Volver al índice](../index.md){ .md-button }

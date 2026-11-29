@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Preguntas y debate
+    url: https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/discussions
+    about: Para dudas de aprendizaje, usa Discussions en lugar de una issue.
+  - name: 🌐 Leer el libro
+    url: https://libro.urukais.com
+    about: El sitio publicado, siempre actualizado.
