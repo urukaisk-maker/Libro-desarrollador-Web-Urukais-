@@ -122,7 +122,9 @@ hide:
 - **[Ejemplos ejecutables](ejemplos/index.md)** — Código listo para probar.
 - **[Galería de diagramas](diagramas.md)** — Arquitectura y flujos.
 - **[Ejercicios resueltos](ejercicios/index.md)** — Soluciones comentadas.
+- **[Biblioteca de recursos](recursos.md)** — Documentación, libros, canales y comunidades por nivel.
 - **[Agenda](agenda.md)** · **[Diario](diario.md)** · **[Retos](retos.md)** · **[Proyectos](proyectos-lectores.md)** · **[Retos de la comunidad](retos-comunidad.md)**
+- **[Apéndices](apendices/index.md)** · **[Música](musica.md)** · **[Licencia](licencia.md)**
 - **[Preguntas de entrevista](entrevistas.md)** · **[Apoya el proyecto](apoya.md)** · **[Hall of Fame](hall-of-fame.md)**
 
 ---

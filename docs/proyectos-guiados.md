@@ -5,6 +5,22 @@
 
 ---
 
+## 🚀 Los siete proyectos
+
+Cada uno está escrito con objetivos, requisitos, errores comunes y checklist de pruebas. Elige por lo que quieras practicar, no por el número.
+
+| Proyecto | Qué construyes | Nivel |
+| :--- | :--- | :--- |
+| [🎵 Urukais Music](proyectos/proyecto-1.md) | Plataforma musical con catálogo de APIs de audio | 🟡 Intermedio |
+| [🌿 Remedios Naturales](proyectos/proyecto-2.md) | Catálogo de plantas con fichas y buscador | 🟢 Principiante |
+| [🎄 Felices Fiestas](proyectos/proyecto-3.md) | Landing estacional con animaciones | 🟢 Principiante |
+| [🔀 Git & GitHub inmersivo](proyectos/proyecto-4.md) | Tutorial interactivo de ramas y merges | 🟡 Intermedio |
+| [📅 Pardo Agenda](proyectos/proyecto-5.md) | Agenda de eventos con calendario | 🟡 Intermedio |
+| [👾 Los Guardianes Silenciosos](proyectos/proyecto-6.md) | Juego arcade en canvas | 🟠 Avanzado |
+| [🤘 Urukais Klick](proyectos/proyecto-7.md) | Portafolio personal con estética metal | 🟠 Avanzado |
+
+---
+
 ## 🎯 Cómo elegir tu proyecto
 
 | Si ya sabes… | Empieza por… | Dificultad |

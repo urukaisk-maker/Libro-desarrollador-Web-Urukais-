@@ -7,6 +7,7 @@ repositorio (longitud, enlaces entrantes, ejercicios, diagramas).
 
 from __future__ import annotations
 
+import posixpath
 import re
 import time
 
@@ -55,13 +56,32 @@ def ejecutar(completo: bool = False) -> Informe:
     # Documentos huérfanos: ningún .md del repo les enlaza
     enlazados = set()
     for md in DOCS.rglob("*.md"):
-        for destino in re.findall(r"\]\(([^)\s#]+\.md)", md.read_text(encoding="utf-8", errors="ignore")):
-            if not destino.startswith(("http", "mailto")):
-                objetivo = (md.parent / destino).resolve()
-                try:
-                    enlazados.add(objetivo.relative_to(DOCS.resolve()).as_posix())
-                except ValueError:
-                    pass
+        texto = md.read_text(encoding="utf-8", errors="ignore")
+
+        # Enlaces Markdown y HTML a ficheros .md: se resuelven en el sistema de ficheros.
+        destinos = re.findall(r"\]\(([^)\s#]+\.md)", texto)
+        destinos += re.findall(r"href=\"([^\"#]+\.md)\"", texto)
+        for destino in destinos:
+            if destino.startswith(("http", "mailto")):
+                continue
+            try:
+                enlazados.add((md.parent / destino).resolve().relative_to(DOCS.resolve()).as_posix())
+            except ValueError:
+                pass
+
+        # Enlaces HTML a directorios ("reto-5/", "../proyectos/"): MkDocs sirve
+        # cada página en su URL, así que hay que resolverlos en espacio de URL,
+        # no de fichero. Sin esto, páginas bien enlazadas salían como huérfanas.
+        url = md.relative_to(DOCS).as_posix()
+        url = url[: -len("index.md")] if url.endswith("index.md") else url[: -len(".md")] + "/"
+        for destino in re.findall(r"href=\"([^\"#:?]+)/\"", texto):
+            if destino.startswith(("http", "mailto")):
+                continue
+            objetivo = posixpath.normpath(posixpath.join(url, destino)).strip("/")
+            for candidato in (f"{objetivo}.md", f"{objetivo}/index.md"):
+                if (DOCS / candidato).is_file():
+                    enlazados.add(candidato)
+
     for md in sorted(DOCS.rglob("*.md")):
         clave = md.relative_to(DOCS).as_posix()
         if clave != "index.md" and clave not in enlazados:

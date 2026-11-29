@@ -27,6 +27,8 @@ description: "Apéndices del Libro del Desarrollador Web: glosario, chuletas rá
 
 ---
 
+> ¿Buscas los términos de la licencia? El texto completo, con qué puedes y qué no puedes hacer, está en [Licencia](../licencia.md).
+
 ## 📖 Glosario exprés
 
 ??? question "¿Qué es una API?"
