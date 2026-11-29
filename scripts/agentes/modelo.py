@@ -63,6 +63,10 @@ class Informe:
         return [h for h in self.hallazgos if h.gravedad is Gravedad.AVISO]
 
     @property
+    def informacion(self) -> list[Hallazgo]:
+        return [h for h in self.hallazgos if h.gravedad is Gravedad.INFO]
+
+    @property
     def ok(self) -> bool:
         return not self.errores
 

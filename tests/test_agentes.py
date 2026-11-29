@@ -49,6 +49,21 @@ class OrquestadorTests(unittest.TestCase):
         self.assertEqual(len(datos["informes"]), 2)
         self.assertIn("agente", datos["informes"][0])
 
+    def test_ninguna_pagina_es_huerfana(self):
+        """Una página sin enlaces entrantes solo se alcanza por el menú.
+
+        Pasó de verdad: `retos/reto-*.md` y `proyectos/proyecto-*.md` estaban
+        enlazadas con `<a href="../ruta/">` y el analista, que solo miraba
+        enlaces `.md`, las daba por huérfanas. El falso positivo hacía
+        invisible un arreglo real: nadie llegaba a los proyectos.
+        """
+        proceso = self._ejecutar("--json", "analista")
+        self.assertEqual(proceso.returncode, 0, proceso.stderr)
+        informe = json.loads(proceso.stdout)["informes"][0]
+        todos = informe["errores"] + informe["avisos"] + informe["informacion"]
+        huerfanas = [h["fichero"] for h in todos if h["regla"] == "estructura/huerfana"]
+        self.assertEqual(huerfanas, [], "Páginas sin enlaces entrantes: " + ", ".join(huerfanas))
+
     def test_un_agente_inventado_no_revienta(self):
         proceso = self._ejecutar("inexistente")
         self.assertNotEqual(proceso.returncode, 0)

@@ -17,6 +17,10 @@ description: "Apéndice: Recursos Por Nivel. Recurso de referencia del Libro del
 - [🔵 Después del Nivel Élite](#despues-del-nivel-elite)
 - [🚀 Después del Nivel Vanguardia](#despues-del-nivel-vanguardia)
 
+!!! tip "Antes de seguir"
+    Esta página dice **qué hacer después de cada nivel**. Si buscas documentación, libros, canales de YouTube y comunidades concretas, están en la [biblioteca de recursos](../recursos.md).
+
+
 ---
 
 ## 🟢 Después del Nivel Principiante { #despues-del-nivel-principiante }

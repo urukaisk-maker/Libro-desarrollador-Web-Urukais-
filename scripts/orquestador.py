@@ -95,7 +95,14 @@ def main(argv: list[str] | None = None) -> int:
                                 {"fichero": h.fichero, "linea": h.linea, "mensaje": h.mensaje, "regla": h.regla}
                                 for h in i.errores
                             ],
-                            "avisos": len(i.avisos),
+                            "avisos": [
+                                {"fichero": h.fichero, "linea": h.linea, "mensaje": h.mensaje, "regla": h.regla}
+                                for h in i.avisos
+                            ],
+                            "informacion": [
+                                {"fichero": h.fichero, "linea": h.linea, "mensaje": h.mensaje, "regla": h.regla}
+                                for h in i.informacion
+                            ],
                         }
                         for i in informes
                     ],
