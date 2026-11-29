@@ -120,6 +120,27 @@ class DonacionesTests(unittest.TestCase):
     def test_la_tabla_de_transparencia_dice_que_hoy_no_entra_dinero(self):
         self.assertIn("Hoy no entra dinero por esta página", self.apoya)
 
+    def test_los_enlaces_de_identidad_son_los_reales(self):
+        """Los enlaces que dicen «esto es mi canal» tienen que serlo.
+
+        Encontrados en una pasada: un enlace rotulado `urukais.com` que apuntaba
+        al portfolio de Vercel, y un canal de YouTube `@urukaisk` que no existe
+        (el real es el de la cuenta, con su ID de canal). Un enlace de identidad
+        roto es de los peores: el lector no puede comprobar si el fallo es suyo.
+        """
+        docs = Path(__file__).resolve().parents[1] / "docs"
+        agenda = (docs / "agenda.md").read_text(encoding="utf-8")
+        portada = (docs / "index.md").read_text(encoding="utf-8")
+
+        self.assertNotIn("youtube.com/@urukaisk", agenda, "Ese canal no existe")
+        self.assertIn("youtube.com/channel/UCt8Wwz9KOwsq5VN-q2MnSWg", agenda)
+
+        self.assertNotIn(
+            "[urukais.com](https://urukais-portafolio",
+            portada,
+            "El texto dice urukais.com pero el enlace va al portfolio",
+        )
+
     def test_el_camino_alternativo_es_el_correo(self):
         self.assertIn("mailto:urukaisk@gmail.com", self.apoya)
 

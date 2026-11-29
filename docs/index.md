@@ -294,7 +294,7 @@ Libro-desarrollador-Web-Urukais-/
 
 El proyecto nace con el objetivo de ofrecer un recorrido práctico y estructurado en español —con ejemplos reales, ejercicios resueltos, laboratorios y herramientas interactivas— para quienes aprenden programación web de forma autónoma o complementan su formación técnica.
 
-* **Web y proyectos:** [urukais.com](https://urukais-portafolio.vercel.app/)
+* **Web y proyectos:** [Portfolio](https://urukais-portafolio.vercel.app/) · [urukais.com](https://urukais.com)
 * **GitHub:** [github.com/urukaisk-maker](https://github.com/urukaisk-maker)
 * **Sitio del libro:** [libro.urukais.com](https://libro.urukais.com/)
 
