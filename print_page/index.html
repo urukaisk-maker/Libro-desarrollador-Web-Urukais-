@@ -5273,11 +5273,11 @@
 <span class="book-stat__label">Niveles</span>
 </div>
 <div class="book-stat">
-<span class="book-stat__number">30</span>
+<span class="book-stat__number">38</span>
 <span class="book-stat__label">Ejercicios</span>
 </div>
 <div class="book-stat">
-<span class="book-stat__number">14</span>
+<span class="book-stat__number">32</span>
 <span class="book-stat__label">Diagramas</span>
 </div>
 </div>
@@ -5432,7 +5432,7 @@
 <li><strong>Práctica interactiva:</strong> cuestionarios al final de cada capítulo, editores en vivo de HTML, CSS y JavaScript, y laboratorios Node.js en <strong>StackBlitz</strong>.</li>
 <li><strong>Progreso y certificación:</strong> sistema de logros, seguimiento de avance y generación de certificado en <strong>PDF</strong>.</li>
 <li><strong>Proyectos guiados:</strong> recorridos paso a paso (Lista de Tareas, Portfolio, proyecto <em>El Niño</em>, entre otros).</li>
-<li><strong>Visualización y comunidad:</strong> 14 diagramas con <strong>Mermaid.js</strong>, comentarios con <strong>Giscus</strong> (<em>GitHub Discussions</em>), agenda con <strong>FullCalendar</strong>, diario y <em>Hall of Fame</em>.</li>
+<li><strong>Visualización y comunidad:</strong> 32 diagramas con <strong>Mermaid.js</strong>, comentarios con <strong>Giscus</strong> (<em>GitHub Discussions</em>), agenda con <strong>FullCalendar</strong>, diario y <em>Hall of Fame</em>.</li>
 <li><strong>Experiencia de uso:</strong> modo claro/oscuro adaptativo y soporte <strong>PWA</strong> instalable y utilizable sin conexión.</li>
 </ul>
 <hr/>
@@ -32305,8 +32305,8 @@ python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w">
 <ul>
 <li><strong>38 capítulos</strong> publicados</li>
 <li><strong>7 niveles</strong> de dificultad progresiva</li>
-<li><strong>14 diagramas</strong> Mermaid</li>
-<li><strong>30 ejercicios</strong> resueltos</li>
+<li><strong>32 diagramas</strong> Mermaid</li>
+<li><strong>38 ejercicios</strong> resueltos</li>
 <li><strong>5 retos</strong> semanales activos</li>
 <li><strong>0 €</strong> de coste mensual (todo gratis y open source)</li>
 </ul>
@@ -33440,7 +33440,7 @@ Copiar enlace
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Contenido</strong></td>
-<td style="text-align: left;">38 capítulos · 7 niveles · 14 diagramas · 30+ ejercicios</td>
+<td style="text-align: left;">38 capítulos · 7 niveles · 32 diagramas · 38 ejercicios</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Público objetivo</strong></td>
@@ -33732,7 +33732,7 @@ Copiar enlace
 <li>✅ <strong>No modifiques</strong> los logos ni los uses de forma que sugieran respaldo oficial.</li>
 <li>✅ <strong>No lo uses</strong> para fines comerciales sin permiso previo.</li>
 </ul>
-<p>Para cualquier duda sobre licencias, consulta la <a href="#index-licencia">licencia completa</a> o escríbeme.</p>
+<p>Para cualquier duda sobre licencias, consulta la <a href="#licencia">licencia completa</a> o escríbeme.</p>
 <hr/>
 <h2 id="prensa-comparte-este-capitulo">📢 Comparte este capítulo<a class="headerlink" href="#prensa-comparte-este-capitulo" title="Permanent link">¶</a></h2>
 <div class="share-buttons">
@@ -33796,7 +33796,7 @@ Copiar enlace
 </div>
 <div class="contact-field contact-checkbox">
 <input id="contacto-privacidad" name="contacto-privacidad" required="" type="checkbox"/>
-<label for="contacto-privacidad">He leído y acepto la <a href="#index-licencia">política de privacidad</a>.</label>
+<label for="contacto-privacidad">He leído y acepto la <a href="#licencia-privacidad">política de privacidad</a>.</label>
 </div>
 <div class="contact-actions">
 <button class="md-button md-button--primary" id="btn-email" type="submit">✉️ Enviar por correo</button>
@@ -33874,8 +33874,12 @@ document.addEventListener("DOMContentLoaded", function () {
       "**Página:** " + window.location.href + "\n\n" +
       "---\n\n" + c.mensaje;
 
+    // La etiqueta errata solo se pone si el asunto lo justifica: así el
+    // issue llega clasificado sin que el lector tenga que saberlo.
+    var labels = c.asunto === "Reportar un error" ? "&labels=errata" : "";
+
     window.open(
-      ISSUE_URL + "?title=" + encodeURIComponent(titulo) + "&body=" + encodeURIComponent(cuerpo),
+      ISSUE_URL + "?title=" + encodeURIComponent(titulo) + "&body=" + encodeURIComponent(cuerpo) + labels,
       "_blank",
       "noopener,noreferrer"
     );
@@ -34025,7 +34029,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <hr/>
 <h2 id="contacto-privacidad">🔐 Privacidad<a class="headerlink" href="#contacto-privacidad" title="Permanent link">¶</a></h2>
 <p>Tus datos <strong>solo se usan para responderte</strong>. No se venden, ni se comparten con terceros, ni se usan para spam. Si quieres que elimine tu mensaje después de responderte, solo tienes que pedírmelo.</p>
-<p>Para más información, consulta la <a href="#index-licencia">política de privacidad</a>.</p>
+<p>Para más información, consulta la <a href="#licencia-privacidad">política de privacidad</a>.</p>
 <hr/>
 <h2 id="contacto-ultima-reflexion">💬 Última reflexión<a class="headerlink" href="#contacto-ultima-reflexion" title="Permanent link">¶</a></h2>
 <blockquote>
@@ -34270,7 +34274,45 @@ document.addEventListener("DOMContentLoaded", function () {
 <p><strong>Haz lo que quieras con el contenido, pero di de dónde viene.</strong></p>
 </div>
 <hr/>
-<h2 id="licencia-texto-completo-de-la-licencia-mit">📄 Texto completo de la licencia MIT<a class="headerlink" href="#licencia-texto-completo-de-la-licencia-mit" title="Permanent link">¶</a></h2></div></body></html></section><section class="print-page" heading-number="6.17" id="autor"><html><head>
+<h2 id="licencia-texto-completo-de-la-licencia-mit">📄 Texto completo de la licencia MIT<a class="headerlink" href="#licencia-texto-completo-de-la-licencia-mit" title="Permanent link">¶</a></h2>
+<hr/>
+<h2 id="licencia-privacidad">🔐 Privacidad<a class="headerlink" href="#licencia-privacidad" title="Permanent link">¶</a></h2>
+<p>Resumen: <strong>el sitio no te rastrea y no recoge datos en servidores propios.</strong> No hay cuentas, ni formularios que guarden nada, ni analítica.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Qué</th>
+<th style="text-align: left;">Dónde va</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Páginas que visitas</strong></td>
+<td style="text-align: left;">No se mide. No hay Google Analytics ni ningún otro rastreador.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Comentarios (giscus)</strong></td>
+<td style="text-align: left;">Viven en las <em>Discussions</em> de <a href="https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/discussions">GitHub</a>. Para escribir necesitas cuenta de GitHub y autorizar la app de giscus. giscus no recoge datos: su <a href="https://github.com/giscus/giscus/blob/main/PRIVACY-POLICY.md">política</a> dice literalmente que no recopila ninguno.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Formulario de contacto</strong></td>
+<td style="text-align: left;">No guarda nada. Abre tu propio gestor de correo o prepara un issue en GitHub: el mensaje sale desde ahí, no desde el sitio.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Newsletter</strong></td>
+<td style="text-align: left;">Es un enlace a Substack. Ahí manda su política, no la mía.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Preferencias de tema</strong></td>
+<td style="text-align: left;">Se guardan en el <code>localStorage</code> de tu navegador. No salen de tu equipo.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Cookies</p>
+<p><strong>Este sitio no instala cookies propias.</strong> giscus y GitHub pueden usar <code>localStorage</code>, pero no cookies de seguimiento, y solo cuando interactúas con los comentarios.</p>
+<p>Si en algún momento se añade analítica, se avisará aquí y se pedirá consentimiento <strong>antes</strong> de cargarla.</p>
+</div></div></body></html></section><section class="print-page" heading-number="6.17" id="autor"><html><head>
 <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -35034,13 +35076,14 @@ document.addEventListener("DOMContentLoaded", function () {
 <a class="newsletter-modal__skip" href="#print-page-toc" id="skipModal">No, gracias</a>
 </div>
 </div>
-<div aria-label="Aviso de cookies" aria-modal="true" class="cookie-banner" id="cookieBanner" role="dialog">
+<div aria-label="Aviso de privacidad" class="cookie-banner" id="cookieBanner" role="region">
 <p>
-    🍪 Este sitio usa cookies para analíticas (Google Analytics) y comentarios (Giscus).
-    Al continuar navegando, aceptas su uso.
+    🍪 Sin cookies y sin rastreadores. Los comentarios van a GitHub y el
+    formulario abre tu propio correo: nada se guarda aquí.
+    <a href="../licencia/#privacidad">Cómo se tratan tus datos</a>.
   </p>
 <div class="cookie-banner__actions">
-<button class="cookie-banner__btn" id="acceptCookies">Aceptar</button>
+<button class="cookie-banner__btn" id="acceptCookies">Entendido</button>
 </div>
 </div>
 <div aria-hidden="true" aria-label="Menú del proyecto" aria-modal="true" class="uru-pm" id="uruProjectMenu" role="dialog">
@@ -35216,6 +35259,8 @@ document.addEventListener("DOMContentLoaded", function () {
 <script src="../javascripts/music-search.js"></script>
 <script src="../assets/js/certificado.js"></script>
 <script src="../assets/js/share.js"></script>
+<script src="../assets/js/errata.js"></script>
+<script src="../assets/js/aviso-privacidad.js"></script>
 <script defer="" src="//assets/js/custom.js"></script>
 <script defer="" src="//assets/js/dropdown.js"></script>
 <script>
