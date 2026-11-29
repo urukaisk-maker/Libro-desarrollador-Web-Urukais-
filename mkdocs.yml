@@ -267,6 +267,8 @@ extra_javascript:
   - javascripts/project-menu.js
   - javascripts/playground.js
   - javascripts/service-worker-registration.js
+  - javascripts/quiz.js
+  - javascripts/landing.js
   - assets/js/certificado.js
 
 extra:

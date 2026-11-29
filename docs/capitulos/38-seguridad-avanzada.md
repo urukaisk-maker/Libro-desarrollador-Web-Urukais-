@@ -71,7 +71,7 @@ function merge(target, source) {
   }
   return target;
 }
-merge({}, JSON.parse(\x27{"__proto__":{"isAdmin":true}}\x27));
+merge({}, JSON.parse('{"__proto__":{"isAdmin":true}}'));
 // Ahora TODOS los objetos tienen isAdmin=true
 
 // ✅ Seguro: usar Object.create(null) o filtrar __proto__
@@ -100,14 +100,14 @@ CSP es una cabecera HTTP que restringe qué recursos puede cargar una página.
 
 ```http
 Content-Security-Policy:
-  default-src \x27self\x27;
-  script-src \x27self\x27 https://trusted.cdn.com;
-  style-src \x27self\x27 \x27unsafe-inline\x27;
-  img-src \x27self\x27 data: https:;
-  connect-src \x27self\x27 https://api.miapp.com;
-  frame-ancestors \x27none\x27;
-  base-uri \x27self\x27;
-  form-action \x27self\x27;
+  default-src 'self';
+  script-src 'self' https://trusted.cdn.com;
+  style-src 'self' 'unsafe-inline';
+  img-src 'self' data: https:;
+  connect-src 'self' https://api.miapp.com;
+  frame-ancestors 'none';
+  base-uri 'self';
+  form-action 'self';
 ```
 
 !!! tip "Empieza en modo report"

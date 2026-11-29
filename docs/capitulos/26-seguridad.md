@@ -38,10 +38,10 @@ Una vulnerabilidad puede costar **millones de euros**, destruir la reputación d
 Ocurre cuando un atacante inyecta **JavaScript** en tu web, que se ejecuta en el navegador de otros usuarios.
 
 ```html
-&lt;!-- Vulnerable: el input se renderiza sin escapar --&gt;
-&lt;div&gt;Hola, &lt;?php echo $_GET["nombre"]; ?&gt;&lt;/div&gt;
+<!-- Vulnerable: el input se renderiza sin escapar -->
+<div>Hola, <?php echo $_GET["nombre"]; ?></div>
 
-&lt;!-- Ataque: ?nombre=&lt;script&gt;alert("XSS")&lt;/script&gt; --&gt;
+<!-- Ataque: ?nombre=<script>alert("XSS")</script> -->
 ```
 
 ### Cómo prevenirlo
@@ -72,10 +72,10 @@ Ocurre cuando un atacante hace que el navegador de un usuario autenticado ejecut
 ### Cómo prevenirlo
 
 ```html
-&lt;form method="POST" action="/cambiar-password"&gt;
-  &lt;input type="hidden" name="csrf_token" value="token-único"&gt;
-  &lt;!-- ... --&gt;
-&lt;/form&gt;
+<form method="POST" action="/cambiar-password">
+  <input type="hidden" name="csrf_token" value="token-único">
+  <!-- ... -->
+</form>
 ```
 
 ```javascript
@@ -101,7 +101,7 @@ HTTP:  navegador → texto plano → servidor  (❌ inseguro)
 HTTPS: navegador → cifrado TLS → servidor   (✅ seguro)
 ```
 
-- ✅ Usa **Let\x27s Encrypt** (gratis).
+- ✅ Usa **Let's Encrypt** (gratis).
 - ✅ Redirige todo el tráfico HTTP a HTTPS.
 - ✅ Activa **HSTS** (Strict-Transport-Security).
 
@@ -133,10 +133,10 @@ app.use((req, res, next) => {
 ```javascript
 app.use((req, res, next) => {
   res.setHeader("Content-Security-Policy", [
-    "default-src \x27self\x27",
-    "script-src \x27self\x27 https://trusted.cdn.com",
-    "style-src \x27self\x27 \x27unsafe-inline\x27",
-    "img-src \x27self\x27 data: https:"
+    "default-src 'self'",
+    "script-src 'self' https://trusted.cdn.com",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: https:"
   ].join("; "));
   next();
 });

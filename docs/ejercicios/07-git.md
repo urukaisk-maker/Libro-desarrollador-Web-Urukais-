@@ -13,17 +13,17 @@ description: "Ejercicio resuelto 07: 07 — Git. Solución comentada paso a paso
 Simula el flujo básico de Git:
 
 1. Inicializa un repositorio.
-2. Crea un archivo \`index.html\`.
+2. Crea un archivo `index.html`.
 3. Haz un commit.
-4. Crea una rama \`feature\`.
-5. Añade un archivo \`style.css\` y haz commit.
-6. Fusiona la rama en \`main\`.
+4. Crea una rama `feature`.
+5. Añade un archivo `style.css` y haz commit.
+6. Fusiona la rama en `main`.
 
 ---
 
 ## 💡 Solución
 
-\`\`\`bash
+```bash
 # 1. Inicializar
 git init
 git config user.name "Tu Nombre"
@@ -45,25 +45,25 @@ git commit -m "feat: añadir estilos"
 # 5. Volver a main y fusionar
 git checkout main
 git merge feature
-\`\`\`
+```
 
 ---
 
 ## 🧠 Conceptos clave
 
-- \`git init\`: crea un repositorio vacío.
-- \`git add\`: añade al staging.
-- \`git commit -m\`: crea un commit.
-- \`git checkout -b\`: crea y cambia a una rama.
-- \`git merge\`: fusiona ramas.
+- `git init`: crea un repositorio vacío.
+- `git add`: añade al staging.
+- `git commit -m`: crea un commit.
+- `git checkout -b`: crea y cambia a una rama.
+- `git merge`: fusiona ramas.
 
 ---
 
 ## 🚀 Retos extra
 
-- [ ] Sube el repositorio a GitHub con \`git remote add\` y \`git push\`.
+- [ ] Sube el repositorio a GitHub con `git remote add` y `git push`.
 - [ ] Crea un conflicto y resuélvelo.
-- [ ] Usa \`git log --oneline --graph\` para ver el historial.
+- [ ] Usa `git log --oneline --graph` para ver el historial.
 
 ---
 

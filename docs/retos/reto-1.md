@@ -18,8 +18,8 @@ Crea un botón que:
 
 ## 🧠 Conceptos
 
-- Eventos en JavaScript (\`addEventListener\`)
-- Manipulación de estilos (\`element.style\`)
+- Eventos en JavaScript (`addEventListener`)
+- Manipulación de estilos (`element.style`)
 - Transiciones CSS
 
 ## 🖥️ Editor
@@ -57,7 +57,7 @@ button {
 </div>
 
 ??? success "Solución"
-    \`\`\`javascript
+    ```javascript
     let clicks = 0;
     const boton = document.getElementById('camaleon');
     const contador = document.getElementById('contador');
@@ -68,7 +68,7 @@ button {
       boton.style.background = 'hsl(' + hue + ', 70%, 55%)';
       contador.textContent = 'Pulsado ' + clicks + ' veces';
     });
-    \`\`\`
+    ```
 
 ## 💡 Pistas progresivas
 

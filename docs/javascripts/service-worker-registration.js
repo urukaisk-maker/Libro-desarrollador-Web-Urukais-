@@ -1,37 +1,44 @@
 // service-worker-registration.js
-// Registra el Service Worker para PWA
+// Registra el Service Worker para la PWA (+ recarga cuando llega una versión nueva).
 
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
+(function () {
+  'use strict';
+
+  if (!('serviceWorker' in navigator)) return;
+
+  // En la primera visita no hay controlador: no hay que recargar.
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  let refreshing = false;
+
+  // Si un nuevo SW toma el control, recarga una sola vez.
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!hadController || refreshing) return;
+    refreshing = true;
+    console.log('[SW] Nueva versión activa. Recargando…');
+    window.location.reload();
+  });
+
+  window.addEventListener('load', function () {
     navigator.serviceWorker.register('/sw.js')
-      .then(registration => {
+      .then(function (registration) {
         console.log('[SW] Registrado con éxito:', registration.scope);
 
-        // Verificar actualizaciones
-        registration.addEventListener('updatefound', () => {
+        registration.addEventListener('updatefound', function () {
           const newWorker = registration.installing;
-          if (newWorker) {
-            newWorker.addEventListener('statechange', () => {
-              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                // Nueva versión disponible
-                console.log('[SW] Nueva versión disponible');
-                if (confirm('Hay una nueva versión del libro disponible. ¿Recargar?')) {
-                  window.location.reload();
-                }
-              }
-            });
-          }
+          if (!newWorker) return;
+
+          newWorker.addEventListener('statechange', function () {
+            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              // No bloqueamos la navegación con un confirm(): el SW ya sirve
+              // la versión antigua hasta que la lea en la siguiente visita.
+              console.log('[SW] Nueva versión disponible.');
+              newWorker.postMessage({ type: 'SKIP_WAITING' });
+            }
+          });
         });
       })
-      .catch(error => {
+      .catch(function (error) {
         console.error('[SW] Error en registro:', error);
       });
   });
-
-  // Manejar mensajes del SW
-  navigator.serviceWorker.addEventListener('message', event => {
-    if (event.data && event.data.type === 'SKIP_WAITING') {
-      navigator.serviceWorker.controller.postMessage({ type: 'SKIP_WAITING' });
-    }
-  });
-}
+})();

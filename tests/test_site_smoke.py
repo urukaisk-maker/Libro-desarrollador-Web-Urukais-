@@ -49,10 +49,31 @@ class BuiltSiteSmokeTests(unittest.TestCase):
         self.assertEqual(self.exercises.count("Ejercicio 1: Saludo personalizado"), 5)
 
     def test_service_worker_is_registered_and_built(self):
-        registration_script = (SITE / "javascripts" / "service-worker.js").read_text(encoding="utf-8")
-        self.assertIn("navigator.serviceWorker.register", registration_script)
+        """El SW publicado en javascripts/ es el SW real; el registro va en su propio fichero."""
+        sw = (SITE / "javascripts" / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn("self.addEventListener('fetch'", sw)
+        self.assertIn("self.addEventListener('install'", sw)
         self.assertTrue((SITE / "sw.js").is_file())
+
+        registration = (SITE / "javascripts" / "service-worker-registration.js").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("navigator.serviceWorker.register", registration)
         self.assertIn("service-worker-registration.js", self.home)
+
+    def test_service_worker_uses_relative_urls(self):
+        """El SW debe funcionar igual en la raíz del dominio y en un subdirectorio."""
+        sw = (SITE / "sw.js").read_text(encoding="utf-8")
+        self.assertNotRegex(
+            sw,
+            r"['\"]/(?:assets|index\.html|manifest\.json)[^'\"]*['\"]",
+            "El Service Worker usa rutas absolutas; deberían ser relativas (./...).",
+        )
+
+    def test_404_page_is_not_empty(self):
+        page = (SITE / "404.html").read_text(encoding="utf-8")
+        self.assertIn("Página no encontrada", page)
+        self.assertIn("Volver al inicio", page)
 
 
 if __name__ == "__main__":

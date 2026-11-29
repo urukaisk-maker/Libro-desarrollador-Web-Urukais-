@@ -32,10 +32,10 @@ Headers:
 
 | Verbo | Uso |
 | :--- | :--- |
-| \`GET\` | Obtener datos |
-| \`POST\` | Crear un recurso |
-| \`PUT\` / \`PATCH\` | Actualizar un recurso |
-| \`DELETE\` | Eliminar un recurso |
+| `GET` | Obtener datos |
+| `POST` | Crear un recurso |
+| `PUT` / `PATCH` | Actualizar un recurso |
+| `DELETE` | Eliminar un recurso |
 
 | Código | Significado |
 | :--- | :--- |
@@ -62,7 +62,7 @@ fetch('https://api.ejemplo.com/usuarios')
 ```
 
 !!! tip "fetch no falla en errores HTTP"
-    \`fetch\` solo rechaza la promesa si hay un error **de red**. Si el servidor devuelve un 404 o un 500, la promesa se resuelve igual. Por eso hay que comprobar \`res.ok\` manualmente.
+    `fetch` solo rechaza la promesa si hay un error **de red**. Si el servidor devuelve un 404 o un 500, la promesa se resuelve igual. Por eso hay que comprobar `res.ok` manualmente.
 
 ---
 
@@ -121,7 +121,7 @@ const res = await fetch('https://api.ejemplo.com/perfil', {
 ```
 
 !!! warning "Nunca guardes tokens en el código"
-    Los tokens van en variables de entorno o en \`localStorage\` (con cuidado). **Nunca** en el código fuente que subes a GitHub.
+    Los tokens van en variables de entorno o en `localStorage` (con cuidado). **Nunca** en el código fuente que subes a GitHub.
 
 ---
 
@@ -134,7 +134,7 @@ const [usuarios, posts] = await Promise.all([
 ]);
 ```
 
-\`Promise.all\` espera a que **todas** terminen. Si una falla, todo falla.
+`Promise.all` espera a que **todas** terminen. Si una falla, todo falla.
 
 ```javascript
 const resultados = await Promise.allSettled([
@@ -144,7 +144,7 @@ const resultados = await Promise.allSettled([
 // resultados[0].status === 'fulfilled' o 'rejected'
 ```
 
-\`Promise.allSettled\` espera a todas, pero **no falla** si alguna falla.
+`Promise.allSettled` espera a todas, pero **no falla** si alguna falla.
 
 ---
 

@@ -48,7 +48,7 @@ https://pagespeed.web.dev/
 Las imágenes son el **60% del peso** de una web típica. Optimizarlas es lo que más impacto tiene.
 
 ```html
-&lt;img
+<img
   src="foto-800.webp"
   srcset="foto-400.webp 400w, foto-800.webp 800w, foto-1600.webp 1600w"
   sizes="(max-width: 600px) 400px, (max-width: 1200px) 800px, 1600px"
@@ -57,7 +57,7 @@ Las imágenes son el **60% del peso** de una web típica. Optimizarlas es lo que
   decoding="async"
   width="800"
   height="600"
-&gt;
+>
 ```
 
 ### Formatos modernos
@@ -103,8 +103,8 @@ Las imágenes son el **60% del peso** de una web típica. Optimizarlas es lo que
 - **Evita `@import`** en CSS: bloquea la carga en cascada.
 
 ```html
-&lt;link rel="stylesheet" href="/styles.css" media="print" onload="this.media=\x27all\x27"&gt;
-&lt;noscript&gt;&lt;link rel="stylesheet" href="/styles.css"&gt;&lt;/noscript&gt;
+<link rel="stylesheet" href="/styles.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/styles.css"></noscript>
 ```
 
 ---
@@ -118,7 +118,7 @@ Las imágenes son el **60% del peso** de una web típica. Optimizarlas es lo que
 - **Evita librerías enormes** para cosas pequeñas (moment.js → date-fns, lodash → lodash-es).
 
 ```html
-&lt;script src="/app.js" defer&gt;&lt;/script&gt;
+<script src="/app.js" defer></script>
 ```
 
 - **`defer`**: descarga en paralelo y ejecuta después de parsear el HTML (en orden).
@@ -131,19 +131,19 @@ Las imágenes son el **60% del peso** de una web típica. Optimizarlas es lo que
 Carga recursos **solo cuando se necesitan**, no antes.
 
 ```html
-&lt;!-- Imágenes --&gt;
-&lt;img src="foto.jpg" alt="Descripción" loading="lazy"&gt;
+<!-- Imágenes -->
+<img src="foto.jpg" alt="Descripción" loading="lazy">
 
-&lt;!-- Iframes (vídeos, mapas) --&gt;
-&lt;iframe src="https://youtube.com/embed/..." loading="lazy"&gt;&lt;/iframe&gt;
+<!-- Iframes (vídeos, mapas) -->
+<iframe src="https://youtube.com/embed/..." loading="lazy"></iframe>
 
-&lt;!-- Componentes JS --&gt;
-&lt;script&gt;
-  document.getElementById("btn").addEventListener("click", async () =&gt; {
+<!-- Componentes JS -->
+<script>
+  document.getElementById("btn").addEventListener("click", async () => {
     const { abrirModal } = await import("./modal.js");
     abrirModal();
   });
-&lt;/script&gt;
+</script>
 ```
 
 ---
@@ -159,9 +159,9 @@ Carga recursos **solo cuando se necesitan**, no antes.
 | **CDN** | Sirve assets desde el servidor más cercano al usuario |
 
 ```html
-&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
-&lt;link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin&gt;
-&lt;link rel="prefetch" href="/proxima-pagina.html"&gt;
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="prefetch" href="/proxima-pagina.html">
 ```
 
 ---

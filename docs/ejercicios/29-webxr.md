@@ -18,7 +18,7 @@ description: "Ejercicio resuelto 29: 29 — WebXR. Solución comentada paso a pa
 
 ## 💡 Solución
 
-\`\`\`javascript
+```javascript
 async function comprobarXR() {
   if (!navigator.xr) {
     console.log('WebXR no soportado');
@@ -33,15 +33,15 @@ async function comprobarXR() {
 }
 
 comprobarXR();
-\`\`\`
+```
 
 ---
 
 ## 🧠 Conceptos clave
 
-- \`navigator.xr\`: API de WebXR.
-- \`isSessionSupported\`: comprueba soporte.
-- \`immersive-vr\` / \`immersive-ar\`: modos.
+- `navigator.xr`: API de WebXR.
+- `isSessionSupported`: comprueba soporte.
+- `immersive-vr` / `immersive-ar`: modos.
 
 ---
 

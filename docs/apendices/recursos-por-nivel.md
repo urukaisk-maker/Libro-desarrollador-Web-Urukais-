@@ -2,7 +2,7 @@
 description: "Apéndice: Recursos Por Nivel. Recurso de referencia del Libro del Desarrollador Web."
 # 🎯 Recursos por nivel
 
-!!! quote \"Qué aprender después de cada nivel\"
+!!! quote "Qué aprender después de cada nivel"
     Una guía de recursos recomendados para seguir avanzando después de completar cada nivel del libro. Libros, canales, documentación, proyectos y comunidades — todo organizado para que no te pierdas.
 
 ---

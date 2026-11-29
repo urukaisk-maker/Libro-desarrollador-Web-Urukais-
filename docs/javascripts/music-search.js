@@ -1,6 +1,10 @@
 // music-search.js — Buscador de música con iTunes + proxy + reproductor custom
 // + ecualizador + historial de búsquedas
-document.addEventListener('DOMContentLoaded', () => {
+// Compatible con navigation.instant: se reinicializa en cada navegación.
+(function () {
+  'use strict';
+
+  function initMusicSearch() {
   const input = document.getElementById('music-search-input');
   const results = document.getElementById('music-search-results');
   const player = document.getElementById('music-search-player');
@@ -239,4 +243,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const index = parseInt(btn.dataset.index, 10);
     if (!isNaN(index)) playTrack(index);
   });
-});
+}
+
+  if (typeof document$ !== 'undefined') {
+    document$.subscribe(initMusicSearch);
+  } else {
+    document.addEventListener('DOMContentLoaded', initMusicSearch);
+  }
+})();

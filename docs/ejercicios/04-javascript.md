@@ -20,7 +20,7 @@ Crea un contador que:
 
 ## 💡 Solución
 
-\`\`\`html
+```html
 <h1 id="numero">0</h1>
 <button id="incrementar">+1</button>
 
@@ -34,16 +34,16 @@ Crea un contador que:
     numero.textContent = contador;
   });
 </script>
-\`\`\`
+```
 
 ---
 
 ## 🧠 Conceptos clave
 
-- \`let\`: variable reasignable.
-- \`document.getElementById()\`: selecciona elemento por id.
-- \`addEventListener('click', ...)\`: escucha el clic.
-- \`textContent\`: cambia el texto del elemento.
+- `let`: variable reasignable.
+- `document.getElementById()`: selecciona elemento por id.
+- `addEventListener('click', ...)`: escucha el clic.
+- `textContent`: cambia el texto del elemento.
 
 ---
 
@@ -51,7 +51,7 @@ Crea un contador que:
 
 - [ ] Añade un botón de reset.
 - [ ] Añade un botón de -1.
-- [ ] Guarda el contador en \`localStorage\` para que persista.
+- [ ] Guarda el contador en `localStorage` para que persista.
 
 ---
 

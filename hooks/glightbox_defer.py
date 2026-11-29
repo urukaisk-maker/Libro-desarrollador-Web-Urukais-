@@ -8,6 +8,7 @@ from pathlib import Path
 
 
 def on_post_build(config):
+    """Añade `defer` al <script> de GLightbox en todas las páginas generadas."""
     site_dir = Path(config["site_dir"])
 
     pattern = re.compile(
@@ -29,8 +30,8 @@ def on_post_build(config):
             if new_text != text:
                 html_file.write_text(new_text, encoding="utf-8")
                 modified += 1
-        except Exception:
-            pass
+        except (OSError, UnicodeDecodeError) as exc:
+            print(f"[glightbox_defer] Aviso: {html_file}: {exc}")
 
     if modified:
         print(f"[glightbox_defer] defer añadido en {modified} archivos HTML")
