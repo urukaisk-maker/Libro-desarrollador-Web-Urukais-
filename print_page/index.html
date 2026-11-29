@@ -33767,7 +33767,7 @@ Copiar enlace
 </div>
 <hr/>
 <h2 id="contacto-formulario-de-contacto">📬 Formulario de contacto<a class="headerlink" href="#contacto-formulario-de-contacto" title="Permanent link">¶</a></h2>
-<p>Rellena los campos y se abrirá tu aplicación o gestor de correo con el mensaje preparado para <code>urukaisk@gmail.com</code>.</p>
+<p>Rellena los campos y elige cómo enviarlo. <strong>No se guarda nada en servidores de terceros</strong>: el mensaje sale desde tu propio correo o se publica como issue en GitHub, según el botón que pulses.</p>
 <form class="contact-form" id="mailto-contact-form">
 <div class="contact-field">
 <label for="contacto-nombre">Nombre <span class="required">*</span></label>
@@ -33798,36 +33798,97 @@ Copiar enlace
 <input id="contacto-privacidad" name="contacto-privacidad" required="" type="checkbox"/>
 <label for="contacto-privacidad">He leído y acepto la <a href="#index-licencia">política de privacidad</a>.</label>
 </div>
-<button class="md-button md-button--primary" type="submit">✉️ Abrir en mi correo</button>
+<div class="contact-actions">
+<button class="md-button md-button--primary" id="btn-email" type="submit">✉️ Enviar por correo</button>
+<button class="md-button" id="btn-issue" type="button">🐛 Publicar como issue</button>
+</div>
+<p aria-live="polite" class="contact-feedback" id="contact-feedback" role="status"></p>
 </form>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-  const form = document.getElementById("mailto-contact-form");
+  var form = document.getElementById("mailto-contact-form");
   if (!form) return;
 
+  var feedback = document.getElementById("contact-feedback");
+  var ISSUE_URL = "https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new";
+
+  function leerCampos() {
+    return {
+      nombre: document.getElementById("nombre").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      asunto: document.getElementById("asunto").value.trim(),
+      mensaje: document.getElementById("mensaje").value.trim()
+    };
+  }
+
+  function validar() {
+    if (!form.reportValidity()) return null;
+    var c = leerCampos();
+    if (!c.nombre || !c.email || !c.asunto || !c.mensaje) {
+      if (feedback) feedback.textContent = "Rellena todos los campos obligatorios.";
+      return null;
+    }
+    return c;
+  }
+
+  // Salida 1: correo. Usamos un enlace temporal en vez de window.location.href
+  // para poder decirle al usuario qué ha pasado si no hay gestor de correo.
   form.addEventListener("submit", function (event) {
     event.preventDefault();
+    var c = validar();
+    if (!c) return;
 
-    const nombre = document.getElementById("nombre").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const asunto = document.getElementById("asunto").value.trim();
-    const mensaje = document.getElementById("mensaje").value.trim();
-
-    const subject = encodeURIComponent(`[Libro Web] ${asunto} — ${nombre}`);
-    const body = encodeURIComponent(
-      `Nombre: ${nombre}\n` +
-      `Email: ${email}\n` +
-      `Asunto: ${asunto}\n\n` +
-      `Mensaje:\n${mensaje}`
+    var subject = encodeURIComponent("[Libro Web] " + c.asunto + " — " + c.nombre);
+    var body = encodeURIComponent(
+      "Nombre: " + c.nombre + "\n" +
+      "Email: " + c.email + "\n" +
+      "Asunto: " + c.asunto + "\n\n" +
+      "Mensaje:\n" + c.mensaje
     );
 
-    window.location.href = `mailto:urukaisk@gmail.com?subject=${subject}&body=${body}`;
+    var a = document.createElement("a");
+    a.href = "mailto:urukaisk@gmail.com?subject=" + subject + "&body=" + body;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    if (feedback) {
+      feedback.innerHTML = 'Se ha abierto tu gestor de correo. ¿No ha pasado nada? ' +
+        'Copia el texto y <a href="mailto:urukaisk@gmail.com">escríbeme directamente</a>, ' +
+        'o pulsa <strong>Publicar como issue</strong>.';
+    }
+  });
+
+  // Salida 2: issue prerrellenado. No requiere cliente de correo y deja el
+  // mensaje con contexto (página + navegador) para poder reproducirlo.
+  var btnIssue = document.getElementById("btn-issue");
+  if (btnIssue) btnIssue.addEventListener("click", function () {
+    var c = validar();
+    if (!c) return;
+
+    var titulo = "[Contacto] " + c.asunto + " — " + c.nombre;
+    var cuerpo = "**Asunto:** " + c.asunto + "\n" +
+      "**Nombre:** " + c.nombre + "\n" +
+      "**Email:** " + c.email + "\n" +
+      "**Página:** " + window.location.href + "\n\n" +
+      "---\n\n" + c.mensaje;
+
+    window.open(
+      ISSUE_URL + "?title=" + encodeURIComponent(titulo) + "&body=" + encodeURIComponent(cuerpo),
+      "_blank",
+      "noopener,noreferrer"
+    );
+
+    if (feedback) {
+      feedback.textContent = "Se ha abierto GitHub con el mensaje preparado. Necesitas una cuenta de GitHub para publicarlo.";
+    }
   });
 });
 </script>
 <div class="admonition note">
-<p class="admonition-title">¿No se abre tu gestor de correo?</p>
-<p>Si no tienes un cliente de correo configurado o prefieres escribir directamente desde tu webmail, envía tu mensaje a <a href="mailto:urukaisk@gmail.com">urukaisk@gmail.com</a>.</p>
+<p class="admonition-title">¿Prefieres no usar el formulario?</p>
+<p>Escribe directamente a <a href="mailto:urukaisk@gmail.com">urukaisk@gmail.com</a>, abre un <a href="https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new">issue</a> o pregunta en <a href="https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/discussions">Discussions</a>.</p>
 </div>
 <hr/>
 <h2 id="contacto-canales-directos">📮 Canales directos<a class="headerlink" href="#contacto-canales-directos" title="Permanent link">¶</a></h2>
@@ -33919,10 +33980,6 @@ document.addEventListener("DOMContentLoaded", function () {
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Email</strong></td>
-<td style="text-align: left;">2–5 días laborables</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Formulario</strong></td>
 <td style="text-align: left;">2–5 días laborables</td>
 </tr>
 <tr>
@@ -34879,65 +34936,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 .print-site-enumerate-headings #autor h2:before { content: '6.17.' counter(counter-autor-2) ' ' }
                 .print-site-enumerate-headings #autor h2 {  counter-increment: counter-autor-2 }
             </style>
-<div class="share-buttons">
-<p class="share-buttons__title">📢 Comparte este capítulo</p>
-<div class="share-buttons__list">
-<button aria-label="Twitter" class="share-btn share-twitter" type="button">𝕏 Twitter</button>
-<button aria-label="LinkedIn" class="share-btn share-linkedin" type="button">💼 LinkedIn</button>
-<button aria-label="WhatsApp" class="share-btn share-whatsapp" type="button">💬 WhatsApp</button>
-<button aria-label="Reddit" class="share-btn share-reddit" type="button">👽 Reddit</button>
-<button aria-label="Email" class="share-btn share-email" type="button">📧 Email</button>
-<button aria-label="Copiar enlace" class="share-btn share-copy" type="button">🔗 Copiar enlace</button>
-</div>
-</div>
 <div class="giscus" style="margin-top: 2rem;"></div>
 <script>
 (function () {
   'use strict';
   var isEn = false;
-
-  // ===== Share buttons =====
-  function initShare() {
-    var box = document.querySelector('.share-buttons');
-    if (!box || box.dataset.init === 'true') return;
-    box.dataset.init = 'true';
-
-    var url = encodeURIComponent(window.location.href);
-    var title = encodeURIComponent(document.title);
-    var prefix = isEn
-      ? 'Check out this chapter from the Web Developer Book: '
-      : 'Mira este capítulo del Libro del Desarrollador Web: ';
-    var text = encodeURIComponent(prefix + document.title);
-
-    var links = {
-      '.share-twitter':  'https://twitter.com/intent/tweet?text=' + text + '&url=' + url,
-      '.share-linkedin': 'https://www.linkedin.com/sharing/share-offsite/?url=' + url,
-      '.share-whatsapp': 'https://api.whatsapp.com/send?text=' + text + '%20' + url,
-      '.share-reddit':   'https://www.reddit.com/submit?url=' + url + '&title=' + title,
-      '.share-email':    'mailto:?subject=' + title + '&body=' + text + '%20' + url
-    };
-
-    Object.keys(links).forEach(function (sel) {
-      var btn = box.querySelector(sel);
-      if (btn) btn.addEventListener('click', function () {
-        window.open(links[sel], '_blank', 'noopener,noreferrer,width=600,height=500');
-      });
-    });
-
-    var copy = box.querySelector('.share-copy');
-    if (copy) copy.addEventListener('click', function () {
-      if (!navigator.clipboard || !navigator.clipboard.writeText) return;
-      navigator.clipboard.writeText(window.location.href).then(function () {
-        var orig = copy.textContent;
-        copy.textContent = isEn ? '✅ Copied' : '✅ Copiado';
-        copy.classList.add('copied');
-        setTimeout(function () {
-          copy.textContent = orig;
-          copy.classList.remove('copied');
-        }, 2000);
-      });
-    });
-  }
 
   // ===== Giscus: carga diferida con gate de interacción REAL del usuario =====
   var giscusObserver = null;
@@ -34952,6 +34955,8 @@ document.addEventListener("DOMContentLoaded", function () {
     script.src = 'https://giscus.app/client.js';
     script.setAttribute('data-repo', 'urukaisk-maker/Libro-desarrollador-Web-Urukais-');
     script.setAttribute('data-repo-id', 'R_kgDOVF4YjQ');
+    // Announcements (tipo Announcement) es lo recomendado por giscus: solo los
+    // mantenedores y la app pueden crear discusiones; el público comenta dentro.
     script.setAttribute('data-category', 'Announcements');
     script.setAttribute('data-category-id', 'DIC_kwDOVF4Yjc4DIHN2');
     script.setAttribute('data-mapping', 'pathname');
@@ -35006,72 +35011,13 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  function run() {
-    initShare();
-    initGiscus();
-  }
-
   if (typeof document$ !== 'undefined') {
-    document$.subscribe(run);
+    document$.subscribe(initGiscus);
   } else {
-    document.addEventListener('DOMContentLoaded', run);
+    document.addEventListener('DOMContentLoaded', initGiscus);
   }
 })();
 </script>
-<style>
-.share-buttons {
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--md-default-fg-color--lightest);
-}
-
-.share-buttons__title {
-  font-weight: 600;
-  font-size: 0.9rem;
-  margin: 0 0 0.75rem;
-  color: var(--md-default-fg-color--light);
-}
-
-.share-buttons__list {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.share-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.5rem 0.9rem;
-  border: 1px solid var(--md-default-fg-color--lightest);
-  background: var(--md-default-bg-color);
-  color: var(--md-default-fg-color);
-  border-radius: 8px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 150ms ease-out;
-  font-family: inherit;
-}
-
-.share-btn:hover {
-  background: var(--md-primary-fg-color);
-  color: white;
-  border-color: var(--md-primary-fg-color);
-  transform: translateY(-2px);
-}
-
-.share-btn:focus-visible {
-  outline: 3px solid var(--md-accent-fg-color);
-  outline-offset: 2px;
-}
-
-.share-btn.copied {
-  background: #16a34a !important;
-  color: white !important;
-  border-color: #16a34a !important;
-}
-</style>
 <div class="reading-progress" id="readingProgress"></div>
 <div aria-labelledby="newsletterTitle" aria-modal="true" class="newsletter-modal-overlay" id="newsletterModal" role="dialog">
 <div class="newsletter-modal">
@@ -35269,7 +35215,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <script src="../javascripts/landing.js"></script>
 <script src="../javascripts/music-search.js"></script>
 <script src="../assets/js/certificado.js"></script>
-<script defer="" src="//assets/js/share.js"></script>
+<script src="../assets/js/share.js"></script>
 <script defer="" src="//assets/js/custom.js"></script>
 <script defer="" src="//assets/js/dropdown.js"></script>
 <script>
