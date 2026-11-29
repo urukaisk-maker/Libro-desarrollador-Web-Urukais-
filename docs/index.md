@@ -190,10 +190,10 @@ El manual abierto para aprender desarrollo web en español, desde los fundamento
 | :--- | :--- |
 | **Estado** | Completo (`v1.1.0`) |
 | **Niveles y capítulos** | 7 niveles · 38 capítulos |
-| **Ejercicios resueltos** | 30 |
-| **Retos semanales** | 5 |
-| **Apéndices y páginas clave** | 4 apéndices · 25+ páginas principales |
-| **Diagramas Mermaid** | 14 |
+| **Ejercicios resueltos** | 38 (uno por capítulo) |
+| **Retos semanales** | 5 activos |
+| **Apéndices y páginas clave** | 3 apéndices · 25+ páginas principales |
+| **Diagramas Mermaid** | 32 |
 | **Licencia y coste** | MIT · Gratuito (0 €) |
 
 ---

@@ -103,6 +103,43 @@ class BuiltSiteSmokeTests(unittest.TestCase):
             "CACHE_NAME no corresponde a los assets construidos",
         )
 
+    def test_cifras_de_la_portada_cuadran_con_el_contenido(self):
+        """Las cifras de la portada se desincronizan solas al crecer el libro.
+
+        Pasó de verdad: la portada decía «14 diagramas» justo encima de otro
+        párrafo que decía «32», y «30 ejercicios» con 38 escritos. Se cuentan
+        los artefactos reales, no se repiten los números.
+        """
+        home = (SITE / "index.html").read_text(encoding="utf-8")
+
+        def celda(valor):
+            return re.search(rf"<td[^>]*>\s*{re.escape(valor)}\s*</td>", home) is not None
+
+        # Diagramas: bloques mermaid en docs/.
+        bloques = 0
+        for md in (ROOT / "docs").rglob("*.md"):
+            bloques += md.read_text(encoding="utf-8").count("```mermaid")
+        self.assertEqual(bloques, 32, "El número de diagramas del libro cambió")
+        self.assertTrue(celda("32"), f"La portada no dice {bloques} diagramas")
+        self.assertFalse(celda("14"), "La portada repite la cifra vieja de diagramas")
+
+        # Y en la fuente: sin esto, el test solo vigila el último build y un
+        # cambio en docs/index.md pasaría desapercibido hasta reconstruir.
+        fuente = (ROOT / "docs" / "index.md").read_text(encoding="utf-8")
+        fila = re.search(r"\|\s*\*\*Diagramas Mermaid\*\*\s*\|\s*(\d+)\s*\|", fuente)
+        self.assertIsNotNone(fila, "Falta la fila de diagramas en docs/index.md")
+        self.assertEqual(fila.group(1), str(bloques), "docs/index.md no dice 32 diagramas")
+
+        # Ejercicios: un fichero por capítulo.
+        ejercicios = list((ROOT / "docs" / "ejercicios").glob("[0-9]*.md"))
+        self.assertEqual(len(ejercicios), 38, "Debe haber un ejercicio por capítulo")
+        self.assertTrue(celda("38 (uno por capítulo)"), "La portada no dice 38 ejercicios")
+
+        # Apéndices: los ficheros, sin contar el índice.
+        apendices = [f for f in (ROOT / "docs" / "apendices").glob("*.md") if f.name != "index.md"]
+        self.assertEqual(len(apendices), 3)
+        self.assertIn("3 apéndices", home)
+
     def test_404_page_is_not_empty(self):
         page = (SITE / "404.html").read_text(encoding="utf-8")
         self.assertIn("Página no encontrada", page)

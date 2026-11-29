@@ -13,6 +13,7 @@ description: "Apéndices del Libro del Desarrollador Web: glosario, chuletas rá
 - **📋 [Chuletas rápidas](chuletas.md)** — referencia condensada de HTML, CSS, JS y Git.
 - **📖 [Glosario](glosario.md)** — términos esenciales del desarrollo web, explicados en una frase.
 - **🗺️ [Recursos por nivel](recursos-por-nivel.md)** — qué aprender después de cada nivel.
+- **📊 [Galería de diagramas](../diagramas.md)** — los 32 diagramas Mermaid del libro, todos en una página.
 
 ---
 
