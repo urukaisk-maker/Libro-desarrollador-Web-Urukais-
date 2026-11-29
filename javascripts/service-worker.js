@@ -21,7 +21,7 @@
 // hace meses; el formulario de contacto aparecía a medio maquetar aunque el
 // CSS desplegado fuese correcto. Con la huella, cualquier cambio de CSS o JS
 // invalida la caché por sí solo.
-const CACHE_NAME = 'libro-urukais-5673fe3d3a70';
+const CACHE_NAME = 'libro-urukais-11422ca728c2';
 
 // Rutas absolutas desde la raíz del sitio.
 const PRECACHE_ASSETS = [
@@ -35,6 +35,7 @@ const PRECACHE_ASSETS = [
   './assets/css/certificado.css',
   './assets/js/certificado.js',
   './assets/js/share.js',
+  './assets/js/copiar-enlace.js',
   './assets/logo.svg',
   './assets/favicon.svg',
 ];

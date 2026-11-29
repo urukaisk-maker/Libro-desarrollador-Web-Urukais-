@@ -113,3 +113,25 @@
 .md-tabs__link--active::after {
   display: none;
 }
+
+/* Fallo al copiar: rojo, no verde. El texto lo pone copiar-enlace.js. */
+.share-btn.copied--error {
+  background: #b91c1c !important;
+  color: white !important;
+  border-color: #b91c1c !important;
+}
+
+/* Región de anuncio para lectores de pantalla. Se anuncia por aria-live, no
+   se ve: el botón ya cambia de texto a la vista. */
+.copiar-enlace__aviso {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
