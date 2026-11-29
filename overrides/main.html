@@ -46,6 +46,68 @@
 <link rel="alternate" hreflang="es" href="{{ page.canonical_url }}">
 <link rel="alternate" hreflang="x-default" href="{{ page.canonical_url }}">
 {% endif %}
+
+{# ---------- Datos estructurados (schema.org) ----------
+   Sin esto Google no sabe que esto es un libro: lo trata como una web
+   cualquiera. Book en la portada, WebSite en todas y BreadcrumbList en
+   las páginas con navegación. Los valores salen de mkdocs.yml. #}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://libro.urukais.com/#website",
+      "url": "https://libro.urukais.com/",
+      "name": {{ config.site_name | tojson }},
+      "description": {{ config.site_description | tojson }},
+      "inLanguage": "es-ES",
+      "publisher": { "@id": "https://libro.urukais.com/#autor" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://libro.urukais.com/#autor",
+      "name": {{ config.site_author | tojson }},
+      "url": "https://github.com/urukaisk-maker"
+    },
+    {
+      "@type": "Book",
+      "@id": "https://libro.urukais.com/#libro",
+      "name": {{ config.site_name | tojson }},
+      "description": {{ config.site_description | tojson }},
+      "url": "https://libro.urukais.com/",
+      "inLanguage": "es-ES",
+      "bookFormat": "https://schema.org/EBook",
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/licenses/MIT",
+      "author": { "@id": "https://libro.urukais.com/#autor" },
+      "publisher": { "@id": "https://libro.urukais.com/#autor" }
+    }
+  ]
+}
+</script>
+{% if page and page.canonical_url and page.ancestors | length > 0 %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": {{ config.site_name | tojson }},
+      "item": "https://libro.urukais.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": {{ page.title | tojson }},
+      "item": {{ page.canonical_url | tojson }}
+    }
+  ]
+}
+</script>
+{% endif %}
 {% endblock %}
 
 {% block scripts %}

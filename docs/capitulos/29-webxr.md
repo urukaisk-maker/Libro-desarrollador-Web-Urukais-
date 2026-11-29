@@ -229,7 +229,6 @@ Lo que te llevas de este capítulo:
 [Ir al Capítulo 30 — Web3](30-web3.md){ .md-button .md-button--primary }
 [Volver al índice](../index.md){ .md-button }
 
-
 ---
 
 ## 🥽 WebXR vs WebVR vs AR.js
@@ -474,6 +473,8 @@ cubo.addEventListener('select', () => {
   cubo.material.color.setScalar(Math.random());
 });
 ```
+
+---
 
 ## 🧠 Quiz de repaso
 

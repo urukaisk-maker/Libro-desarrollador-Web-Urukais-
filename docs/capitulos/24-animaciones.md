@@ -315,7 +315,6 @@ Lo que te llevas de este capítulo:
 [Ir al Capítulo 25 — Design systems](25-design-systems.md){ .md-button .md-button--primary }
 [Volver al índice](../index.md){ .md-button }
 
-
 ---
 
 ## 🎬 `@keyframes` en profundidad
@@ -630,6 +629,4 @@ Permite animar elementos **según el scroll**, sin JavaScript. Hay dos tipos:
 ---
 
 ➡️ Siguiente capítulo: [25 — Design systems](25-design-systems.md)
-
-
 

@@ -354,7 +354,32 @@ Al escribir tests E2E con Playwright, suele aparecer alguno de estos problemas:
 
 Aplica estos consejos y tus pruebas serán más estables y mantenibles.
 
-## 🧠 Quiz
+## 🧠 Pon a prueba tus conocimientos
+
+<div class="quiz" data-quiz="capitulo-31">
+<div class="quiz-question" data-answer="b">
+<p><strong>1.</strong> ¿Qué prueba un test E2E?</p>
+<button class="quiz-option" data-opt="a">A) Una función aislada</button>
+<button class="quiz-option" data-opt="b">B) La app completa desde el navegador</button>
+<button class="quiz-option" data-opt="c">C) Un componente</button>
+</div>
+<div class="quiz-question" data-answer="b">
+<p><strong>2.</strong> ¿Qué herramienta es recomendada en 2026 para E2E?</p>
+<button class="quiz-option" data-opt="a">A) Selenium</button>
+<button class="quiz-option" data-opt="b">B) Playwright</button>
+<button class="quiz-option" data-opt="c">C) Puppeteer</button>
+</div>
+<div class="quiz-question" data-answer="b">
+<p><strong>3.</strong> ¿Qué es un test flaky?</p>
+<button class="quiz-option" data-opt="a">A) Un test que falla siempre</button>
+<button class="quiz-option" data-opt="b">B) Un test que a veces pasa y a veces falla</button>
+<button class="quiz-option" data-opt="c">C) Un test que no se ejecuta</button>
+</div>
+</div>
+
+---
+
+## 🧠 Quiz de repaso
 
 !!! question "Comprueba lo aprendido"
 
@@ -387,32 +412,6 @@ Aplica estos consejos y tus pruebas serán más estables y mantenibles.
 ---
 
 ➡️ Siguiente capítulo: [32 — Server Components](32-server-components.md)
-
-
----
-
-## 🧠 Pon a prueba tus conocimientos
-
-<div class="quiz" data-quiz="capitulo-31">
-<div class="quiz-question" data-answer="b">
-<p><strong>1.</strong> ¿Qué prueba un test E2E?</p>
-<button class="quiz-option" data-opt="a">A) Una función aislada</button>
-<button class="quiz-option" data-opt="b">B) La app completa desde el navegador</button>
-<button class="quiz-option" data-opt="c">C) Un componente</button>
-</div>
-<div class="quiz-question" data-answer="b">
-<p><strong>2.</strong> ¿Qué herramienta es recomendada en 2026 para E2E?</p>
-<button class="quiz-option" data-opt="a">A) Selenium</button>
-<button class="quiz-option" data-opt="b">B) Playwright</button>
-<button class="quiz-option" data-opt="c">C) Puppeteer</button>
-</div>
-<div class="quiz-question" data-answer="b">
-<p><strong>3.</strong> ¿Qué es un test flaky?</p>
-<button class="quiz-option" data-opt="a">A) Un test que falla siempre</button>
-<button class="quiz-option" data-opt="b">B) Un test que a veces pasa y a veces falla</button>
-<button class="quiz-option" data-opt="c">C) Un test que no se ejecuta</button>
-</div>
-</div>
 
 ---
 

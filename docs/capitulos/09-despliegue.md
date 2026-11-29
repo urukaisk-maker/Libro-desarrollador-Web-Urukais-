@@ -330,7 +330,32 @@ graph LR
 
 ---
 
-## 🧠 Quiz
+## 🧠 Pon a prueba tus conocimientos
+
+<div class="quiz" data-quiz="capitulo-9">
+<div class="quiz-question" data-answer="a">
+<p><strong>1.</strong> ¿Qué es CI/CD?</p>
+<button class="quiz-option" data-opt="a">A) Integración y despliegue continuo</button>
+<button class="quiz-option" data-opt="b">B) Un lenguaje de programación</button>
+<button class="quiz-option" data-opt="c">C) Un tipo de servidor</button>
+</div>
+<div class="quiz-question" data-answer="a">
+<p><strong>2.</strong> ¿Qué plataforma es ideal para un sitio estático?</p>
+<button class="quiz-option" data-opt="a">A) GitHub Pages</button>
+<button class="quiz-option" data-opt="b">B) AWS EC2</button>
+<button class="quiz-option" data-opt="c">C) Heroku</button>
+</div>
+<div class="quiz-question" data-answer="a">
+<p><strong>3.</strong> ¿Por qué no subir .env al repositorio?</p>
+<button class="quiz-option" data-opt="a">A) Porque contiene secretos</button>
+<button class="quiz-option" data-opt="b">B) Porque pesa mucho</button>
+<button class="quiz-option" data-opt="c">C) Porque no es un archivo de texto</button>
+</div>
+</div>
+
+---
+
+## 🧠 Quiz de repaso
 
 !!! question "Comprueba lo aprendido"
 
@@ -376,36 +401,9 @@ graph LR
 
 - **Ruta incorrecta en `path` del artefacto**: si tu sitio está en `dist/` y usas `path: "."`, obtendrás 404.
 
-
 ---
 
 ➡️ Siguiente capítulo: [10 — Proyecto final](10-proyecto-final.md)
-
-
----
-
-## 🧠 Pon a prueba tus conocimientos
-
-<div class="quiz" data-quiz="capitulo-9">
-<div class="quiz-question" data-answer="a">
-<p><strong>1.</strong> ¿Qué es CI/CD?</p>
-<button class="quiz-option" data-opt="a">A) Integración y despliegue continuo</button>
-<button class="quiz-option" data-opt="b">B) Un lenguaje de programación</button>
-<button class="quiz-option" data-opt="c">C) Un tipo de servidor</button>
-</div>
-<div class="quiz-question" data-answer="a">
-<p><strong>2.</strong> ¿Qué plataforma es ideal para un sitio estático?</p>
-<button class="quiz-option" data-opt="a">A) GitHub Pages</button>
-<button class="quiz-option" data-opt="b">B) AWS EC2</button>
-<button class="quiz-option" data-opt="c">C) Heroku</button>
-</div>
-<div class="quiz-question" data-answer="a">
-<p><strong>3.</strong> ¿Por qué no subir .env al repositorio?</p>
-<button class="quiz-option" data-opt="a">A) Porque contiene secretos</button>
-<button class="quiz-option" data-opt="b">B) Porque pesa mucho</button>
-<button class="quiz-option" data-opt="c">C) Porque no es un archivo de texto</button>
-</div>
-</div>
 
 ---
 

@@ -197,6 +197,15 @@ npx vitest run --coverage
 | **Functions** | Funciones llamadas |
 | **Lines** | Líneas cubiertas |
 
+### Umbrales recomendados
+
+| Proyecto | Cobertura mínima |
+| :--- | :--- |
+| Prototipo | 30-50% |
+| Proyecto personal | 60-70% |
+| Producción | 80%+ |
+| Librería | 90%+ |
+
 !!! warning "La cobertura no lo es todo"
     Un 100% de cobertura no significa que los tests sean buenos. Puedes tener un test que ejecute una línea sin comprobar su resultado.
 
@@ -272,8 +281,6 @@ flowchart TB
 
 [Ir al Capítulo 17 — Rendimiento web](17-rendimiento.md){ .md-button .md-button--primary }
 [Volver al índice](../index.md){ .md-button }
-
-
 
 ---
 
@@ -472,32 +479,6 @@ it("obtiene el usuario de la API", async () => {
 
 !!! tip "Mockea lo mínimo necesario"
     Mockear todo hace tests frágiles. Mockea solo lo que sea **lento**, **caro** o **no determinista** (APIs, fechas, `Math.random`, `localStorage`).
-
----
-
-## 📊 Cobertura de tests
-
-La **cobertura** mide qué porcentaje del código ejecutan tus tests. No es una métrica perfecta (100% cobertura no significa 0 bugs), pero ayuda a detectar zonas sin testear.
-
-~~~bash
-npx vitest run --coverage
-~~~
-
-Salida típica:
-
-
-
-### Umbrales recomendados
-
-| Proyecto | Cobertura mínima |
-| :--- | :--- |
-| Prototipo | 30-50% |
-| Proyecto personal | 60-70% |
-| Producción | 80%+ |
-| Librería | 90%+ |
-
-!!! warning "La cobertura no lo es todo"
-    Un test puede ejecutar una línea y no comprobar nada. La cobertura mide **ejecución**, no **calidad**. Combínala con tests que verifiquen comportamiento real.
 
 ---
 

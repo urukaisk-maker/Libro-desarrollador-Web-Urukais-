@@ -22,7 +22,15 @@
 
 ## [Unreleased]
 
+### 🐛 Corregido
+- **Quizzes desordenados en 15 capítulos**: el widget interactivo y el bloque de preguntas desplegables estaban en el orden que salió ese día, con tres títulos distintos para lo mismo (`Quiz`, `Quiz de repaso`, `Pon a prueba tus conocimientos`). Ahora todos siguen el mismo patrón: widget primero como *Pon a prueba tus conocimientos*, desplegable después como *Quiz de repaso*, y antes del resumen. **No se ha perdido ninguna pregunta**: el desplegable aportaba 34 que el widget no tenía.
+- **Capítulo 17**: su quiz estaba pegado al párrafo anterior, sin encabezado ni separación.
+- **Capítulo 16**: dos secciones de «Cobertura de tests» con el mismo comando. Los umbrales por tipo de proyecto del segundo bloque se han movido al primero y la repetición se ha eliminado.
+- **Capítulo 32**: dos secciones de «Errores comunes» que repetían 4 de 5 errores. El ejemplo TypeScript (lo único propio del segundo bloque) se conserva dentro del bloque que queda.
+- Nueva regla del `qa`: `capitulo/quizzes` comprueba orden, títulos y que el quiz vaya antes del resumen. Validada rompiendo un capítulo a propósito.
+
 ### 🆕 Añadido
+- **Datos estructurados schema.org**: `WebSite`, `Person` y `Book` en todas las páginas, más `BreadcrumbList` en las que tienen navegación. Valores tomados de `mkdocs.yml`, no escritos a mano. Antes el sitio no decía en ninguna parte «esto es un libro»: Google lo trataba como una web cualquiera. Dos tests nuevos: que el JSON-LD sea parseable en las 125 páginas y que la portada declare el libro.
 - **Quince diagramas nuevos** en los capítulos que explican un concepto de flujo o arquitectura: el viaje de una petición (08), el event loop (12), la pirámide de tests (16), feature-first frente a layer-first (18), una petición full-stack (19), del commit a producción (20), el ciclo de vida de un web component (21), PWA sin red (22), WebSocket frente a polling (23), dónde se corta cada ataque (26), las etapas de Docker (34), GraphQL sin N+1 (35), host y remoto (36), RAG (37) y capas de defensa (38). De 29 capítulos sin diagrama se pasa a 14: los 15 que lo necesitaban ya lo tienen. Los 32 del sitio validados con `mermaid.parse` —el parser real—, no solo compilados: `mkdocs build` no detecta un diagrama roto.
 - **Resumen final en los 38 capítulos**: cada uno cierra con «Lo que te llevas» (tres puntos concretos, sacados de lo que el propio capítulo promete enseñar) y un aviso «Si solo te llevas una idea». Era la última deuda de contenido: los 38 capítulos acababan en los botones de compartir.
 - **Ocho ejercicios resueltos nuevos (31–38)**: Testing E2E con Playwright y Page Object, Server Components con el filtro en la URL, middleware edge con `Vary` y plan B, Dockerfile multi-stage de 28 MB con healthcheck, GraphQL con DataLoader contra el N+1, micro-frontends que sobreviven a la caída del remoto, RAG con salida estructurada y CSP con nonce más SSRF con lista blanca. Con objetivo, solución comentada, conceptos clave, retos extra y errores frecuentes, como los 30 anteriores.

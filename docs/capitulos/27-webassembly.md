@@ -236,7 +236,6 @@ Lo que te llevas de este capítulo:
 [Ir al Capítulo 28 — IA en el frontend](28-ia-frontend.md){ .md-button .md-button--primary }
 [Volver al índice](../index.md){ .md-button }
 
-
 ---
 
 ## 🦀 Rust → WebAssembly con `wasm-pack`

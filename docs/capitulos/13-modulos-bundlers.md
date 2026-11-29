@@ -310,7 +310,32 @@ console.log(sumar(2, 3));
 
 ---
 
-## 🧠 Quiz
+## 🧠 Pon a prueba tus conocimientos
+
+<div class="quiz" data-quiz="capitulo-13">
+<div class="quiz-question" data-answer="b">
+<p><strong>1.</strong> ¿Qué sistema de módulos usa import/export?</p>
+<button class="quiz-option" data-opt="a">A) CommonJS</button>
+<button class="quiz-option" data-opt="b">B) ES Modules</button>
+<button class="quiz-option" data-opt="c">C) AMD</button>
+</div>
+<div class="quiz-question" data-answer="b">
+<p><strong>2.</strong> ¿Qué bundler es más rápido en desarrollo?</p>
+<button class="quiz-option" data-opt="a">A) webpack</button>
+<button class="quiz-option" data-opt="b">B) Vite</button>
+<button class="quiz-option" data-opt="c">C) Rollup</button>
+</div>
+<div class="quiz-question" data-answer="a">
+<p><strong>3.</strong> ¿Qué es tree-shaking?</p>
+<button class="quiz-option" data-opt="a">A) Eliminar código no usado</button>
+<button class="quiz-option" data-opt="b">B) Minificar el código</button>
+<button class="quiz-option" data-opt="c">C) Dividir el bundle</button>
+</div>
+</div>
+
+---
+
+## 🧠 Quiz de repaso
 
 !!! question "Comprueba lo aprendido"
 
@@ -344,32 +369,6 @@ console.log(sumar(2, 3));
 ---
 
 ➡️ Siguiente capítulo: [14 — Accesibilidad](14-accesibilidad.md)
-
-
----
-
-## 🧠 Pon a prueba tus conocimientos
-
-<div class="quiz" data-quiz="capitulo-13">
-<div class="quiz-question" data-answer="b">
-<p><strong>1.</strong> ¿Qué sistema de módulos usa import/export?</p>
-<button class="quiz-option" data-opt="a">A) CommonJS</button>
-<button class="quiz-option" data-opt="b">B) ES Modules</button>
-<button class="quiz-option" data-opt="c">C) AMD</button>
-</div>
-<div class="quiz-question" data-answer="b">
-<p><strong>2.</strong> ¿Qué bundler es más rápido en desarrollo?</p>
-<button class="quiz-option" data-opt="a">A) webpack</button>
-<button class="quiz-option" data-opt="b">B) Vite</button>
-<button class="quiz-option" data-opt="c">C) Rollup</button>
-</div>
-<div class="quiz-question" data-answer="a">
-<p><strong>3.</strong> ¿Qué es tree-shaking?</p>
-<button class="quiz-option" data-opt="a">A) Eliminar código no usado</button>
-<button class="quiz-option" data-opt="b">B) Minificar el código</button>
-<button class="quiz-option" data-opt="c">C) Dividir el bundle</button>
-</div>
-</div>
 
 ---
 
