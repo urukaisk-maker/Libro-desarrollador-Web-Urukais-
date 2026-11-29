@@ -1,80 +1,94 @@
 /**
- * Service Worker para PWA - Libro del Desarrollador Web
- * Estrategia: Cache First para assets estáticos, Network First para HTML
- * 
- * Registration (client-side):
- * navigator.serviceWorker.register('/sw.js')
+ * Service Worker — Libro del Desarrollador Web (PWA)
+ *
+ * Fuente única de verdad: docs/sw.js
+ * El hook hooks/copy_sw.py lo publica en la raíz del sitio (sw.js) y en
+ * javascripts/service-worker.js durante el build.
+ *
+ * Estrategia:
+ *   - HTML  → Network First (contenido siempre fresco, caché como respaldo).
+ *   - Resto → Stale While Revalidate (respuesta inmediata + actualización).
+ *   - Navegación offline → página de respaldo cacheada.
  */
 
-const CACHE_NAME = 'libro-dev-web-v1';
-const STATIC_ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/assets/logo.svg',
-  '/assets/favicon.svg',
+const CACHE_NAME = 'libro-urukais-v1.1.0';
+
+// Rutas absolutas desde la raíz del sitio.
+const PRECACHE_ASSETS = [
+  './',
+  './manifest.json',
+  './assets/icon-192.png',
+  './assets/icon-512.png',
+  './assets/css/share.css',
+  './assets/css/custom.css',
+  './assets/css/efectos.css',
+  './assets/css/certificado.css',
+  './assets/js/certificado.js',
+  './assets/js/share.js',
+  './assets/logo.svg',
+  './assets/favicon.svg',
 ];
 
-// Install: pre-cache static assets
+const OFFLINE_FALLBACK = './';
+
+// ─── Install: precarga de assets estáticos ────────────────────────────────
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(STATIC_ASSETS).catch((err) => {
-        console.warn('SW: Some static assets failed to cache', err);
-      });
-    })
+    caches.open(CACHE_NAME).then((cache) =>
+      // addAll falla entero si un recurso falla: añadimos uno a uno.
+      Promise.all(
+        PRECACHE_ASSETS.map((url) =>
+          cache.add(url).catch((err) => console.warn('[SW] No cacheado:', url, err))
+        )
+      )
+    )
   );
   self.skipWaiting();
 });
 
-// Activate: clean old caches
+// ─── Activate: limpieza de cachés antiguas ────────────────────────────────
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
-      );
-    })
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
+      )
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
-// Fetch: Cache First for static assets, Network First for HTML
+// ─── Fetch ────────────────────────────────────────────────────────────────
 self.addEventListener('fetch', (event) => {
   const { request } = event;
-  const url = new URL(request.url);
 
-  // Skip non-GET requests
+  // Solo GET y mismo origen.
   if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
 
-  // Skip cross-origin requests
-  if (url.origin !== location.origin) return;
-
-  // HTML pages: Network First (always fresh)
-  if (request.headers.get('accept')?.includes('text/html')) {
+  // Navegación / HTML → Network First con respaldo en caché.
+  if (request.mode === 'navigate' || (request.headers.get('accept') || '').includes('text/html')) {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          // Cache successful responses
           if (response.ok) {
             const clone = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
           }
           return response;
         })
-        .catch(() => caches.match(request))
+        .catch(() =>
+          caches.match(request).then((cached) => cached || caches.match(OFFLINE_FALLBACK))
+        )
     );
     return;
   }
 
-  // Static assets (CSS, JS, images, fonts): Cache First
+  // Assets → Stale While Revalidate.
   event.respondWith(
     caches.match(request).then((cached) => {
-      if (cached) return cached;
-
-      return fetch(request)
+      const network = fetch(request)
         .then((response) => {
           if (response.ok) {
             const clone = response.clone();
@@ -82,24 +96,16 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => {
-          // Fallback for images
-          if (request.destination === 'image') {
-            return caches.match('/assets/logo.svg');
-          }
-        });
+        .catch(() => cached);
+
+      return cached || network;
     })
   );
 });
 
-// Background sync for offline form submissions (future)
-self.addEventListener('sync', (event) => {
-  if (event.tag === 'sync-forms') {
-    event.waitUntil(syncForms());
+// ─── Mensajes desde el cliente ────────────────────────────────────────────
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
   }
 });
-
-async function syncForms() {
-  // Placeholder for future offline form sync
-  console.log('SW: Background sync triggered');
-}
