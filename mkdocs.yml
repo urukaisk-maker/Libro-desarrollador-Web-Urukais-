@@ -301,6 +301,7 @@ extra_javascript:
   - javascripts/landing.js
   - javascripts/music-search.js
   - assets/js/certificado.js
+  - assets/js/share.js
 
 extra:
   generator: false
