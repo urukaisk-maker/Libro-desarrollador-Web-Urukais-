@@ -52,7 +52,7 @@ Todo queda en el historial de Git y en la página de [Changelog](changelog.md).
 | :--- | :--- | :--- |
 | `mkdocs build --strict` | Enlaces internos rotos, configuración inválida | CI y local |
 | `unittest` | Anclas rotas, etiquetas corruptas, código pegado | CI y local |
-| `scripts/corregir-escapado.py --check` | Doble escapado (`\\"`, `` \\` ``) | CI y local |
+| `scripts/corregir-escapado.py --check` | Doble escapado (barras invertidas delante de comillas y backticks) | CI y local |
 | `scripts/orquestador.py` | Contratos de capítulo, SEO, secretos | CI y local |
 | Revisión humana | Rigor técnico, tono, pertinencia | PR |
 
