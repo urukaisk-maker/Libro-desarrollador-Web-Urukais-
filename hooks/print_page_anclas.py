@@ -140,6 +140,16 @@ def _arreglar_pagina(html: str) -> tuple[str, int]:
 ENLACE_ANCLA = re.compile(r"^#(.*)$")
 
 
+# Páginas `.html` del sitio (no Markdown) que el plugin mete en el índice pero
+# no puede incluir en la versión imprimible.
+PAGINAS_HTML = {"presentacion": "../presentacion.html"}
+
+
+def _pagina_html_sin_ancla(enlace) -> str | None:
+    """Devuelve la ruta a la página real si el ancla apunta a un `.html` del nav."""
+    return PAGINAS_HTML.get(enlace.get("href", "").lstrip("#"))
+
+
 def _arreglar_enlaces_a_paginas(soup: BeautifulSoup) -> int:
     ids = {el["id"] for el in soup.find_all(attrs={"id": True}) if el.get("id")}
     arreglados = 0
@@ -176,6 +186,16 @@ def _arreglar_enlaces_a_paginas(soup: BeautifulSoup) -> int:
                     if i.startswith(pagina + "-"):
                         candidato = i
                         break
+        if candidato is None:
+            # Un `.html` del sitio no se incluye en la versión imprimible: el
+            # índice del plugin lo enlaza con ancla (`#presentacion`), que aquí
+            # no existe. Se convierte en enlace absoluto a la página real.
+            candidato = _pagina_html_sin_ancla(a)
+            if candidato:
+                a["href"] = candidato
+                arreglados += 1
+                continue
+
         if candidato is None and destino in ("", "."):
             # Volver al índice: en la página imprimible, arriba del todo.
             a["href"] = "#print-page-toc" if "print-page-toc" in ids else "#top"
@@ -200,7 +220,7 @@ def on_post_build(config):
     soup = BeautifulSoup(nuevo, "html.parser")
     paginas = _arreglar_enlaces_a_paginas(soup)
     nuevo = soup.decode()
-    if n:
+    if n or paginas or reparados:
         destino.write_text(nuevo, encoding="utf-8")
     print(
         f"[print_page_anclas] {reparados} IDs corruptos, {n} enlaces ¶ "

@@ -1,0 +1,13 @@
+# Dependencias solo para desarrollo y herramientas locales.
+# La CI del sitio instala requirements.txt; esto no es necesario para compilar.
+#
+#   pip install -r requirements-dev.txt
+
+-r requirements.txt
+
+# Póster promocional (scripts/poster/)
+segno>=1.6          # generación de códigos QR
+
+# Tests: el de QR descodifica la imagen de verdad, no solo la matriz
+opencv-python-headless>=4.9
+numpy>=1.26

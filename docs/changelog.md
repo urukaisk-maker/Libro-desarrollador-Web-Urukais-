@@ -39,10 +39,13 @@
 - Página [**Tu primera contribución en 15 minutos**](contribuir-primera-vez.md) y página de [**Gobernanza del contenido**](gobernanza.md): qué hace cada agente, qué decide una persona y qué pruebas pasa un cambio.
 - `CODE_OF_CONDUCT.md` y cuatro plantillas de issue nuevas (errata, ejercicio, capítulo, bug de UI), con selector ordenado y `config.yml`.
 - README reescrito: qué es, para quién, cómo empezar y cómo contribuir en la primera pantalla.
+- **Póster promocional** (`assets/poster-libro.png`): imagen de 1080 × 1350 con la portada, las cifras y un QR al sitio, pensada para enviar por WhatsApp o imprimir. Se regenera con `scripts/poster/generar_poster.py`.
+- **Página imprimible ampliada**: la presentación pasa a ser una página del sitio (`presentacion.html`) en vez de un fichero huérfano en la raíz.
 
 ### 🔧 Cambiado
 - **Navegación de capítulos**: 10 capítulos (01, 02, 05, 09, 10, 13, 30, 31, 32, 33) terminaban en los botones de compartir, sin enlace al siguiente. Ahora todos cierran con «Siguiente paso».
 - **Roadmap** con el estado real medido por los agentes: 8 capítulos sin ejercicio, 38 sin resumen, 29 sin diagrama.
+- **Presentación** (`docs/presentacion.html`): corregido el móvil (la diapositiva de los 7 niveles no cabía y el pie tapaba el último), datos actualizados a v1.1.0 y 33 diagramas, y el MP3 se carga de forma perezosa para no generar un 404 en cada visita.
 
 ---
 
