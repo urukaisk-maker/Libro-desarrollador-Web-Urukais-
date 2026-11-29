@@ -123,7 +123,7 @@ def main() -> None:
     centrado(dibujo, y + 74, "desde cero, en español", f_titulo, AMBAR)
 
     y_sub = y + 168
-    for linea in ("Gratis, sin registro", "y con código que se ejecuta."):
+    for linea in ("Gratis, sin registro, en español.", "Con rutas guiadas y ejercicios."):
         centrado(dibujo, y_sub, linea, f_sub, GRIS)
         y_sub += 42
 
@@ -134,7 +134,7 @@ def main() -> None:
     columnas = [
         ("38", "capítulos"),
         ("7", "niveles"),
-        ("30", "ejercicios"),
+        ("4", "rutas guiadas"),
         ("0 €", "de coste"),
     ]
     ancho_col = ANCHO // len(columnas)

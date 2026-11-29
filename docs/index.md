@@ -22,7 +22,7 @@ hide:
 
 **El manual definitivo para aprender desarrollo web en español.** Desde los cimientos hasta la vanguardia tecnológica.
 
-[🚀 Empezar el Nivel 1](capitulos/01-introduccion.md){ .md-button .md-button--primary }
+[🚀 Empezar la ruta de 30 días](rutas.md#ruta-de-30-dias){ .md-button .md-button--primary }
 [📖 Ver el temario](introduccion.md){ .md-button }
 [🏆 Mis logros](logros.md){ .md-button }
 

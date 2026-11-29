@@ -49,6 +49,7 @@ nav:
   - 🏠 Inicio:
       - 🏡 Portada: index.md
       - 📘 Introducción: introduccion.md
+      - 🧭 Rutas de aprendizaje: rutas.md
       - 🧭 Filosofía: filosofia.md
       - 🗺 Roadmap: roadmap.md
       - 📋 Changelog: changelog.md

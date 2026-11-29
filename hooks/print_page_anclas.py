@@ -170,6 +170,14 @@ def _arreglar_enlaces_a_paginas(soup: BeautifulSoup) -> int:
             # Botón "descargar versión imprimible" / "volver al índice":
             # en la versión imprimible ya estamos en el índice.
             candidato = "print-page-toc" if "print-page-toc" in ids else None
+        elif destino.startswith("rutas-") and destino not in ids:
+            # El plugin prefija las anclas de cada página con su nombre
+            # (`#rutas-ruta-de-30-dias`) y luego no siempre traduce el enlace.
+            # La página imprimible es plana: el ancla real es la sección sola.
+            for candidato_ruta in (destino[len("rutas-"):], "rutas-de-aprendizaje"):
+                if candidato_ruta in ids:
+                    candidato = candidato_ruta
+                    break
         elif destino in ("", "agenda-"):
             candidato = None  # se resuelve abajo por el texto del enlace
         else:
