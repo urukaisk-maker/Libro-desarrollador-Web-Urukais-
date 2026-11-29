@@ -6737,6 +6737,7 @@
 <h3 id="changelog-anadido">🆕 Añadido<a class="headerlink" href="#changelog-anadido" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Fecha de última revisión real en las 125 páginas</strong>: <code>mkdocs-git-revision-date-localized-plugin</code> la saca del último commit de cada fichero y muestra «Última actualización» y «Creado» al pie. <code>ci.yml</code> y <code>qa-pr.yml</code> pasan a <code>fetch-depth: 0</code> para que el plugin vea el historial completo; sin eso pondría la fecha del build en todas.</li>
+<li><code>enable_git_follow</code>: si un fichero se movió de sitio, la fecha de creación sigue el renombrado. Por eso un capítulo puede decir «creado en octubre» y tener commits de hoy: se creó en octubre.</li>
 <li>La antigua regla <code>capitulo/fecha</code> pedía un <code>## Última revisión</code> escrito a mano en cada capítulo. Ahora comprueba que el plugin esté configurado, y el <code>qa</code> avisa <strong>una sola vez</strong> si el clon es superficial (<code>fechas/historial</code>) en lugar de 38 veces.</li>
 </ul>
 <h3 id="changelog-corregido">🐛 Corregido<a class="headerlink" href="#changelog-corregido" title="Permanent link">¶</a></h3>
