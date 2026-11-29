@@ -418,5 +418,8 @@ Si has llegado al final, entra en el **Hall of Fame** y comparte tu logro con la
 ??? question "¿Cómo se calcula el porcentaje?"
     Según el número de logros desbloqueados sobre el total (23 logros). El anillo circular se actualiza automáticamente.
 
+<!-- logros.js se carga en TODAS las páginas (extra_javascript) y no solo aquí:
+     si solo estuviera en esta página, el certificado —que vive en otra— nunca
+     podría leer el progreso y sería imposible de emitir. -->
 <script src="../javascripts/logros.js"></script>
 <script src="../javascripts/logros-page.js"></script>

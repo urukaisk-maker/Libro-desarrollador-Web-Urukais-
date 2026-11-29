@@ -92,14 +92,14 @@
         return getLogros().includes(id);
     };
 
+    // Los capítulos los escribe SIEMPRE assets/js/progreso.js (window.Progreso).
+    // Aquí solo se derivan los logros que correspondan.
     window.marcarCapituloCompletado = function (num) {
         const n = parseInt(num, 10);
-        if (!n) return;
-        const caps = leerArray(KEY_CAPITULOS);
-        if (!caps.includes(n)) {
-            caps.push(n);
-            guardarArray(KEY_CAPITULOS, caps);
-        }
+        if (!n || !window.Progreso) return;
+        if (!window.Progreso.estaCapitulo(n)) window.Progreso.alternar('capitulo', n);
+
+        const caps = window.Progreso.capitulos();
         const logros = getLogros();
         const logroDirecto = LOGRO_POR_CAPITULO[n];
         if (logroDirecto && !logros.includes(logroDirecto)) {
@@ -118,33 +118,15 @@
         actualizarUI();
     };
 
-    function detectarRutaActual() {
-        const path = window.location.pathname || '/';
-
-        const matchCap = path.match(/capitulos\/0?(\d+)/);
-        if (matchCap && matchCap[1]) {
-            window.marcarCapituloCompletado(parseInt(matchCap[1], 10));
-        }
-
-        const matchEj = path.match(/ejercicios\/0?(\d+)/);
-        if (matchEj && matchEj[1]) {
-            const numEj = parseInt(matchEj[1], 10);
-            const ejs = leerArray(KEY_EJERCICIOS);
-            if (!ejs.includes(numEj)) {
-                ejs.push(numEj);
-                guardarArray(KEY_EJERCICIOS, ejs);
-            }
-        }
-
-        const matchReto = path.match(/retos\/reto-?(\d+)/);
-        if (matchReto && matchReto[1]) {
-            const numReto = parseInt(matchReto[1], 10);
-            const retos = leerArray(KEY_RETOS);
-            if (!retos.includes(numReto)) {
-                retos.push(numReto);
-                guardarArray(KEY_RETOS, retos);
-            }
-        }
+    // ANTES: detectarRutaActual() marcaba el capítulo, el ejercicio y el reto
+    // como completados SOLO por visitar la página. Eso regalaba el certificado
+    // (exige 38/38) y hacía que el botón apareciera ya como «✅ Completado».
+    // Ahora solo se marca cuando la persona pulsa el botón
+    // (assets/js/marcar-progreso.js).
+    function sincronizarConProgreso() {
+        if (!window.Progreso) return;
+        // Progreso puede haber migrado el formato antiguo al cargar.
+        actualizarUI();
     }
 
     function actualizarUI() {
@@ -189,15 +171,21 @@
             totalEl.textContent = `${obtenidosReferencia}/${totalReferencia}`;
         }
 
+        // La barra legacy alimenta el ARO, y el aro dice «% COMPLETADO» del
+        // libro. Antes se llenaba con logros desbloqueados / 23, así que un
+        // libro recién empezado con 3 logros mostraba 13% de «libro completado».
+        // Ahora mide capítulos completados sobre el total real.
         if (fillEl) {
-            const pct = totalReferencia > 0 ? Math.min(100, Math.round((obtenidosReferencia / totalReferencia) * 100)) : 0;
+            const pct = Math.min(
+                100,
+                Math.round((caps.length / window.Progreso.TOTAL_CAPITULOS) * 100)
+            );
             fillEl.style.width = `${pct}%`;
         }
     }
 
     function init() {
-        detectarRutaActual();
-        actualizarUI();
+        sincronizarConProgreso();
     }
 
     if (typeof document$ !== 'undefined' && document$.subscribe) {
@@ -237,46 +225,13 @@
         return nuevo;
     };
 
-    function insertarControlesCapitulo() {
-        const path = window.location.pathname || '/';
-        const matchCap = path.match(/capitulos\/0?(\d+)/);
-        if (!matchCap || !matchCap[1]) return;
-
-        const numCap = parseInt(matchCap[1], 10);
-        const article = document.querySelector('article.md-content__inner');
-        if (!article || document.getElementById('uru-cap-completar-box')) return;
-
-        const caps = JSON.parse(localStorage.getItem('urukais_cap_completados') || '[]');
-        const completado = caps.includes(numCap);
-
-        const box = document.createElement('div');
-        box.id = 'uru-cap-completar-box';
-        box.className = 'uru-cap-completar';
-        box.innerHTML = `
-            <div class="uru-cap-completar__texto">
-                <strong>Progreso del capítulo ${String(numCap).padStart(2, '0')}</strong>
-                <span>${completado ? 'Ya marcaste este capítulo como completado.' : 'Márcalo como completado al terminar de leerlo y practicar.'}</span>
-            </div>
-            <button type="button" id="uru-btn-completar-cap" class="md-button ${completado ? '' : 'md-button--primary'}">
-                ${completado ? '✅ Completado' : 'Marcar como completado'}
-            </button>
-        `;
-
-        article.appendChild(box);
-
-        const btn = document.getElementById('uru-btn-completar-cap');
-        if (btn) {
-            btn.addEventListener('click', function () {
-                if (typeof window.marcarCapituloCompletado === 'function') {
-                    window.marcarCapituloCompletado(numCap);
-                }
-                btn.textContent = '✅ Completado';
-                btn.classList.remove('md-button--primary');
-                const desc = box.querySelector('.uru-cap-completar__texto span');
-                if (desc) desc.textContent = 'Ya marcaste este capítulo como completado.';
-            });
-        }
-    }
+    // ANTES: insertarControlesCapitulo() creaba un segundo botón «Marcar como
+    // completado» con su propio id, distinto del de custom.js. Los dos
+    // escribían en claves diferentes. Ahora el botón vive solo en
+    // assets/js/marcar-progreso.js y este fichero no pinta ninguno.
+    //
+    // Tampoco se carga ya en las páginas de capítulo (solo en logros.md), así
+    // que aquí no había nada que hacer de todos modos.
 
     function insertarControlesGestionLogros() {
         const progreso = document.querySelector('.logros-progreso');
@@ -349,12 +304,10 @@
     const _origInitHook = document.addEventListener;
     if (typeof document$ !== 'undefined' && document$.subscribe) {
         document$.subscribe(function () {
-            insertarControlesCapitulo();
             insertarControlesGestionLogros();
         });
     } else {
         document.addEventListener('DOMContentLoaded', function () {
-            insertarControlesCapitulo();
             insertarControlesGestionLogros();
         });
     }

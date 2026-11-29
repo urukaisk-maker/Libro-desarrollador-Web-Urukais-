@@ -301,6 +301,9 @@ extra_javascript:
   - javascripts/landing.js
   - javascripts/music-search.js
   - assets/js/certificado.js
+  - javascripts/logros.js
+  - assets/js/progreso.js
+  - assets/js/marcar-progreso.js
   - assets/js/share.js
   - assets/js/errata.js
   - assets/js/aviso-privacidad.js
