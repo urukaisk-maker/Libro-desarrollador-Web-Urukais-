@@ -261,6 +261,19 @@ if (saludo) {
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Qué es el desarrollo web y qué hace cada pieza: HTML estructura, CSS da estilo, JavaScript añade comportamiento.
+- La diferencia entre frontend y backend, y qué toca a cada uno.
+- Qué pasa desde que escribes una URL hasta que ves la página.
+
+!!! quote "Si solo te llevas una idea"
+    Antes de memorizar etiquetas, entiende el recorrido: petición, servidor, HTML, CSS, JS, pintado.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

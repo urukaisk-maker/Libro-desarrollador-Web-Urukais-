@@ -217,6 +217,19 @@ Los **slots** permiten inyectar contenido desde fuera del componente.
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Custom Elements: tus propias etiquetas HTML.
+- Shadow DOM: encapsular estilos de verdad.
+- Templates, slots y ciclo de vida.
+
+!!! quote "Si solo te llevas una idea"
+    El Shadow DOM no es una moda: es la única forma de que tu CSS no se escape del componente.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

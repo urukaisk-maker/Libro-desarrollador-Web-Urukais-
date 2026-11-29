@@ -348,6 +348,19 @@ setTimeout(() => controller.abort(), 2000);
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Por qué existe la asincronía y qué es el event loop de verdad.
+- Callbacks, promesas y `async`/`await` sin callbacks anidados.
+- `Promise.all`, `race` y `allSettled`: cuándo usar cada uno.
+
+!!! quote "Si solo te llevas una idea"
+    `Promise.all` falla entera si una falla. Si necesitas las demás, es `allSettled`.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

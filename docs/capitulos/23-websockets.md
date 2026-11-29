@@ -334,6 +334,19 @@ const interval = setInterval(() => {
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Qué son los WebSockets y cuándo no hacen falta.
+- La API del navegador y un servidor con Node y `ws`.
+- Salas, broadcasting y reconexión.
+
+!!! quote "Si solo te llevas una idea"
+    Si solo necesitas actualizaciones cada 30 segundos, un `fetch` periódico cuesta menos que un WebSocket.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

@@ -266,6 +266,19 @@ mi-api/
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Qué es Node y por qué se usa en el servidor.
+- Express: rutas, middlewares y controladores.
+- Base de datos con PostgreSQL y Prisma, y autenticación con JWT.
+
+!!! quote "Si solo te llevas una idea"
+    Un middleware es una función con tres argumentos. Cuando lo entiendes, Express deja de ser magia.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

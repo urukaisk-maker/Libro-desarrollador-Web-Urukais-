@@ -200,6 +200,19 @@ renderer.setAnimationLoop(animar);
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Qué es WebXR y qué se puede hacer hoy.
+- Realidad virtual y aumentada desde el navegador.
+- Three.js, A-Frame y las limitaciones actuales.
+
+!!! quote "Si solo te llevas una idea"
+    Empieza probando en un móvil con AR. La VR en navegador todavía depende de hardware que casi nadie tiene.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

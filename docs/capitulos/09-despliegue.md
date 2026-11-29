@@ -409,6 +409,19 @@ graph LR
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Hosting estático frente a dinámico, y cuál necesitas según lo que has construido.
+- Desplegar con Vercel, Netlify, GitHub Pages o Cloudflare Pages.
+- Variables de entorno, dominio, HTTPS y cómo volver atrás si rompes producción.
+
+!!! quote "Si solo te llevas una idea"
+    Desplegar no es subir ficheros: es tener una forma de volver a la versión de antes en un minuto.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

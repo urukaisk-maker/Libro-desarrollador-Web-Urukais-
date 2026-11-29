@@ -286,6 +286,19 @@ No todas las propiedades CSS se animan igual de rápido:
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Transiciones y animaciones CSS, y cuándo usar cada una.
+- La Web Animations API para animar desde JavaScript.
+- Animaciones con scroll, GSAP y Framer Motion.
+
+!!! quote "Si solo te llevas una idea"
+    Anima `transform` y `opacity`. Todo lo demás obliga al navegador a recalcular el layout.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

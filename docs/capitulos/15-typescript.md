@@ -296,6 +296,19 @@ npx tsx src/index.ts
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Tipos básicos, interfaces y tipos personalizados.
+- Genéricos: escribir una función que sirve para muchos tipos sin perder el tipo.
+- `tsconfig.json` y `strict`: por qué activarlo desde el primer día.
+
+!!! quote "Si solo te llevas una idea"
+    Poner `strict: true` al final de un proyecto en TypeScript es el doble de trabajo que al principio.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

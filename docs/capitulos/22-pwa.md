@@ -280,6 +280,19 @@ if ('serviceWorker' in navigator) {
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Qué hace que una web sea instalable.
+- El manifest y los Service Workers: offline y caché.
+- Auditoría con Lighthouse y notificaciones push.
+
+!!! quote "Si solo te llevas una idea"
+    Un Service Worker mal escrito sirve una versión vieja para siempre. Versiona la caché desde el primer día.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

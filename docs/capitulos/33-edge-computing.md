@@ -331,6 +331,19 @@ Con estas pautas, tu Edge Function será más robusta, segura y fácil de manten
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Qué es el edge y en qué se diferencia de un CDN.
+- Cuándo sí (personalización, redirecciones) y cuándo no (CPU, estado, llamadas externas).
+- Cloudflare Workers, Vercel Edge y Deno Deploy.
+
+!!! quote "Si solo te llevas una idea"
+    El edge está limitado en CPU y en tiempo. Lo que necesite pensar más de 50 ms, va al backend.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

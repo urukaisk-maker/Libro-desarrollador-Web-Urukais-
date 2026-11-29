@@ -240,6 +240,19 @@ Con `size-adjust` al 107 % y los tres `*-override`, Arial ocupa casi lo mismo qu
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Core Web Vitals: LCP, INP y CLS, y qué mide cada uno.
+- Cómo medir antes de optimizar.
+- Imágenes, fuentes, CSS y JS: dónde está el peso real de una página.
+
+!!! quote "Si solo te llevas una idea"
+    No optimices lo que no has medido. El cuello de botella casi nunca es el que parece.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

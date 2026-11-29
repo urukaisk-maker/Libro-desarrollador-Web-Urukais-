@@ -400,6 +400,19 @@ console.log(`Hoy es ${today}`);
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Por qué existen los módulos y qué diferencia hay entre CommonJS y ESM.
+- Qué problema resuelve un bundler y cuál es el coste de tenerlo.
+- Vite, esbuild, Rollup y webpack: cuándo cada uno.
+
+!!! quote "Si solo te llevas una idea"
+    Un bundler no hace tu código más rápido: lo empaqueta. La velocidad la da lo que metes dentro.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

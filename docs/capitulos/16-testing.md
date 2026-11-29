@@ -227,6 +227,19 @@ npx vitest run --coverage
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Por qué se testea y qué te ahorra de verdad.
+- Unitario, integración y E2E: qué cubre cada uno y a qué precio.
+- Vitest y Testing Library: probar como lo haría una persona.
+
+!!! quote "Si solo te llevas una idea"
+    Testea lo que te da miedo tocar. Si no te da miedo nada, no tienes suficiente código.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

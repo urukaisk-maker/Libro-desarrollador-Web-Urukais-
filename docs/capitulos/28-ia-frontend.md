@@ -231,6 +231,19 @@ const predictions = await model.detect(image);
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Cómo ejecutar modelos en el navegador con TensorFlow.js.
+- Modelos preentrenados y APIs de IA del navegador.
+- Integrar APIs de IA sin llevarte la clave al cliente.
+
+!!! quote "Si solo te llevas una idea"
+    La clave de API nunca va en el navegador. Si está en el bundle, ya está publicada.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

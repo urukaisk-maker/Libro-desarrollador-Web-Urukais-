@@ -267,6 +267,19 @@ document.getElementById('contact-form').addEventListener('submit', function (e) 
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Las pautas WCAG y qué significa «accesible» en la práctica.
+- HTML semántico, ARIA y el orden de tabulación.
+- Contraste, foco visible y herramientas de auditoría.
+
+!!! quote "Si solo te llevas una idea"
+    ARIA no arregla HTML malo. Primero la etiqueta correcta; ARIA solo cuando no existe.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">
