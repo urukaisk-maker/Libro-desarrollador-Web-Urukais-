@@ -391,6 +391,19 @@ export default function ListaProductos({ productos }: Props) {
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Qué problema resuelven los React Server Components.
+- La frontera entre componente de servidor y de cliente.
+- Cuándo cada uno, y cómo no enviar el árbol entero al navegador.
+
+!!! quote "Si solo te llevas una idea"
+    `"use client"` es una frontera, no una etiqueta de calidad. Todo lo que importa pasa al cliente.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

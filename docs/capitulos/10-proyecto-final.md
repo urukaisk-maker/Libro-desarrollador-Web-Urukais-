@@ -422,6 +422,19 @@ Asegúrate de revisar estos puntos antes de publicar.
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Planificar un proyecto real: alcance, contenido y criterios de terminado.
+- Estructurar un portfolio que se pueda leer en 30 segundos.
+- Publicarlo y enseñarlo sin vergüenza.
+
+!!! quote "Si solo te llevas una idea"
+    Un proyecto terminado y feo enseña más que tres empezados y bonitos.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

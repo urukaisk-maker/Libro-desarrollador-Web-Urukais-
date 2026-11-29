@@ -217,6 +217,19 @@ async function cargarDatos() {
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Qué es una API y cómo se pide información con `fetch`.
+- Leer JSON y manejar la respuesta cuando el servidor falla.
+- `async`/`await` y el manejo de errores que casi nadie escribe.
+
+!!! quote "Si solo te llevas una idea"
+    `fetch` **no** falla cuando el servidor devuelve 500. Tienes que mirar `response.ok` tú mismo.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

@@ -231,6 +231,19 @@ npm audit fix
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- El OWASP Top 10 aplicado, no recitado.
+- SSRF, XXE y prototype pollution.
+- CSP en producción, gestión de secretos y respuesta a incidentes.
+
+!!! quote "Si solo te llevas una idea"
+    La seguridad no es una capa al final: es cada decisión de dónde vive un dato.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

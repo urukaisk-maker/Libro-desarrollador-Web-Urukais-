@@ -256,6 +256,19 @@ Hasta ahora, cambiar el nombre o el avatar obligaba a abrir un issue.
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Qué es el control de versiones y por qué no se trabaja sin él.
+- Los comandos que usarás el 95 % del tiempo: `status`, `add`, `commit`, `push`, `pull`.
+- Ramas y conflictos: cómo resolverlos sin miedo.
+
+!!! quote "Si solo te llevas una idea"
+    Haz commits pequeños y con mensaje. Un commit gigante es un commit que nadie puede revisar ni revertir.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

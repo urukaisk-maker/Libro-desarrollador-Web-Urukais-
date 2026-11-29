@@ -207,6 +207,19 @@ npx asc modulo.ts -o modulo.wasm
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Qué es WebAssembly y por qué existe.
+- Cuándo usarlo (y cuándo es una mala idea).
+- Compilar Rust a Wasm e integrarlo con JavaScript.
+
+!!! quote "Si solo te llevas una idea"
+    Wasm no sustituye a JavaScript: le pasa el trabajo pesado. La lógica de la interfaz sigue siendo JS.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

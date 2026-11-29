@@ -456,6 +456,19 @@ Este fragmento muestra cómo combinar `clamp()`, variables CSS y la unidad `dvh`
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- La filosofía mobile-first y por qué se empieza por la pantalla pequeña.
+- `meta viewport`, media queries y unidades relativas.
+- Imágenes responsive y container queries.
+
+!!! quote "Si solo te llevas una idea"
+    Diseña primero para 320 px y amplía. Al contrario, siempre acabas con dos diseños que mantener.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

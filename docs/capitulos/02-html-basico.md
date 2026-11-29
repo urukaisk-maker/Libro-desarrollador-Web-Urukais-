@@ -367,6 +367,19 @@ En esta sección repasamos algunos errores típicos al escribir HTML y buenas pr
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- La estructura mínima de un documento HTML y el anidamiento correcto de etiquetas.
+- Las etiquetas esenciales: títulos, párrafos, listas, enlaces e imágenes.
+- Por qué el HTML semántico importa y cómo validar el que escribes.
+
+!!! quote "Si solo te llevas una idea"
+    Si usas la etiqueta que describe el contenido y no la que lo parece, la accesibilidad casi te sale gratis.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

@@ -278,6 +278,19 @@ dist
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Imágenes y contenedores, y por qué el frontend también los necesita.
+- Dockerfile con multi-stage: compilar con Node, servir con nginx.
+- Docker Compose y caché de capas.
+
+!!! quote "Si solo te llevas una idea"
+    El orden de las capas del Dockerfile es el tiempo de build. `package.json` antes que el código.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

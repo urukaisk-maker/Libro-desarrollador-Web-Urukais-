@@ -314,6 +314,19 @@ En el backend, la ruta `/api/ia` debe añadir la API key y reenviar la respuesta
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Qué es la IA generativa y qué hace un LLM por dentro, en corto.
+- Integrar IA en una app sin filtrar la clave ni la privacidad.
+- Prompt engineering, RAG y riesgos reales.
+
+!!! quote "Si solo te llevas una idea"
+    Sin contexto, el modelo inventa. Un RAG honesto sabe decir «no lo sé».
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

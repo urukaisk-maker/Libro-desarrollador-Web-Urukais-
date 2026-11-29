@@ -233,6 +233,19 @@ Un design system sin gobernanza muere en 6 meses. Necesitas:
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Qué es un design system y por qué no es una librería de componentes.
+- Design tokens: color, tipografía, espaciado.
+- Storybook, documentación y gobernanza.
+
+!!! quote "Si solo te llevas una idea"
+    Un design system sin gobernanza acaba con 14 tonos de azul y nadie sabiendo cuál es el bueno.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

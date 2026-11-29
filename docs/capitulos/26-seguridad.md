@@ -243,6 +243,19 @@ npm audit fix
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- XSS, CSRF e inyección SQL: cómo se cuelan y cómo se cortan.
+- HTTPS, CORS y CSP explicados sin siglas.
+- Autenticación y auditoría básica.
+
+!!! quote "Si solo te llevas una idea"
+    Nunca confíes en la entrada del usuario. Ni en la del formulario, ni en la de la URL, ni en la de tu propia API.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

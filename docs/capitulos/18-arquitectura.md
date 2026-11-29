@@ -257,6 +257,19 @@ Con esta estructura, cada feature tiene sus componentes, hooks y lógica de nego
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Estructura de carpetas: feature-first frente a layer-first.
+- Patrones de componentes y dónde poner la lógica.
+- Gestión de estado: local, compartido y servidor.
+
+!!! quote "Si solo te llevas una idea"
+    La arquitectura se decide cuando el proyecto duele. Antes, cualquier carpeta vale.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

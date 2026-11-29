@@ -345,6 +345,19 @@ console.log("Servidor en " + url);
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Qué es GraphQL y en qué se diferencia de REST.
+- Schema, queries, mutations y subscriptions.
+- Apollo, N+1 y cuándo GraphQL es la respuesta equivocada.
+
+!!! quote "Si solo te llevas una idea"
+    GraphQL no elimina las consultas a la base de datos: solo esconde dónde ocurren. Ahí nace el N+1.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

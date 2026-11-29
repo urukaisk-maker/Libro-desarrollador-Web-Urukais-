@@ -261,6 +261,19 @@ git push origin v1.0.0
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Qué es DevOps y por qué afecta a quien escribe frontend.
+- CI/CD con GitHub Actions: cada push comprueba y despliega.
+- Docker, logs y monitorización básica.
+
+!!! quote "Si solo te llevas una idea"
+    Si el despliegue duele, es que se hace a mano. Automatízalo y duele cero.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

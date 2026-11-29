@@ -216,6 +216,19 @@ Cuando el usuario envía el formulario, el navegador valida y muestra un mensaje
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Las etiquetas y atributos que de verdad se usan en un formulario.
+- Los tipos de input y la validación nativa del navegador.
+- Accesibilidad: `label`, `autocomplete` y mensajes de error que se leen.
+
+!!! quote "Si solo te llevas una idea"
+    Un formulario accesible es un formulario que se puede rellenar con el teclado y con un lector. Empieza por ahí.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

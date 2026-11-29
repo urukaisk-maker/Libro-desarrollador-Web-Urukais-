@@ -23,6 +23,7 @@
 ## [Unreleased]
 
 ### 🆕 Añadido
+- **Resumen final en los 38 capítulos**: cada uno cierra con «Lo que te llevas» (tres puntos concretos, sacados de lo que el propio capítulo promete enseñar) y un aviso «Si solo te llevas una idea». Era la última deuda de contenido: los 38 capítulos acababan en los botones de compartir.
 - **Ocho ejercicios resueltos nuevos (31–38)**: Testing E2E con Playwright y Page Object, Server Components con el filtro en la URL, middleware edge con `Vary` y plan B, Dockerfile multi-stage de 28 MB con healthcheck, GraphQL con DataLoader contra el N+1, micro-frontends que sobreviven a la caída del remoto, RAG con salida estructurada y CSP con nonce más SSRF con lista blanca. Con objetivo, solución comentada, conceptos clave, retos extra y errores frecuentes, como los 30 anteriores.
 - **Ejercicio 33 estaba vacío**: tenía el encabezado `## 🧪 Ejercicio práctico` y nada debajo. Ahora tiene enunciado, pista y solución.
 - Los ocho capítulos de la última tanda enlazan su ejercicio resuelto desde el propio capítulo.

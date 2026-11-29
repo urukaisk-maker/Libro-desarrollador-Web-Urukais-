@@ -416,6 +416,19 @@ Aplica estos consejos y tus pruebas serán más estables y mantenibles.
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Qué diferencia un test E2E de uno unitario y de uno de integración.
+- Playwright: escribir el primer test y ejecutarlo en CI.
+- Page Object Model, fixtures y esperas que no dependen del tiempo.
+
+!!! quote "Si solo te llevas una idea"
+    Un E2E que falla al azar es peor que no tenerlo: enseña al equipo a ignorar los rojos.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

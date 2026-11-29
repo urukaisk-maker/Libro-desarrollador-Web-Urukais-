@@ -272,6 +272,19 @@ form.addEventListener('submit', (e) => {
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Variables, tipos, operadores y funciones.
+- Manipulación del DOM y eventos: la página deja de ser estática.
+- Cómo leer un error en la consola sin adivinar.
+
+!!! quote "Si solo te llevas una idea"
+    JavaScript no cambia el HTML: cambia el DOM. Esa diferencia es la que explica todo lo demás.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

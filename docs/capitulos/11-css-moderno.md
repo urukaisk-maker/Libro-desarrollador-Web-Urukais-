@@ -317,6 +317,19 @@ Las **container queries** permiten aplicar estilos según el tamaño del **conte
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Variables CSS y funciones modernas que sustituyen a los preprocesadores.
+- `:has()`, `:is()` y `:where()`: selectores que antes necesitaban JavaScript.
+- Container queries, `subgrid` y animaciones con `prefers-reduced-motion`.
+
+!!! quote "Si solo te llevas una idea"
+    Las container queries cambian el juego: el componente se adapta a su contenedor, no al ancho de la ventana.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

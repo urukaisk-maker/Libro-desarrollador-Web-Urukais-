@@ -321,6 +321,19 @@ Abre `http://localhost:5000` y verás los dos micro‑frontends cargados dinámi
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Qué son los micro-frontends y cuándo valen la pena.
+- Module Federation con Vite.
+- Comunicación entre apps y qué pasa si una cae.
+
+!!! quote "Si solo te llevas una idea"
+    Con un equipo de tres personas, los micro-frontends son un impuesto, no una ventaja.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

@@ -398,6 +398,19 @@ h1 {
 
 ---
 
+## 🧾 Resumen
+
+Lo que te llevas de este capítulo:
+
+- Selectores, especificidad y cascada: por qué tu regla no se aplica.
+- El modelo de caja, `box-sizing` y por qué el ancho «no cuadra».
+- Flexbox, Grid, variables y `clamp()` para maquetar sin pelear.
+
+!!! quote "Si solo te llevas una idea"
+    El 80 % de los «no me funciona el CSS» es especificidad o modelo de caja. Mira ahí primero.
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">
