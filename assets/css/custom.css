@@ -4487,92 +4487,315 @@ html body {
 
 /* ============================================================
    Formulario de contacto (docs/contacto.md)
-   Las clases .contact-* se usaban en el HTML sin ninguna regla.
+   Rediseño: tarjeta con jerarquía, iconos dentro del control,
+   error por campo y contador. Todo con variables de Material para
+   que funcione igual en claro y en oscuro.
    ============================================================ */
 .contact-form {
+  --contact-radius: 12px;
+  --contact-gap: 1.15rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  max-width: 40rem;
-  margin: 1.25rem 0;
+  gap: var(--contact-gap);
+  max-width: 44rem;
+  margin: 1.5rem 0 2rem;
+  padding: clamp(1.1rem, 3vw, 2rem);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 16px;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--md-primary-fg-color) 5%, transparent),
+      transparent 140px
+    ),
+    var(--md-default-bg-color);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--md-default-fg-color) 6%, transparent);
+}
+
+/* Dos columnas para nombre/email en pantallas anchas. */
+.contact-form__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--contact-gap);
+}
+
+@media (min-width: 44rem) {
+  .contact-form__grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .contact-field {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.4rem;
+  min-width: 0;
 }
 
 .contact-field > label {
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--md-default-fg-color--light);
 }
 
 .contact-field .required {
-  color: var(--md-typeset-color, #d00);
+  color: var(--md-primary-fg-color);
   font-weight: 700;
 }
 
-.contact-field input[type="text"],
-.contact-field input[type="email"],
-.contact-field select,
-.contact-field textarea {
-  width: 100%;
-  padding: 0.55rem 0.7rem;
-  font: inherit;
-  font-size: 0.9rem;
-  color: var(--md-default-fg-color);
-  background-color: var(--md-default-bg-color);
+/* ── control con icono ─────────────────────────────────────── */
+.contact-control {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0 0.85rem;
   border: 1px solid var(--md-default-fg-color--lightest);
-  border-radius: 8px;
+  border-radius: var(--contact-radius);
+  background-color: var(--md-default-bg-color);
   transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
 }
 
-.contact-field textarea {
-  resize: vertical;
-  min-height: 8rem;
+.contact-control:focus-within {
+  border-color: var(--md-primary-fg-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-primary-fg-color) 18%, transparent);
 }
 
-.contact-field input:focus-visible,
-.contact-field select:focus-visible,
-.contact-field textarea:focus-visible {
+.contact-control__icon {
+  flex: 0 0 auto;
+  font-size: 0.9rem;
+  opacity: 0.55;
+  user-select: none;
+}
+
+.contact-control input,
+.contact-control select,
+.contact-control textarea {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  padding: 0.7rem 0;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--md-default-fg-color);
+  background: transparent;
+  border: 0;
   outline: none;
-  border-color: var(--md-accent-fg-color);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-accent-fg-color) 25%, transparent);
+  -webkit-appearance: none;
+  appearance: none;
 }
 
+.contact-control select {
+  cursor: pointer;
+  /* Espacio para el chevron dibujado a mano (el nativo se quita arriba). */
+  padding-right: 1.25rem;
+}
+
+.contact-control--select {
+  position: relative;
+}
+
+.contact-control__chevron {
+  position: absolute;
+  right: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.contact-control--area {
+  padding: 0.55rem 0.85rem;
+  align-items: flex-start;
+}
+
+.contact-control textarea {
+  resize: vertical;
+  min-height: 8.5rem;
+  line-height: 1.55;
+}
+
+.contact-control input::placeholder,
+.contact-control textarea::placeholder {
+  color: var(--md-default-fg-color--light);
+  opacity: 0.75;
+}
+
+/* ── estado de error ───────────────────────────────────────── */
+.contact-control.is-invalid {
+  border-color: #dc2626;
+  background-color: color-mix(in srgb, #dc2626 4%, var(--md-default-bg-color));
+}
+
+.contact-control.is-invalid:focus-within {
+  box-shadow: 0 0 0 3px color-mix(in srgb, #dc2626 20%, transparent);
+}
+
+.contact-error {
+  margin: 0;
+  min-height: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #dc2626;
+}
+
+.contact-error:empty {
+  display: none;
+}
+
+/* ── contador del mensaje ──────────────────────────────────── */
+.contact-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.contact-counter {
+  margin: 0 0 0 auto;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-default-fg-color--light);
+}
+
+.contact-counter.is-limit {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+/* ── casilla de privacidad ─────────────────────────────────── */
 .contact-checkbox {
   flex-direction: row;
-  align-items: center;
-  gap: 0.5rem;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: var(--contact-radius);
+  background-color: color-mix(in srgb, var(--md-default-fg-color) 3%, transparent);
 }
 
 .contact-checkbox > label {
   font-weight: 400;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--md-default-fg-color);
 }
 
 .contact-checkbox input[type="checkbox"] {
   flex: 0 0 auto;
   width: 1.05rem;
   height: 1.05rem;
+  margin-top: 0.15rem;
   accent-color: var(--md-primary-fg-color);
+  cursor: pointer;
 }
 
+/* ── botones ───────────────────────────────────────────────── */
 .contact-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.35rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--md-default-fg-color);
+  background-color: transparent;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 150ms ease-out, background-color 150ms ease-out,
+              border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.contact-btn:hover {
+  border-color: var(--md-primary-fg-color);
+  color: var(--md-primary-fg-color);
+  transform: translateY(-1px);
+}
+
+.contact-btn:focus-visible {
+  outline: 3px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+}
+
+.contact-btn--primary {
+  color: #fff;
+  background-image: linear-gradient(
+    135deg,
+    var(--md-primary-fg-color),
+    color-mix(in srgb, var(--md-primary-fg-color) 65%, var(--md-accent-fg-color))
+  );
+  border-color: transparent;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--md-primary-fg-color) 28%, transparent);
+}
+
+.contact-btn--primary:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--md-primary-fg-color) 34%, transparent);
+}
+
+/* ── nota y mensaje de estado ──────────────────────────────── */
+.contact-note {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--md-default-fg-color--light);
 }
 
 .contact-feedback {
   margin: 0;
-  font-size: 0.85rem;
-  color: var(--md-default-fg-color--light);
+  padding: 0.75rem 0.95rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  border-radius: var(--contact-radius);
+  background-color: color-mix(in srgb, var(--md-primary-fg-color) 8%, transparent);
+  border-left: 3px solid var(--md-primary-fg-color);
+  color: var(--md-default-fg-color);
 }
 
 .contact-feedback:empty {
   display: none;
+}
+
+.contact-feedback.is-ok {
+  background-color: color-mix(in srgb, #16a34a 10%, transparent);
+  border-left-color: #16a34a;
+}
+
+.contact-feedback a {
+  font-weight: 600;
+}
+
+@media (max-width: 30rem) {
+  .contact-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-control,
+  .contact-btn {
+    transition: none;
+  }
+
+  .contact-btn:hover,
+  .contact-btn--primary:hover {
+    transform: none;
+  }
 }
 
 /* ============================================================

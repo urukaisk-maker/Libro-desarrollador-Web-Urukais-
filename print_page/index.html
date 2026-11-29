@@ -33774,18 +33774,30 @@ Copiar enlace
 <hr/>
 <h2 id="contacto-formulario-de-contacto">📬 Formulario de contacto<a class="headerlink" href="#contacto-formulario-de-contacto" title="Permanent link">¶</a></h2>
 <p>Rellena los campos y elige cómo enviarlo. <strong>No se guarda nada en servidores de terceros</strong>: el mensaje sale desde tu propio correo o se publica como issue en GitHub, según el botón que pulses.</p>
-<form class="contact-form" id="mailto-contact-form">
+<form class="contact-form" id="mailto-contact-form" novalidate="">
+<div class="contact-form__grid">
 <div class="contact-field">
-<label for="contacto-nombre">Nombre <span class="required">*</span></label>
-<input id="contacto-nombre" name="contacto-nombre" placeholder="Tu nombre" required="" type="text"/>
+<label for="contacto-nombre">Nombre <span aria-hidden="true" class="required">*</span></label>
+<div class="contact-control">
+<span aria-hidden="true" class="contact-control__icon">👤</span>
+<input aria-describedby="err-nombre" autocomplete="name" id="contacto-nombre" name="contacto-nombre" placeholder="Tu nombre" required="" type="text"/>
+</div>
+<p class="contact-error" id="err-nombre" role="alert"></p>
 </div>
 <div class="contact-field">
-<label for="contacto-email">Tu email <span class="required">*</span></label>
-<input id="contacto-email" name="contacto-email" placeholder="tu@email.com" required="" type="email"/>
+<label for="contacto-email">Tu email <span aria-hidden="true" class="required">*</span></label>
+<div class="contact-control">
+<span aria-hidden="true" class="contact-control__icon">@</span>
+<input aria-describedby="err-email" autocomplete="email" id="contacto-email" inputmode="email" name="contacto-email" placeholder="tu@email.com" required="" type="email"/>
+</div>
+<p class="contact-error" id="err-email" role="alert"></p>
+</div>
 </div>
 <div class="contact-field">
-<label for="contacto-asunto">Asunto <span class="required">*</span></label>
-<select id="asunto" name="asunto" required="">
+<label for="contacto-asunto">Asunto <span aria-hidden="true" class="required">*</span></label>
+<div class="contact-control contact-control--select">
+<span aria-hidden="true" class="contact-control__icon">💬</span>
+<select aria-describedby="err-asunto" id="asunto" name="asunto" required="">
 <option value="">— Selecciona un asunto —</option>
 <option value="Duda sobre el contenido">Duda sobre el contenido</option>
 <option value="Reportar un error">Reportar un error</option>
@@ -33795,19 +33807,37 @@ Copiar enlace
 <option value="Charla o taller">Charla o taller</option>
 <option value="Otro">Otro</option>
 </select>
+<span aria-hidden="true" class="contact-control__chevron">▾</span>
+</div>
+<p class="contact-error" id="err-asunto" role="alert"></p>
 </div>
 <div class="contact-field">
-<label for="contacto-mensaje">Mensaje <span class="required">*</span></label>
-<textarea id="mensaje" name="mensaje" placeholder="Cuéntame qué necesitas…" required="" rows="6"></textarea>
+<label for="contacto-mensaje">Mensaje <span aria-hidden="true" class="required">*</span></label>
+<div class="contact-control contact-control--area">
+<textarea aria-describedby="err-mensaje contador-mensaje" id="mensaje" maxlength="2000" name="mensaje" placeholder="Cuéntame qué necesitas…" required="" rows="6"></textarea>
+</div>
+<div class="contact-meta">
+<p class="contact-error" id="err-mensaje" role="alert"></p>
+<p aria-live="off" class="contact-counter" id="contador-mensaje"><span>0</span> / 2000</p>
+</div>
 </div>
 <div class="contact-field contact-checkbox">
-<input id="contacto-privacidad" name="contacto-privacidad" required="" type="checkbox"/>
+<input aria-describedby="err-privacidad" id="contacto-privacidad" name="contacto-privacidad" required="" type="checkbox"/>
 <label for="contacto-privacidad">He leído y acepto la <a href="#licencia-privacidad">política de privacidad</a>.</label>
 </div>
+<p class="contact-error" id="err-privacidad" role="alert"></p>
 <div class="contact-actions">
-<button class="md-button md-button--primary" id="btn-email" type="submit">✉️ Enviar por correo</button>
-<button class="md-button" id="btn-issue" type="button">🐛 Publicar como issue</button>
+<button class="contact-btn contact-btn--primary" id="btn-email" type="submit">
+<span aria-hidden="true">✉️</span> Enviar por correo
+    </button>
+<button class="contact-btn" id="btn-issue" type="button">
+<span aria-hidden="true">🐛</span> Publicar como issue
+    </button>
 </div>
+<p class="contact-note">
+    🌿 Sin servidores de terceros: el mensaje sale desde tu propio correo o se
+    publica en GitHub. Nada se guarda aquí.
+  </p>
 <p aria-live="polite" class="contact-feedback" id="contact-feedback" role="status"></p>
 </form>
 <script>
@@ -33818,32 +33848,115 @@ document.addEventListener("DOMContentLoaded", function () {
   var feedback = document.getElementById("contact-feedback");
   var ISSUE_URL = "https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new";
 
+  var CAMPOS = ["nombre", "email", "asunto", "mensaje"];
+  var ERRORES = {
+    nombre: "Dime cómo te llamas (o un apodo).",
+    email: "Necesito un email válido para poder responderte.",
+    asunto: "Elige el asunto que mejor describa el mensaje.",
+    mensaje: "El mensaje está vacío.",
+    privacidad: "Marca la casilla para poder enviar el mensaje."
+  };
+
+  function campo(id) { return document.getElementById(id); }
+
+  function marcarError(id, texto) {
+    var input = campo(id);
+    var caja = document.getElementById("err-" + id);
+    if (input) {
+      input.setAttribute("aria-invalid", texto ? "true" : "false");
+      // El borde rojo vive en el contenedor para poder rodear el icono.
+      var control = input.closest(".contact-control");
+      if (control) control.classList.toggle("is-invalid", Boolean(texto));
+    }
+    if (caja) caja.textContent = texto || "";
+  }
+
+  function validarCampo(id) {
+    var el = campo(id);
+    if (!el) return true;
+
+    var valor = (el.value || "").trim();
+
+    if (id === "privacidad") {
+      var ok = el.checked;
+      marcarError(id, ok ? "" : ERRORES.privacidad);
+      return ok;
+    }
+
+    if (!valor) {
+      marcarError(id, ERRORES[id] || "Este campo es obligatorio.");
+      return false;
+    }
+
+    if (id === "email") {
+      // Comprobación deliberadamente laxa: solo descarta lo que no puede ser
+      // un email. Validar direcciones "de verdad" es imposible desde el cliente.
+      var okMail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor);
+      marcarError(id, okMail ? "" : ERRORES.email);
+      return okMail;
+    }
+
+    marcarError(id, "");
+    return true;
+  }
+
+  function validarTodo() {
+    var valido = true;
+    CAMPOS.concat(["privacidad"]).forEach(function (id) {
+      if (!validarCampo(id)) valido = false;
+    });
+    if (!valido) {
+      var primero = form.querySelector("[aria-invalid='true']");
+      if (primero) primero.focus();
+      if (feedback) feedback.textContent = "Revisa los campos marcados en rojo.";
+    }
+    return valido;
+  }
+
   function leerCampos() {
     return {
-      nombre: document.getElementById("nombre").value.trim(),
-      email: document.getElementById("email").value.trim(),
-      asunto: document.getElementById("asunto").value.trim(),
-      mensaje: document.getElementById("mensaje").value.trim()
+      nombre: campo("nombre").value.trim(),
+      email: campo("email").value.trim(),
+      asunto: campo("asunto").value.trim(),
+      mensaje: campo("mensaje").value.trim()
     };
   }
 
-  function validar() {
-    if (!form.reportValidity()) return null;
-    var c = leerCampos();
-    if (!c.nombre || !c.email || !c.asunto || !c.mensaje) {
-      if (feedback) feedback.textContent = "Rellena todos los campos obligatorios.";
-      return null;
-    }
-    return c;
+  // Validación en vivo, pero sin gritar antes de que la persona termine:
+  // el error aparece al salir del campo, no en cada tecla.
+  CAMPOS.forEach(function (id) {
+    var el = campo(id);
+    if (!el) return;
+    el.addEventListener("blur", function () { validarCampo(id); });
+    el.addEventListener("input", function () {
+      // Si ya estaba en error, se reevalúa mientras escribe.
+      if (el.getAttribute("aria-invalid") === "true") validarCampo(id);
+    });
+  });
+
+  var check = campo("privacidad");
+  if (check) check.addEventListener("change", function () { validarCampo("privacidad"); });
+
+  // Contador del mensaje.
+  var contador = document.getElementById("contador-mensaje");
+  var mensajeEl = campo("mensaje");
+  if (contador && mensajeEl) {
+    var num = contador.querySelector("span");
+    var pintar = function () {
+      if (num) num.textContent = String(mensajeEl.value.length);
+      contador.classList.toggle("is-limit", mensajeEl.value.length > 1800);
+    };
+    mensajeEl.addEventListener("input", pintar);
+    pintar();
   }
 
-  // Salida 1: correo. Usamos un enlace temporal en vez de window.location.href
-  // para poder decirle al usuario qué ha pasado si no hay gestor de correo.
+  // Salida 1: correo. Se usa un enlace temporal para poder avisar si el
+  // navegador no tiene gestor de correo configurado.
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    var c = validar();
-    if (!c) return;
+    if (!validarTodo()) return;
 
+    var c = leerCampos();
     var subject = encodeURIComponent("[Libro Web] " + c.asunto + " — " + c.nombre);
     var body = encodeURIComponent(
       "Nombre: " + c.nombre + "\n" +
@@ -33860,19 +33973,19 @@ document.addEventListener("DOMContentLoaded", function () {
     document.body.removeChild(a);
 
     if (feedback) {
+      feedback.className = "contact-feedback is-ok";
       feedback.innerHTML = 'Se ha abierto tu gestor de correo. ¿No ha pasado nada? ' +
         'Copia el texto y <a href="mailto:urukaisk@gmail.com">escríbeme directamente</a>, ' +
         'o pulsa <strong>Publicar como issue</strong>.';
     }
   });
 
-  // Salida 2: issue prerrellenado. No requiere cliente de correo y deja el
-  // mensaje con contexto (página + navegador) para poder reproducirlo.
+  // Salida 2: issue prerrellenado. No depende del cliente de correo.
   var btnIssue = document.getElementById("btn-issue");
   if (btnIssue) btnIssue.addEventListener("click", function () {
-    var c = validar();
-    if (!c) return;
+    if (!validarTodo()) return;
 
+    var c = leerCampos();
     var titulo = "[Contacto] " + c.asunto + " — " + c.nombre;
     var cuerpo = "**Asunto:** " + c.asunto + "\n" +
       "**Nombre:** " + c.nombre + "\n" +
@@ -33880,8 +33993,6 @@ document.addEventListener("DOMContentLoaded", function () {
       "**Página:** " + window.location.href + "\n\n" +
       "---\n\n" + c.mensaje;
 
-    // La etiqueta errata solo se pone si el asunto lo justifica: así el
-    // issue llega clasificado sin que el lector tenga que saberlo.
     var labels = c.asunto === "Reportar un error" ? "&labels=errata" : "";
 
     window.open(
@@ -33891,6 +34002,7 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
     if (feedback) {
+      feedback.className = "contact-feedback is-ok";
       feedback.textContent = "Se ha abierto GitHub con el mensaje preparado. Necesitas una cuenta de GitHub para publicarlo.";
     }
   });
