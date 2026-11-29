@@ -228,6 +228,8 @@ plugins:
 
 hooks:
   - hooks/copy_sw.py
+  - hooks/glightbox_defer.py
+  - hooks/print_page_anclas.py
 
 
 markdown_extensions:

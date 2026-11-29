@@ -169,7 +169,3 @@ Además de los graduados, esta sección reconoce a quienes han contribuido al pr
 [🎓 Generar mi certificado](certificado.md){ .md-button .md-button--primary }
 [🏆 Ver mis logros](logros.md){ .md-button }
 [🤝 Contribuir al proyecto](contribuir.md){ .md-button }
-'''
-open('docs/hall-of-fame.md', 'w', encoding='utf-8').write(contenido)
-print('OK:', len(contenido.splitlines()), 'líneas escritas')
-"

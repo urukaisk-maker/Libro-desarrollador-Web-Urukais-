@@ -346,7 +346,3 @@ Más información: [mermaid.js.org](https://mermaid.js.org/)
 [📖 Volver al índice](index.md){ .md-button .md-button--primary }
 [🎯 Ver los retos semanales](retos.md){ .md-button }
 [✅ Ver los ejercicios resueltos](ejercicios/index.md){ .md-button }
-'''
-open('docs/diagramas.md', 'w', encoding='utf-8').write(contenido)
-print('OK:', len(contenido.splitlines()), 'líneas escritas')
-"

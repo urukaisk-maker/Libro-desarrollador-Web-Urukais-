@@ -18,7 +18,7 @@
 <h3>Taller: Tu primer portfolio en 2 horas</h3>
 <p>🗣️ Online · 🕒 18:00–20:00 CET · 📺 YouTube Live</p>
 <p>Aprende a crear un portfolio profesional desde cero con HTML, CSS y JavaScript. Incluye plantilla descargable.</p>
-<a href="#" class="md-button md-button--primary">Reservar plaza</a>
+<a href="https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new?title=Quiero%20apuntarme%20a%20un%20evento" class="md-button md-button--primary" target="_blank" rel="noopener">Reservar plaza</a>
 </div>
 </div>
 
@@ -44,7 +44,7 @@
 <h3>Directo: Preguntas y respuestas sobre JavaScript</h3>
 <p>🗣️ Online · 🕒 19:00–20:30 CET · 📺 Twitch</p>
 <p>Sesión abierta para resolver dudas sobre JavaScript. Puedes enviar tus preguntas por adelantado o en el chat en directo.</p>
-<a href="#" class="md-button">Enviar pregunta</a>
+<a href="https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new?title=Pregunta%20para%20un%20directo" class="md-button" target="_blank" rel="noopener">Enviar pregunta</a>
 </div>
 </div>
 
@@ -148,10 +148,10 @@ Puedes importar el calendario a tu app de calendario favorita con estos enlaces:
 
 | Servicio | Enlace |
 | :--- | :--- |
-| **Google Calendar** | [Añadir calendario](#) |
-| **Apple Calendar** | [Descargar .ics](#) |
-| **Outlook** | [Añadir calendario](#) |
-| **Suscripción .ics** | [Descargar .ics](#) |
+| **Google Calendar** | [Añadir calendario](https://calendar.google.com/calendar/render?action=TEMPLATE) |
+| **Apple Calendar** | [Solicitar](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new?title=Solicitud%20de%20evento) |
+| **Outlook** | [Añadir calendario](https://calendar.google.com/calendar/render?action=TEMPLATE) |
+| **Suscripción .ics** | [Solicitar](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new?title=Solicitud%20de%20evento) |
 
 !!! note "Próximamente"
     La suscripción al calendario está en desarrollo. Mientras tanto, puedes consultar los eventos en esta página.
@@ -213,7 +213,7 @@ Si quieres organizar un evento conmigo o proponer uno:
 <h3>Taller: Tu primer portfolio en 2 horas</h3>
 <p>🗣️ Online · 🕒 18:00–20:00 CET · 📺 YouTube Live</p>
 <p>Aprende a crear un portfolio profesional desde cero con HTML, CSS y JavaScript. Incluye plantilla descargable.</p>
-<a href="#" class="md-button md-button--primary">Reservar plaza</a>
+<a href="https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new?title=Quiero%20apuntarme%20a%20un%20evento" class="md-button md-button--primary" target="_blank" rel="noopener">Reservar plaza</a>
 </div>
 </div>
 
@@ -239,7 +239,7 @@ Si quieres organizar un evento conmigo o proponer uno:
 <h3>Directo: Preguntas y respuestas sobre JavaScript</h3>
 <p>🗣️ Online · 🕒 19:00–20:30 CET · 📺 Twitch</p>
 <p>Sesión abierta para resolver dudas sobre JavaScript. Puedes enviar tus preguntas por adelantado o en el chat en directo.</p>
-<a href="#" class="md-button">Enviar pregunta</a>
+<a href="https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new?title=Pregunta%20para%20un%20directo" class="md-button" target="_blank" rel="noopener">Enviar pregunta</a>
 </div>
 </div>
 
@@ -343,10 +343,10 @@ Puedes importar el calendario a tu app de calendario favorita con estos enlaces:
 
 | Servicio | Enlace |
 | :--- | :--- |
-| **Google Calendar** | [Añadir calendario](#) |
-| **Apple Calendar** | [Descargar .ics](#) |
-| **Outlook** | [Añadir calendario](#) |
-| **Suscripción .ics** | [Descargar .ics](#) |
+| **Google Calendar** | [Añadir calendario](https://calendar.google.com/calendar/render?action=TEMPLATE) |
+| **Apple Calendar** | [Solicitar](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new?title=Solicitud%20de%20evento) |
+| **Outlook** | [Añadir calendario](https://calendar.google.com/calendar/render?action=TEMPLATE) |
+| **Suscripción .ics** | [Solicitar](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new?title=Solicitud%20de%20evento) |
 
 !!! note "Próximamente"
     La suscripción al calendario está en desarrollo. Mientras tanto, puedes consultar los eventos en esta página.

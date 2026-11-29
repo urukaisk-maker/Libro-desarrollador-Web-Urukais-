@@ -175,7 +175,3 @@ Las soluciones más creativas aparecerán destacadas en esta página.
 [🎯 Ver los retos oficiales](retos.md){ .md-button .md-button--primary }
 [🎮 Ir al Playground](playground.md){ .md-button }
 [🏆 Ver mis logros](logros.md){ .md-button }
-'''
-open('docs/retos-comunidad.md', 'w', encoding='utf-8').write(contenido)
-print('OK:', len(contenido.splitlines()), 'líneas escritas')
-"
