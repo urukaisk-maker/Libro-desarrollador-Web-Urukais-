@@ -290,7 +290,7 @@ Libro-desarrollador-Web-Urukais-/
 
 ## 👤 Sobre el autor
 
-**Libro del Desarrollador Web — Urukais** ha sido creado y mantenido por **Manuel Casimiro Carrasco** (*Urukais* / *Urukais KLick*), desarrollador web autodidacta enfocado en tecnologías web modernas, documentación técnica, automatización y recursos educativos abiertos.
+**Libro del Desarrollador Web — Urukais** ha sido creado y mantenido por **Manuel Casimiro Carrasco** (*Urukais* / *Urukais Klick*), desarrollador web autodidacta enfocado en tecnologías web modernas, documentación técnica, automatización y recursos educativos abiertos.
 
 El proyecto nace con el objetivo de ofrecer un recorrido práctico y estructurado en español —con ejemplos reales, ejercicios resueltos, laboratorios y herramientas interactivas— para quienes aprenden programación web de forma autónoma o complementan su formación técnica.
 

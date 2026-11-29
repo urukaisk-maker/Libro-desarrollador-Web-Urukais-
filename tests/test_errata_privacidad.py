@@ -4,9 +4,13 @@ Blinda el enlace de errata por página y el aviso de privacidad.
 
 Lo que ya se rompió y no debe repetirse:
 
-1. El banner de cookies pedía consentimiento para un Google Analytics que no
-   existía, y su clase base lo dejaba en display:none: el botón «Aceptar» no
-   hacía nada. Ahora es un aviso informativo, con opt-in y botón conectado.
+1. El banner de cookies tenía la clase base en display:none y ningún script lo
+   gestionaba: el botón «Aceptar» no hacía nada y el aviso nunca se vio. Ahora
+   se muestra y se descarta de verdad.
+
+   OJO: en el primer intento di por hecho que Google Analytics no existía, y me
+   equivoqué: sí está configurado en mkdocs.yml (extra.analytics). Los tests de
+   aquí abajo vigilan que la prosa no vuelva a decir lo contrario.
 2. La «política de privacidad» enlazaba a #licencia, que es la licencia MIT.
 3. errata.js puede quedarse sin registrar en extra_javascript y desaparecer
    del sitio en silencio (ya pasó con share.js).
@@ -66,9 +70,11 @@ class AvisoDePrivacidad(unittest.TestCase):
         self.js = AVISO_JS.read_text(encoding="utf-8")
         self.css = CUSTOM_CSS.read_text(encoding="utf-8")
 
-    def test_no_pide_consentimiento_para_analitica_inexistente(self):
-        self.assertNotIn("Google Analytics", self.main)
-        self.assertNotIn("aceptas su uso", self.main)
+    def test_el_aviso_no_niega_la_analitica(self):
+        # El sitio SÍ carga GA4 (mkdocs.yml -> extra.analytics). Un aviso que
+        # diga «sin rastreadores» o «sin cookies» sería falso.
+        self.assertNotIn("sin rastreadores", self.main.lower())
+        self.assertNotIn("No se mide", self.main)
 
     def test_no_anuncia_cookies_que_no_existen(self):
         # El texto puede hablar de cookies, pero no para decir que las usa.
@@ -91,6 +97,28 @@ class AvisoDePrivacidad(unittest.TestCase):
         # Modo privado: no debe romperse ni entrar en bucle.
         self.assertIn("puedeGuardar", self.js)
         self.assertIn("catch", self.js)
+
+
+class PrivacidadCoherenteConLaConfiguracion(unittest.TestCase):
+    """La política no puede contradecir a mkdocs.yml."""
+
+    def _usa_analitica(self):
+        return bool(re.search(r"^\s*analytics:\s*$", MKDOCS.read_text(encoding="utf-8"), re.M))
+
+    def test_si_hay_analitica_la_privacidad_lo_dice(self):
+        if not self._usa_analitica():
+            self.skipTest("no hay analítica configurada")
+        texto = LICENCIA.read_text(encoding="utf-8")
+        self.assertIn("Google Analytics", texto,
+                      "mkdocs.yml carga analítica y la política de privacidad no la menciona")
+        self.assertNotIn("No se mide", texto)
+        self.assertNotIn("no instala cookies", texto.lower())
+
+    def test_el_aviso_de_privacidad_no_la_niega(self):
+        if not self._usa_analitica():
+            self.skipTest("no hay analítica configurada")
+        main = MAIN.read_text(encoding="utf-8").lower()
+        self.assertNotIn("sin cookies y sin rastreadores", main)
 
 
 class PrivacidadAccesible(unittest.TestCase):
