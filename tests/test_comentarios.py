@@ -123,7 +123,10 @@ class FormularioDeContacto(unittest.TestCase):
         self.assertIn("btn-issue", self.md, "el formulario necesita una salida que no dependa del gestor de correo")
 
     def test_valida_antes_de_construir_el_mensaje(self):
-        self.assertIn("reportValidity", self.md)
+        # Antes se apoyaba en reportValidity(); ahora hay validación por campo
+        # con mensaje propio, que es más útil que el globo del navegador.
+        self.assertIn("validarTodo", self.md)
+        self.assertIn("aria-invalid", self.md)
 
     def test_anuncio_de_estado_accesible(self):
         self.assertIn('aria-live="polite"', self.md, "el feedback del envío debe anunciarse a lectores de pantalla")
