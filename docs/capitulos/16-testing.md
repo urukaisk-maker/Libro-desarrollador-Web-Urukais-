@@ -240,6 +240,23 @@ Lo que te llevas de este capítulo:
 
 ---
 
+## 🗺️ El mapa
+
+🧪 La pirámide de tests
+
+```mermaid
+flowchart TB
+    subgraph Piramide
+      E2E["E2E · pocos<br/>lentos y caros<br/>prueban el flujo completo"]
+      INT["Integración · algunos<br/>componentes + API"]
+      UNIT["Unitarios · muchos<br/>rápidos y baratos"]
+    end
+    UNIT --> INT --> E2E
+    E2E -.->|"si algo se rompe aquí,<br/>duele más"| UNIT
+```
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

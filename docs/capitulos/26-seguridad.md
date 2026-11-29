@@ -256,6 +256,26 @@ Lo que te llevas de este capítulo:
 
 ---
 
+## 🗺️ El mapa
+
+🛡️ Dónde se corta cada ataque
+
+```mermaid
+flowchart LR
+    A[Entrada del usuario] --> B{¿Se escapa?}
+    B -- no --> X1[XSS: se ejecuta script]
+    B -- sí --> C{¿Se valida en servidor?}
+    C -- no --> X2[Inyección SQL]
+    C -- sí --> D{¿Token CSRF?}
+    D -- no --> X3[CSRF: actúa en tu nombre]
+    D -- sí --> E[✔ Petición segura]
+    style X1 fill:#fee,stroke:#c00
+    style X2 fill:#fee,stroke:#c00
+    style X3 fill:#fee,stroke:#c00
+```
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

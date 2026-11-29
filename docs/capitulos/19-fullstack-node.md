@@ -279,6 +279,28 @@ Lo que te llevas de este capítulo:
 
 ---
 
+## 🗺️ El mapa
+
+🌐 Una petición de punta a punta
+
+```mermaid
+sequenceDiagram
+    participant C as Navegador
+    participant M as Middleware
+    participant R as Ruta
+    participant DB as PostgreSQL
+
+    C->>M: POST /api/pedidos
+    M->>M: ¿sesión válida? ¿cuerpo válido?
+    M->>R: next() con req.user
+    R->>DB: INSERT pedido
+    DB-->>R: id + fecha
+    R-->>C: 201 + JSON
+    Note over M,C: el error lo captura el handler central
+```
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

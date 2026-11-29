@@ -230,6 +230,28 @@ Lo que te llevas de este capítulo:
 
 ---
 
+## 🗺️ El mapa
+
+🔄 El viaje de una petición
+
+```mermaid
+sequenceDiagram
+    participant N as Navegador
+    participant A as API (servidor)
+    participant B as Base de datos
+
+    N->>A: GET /api/productos
+    A->>B: SELECT * FROM productos
+    B-->>A: filas
+    A-->>N: 200 + JSON
+    Note over N,A: fetch no falla si llega un 500
+    A-->>N: 500 sin cuerpo JSON
+    Note over N: response.ok === false
+    N->>N: hay que mirar ok y lanzar el error
+```
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

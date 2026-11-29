@@ -293,6 +293,23 @@ Lo que te llevas de este capítulo:
 
 ---
 
+## 🗺️ El mapa
+
+📴 Qué pasa cuando no hay red
+
+```mermaid
+flowchart TD
+    A[Petición del navegador] --> B{¿Service Worker activo?}
+    B -- no --> C[Red directa]
+    B -- sí --> D{¿Está en la caché?}
+    D -- sí --> E[Sirve de caché<br/>instantáneo]
+    D -- no --> F{¿Hay red?}
+    F -- sí --> G[Red + guarda en caché]
+    F -- no --> H[Página offline<br/>o respuesta de respaldo]
+```
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

@@ -244,6 +244,25 @@ Lo que te llevas de este capítulo:
 
 ---
 
+## 🗺️ El mapa
+
+🔒 Capas de defensa
+
+```mermaid
+flowchart TD
+    A[Petición] --> B[CSP: bloquea scripts no autorizados]
+    B --> C[Lista blanca de destinos]
+    C --> D{¿Host permitido?}
+    D -- no --> X[403]
+    D -- sí --> E[sin seguir redirecciones]
+    E --> F[Límite de tamaño]
+    F --> G[Validación en servidor]
+    G --> H[Log y alerta]
+    style X fill:#fee,stroke:#c00
+```
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

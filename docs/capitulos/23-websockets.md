@@ -347,6 +347,24 @@ Lo que te llevas de este capítulo:
 
 ---
 
+## 🗺️ El mapa
+
+🔌 WebSocket frente a polling
+
+```mermaid
+flowchart LR
+    subgraph WS["WebSocket: una conexión abierta"]
+      W1[cliente] <-->|"canal bidireccional"| W2[servidor]
+    end
+    subgraph P["Polling: una petición cada 30 s"]
+      P1[cliente] -->|"GET"| P2[servidor]
+      P2 -->|"respuesta"| P1
+    end
+    WS -.->|"mejor con cambios frecuentes"| P
+```
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">
