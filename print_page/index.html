@@ -6470,7 +6470,7 @@
 <li>[x] <strong>38 capítulos</strong> organizados en 7 niveles</li>
 <li>[x] <strong>38 ejercicios resueltos</strong> con soluciones comentadas</li>
 <li>[x] <strong>Resumen final en los 38 capítulos</strong>: qué te llevas y una idea clave por capítulo</li>
-<li>[x] <strong>33 diagramas Mermaid</strong> de arquitectura y flujo</li>
+<li>[x] <strong>32 diagramas Mermaid</strong> de arquitectura y flujo, <strong>todos validados con el parser real</strong> (<code>mermaid.parse</code>), no solo compilados</li>
 <li>[x] <strong>5 retos semanales</strong> con validación automática</li>
 <li>[x] <strong>Glosario</strong> con ~90 términos</li>
 <li>[x] <strong>Chuletas rápidas</strong> de HTML, CSS, JS y Git</li>
@@ -6701,6 +6701,7 @@
 <h2 id="changelog-unreleased">[Unreleased]<a class="headerlink" href="#changelog-unreleased" title="Permanent link">¶</a></h2>
 <h3 id="changelog-anadido">🆕 Añadido<a class="headerlink" href="#changelog-anadido" title="Permanent link">¶</a></h3>
 <ul>
+<li><strong>Quince diagramas nuevos</strong> en los capítulos que explican un concepto de flujo o arquitectura: el viaje de una petición (08), el event loop (12), la pirámide de tests (16), feature-first frente a layer-first (18), una petición full-stack (19), del commit a producción (20), el ciclo de vida de un web component (21), PWA sin red (22), WebSocket frente a polling (23), dónde se corta cada ataque (26), las etapas de Docker (34), GraphQL sin N+1 (35), host y remoto (36), RAG (37) y capas de defensa (38). De 29 capítulos sin diagrama se pasa a 14: los 15 que lo necesitaban ya lo tienen. Los 32 del sitio validados con <code>mermaid.parse</code> —el parser real—, no solo compilados: <code>mkdocs build</code> no detecta un diagrama roto.</li>
 <li><strong>Resumen final en los 38 capítulos</strong>: cada uno cierra con «Lo que te llevas» (tres puntos concretos, sacados de lo que el propio capítulo promete enseñar) y un aviso «Si solo te llevas una idea». Era la última deuda de contenido: los 38 capítulos acababan en los botones de compartir.</li>
 <li><strong>Ocho ejercicios resueltos nuevos (31–38)</strong>: Testing E2E con Playwright y Page Object, Server Components con el filtro en la URL, middleware edge con <code>Vary</code> y plan B, Dockerfile multi-stage de 28 MB con healthcheck, GraphQL con DataLoader contra el N+1, micro-frontends que sobreviven a la caída del remoto, RAG con salida estructurada y CSP con nonce más SSRF con lista blanca. Con objetivo, solución comentada, conceptos clave, retos extra y errores frecuentes, como los 30 anteriores.</li>
 <li><strong>Ejercicio 33 estaba vacío</strong>: tenía el encabezado <code>## 🧪 Ejercicio práctico</code> y nada debajo. Ahora tiene enunciado, pista y solución.</li>
@@ -9927,6 +9928,22 @@ Hasta ahora, cambiar el nombre o el avatar obligaba a abrir un issue.
 <p><code>fetch</code> <strong>no</strong> falla cuando el servidor devuelve 500. Tienes que mirar <code>response.ok</code> tú mismo.</p>
 </div>
 <hr/>
+<h2 id="capitulos-08-apis-el-mapa">🗺️ El mapa<a class="headerlink" href="#capitulos-08-apis-el-mapa" title="Permanent link">¶</a></h2>
+<p>🔄 El viaje de una petición</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant N as Navegador
+    participant A as API (servidor)
+    participant B as Base de datos
+
+    N-&gt;&gt;A: GET /api/productos
+    A-&gt;&gt;B: SELECT * FROM productos
+    B--&gt;&gt;A: filas
+    A--&gt;&gt;N: 200 + JSON
+    Note over N,A: fetch no falla si llega un 500
+    A--&gt;&gt;N: 500 sin cuerpo JSON
+    Note over N: response.ok === false
+    N-&gt;&gt;N: hay que mirar ok y lanzar el error</code></pre>
+<hr/>
 <h2 id="capitulos-08-apis-comparte-este-capitulo">📢 Comparte este capítulo<a class="headerlink" href="#capitulos-08-apis-comparte-este-capitulo" title="Permanent link">¶</a></h2>
 <div class="share-buttons">
 <a class="share-btn share-btn--twitter" href="https://twitter.com/intent/tweet?text=Cap%C3%ADtulo%208%3A%20Consumo%20de%20APIs%20con%20fetch&amp;url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F08-apis%2F" rel="noopener" target="_blank">Twitter</a>
@@ -11427,6 +11444,17 @@ sudo<span class="w"> </span>certbot<span class="w"> </span>renew<span class="w">
 <p><code>Promise.all</code> falla entera si una falla. Si necesitas las demás, es <code>allSettled</code>.</p>
 </div>
 <hr/>
+<h2 id="capitulos-12-javascript-asincrono-el-mapa">🗺️ El mapa<a class="headerlink" href="#capitulos-12-javascript-asincrono-el-mapa" title="Permanent link">¶</a></h2>
+<p>🔁 El event loop, en orden</p>
+<pre class="mermaid"><code>flowchart TD
+    A[Pila de llamadas] --&gt; B{¿Pila vacía?}
+    B -- no --&gt; A
+    B -- sí --&gt; C[Microtareas&lt;br/&gt;promesas, queueMicrotask]
+    C --&gt; D{¿Quedan microtareas?}
+    D -- sí --&gt; C
+    D -- no --&gt; E[Macrotareas&lt;br/&gt;setTimeout, eventos, fetch]
+    E --&gt; A</code></pre>
+<hr/>
 <h2 id="capitulos-12-javascript-asincrono-comparte-este-capitulo">📢 Comparte este capítulo<a class="headerlink" href="#capitulos-12-javascript-asincrono-comparte-este-capitulo" title="Permanent link">¶</a></h2>
 <div class="share-buttons">
 <a class="share-btn share-btn--twitter" href="https://twitter.com/intent/tweet?text=Cap%C3%ADtulo%2012%3A%20JavaScript%20as%C3%ADncrono&amp;url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F12-javascript-asincrono%2F" rel="noopener" target="_blank">Twitter</a>
@@ -12814,6 +12842,17 @@ npx<span class="w"> </span>playwright<span class="w"> </span>show-report
 <p>Testea lo que te da miedo tocar. Si no te da miedo nada, no tienes suficiente código.</p>
 </div>
 <hr/>
+<h2 id="capitulos-16-testing-el-mapa">🗺️ El mapa<a class="headerlink" href="#capitulos-16-testing-el-mapa" title="Permanent link">¶</a></h2>
+<p>🧪 La pirámide de tests</p>
+<pre class="mermaid"><code>flowchart TB
+    subgraph Piramide
+      E2E["E2E · pocos&lt;br/&gt;lentos y caros&lt;br/&gt;prueban el flujo completo"]
+      INT["Integración · algunos&lt;br/&gt;componentes + API"]
+      UNIT["Unitarios · muchos&lt;br/&gt;rápidos y baratos"]
+    end
+    UNIT --&gt; INT --&gt; E2E
+    E2E -.-&gt;|"si algo se rompe aquí,&lt;br/&gt;duele más"| UNIT</code></pre>
+<hr/>
 <h2 id="capitulos-16-testing-comparte-este-capitulo">📢 Comparte este capítulo<a class="headerlink" href="#capitulos-16-testing-comparte-este-capitulo" title="Permanent link">¶</a></h2>
 <div class="share-buttons">
 <a class="share-btn share-btn--twitter" href="https://twitter.com/intent/tweet?text=Cap%C3%ADtulo%2016%3A%20Testing%20frontend&amp;url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F16-testing%2F" rel="noopener" target="_blank">Twitter</a>
@@ -13635,6 +13674,22 @@ npm<span class="w"> </span>install<span class="w"> </span>zustand
 <p>La arquitectura se decide cuando el proyecto duele. Antes, cualquier carpeta vale.</p>
 </div>
 <hr/>
+<h2 id="capitulos-18-arquitectura-el-mapa">🗺️ El mapa<a class="headerlink" href="#capitulos-18-arquitectura-el-mapa" title="Permanent link">¶</a></h2>
+<p>📁 Feature-first frente a layer-first</p>
+<pre class="mermaid"><code>flowchart LR
+    subgraph Layer["layer-first: por tipo"]
+      L1[components/]
+      L2[hooks/]
+      L3[services/]
+      L4[utils/]
+    end
+    subgraph Feature["feature-first: por dominio"]
+      F1[carrito/&lt;br/&gt;componentes + lógica + tests]
+      F2[pedidos/&lt;br/&gt;componentes + lógica + tests]
+      F3[usuario/&lt;br/&gt;componentes + lógica + tests]
+    end
+    Layer -.-&gt;|"un cambio toca 4 carpetas"| Feature</code></pre>
+<hr/>
 <h2 id="capitulos-18-arquitectura-comparte-este-capitulo">📢 Comparte este capítulo<a class="headerlink" href="#capitulos-18-arquitectura-comparte-este-capitulo" title="Permanent link">¶</a></h2>
 <div class="share-buttons">
 <a class="share-btn share-btn--twitter" href="https://twitter.com/intent/tweet?text=Cap%C3%ADtulo%2018%3A%20Arquitectura%20frontend&amp;url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F18-arquitectura%2F" rel="noopener" target="_blank">Twitter</a>
@@ -13913,6 +13968,22 @@ railway<span class="w"> </span>up
 <p class="admonition-title">Si solo te llevas una idea</p>
 <p>Un middleware es una función con tres argumentos. Cuando lo entiendes, Express deja de ser magia.</p>
 </div>
+<hr/>
+<h2 id="capitulos-19-fullstack-node-el-mapa">🗺️ El mapa<a class="headerlink" href="#capitulos-19-fullstack-node-el-mapa" title="Permanent link">¶</a></h2>
+<p>🌐 Una petición de punta a punta</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant C as Navegador
+    participant M as Middleware
+    participant R as Ruta
+    participant DB as PostgreSQL
+
+    C-&gt;&gt;M: POST /api/pedidos
+    M-&gt;&gt;M: ¿sesión válida? ¿cuerpo válido?
+    M-&gt;&gt;R: next() con req.user
+    R-&gt;&gt;DB: INSERT pedido
+    DB--&gt;&gt;R: id + fecha
+    R--&gt;&gt;C: 201 + JSON
+    Note over M,C: el error lo captura el handler central</code></pre>
 <hr/>
 <h2 id="capitulos-19-fullstack-node-comparte-este-capitulo">📢 Comparte este capítulo<a class="headerlink" href="#capitulos-19-fullstack-node-comparte-este-capitulo" title="Permanent link">¶</a></h2>
 <div class="share-buttons">
@@ -14497,6 +14568,17 @@ git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </
 <p>Si el despliegue duele, es que se hace a mano. Automatízalo y duele cero.</p>
 </div>
 <hr/>
+<h2 id="capitulos-20-devops-el-mapa">🗺️ El mapa<a class="headerlink" href="#capitulos-20-devops-el-mapa" title="Permanent link">¶</a></h2>
+<p>🚀 Del commit a producción</p>
+<pre class="mermaid"><code>flowchart LR
+    A[git push] --&gt; B[CI: build + tests]
+    B --&gt;|rojo| X[PR bloqueado]
+    B --&gt;|verde| C[Build de la imagen]
+    C --&gt; D[Deploy]
+    D --&gt; E[Smoke test]
+    E --&gt;|falla| F[Rollback]
+    E --&gt;|ok| G[Producción]</code></pre>
+<hr/>
 <h2 id="capitulos-20-devops-comparte-este-capitulo">📢 Comparte este capítulo<a class="headerlink" href="#capitulos-20-devops-comparte-este-capitulo" title="Permanent link">¶</a></h2>
 <div class="share-buttons">
 <a class="share-btn share-btn--twitter" href="https://twitter.com/intent/tweet?text=Cap%C3%ADtulo%2020%3A%20DevOps%20para%20frontend&amp;url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F20-devops%2F" rel="noopener" target="_blank">Twitter</a>
@@ -14745,6 +14827,19 @@ git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </
 <p class="admonition-title">Si solo te llevas una idea</p>
 <p>El Shadow DOM no es una moda: es la única forma de que tu CSS no se escape del componente.</p>
 </div>
+<hr/>
+<h2 id="capitulos-21-web-components-el-mapa">🗺️ El mapa<a class="headerlink" href="#capitulos-21-web-components-el-mapa" title="Permanent link">¶</a></h2>
+<p>🧩 Ciclo de vida de un componente</p>
+<pre class="mermaid"><code>stateDiagram-v2
+    [*] --&gt; constructor
+    constructor --&gt; connectedCallback: se inserta en el DOM
+    connectedCallback --&gt; attributeChangedCallback: cambia un atributo observado
+    attributeChangedCallback --&gt; connectedCallback
+    connectedCallback --&gt; disconnectedCallback: se quita del DOM
+    disconnectedCallback --&gt; [*]
+    note right of connectedCallback
+        aquí se añaden listeners y se pide datos
+    end note</code></pre>
 <hr/>
 <h2 id="capitulos-21-web-components-comparte-este-capitulo">📢 Comparte este capítulo<a class="headerlink" href="#capitulos-21-web-components-comparte-este-capitulo" title="Permanent link">¶</a></h2>
 <div class="share-buttons">
@@ -15158,6 +15253,17 @@ workbox<span class="w"> </span>generateSW<span class="w"> </span>workbox-config.
 <p>Un Service Worker mal escrito sirve una versión vieja para siempre. Versiona la caché desde el primer día.</p>
 </div>
 <hr/>
+<h2 id="capitulos-22-pwa-el-mapa">🗺️ El mapa<a class="headerlink" href="#capitulos-22-pwa-el-mapa" title="Permanent link">¶</a></h2>
+<p>📴 Qué pasa cuando no hay red</p>
+<pre class="mermaid"><code>flowchart TD
+    A[Petición del navegador] --&gt; B{¿Service Worker activo?}
+    B -- no --&gt; C[Red directa]
+    B -- sí --&gt; D{¿Está en la caché?}
+    D -- sí --&gt; E[Sirve de caché&lt;br/&gt;instantáneo]
+    D -- no --&gt; F{¿Hay red?}
+    F -- sí --&gt; G[Red + guarda en caché]
+    F -- no --&gt; H[Página offline&lt;br/&gt;o respuesta de respaldo]</code></pre>
+<hr/>
 <h2 id="capitulos-22-pwa-comparte-este-capitulo">📢 Comparte este capítulo<a class="headerlink" href="#capitulos-22-pwa-comparte-este-capitulo" title="Permanent link">¶</a></h2>
 <div class="share-buttons">
 <a class="share-btn share-btn--twitter" href="https://twitter.com/intent/tweet?text=Cap%C3%ADtulo%2022%3A%20PWA&amp;url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F22-pwa%2F" rel="noopener" target="_blank">Twitter</a>
@@ -15515,6 +15621,18 @@ npm<span class="w"> </span>install<span class="w"> </span>ws<span class="w"> </s
 <p class="admonition-title">Si solo te llevas una idea</p>
 <p>Si solo necesitas actualizaciones cada 30 segundos, un <code>fetch</code> periódico cuesta menos que un WebSocket.</p>
 </div>
+<hr/>
+<h2 id="capitulos-23-websockets-el-mapa">🗺️ El mapa<a class="headerlink" href="#capitulos-23-websockets-el-mapa" title="Permanent link">¶</a></h2>
+<p>🔌 WebSocket frente a polling</p>
+<pre class="mermaid"><code>flowchart LR
+    subgraph WS["WebSocket: una conexión abierta"]
+      W1[cliente] &lt;--&gt;|"canal bidireccional"| W2[servidor]
+    end
+    subgraph P["Polling: una petición cada 30 s"]
+      P1[cliente] --&gt;|"GET"| P2[servidor]
+      P2 --&gt;|"respuesta"| P1
+    end
+    WS -.-&gt;|"mejor con cambios frecuentes"| P</code></pre>
 <hr/>
 <h2 id="capitulos-23-websockets-comparte-este-capitulo">📢 Comparte este capítulo<a class="headerlink" href="#capitulos-23-websockets-comparte-este-capitulo" title="Permanent link">¶</a></h2>
 <div class="share-buttons">
@@ -16705,6 +16823,20 @@ npm<span class="w"> </span>audit<span class="w"> </span>fix
 <p class="admonition-title">Si solo te llevas una idea</p>
 <p>Nunca confíes en la entrada del usuario. Ni en la del formulario, ni en la de la URL, ni en la de tu propia API.</p>
 </div>
+<hr/>
+<h2 id="capitulos-26-seguridad-el-mapa">🗺️ El mapa<a class="headerlink" href="#capitulos-26-seguridad-el-mapa" title="Permanent link">¶</a></h2>
+<p>🛡️ Dónde se corta cada ataque</p>
+<pre class="mermaid"><code>flowchart LR
+    A[Entrada del usuario] --&gt; B{¿Se escapa?}
+    B -- no --&gt; X1[XSS: se ejecuta script]
+    B -- sí --&gt; C{¿Se valida en servidor?}
+    C -- no --&gt; X2[Inyección SQL]
+    C -- sí --&gt; D{¿Token CSRF?}
+    D -- no --&gt; X3[CSRF: actúa en tu nombre]
+    D -- sí --&gt; E[✔ Petición segura]
+    style X1 fill:#fee,stroke:#c00
+    style X2 fill:#fee,stroke:#c00
+    style X3 fill:#fee,stroke:#c00</code></pre>
 <hr/>
 <h2 id="capitulos-26-seguridad-comparte-este-capitulo">📢 Comparte este capítulo<a class="headerlink" href="#capitulos-26-seguridad-comparte-este-capitulo" title="Permanent link">¶</a></h2>
 <div class="share-buttons">
@@ -20433,6 +20565,14 @@ dist
 <p>El orden de las capas del Dockerfile es el tiempo de build. <code>package.json</code> antes que el código.</p>
 </div>
 <hr/>
+<h2 id="capitulos-34-docker-el-mapa">🗺️ El mapa<a class="headerlink" href="#capitulos-34-docker-el-mapa" title="Permanent link">¶</a></h2>
+<p>🐳 Qué sobrevive a cada etapa</p>
+<pre class="mermaid"><code>flowchart LR
+    A["Etapa 1 · deps&lt;br/&gt;node:22-alpine&lt;br/&gt;node_modules"] --&gt; B["Etapa 2 · build&lt;br/&gt;+ código&lt;br/&gt;dist/"]
+    B --&gt; C["Etapa 3 · final&lt;br/&gt;nginx:alpine&lt;br/&gt;solo dist/ + nginx.conf"]
+    C --&gt; D["~28 MB"]
+    style C fill:#dfd,stroke:#080</code></pre>
+<hr/>
 <h2 id="capitulos-34-docker-comparte-este-capitulo">📢 Comparte este capítulo<a class="headerlink" href="#capitulos-34-docker-comparte-este-capitulo" title="Permanent link">¶</a></h2>
 <div class="share-buttons">
 <a class="share-btn share-btn--twitter" href="https://twitter.com/intent/tweet?text=Cap%C3%ADtulo%2034%3A%20Docker%20para%20frontend&amp;url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F34-docker%2F" rel="noopener" target="_blank">Twitter</a>
@@ -20753,6 +20893,22 @@ Si necesitas más campos, añade solo lo necesario.
 <p class="admonition-title">Si solo te llevas una idea</p>
 <p>GraphQL no elimina las consultas a la base de datos: solo esconde dónde ocurren. Ahí nace el N+1.</p>
 </div>
+<hr/>
+<h2 id="capitulos-35-graphql-el-mapa">🗺️ El mapa<a class="headerlink" href="#capitulos-35-graphql-el-mapa" title="Permanent link">¶</a></h2>
+<p>🔷 Una query, un viaje</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant C as Cliente
+    participant G as Servidor GraphQL
+    participant DB as Base de datos
+
+    C-&gt;&gt;G: query { pedidos { productos { nombre } } }
+    G-&gt;&gt;G: valida contra el schema
+    G-&gt;&gt;DB: pedidos (1 consulta)
+    DB--&gt;&gt;G: 50 pedidos
+    G-&gt;&gt;DB: productos de los 50 (DataLoader, 1 consulta)
+    DB--&gt;&gt;G: filas
+    G--&gt;&gt;C: JSON con la forma exacta pedida
+    Note over G,DB: sin DataLoader serían 51 consultas</code></pre>
 <hr/>
 <h2 id="capitulos-35-graphql-comparte-este-capitulo">📢 Comparte este capítulo<a class="headerlink" href="#capitulos-35-graphql-comparte-este-capitulo" title="Permanent link">¶</a></h2>
 <div class="share-buttons">
@@ -21150,6 +21306,16 @@ Micro-frontends:    N apps pequeñas, N equipos, N despliegues
 <p class="admonition-title">Si solo te llevas una idea</p>
 <p>Con un equipo de tres personas, los micro-frontends son un impuesto, no una ventaja.</p>
 </div>
+<hr/>
+<h2 id="capitulos-36-micro-frontends-el-mapa">🗺️ El mapa<a class="headerlink" href="#capitulos-36-micro-frontends-el-mapa" title="Permanent link">¶</a></h2>
+<p>🧩 Host y remoto en tiempo de ejecución</p>
+<pre class="mermaid"><code>flowchart TD
+    A[Host: tienda] --&gt; B{import carrito/BotonCarrito}
+    B --&gt;|carga| C[remoteEntry.js&lt;br/&gt;de otro equipo]
+    C --&gt; D[Botón del carrito]
+    B --&gt;|falla| E[Error boundary]
+    E --&gt; F[La tienda sigue funcionando&lt;br/&gt;sin carrito]
+    style E fill:#ffd,stroke:#a80</code></pre>
 <hr/>
 <h2 id="capitulos-36-micro-frontends-comparte-este-capitulo">📢 Comparte este capítulo<a class="headerlink" href="#capitulos-36-micro-frontends-comparte-este-capitulo" title="Permanent link">¶</a></h2>
 <div class="share-buttons">
@@ -21561,6 +21727,17 @@ Micro-frontends:    N apps pequeñas, N equipos, N despliegues
 <p>Sin contexto, el modelo inventa. Un RAG honesto sabe decir «no lo sé».</p>
 </div>
 <hr/>
+<h2 id="capitulos-37-ia-generativa-el-mapa">🗺️ El mapa<a class="headerlink" href="#capitulos-37-ia-generativa-el-mapa" title="Permanent link">¶</a></h2>
+<p>🤖 RAG: busca antes de preguntar</p>
+<pre class="mermaid"><code>flowchart TD
+    A[Pregunta del usuario] --&gt; B[Buscar en tus documentos]
+    B --&gt; C{¿Hay contexto?}
+    C -- no --&gt; D["respuesta: null&lt;br/&gt;no se llama al modelo"]
+    C -- sí --&gt; E[Prompt: contexto + pregunta]
+    E --&gt; F[LLM con salida estructurada]
+    F --&gt; G[JSON validado contra el schema]
+    G --&gt; H[Respuesta + fuentes reales]</code></pre>
+<hr/>
 <h2 id="capitulos-37-ia-generativa-comparte-este-capitulo">📢 Comparte este capítulo<a class="headerlink" href="#capitulos-37-ia-generativa-comparte-este-capitulo" title="Permanent link">¶</a></h2>
 <div class="share-buttons">
 <a class="share-btn share-btn--twitter" href="https://twitter.com/intent/tweet?text=Cap%C3%ADtulo%2037%3A%20IA%20Generativa&amp;url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F37-ia-generativa%2F" rel="noopener" target="_blank">Twitter</a>
@@ -21881,6 +22058,19 @@ npm<span class="w"> </span>audit<span class="w"> </span>fix
 <p class="admonition-title">Si solo te llevas una idea</p>
 <p>La seguridad no es una capa al final: es cada decisión de dónde vive un dato.</p>
 </div>
+<hr/>
+<h2 id="capitulos-38-seguridad-avanzada-el-mapa">🗺️ El mapa<a class="headerlink" href="#capitulos-38-seguridad-avanzada-el-mapa" title="Permanent link">¶</a></h2>
+<p>🔒 Capas de defensa</p>
+<pre class="mermaid"><code>flowchart TD
+    A[Petición] --&gt; B[CSP: bloquea scripts no autorizados]
+    B --&gt; C[Lista blanca de destinos]
+    C --&gt; D{¿Host permitido?}
+    D -- no --&gt; X[403]
+    D -- sí --&gt; E[sin seguir redirecciones]
+    E --&gt; F[Límite de tamaño]
+    F --&gt; G[Validación en servidor]
+    G --&gt; H[Log y alerta]
+    style X fill:#fee,stroke:#c00</code></pre>
 <hr/>
 <h2 id="capitulos-38-seguridad-avanzada-comparte-este-capitulo">📢 Comparte este capítulo<a class="headerlink" href="#capitulos-38-seguridad-avanzada-comparte-este-capitulo" title="Permanent link">¶</a></h2>
 <div class="share-buttons">
