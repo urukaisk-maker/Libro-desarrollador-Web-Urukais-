@@ -120,6 +120,20 @@ class CifrasDelProyecto(unittest.TestCase):
         total = self._cuenta(r"```mermaid")
         self.assertEqual(total, 32, "el número de diagramas cambió: actualiza portada, prensa y presentación")
 
+    def test_menu_del_proyecto_coincide(self):
+        # Tercera copia de las mismas cifras, en overrides/main.html.
+        # Se me escapó en el primer barrido: solo miraba docs/.
+        main = (RAIZ / "overrides" / "main.html").read_text(encoding="utf-8")
+        numeros = re.findall(
+            r'uru-pm__stat-value">(\d+)</span>\s*<span class="uru-pm__stat-label">(\w+)',
+            main,
+        )
+        self.assertEqual(
+            numeros,
+            [("38", "Capítulos"), ("7", "Niveles"), ("38", "Ejercicios"), ("32", "Diagramas")],
+            "el menú del proyecto repite las cifras y se desincroniza",
+        )
+
     def test_portada_coincide_con_la_realidad(self):
         index = (RAIZ / "docs" / "index.md").read_text(encoding="utf-8")
         # Las cifras del bloque de stats deben ser 38 / 7 / 38 / 32.
