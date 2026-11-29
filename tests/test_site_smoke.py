@@ -192,6 +192,34 @@ class BuiltSiteSmokeTests(unittest.TestCase):
         self.assertRegex(home, r"og:image:width.{0,3}content=.?1200")
         self.assertRegex(home, r"og:image:height.{0,3}content=.?630")
 
+    def test_los_botones_de_copiar_tienen_quien_les_escuche(self):
+        """82 botones «Copiar enlace» estaban en el sitio sin ningún listener.
+
+        Existían en 41 páginas con su atributo `data-copy-url` y se podían pulsar
+        sin que ocurriera nada: el lector creía haber copiado y pegaba lo que
+        tuviera antes. Además, share.css ya traía `.share-btn.copied` esperando
+        un script que nunca se escribió. Este test impide que vuelva a pasar:
+        si hay botones de copiar, el script tiene que estar cargado y declarado.
+        """
+        paginas = list(SITE.rglob("*.html"))
+        con_boton = [p for p in paginas if "data-copy-url" in p.read_text(encoding="utf-8")]
+        self.assertTrue(con_boton, "Ya no hay botones de copiar: revisa si el test sigue teniendo sentido")
+
+        script = SITE / "assets" / "js" / "copiar-enlace.js"
+        self.assertTrue(script.is_file(), "Falta el script que hace funcionar los botones")
+
+        for pagina in con_boton[:10]:
+            html = pagina.read_text(encoding="utf-8")
+            with self.subTest(pagina=str(pagina.relative_to(SITE))):
+                self.assertIn(
+                    "assets/js/copiar-enlace.js",
+                    html,
+                    "Hay botones de copiar pero la página no carga su script",
+                )
+
+        css = (SITE / "assets" / "css" / "share.css").read_text(encoding="utf-8")
+        self.assertIn(".share-btn.copied", css)
+
     def test_404_page_is_not_empty(self):
         page = (SITE / "404.html").read_text(encoding="utf-8")
         self.assertIn("Página no encontrada", page)

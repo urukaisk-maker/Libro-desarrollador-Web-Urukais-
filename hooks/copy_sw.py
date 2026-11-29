@@ -31,6 +31,7 @@ ASSETS = (
     "assets/css/certificado.css",
     "assets/js/certificado.js",
     "assets/js/share.js",
+    "assets/js/copiar-enlace.js",
     "assets/logo.svg",
     "assets/favicon.svg",
     "manifest.json",
