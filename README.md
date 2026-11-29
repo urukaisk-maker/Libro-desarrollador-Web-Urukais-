@@ -13,7 +13,7 @@
 
 ## Qué es
 
-Un manual de desarrollo web **en español y de acceso libre**: 38 capítulos en 7 niveles, 30 ejercicios resueltos, 7 proyectos guiados y 5 retos semanales. Cada capítulo tiene objetivos, ejemplos ejecutables y quiz; los ejercicios incluyen solución comentada, errores frecuentes y retos extra.
+Un manual de desarrollo web **en español y de acceso libre**: 38 capítulos en 7 niveles, 38 ejercicios resueltos, 7 proyectos guiados y 5 retos semanales. Cada capítulo tiene objetivos, ejemplos ejecutables y quiz; los ejercicios incluyen solución comentada, errores frecuentes y retos extra.
 
 No es un curso con certificación oficial ni promete encontrar trabajo. Es material de estudio que puedes leer, copiar, modificar y usar en clase.
 
@@ -61,7 +61,7 @@ No es un curso con certificación oficial ni promete encontrar trabajo. Es mater
 Libro-desarrollador-Web-Urukais-/
 ├── docs/                    # Contenido en Markdown
 │   ├── capitulos/           # 38 capítulos
-│   ├── ejercicios/          # 30 ejercicios resueltos
+│   ├── ejercicios/          # 38 ejercicios resueltos
 │   ├── proyectos/ retos/    # Proyectos guiados y retos
 │   ├── apendices/           # Glosario, chuletas, recursos
 │   └── javascripts/ stylesheets/ assets/
