@@ -1,0 +1,17 @@
+{
+  "name": "libro-desarrollador-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Comprobaciones de navegador del Libro del Desarrollador Web. El sitio se construye con MkDocs; esto sólo cubre lo que se ve al pulsar.",
+  "type": "module",
+  "scripts": {
+    "verifica": "node scripts/verifica-navegador.mjs",
+    "verifica:verboso": "node scripts/verifica-navegador.mjs --verboso"
+  },
+  "devDependencies": {
+    "jsdom": ">=26"
+  },
+  "engines": {
+    "node": ">=22.22"
+  }
+}

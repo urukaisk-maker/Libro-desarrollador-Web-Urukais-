@@ -101,10 +101,10 @@ Un escaparate de los proyectos que los lectores del libro han creado mientras ap
 <div class="proyecto-card__autor">por <a href="https://github.com/urukaisk-maker" target="_blank" rel="noopener">@urukaisk</a></div>
 </div>
 
-</div>
-
 !!! note "Proyectos de ejemplo"
     Los proyectos anteriores son **ejemplos** para que veas el formato. Cuando la comunidad empiece a enviar proyectos reales, se sustituirán por los de verdad.
+
+</div>
 
 ---
 
@@ -119,6 +119,7 @@ Un escaparate de los proyectos que los lectores del libro han creado mientras ap
 <button class="proyecto-filtro" data-nivel="experto">🟣 Experto</button>
 <button class="proyecto-filtro" data-nivel="vanguardia">🚀 Vanguardia</button>
 </div>
+<p class="proyectos-filtro__aviso" id="proyectos-filtro-aviso" role="status" aria-live="polite"></p>
 
 ---
 
