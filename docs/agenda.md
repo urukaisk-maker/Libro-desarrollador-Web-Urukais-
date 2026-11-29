@@ -136,8 +136,8 @@ Los eventos propuestos se revisan cada semana. Si encajan con el proyecto, se a�
 
 | Canal | Tipo | Enlace |
 | :--- | :--- | :--- |
-| **YouTube** | Talleres y charlas grabadas | [Canal de YouTube](https://www.youtube.com/@urukaisk) |
-| **Twitch** | Directos y Q&A | [Canal de Twitch](https://www.twitch.tv/urukaisk) |
+| **YouTube** | Talleres y charlas grabadas | [Canal de YouTube](https://www.youtube.com/channel/UCt8Wwz9KOwsq5VN-q2MnSWg) |
+| **Twitch** | Directos y Q&A | *(canal aún vacío: se avisará aquí cuando haya emisiones)* |
 | **GitHub Discussions** | Retos y debates | [Discussions](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/discussions) |
 
 ---
@@ -331,8 +331,8 @@ Los eventos propuestos se revisan cada semana. Si encajan con el proyecto, se a�
 
 | Canal | Tipo | Enlace |
 | :--- | :--- | :--- |
-| **YouTube** | Talleres y charlas grabadas | [Canal de YouTube](https://www.youtube.com/@urukaisk) |
-| **Twitch** | Directos y Q&A | [Canal de Twitch](https://www.twitch.tv/urukaisk) |
+| **YouTube** | Talleres y charlas grabadas | [Canal de YouTube](https://www.youtube.com/channel/UCt8Wwz9KOwsq5VN-q2MnSWg) |
+| **Twitch** | Directos y Q&A | *(canal aún vacío: se avisará aquí cuando haya emisiones)* |
 | **GitHub Discussions** | Retos y debates | [Discussions](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/discussions) |
 
 ---
