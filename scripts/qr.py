@@ -14,7 +14,13 @@ Ver `tests/test_qr.py`: el test comprueba que el QR resultante DESCODIFICA.
 
 from __future__ import annotations
 
-import segno
+try:
+    import segno
+except ImportError as error:  # solo necesario para regenerar los materiales
+    raise ImportError(
+        "Falta `segno`, que solo hace falta para regenerar el póster:\n"
+        "    pip install -r requirements-dev.txt"
+    ) from error
 
 
 def matriz_qr(texto: str, nivel_error: str = "l") -> list[list[bool]]:

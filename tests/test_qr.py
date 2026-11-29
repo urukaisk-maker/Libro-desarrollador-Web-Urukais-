@@ -12,7 +12,12 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "scripts"))
 
-from qr import matriz_qr, version_qr  # noqa: E402
+try:
+    from qr import matriz_qr, version_qr  # noqa: E402
+
+    HAY_SEGNO = True
+except ImportError:  # la CI instala solo requirements.txt
+    HAY_SEGNO = False
 
 try:
     import cv2
@@ -36,6 +41,7 @@ def _a_imagen(matriz):
     return imagen
 
 
+@unittest.skipUnless(HAY_SEGNO, "segno no instalado (pip install -r requirements-dev.txt)")
 class QRTests(unittest.TestCase):
     def test_tamano_por_version(self):
         # Versión 1 = 21x21, versión 2 = 25x25
