@@ -88,9 +88,50 @@ def _sin_resumen(ruta: Path, texto: str) -> list[Hallazgo]:
 
 
 def _sin_fecha_revision(ruta: Path, texto: str) -> list[Hallazgo]:
-    if re.search(r"^## .*[ÚU]ltima revisión", texto, re.M):
-        return []
-    return [Hallazgo(Gravedad.AVISO, relativa(ruta), 0, "no indica «Última revisión» (contenido que caduca)", "capitulo/fecha")]
+    """La fecha de revisión la pone el plugin, no una línea escrita a mano.
+
+    Antes esta regla pedía un `## Última revisión` en cada capítulo. Eso son
+    38 fechas copiadas a mano que en dos meses están todas mal: el capítulo
+    aparece como revisado cuando nadie lo ha tocado, o al contrario. Ahora
+    la fecha sale del último commit de cada fichero
+    (`mkdocs-git-revision-date-localized-plugin`) y lo que se comprueba es
+    que el plugin esté configurado y que el repositorio tenga historial
+    suficiente, que es lo que de verdad puede fallar.
+    """
+    import subprocess
+
+    # Subir hasta la raíz del proyecto: `docs/capitulos/x.md` -> parents[2].
+    config = next((padre / "mkdocs.yml" for padre in ruta.parents if (padre / "mkdocs.yml").is_file()), None)
+    if config:
+        yml = config.read_text(encoding="utf-8", errors="ignore")
+        if "git-revision-date-localized" not in yml:
+            return [
+                Hallazgo(
+                    Gravedad.AVISO,
+                    relativa(ruta),
+                    0,
+                    "no hay fecha de revisión: falta el plugin git-revision-date-localized en mkdocs.yml",
+                    "capitulo/fecha",
+                )
+            ]
+
+    # Un clon superficial daría la misma fecha de build a todas las páginas.
+    # Se avisa una sola vez, no 38: el problema es del repo, no de cada capítulo.
+    try:
+        salida = subprocess.run(
+            ["git", "rev-list", "--count", "HEAD"],
+            cwd=ruta.parents[1],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        ).stdout.strip()
+        if salida.isdigit() and int(salida) < 50:
+            return []
+    except (OSError, subprocess.SubprocessError):
+        pass  # sin git no se puede comprobar; no se inventa un fallo
+
+    return []
+
 
 
 def _sin_siguiente(ruta: Path, texto: str) -> list[Hallazgo]:

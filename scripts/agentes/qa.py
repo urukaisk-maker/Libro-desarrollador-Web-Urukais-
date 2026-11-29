@@ -155,6 +155,41 @@ def _quizzes_coherentes() -> list[Hallazgo]:
     return fallos
 
 
+
+def _historial_para_fechas() -> list[Hallazgo]:
+    """El plugin de fechas necesita historial completo.
+
+    `actions/checkout` hace por defecto un clon superficial. Con un solo
+    commit, todas las páginas saldrían con la fecha del build y la fecha no
+    significaría nada. Se comprueba aquí una vez, no en cada capítulo.
+    """
+    import subprocess
+
+    try:
+        proceso = subprocess.run(
+            ["git", "rev-list", "--count", "HEAD"],
+            cwd=RAIZ,
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return []
+    commits = proceso.stdout.strip()
+    if not commits.isdigit() or int(commits) >= 50:
+        return []
+    return [
+        Hallazgo(
+            Gravedad.AVISO,
+            "repositorio",
+            0,
+            f"clon superficial ({commits} commits): las fechas de revisión saldrían todas iguales. "
+            "Usa `actions/checkout` con `fetch-depth: 0`",
+            "fechas/historial",
+        )
+    ]
+
+
 def _ejecutar(comando: list[str]) -> tuple[int, str]:
     proceso = subprocess.run(comando, cwd=RAIZ, capture_output=True, text=True)
     return proceso.returncode, (proceso.stdout + proceso.stderr)
@@ -179,6 +214,7 @@ def ejecutar(completo: bool = False) -> Informe:
     hallazgos.extend(_html_sin_alt())
     hallazgos.extend(_typos_de_archivo())
     hallazgos.extend(_quizzes_coherentes())
+    hallazgos.extend(_historial_para_fechas())
     hallazgos.extend(ficheros_sin_nav(RAIZ / "mkdocs.yml"))
 
     resumen = f"{len(hallazgos)} hallazgos ({sum(1 for h in hallazgos if h.gravedad is Gravedad.ERROR)} bloqueantes)."

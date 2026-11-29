@@ -13,6 +13,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # El plugin de fechas lee el último commit de cada página:
+          # sin historial completo pondría la fecha del build en todas.
+          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5

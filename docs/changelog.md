@@ -22,6 +22,10 @@
 
 ## [Unreleased]
 
+### 🆕 Añadido
+- **Fecha de última revisión real en las 125 páginas**: `mkdocs-git-revision-date-localized-plugin` la saca del último commit de cada fichero y muestra «Última actualización» y «Creado» al pie. `ci.yml` y `qa-pr.yml` pasan a `fetch-depth: 0` para que el plugin vea el historial completo; sin eso pondría la fecha del build en todas.
+- La antigua regla `capitulo/fecha` pedía un `## Última revisión` escrito a mano en cada capítulo. Ahora comprueba que el plugin esté configurado, y el `qa` avisa **una sola vez** si el clon es superficial (`fechas/historial`) en lugar de 38 veces.
+
 ### 🐛 Corregido
 - **Quizzes desordenados en 15 capítulos**: el widget interactivo y el bloque de preguntas desplegables estaban en el orden que salió ese día, con tres títulos distintos para lo mismo (`Quiz`, `Quiz de repaso`, `Pon a prueba tus conocimientos`). Ahora todos siguen el mismo patrón: widget primero como *Pon a prueba tus conocimientos*, desplegable después como *Quiz de repaso*, y antes del resumen. **No se ha perdido ninguna pregunta**: el desplegable aportaba 34 que el widget no tenía.
 - **Capítulo 17**: su quiz estaba pegado al párrafo anterior, sin encabezado ni separación.

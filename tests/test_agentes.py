@@ -64,6 +64,18 @@ class OrquestadorTests(unittest.TestCase):
         huerfanas = [h["fichero"] for h in todos if h["regla"] == "estructura/huerfana"]
         self.assertEqual(huerfanas, [], "Páginas sin enlaces entrantes: " + ", ".join(huerfanas))
 
+    def test_la_fecha_de_revision_sale_del_plugin(self):
+        """La fecha no se escribe a mano: la pone el plugin desde git.
+
+        La versión anterior de esta regla pedía un `## Última revisión` en
+        cada capítulo, que es pedir 38 fechas falsas en dos meses. Ahora se
+        comprueba que el plugin esté configurado y que el historial baste.
+        """
+        config = (RAIZ / "mkdocs.yml").read_text(encoding="utf-8")
+        self.assertIn("git-revision-date-localized", config)
+        self.assertIn("fetch-depth: 0", (RAIZ / ".github" / "workflows" / "deploy.yml").read_text(encoding="utf-8"))
+
+
     def test_un_agente_inventado_no_revienta(self):
         proceso = self._ejecutar("inexistente")
         self.assertNotEqual(proceso.returncode, 0)
