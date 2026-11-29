@@ -317,7 +317,6 @@ sequenceDiagram
 [Ir al Capítulo 20 — DevOps para frontend](20-devops.md){ .md-button .md-button--primary }
 [Volver al índice](../index.md){ .md-button }
 
-
 ---
 
 ## 🔐 Autenticación con JWT

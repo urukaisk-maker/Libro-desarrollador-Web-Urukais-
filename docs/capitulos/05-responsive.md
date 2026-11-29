@@ -364,7 +364,32 @@ Crea tantas columnas como quepan (mínimo 250px). **Cero media queries**.
 
 ---
 
-## 🧠 Quiz
+## 🧠 Pon a prueba tus conocimientos
+
+<div class="quiz" data-quiz="capitulo-5">
+<div class="quiz-question" data-answer="b">
+<p><strong>1.</strong> ¿Qué metaetiqueta es imprescindible para el responsive?</p>
+<button class="quiz-option" data-opt="a">A) meta charset</button>
+<button class="quiz-option" data-opt="b">B) meta viewport</button>
+<button class="quiz-option" data-opt="c">C) meta description</button>
+</div>
+<div class="quiz-question" data-answer="b">
+<p><strong>2.</strong> ¿Qué hace clamp(1rem, 4vw, 3rem)?</p>
+<button class="quiz-option" data-opt="a">A) Fija el tamaño en 1rem</button>
+<button class="quiz-option" data-opt="b">B) Escala entre 1rem y 3rem</button>
+<button class="quiz-option" data-opt="c">C) Elimina el tamaño</button>
+</div>
+<div class="quiz-question" data-answer="a">
+<p><strong>3.</strong> ¿Qué significa mobile-first?</p>
+<button class="quiz-option" data-opt="a">A) Diseñar primero para móvil</button>
+<button class="quiz-option" data-opt="b">B) Diseñar primero para escritorio</button>
+<button class="quiz-option" data-opt="c">C) Diseñar solo para móvil</button>
+</div>
+</div>
+
+---
+
+## 🧠 Quiz de repaso
 
 !!! question "Comprueba lo aprendido"
 
@@ -427,32 +452,6 @@ Crea tantas columnas como quepan (mínimo 250px). **Cero media queries**.
 ```
 
 Este fragmento muestra cómo combinar `clamp()`, variables CSS y la unidad `dvh` para evitar los errores mencionados.
-
-
----
-
-## 🧠 Pon a prueba tus conocimientos
-
-<div class="quiz" data-quiz="capitulo-5">
-<div class="quiz-question" data-answer="b">
-<p><strong>1.</strong> ¿Qué metaetiqueta es imprescindible para el responsive?</p>
-<button class="quiz-option" data-opt="a">A) meta charset</button>
-<button class="quiz-option" data-opt="b">B) meta viewport</button>
-<button class="quiz-option" data-opt="c">C) meta description</button>
-</div>
-<div class="quiz-question" data-answer="b">
-<p><strong>2.</strong> ¿Qué hace clamp(1rem, 4vw, 3rem)?</p>
-<button class="quiz-option" data-opt="a">A) Fija el tamaño en 1rem</button>
-<button class="quiz-option" data-opt="b">B) Escala entre 1rem y 3rem</button>
-<button class="quiz-option" data-opt="c">C) Elimina el tamaño</button>
-</div>
-<div class="quiz-question" data-answer="a">
-<p><strong>3.</strong> ¿Qué significa mobile-first?</p>
-<button class="quiz-option" data-opt="a">A) Diseñar primero para móvil</button>
-<button class="quiz-option" data-opt="b">B) Diseñar primero para escritorio</button>
-<button class="quiz-option" data-opt="c">C) Diseñar solo para móvil</button>
-</div>
-</div>
 
 ---
 

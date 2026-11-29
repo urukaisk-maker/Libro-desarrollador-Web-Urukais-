@@ -204,6 +204,52 @@ export default function BotonRefrescar() {
 !!! warning "El error más común"
     `Event handlers cannot be passed to Client Component props`. Ocurre cuando intentas pasar una función (como `onClick`) desde un Server Component a un Client Component. Las props que pasan de Server a Client deben ser **serializables** (números, strings, arrays, objetos planos). No funciones.
 
+### Ejemplo moderno (TypeScript)
+
+```tsx
+// app/products/page.tsx (Server Component)
+export default async function Page() {
+  const productos = await fetch('https://api.example.com/productos')
+    .then(r => r.json());
+
+  return (
+    <section>
+      <h1>Catálogo</h1>
+      {/* Pasamos datos tipados al componente cliente */}
+      <ListaProductos productos={productos} />
+    </section>
+  );
+}
+
+// app/products/ListaProductos.tsx (Client Component)
+"use client";
+import { useState } from 'react';
+
+interface Producto {
+  id: number;
+  nombre: string;
+  precio: number;
+}
+
+interface Props {
+  productos: Producto[];
+}
+
+export default function ListaProductos({ productos }: Props) {
+  const [seleccionado, setSeleccionado] = useState<Producto | null>(null);
+
+  return (
+    <ul>
+      {productos.map(p => (
+        <li key={p.id} onClick={() => setSeleccionado(p)}>
+          {p.nombre} - €{p.precio}
+        </li>
+      ))}
+    </ul>
+  );
+}
+```
+
 ---
 
 ## 🏗 Arquitectura recomendada
@@ -273,64 +319,32 @@ graph TD
     }
     ~~~
 
-## ⚠️ Errores comunes y ejemplo práctico
+## 🧠 Pon a prueba tus conocimientos
 
-### Errores habituales
-
-- **Olvidar `"use client"`** en componentes que usan hooks o acceso al DOM.
-- **Pasar funciones o clases** como props desde un Server Component; no son serializables y provocan errores en tiempo de ejecución.
-- **Intentar hacer fetch en un Client Component** sin `useEffect`; el código se ejecutará en el cliente y no aprovechará el renderizado en el servidor.
-- **Importar directamente un Server Component** dentro de un Client Component; la compilación fallará.
-
-### Ejemplo moderno (TypeScript)
-
-```tsx
-// app/products/page.tsx (Server Component)
-export default async function Page() {
-  const productos = await fetch('https://api.example.com/productos')
-    .then(r => r.json());
-
-  return (
-    <section>
-      <h1>Catálogo</h1>
-      {/* Pasamos datos tipados al componente cliente */}
-      <ListaProductos productos={productos} />
-    </section>
-  );
-}
-
-// app/products/ListaProductos.tsx (Client Component)
-"use client";
-import { useState } from 'react';
-
-interface Producto {
-  id: number;
-  nombre: string;
-  precio: number;
-}
-
-interface Props {
-  productos: Producto[];
-}
-
-export default function ListaProductos({ productos }: Props) {
-  const [seleccionado, setSeleccionado] = useState<Producto | null>(null);
-
-  return (
-    <ul>
-      {productos.map(p => (
-        <li key={p.id} onClick={() => setSeleccionado(p)}>
-          {p.nombre} - €{p.precio}
-        </li>
-      ))}
-    </ul>
-  );
-}
-```
+<div class="quiz" data-quiz="capitulo-32">
+<div class="quiz-question" data-answer="b">
+<p><strong>1.</strong> ¿Los Server Components se envían al bundle del navegador?</p>
+<button class="quiz-option" data-opt="a">A) Sí</button>
+<button class="quiz-option" data-opt="b">B) No</button>
+<button class="quiz-option" data-opt="c">C) Solo si son interactivos</button>
+</div>
+<div class="quiz-question" data-answer="a">
+<p><strong>2.</strong> ¿Para qué sirve use client?</p>
+<button class="quiz-option" data-opt="a">A) Marcar un componente como cliente</button>
+<button class="quiz-option" data-opt="b">B) Marcar un componente como servidor</button>
+<button class="quiz-option" data-opt="c">C) Eliminar un componente</button>
+</div>
+<div class="quiz-question" data-answer="b">
+<p><strong>3.</strong> ¿Puede un Client Component importar un Server Component?</p>
+<button class="quiz-option" data-opt="a">A) Sí, directamente</button>
+<button class="quiz-option" data-opt="b">B) No, pero puede recibirlo como children</button>
+<button class="quiz-option" data-opt="c">C) Sí, con lazy loading</button>
+</div>
+</div>
 
 ---
 
-## 🧠 Quiz
+## 🧠 Quiz de repaso
 
 !!! question "Comprueba lo aprendido"
 
@@ -362,32 +376,6 @@ export default function ListaProductos({ productos }: Props) {
 ---
 
 ➡️ Siguiente capítulo: [33 — Edge Computing](33-edge-computing.md)
-
-
----
-
-## 🧠 Pon a prueba tus conocimientos
-
-<div class="quiz" data-quiz="capitulo-32">
-<div class="quiz-question" data-answer="b">
-<p><strong>1.</strong> ¿Los Server Components se envían al bundle del navegador?</p>
-<button class="quiz-option" data-opt="a">A) Sí</button>
-<button class="quiz-option" data-opt="b">B) No</button>
-<button class="quiz-option" data-opt="c">C) Solo si son interactivos</button>
-</div>
-<div class="quiz-question" data-answer="a">
-<p><strong>2.</strong> ¿Para qué sirve use client?</p>
-<button class="quiz-option" data-opt="a">A) Marcar un componente como cliente</button>
-<button class="quiz-option" data-opt="b">B) Marcar un componente como servidor</button>
-<button class="quiz-option" data-opt="c">C) Eliminar un componente</button>
-</div>
-<div class="quiz-question" data-answer="b">
-<p><strong>3.</strong> ¿Puede un Client Component importar un Server Component?</p>
-<button class="quiz-option" data-opt="a">A) Sí, directamente</button>
-<button class="quiz-option" data-opt="b">B) No, pero puede recibirlo como children</button>
-<button class="quiz-option" data-opt="c">C) Sí, con lazy loading</button>
-</div>
-</div>
 
 ---
 

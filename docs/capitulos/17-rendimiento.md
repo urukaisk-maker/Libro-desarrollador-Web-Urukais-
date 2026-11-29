@@ -217,6 +217,11 @@ body {
 ```
 
 Con `size-adjust` al 107 % y los tres `*-override`, Arial ocupa casi lo mismo que Inter. El texto no salta: el CLS de la fuente se queda en 0.
+
+---
+
+## 🧠 Pon a prueba tus conocimientos
+
 <div class="quiz" data-quiz="capitulo-17">
 <div class="quiz-question" data-answer="b">
 <p><strong>1.</strong> ¿Qué mide LCP?</p>

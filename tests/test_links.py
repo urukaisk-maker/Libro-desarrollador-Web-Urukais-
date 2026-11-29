@@ -8,6 +8,7 @@ Excluye el contenido dentro de <pre>, <code> y <textarea>: esos fragmentos son
 ejemplos de código (rutas como "styles.css" o "app.js") y no recursos reales.
 """
 
+import json
 import re
 import unittest
 from pathlib import Path
@@ -62,6 +63,33 @@ class InternalLinksTests(unittest.TestCase):
             if '\\"' in html or "\\`" in html or "\\x27" in html:
                 offenders.append(str(page.relative_to(SITE)))
         self.assertEqual(offenders, [], "Escapado sin reparar en: " + ", ".join(offenders))
+
+    def test_jsonld_valido(self):
+        """Los datos estructurados tienen que ser JSON parseable.
+
+        El HTML del sitio sale minificado (`<script type=application/ld+json>`
+        sin comillas), así que la búsqueda no puede exigir comillas: en la
+        primera versión de esta comprobación no encontraba ni un bloque.
+        """
+        if not SITE.is_dir():
+            self.skipTest("Sin site/")
+        patron = re.compile(r"<script type=application/ld\+json>(.*?)</script>", re.S)
+        fallos = []
+        for pagina in sorted(SITE.rglob("*.html")):
+            for bloque in patron.findall(pagina.read_text(encoding="utf-8", errors="ignore")):
+                try:
+                    json.loads(bloque)
+                except json.JSONDecodeError as error:
+                    fallos.append(f"{pagina.relative_to(SITE)}: {error}")
+        self.assertEqual(fallos, [], "JSON-LD inválido: " + "; ".join(fallos[:3]))
+
+    def test_portada_tiene_datos_de_libro(self):
+        """Sin schema.org, Google trata el libro como una web cualquiera."""
+        if not SITE.is_dir():
+            self.skipTest("Sin site/")
+        portada = (SITE / "index.html").read_text(encoding="utf-8", errors="ignore")
+        self.assertIn('"@type": "Book"', portada.replace('"@type":"', '"@type": "'))
+        self.assertIn("BreadcrumbList", portada)
 
 
 if __name__ == "__main__":
