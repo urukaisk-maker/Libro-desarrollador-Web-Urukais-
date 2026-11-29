@@ -40,6 +40,22 @@ jobs:
         run: |
           python -m unittest discover -s tests -v
 
+      # Los tests de Python miran el HTML; estos pulsan los botones. Entre los
+      # dos fallos que se colaron a producción (82 botones de copiar sin
+      # listener, la respuesta del quiz en el HTML) sólo el segundo se detectaba
+      # así. El primero se veía en diez segundos abriendo la página.
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Instalar dependencias de navegador
+        run: npm install --no-audit --no-fund
+
+      - name: Comprobaciones de navegador
+        run: npm run verifica
+
       - name: Guardar el sitio generado
         uses: actions/upload-artifact@v4
         with:

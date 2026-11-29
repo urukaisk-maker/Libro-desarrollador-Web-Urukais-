@@ -306,6 +306,7 @@ extra_javascript:
   - assets/js/marcar-progreso.js
   - assets/js/share.js
   - assets/js/copiar-enlace.js
+  - assets/js/filtros-proyectos.js
   - assets/js/errata.js
   - assets/js/aviso-privacidad.js
 

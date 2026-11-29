@@ -23,6 +23,11 @@
 ## [Unreleased]
 
 ### 🆕 Añadido
+- **Comprobaciones de navegador (`npm run verifica`)**: suite en Node con jsdom que carga el `site/` construido, ejecuta los scripts del sitio y **pulsa los botones**. Los tests de Python leen el HTML y no ven nada de esto: 82 botones de «Copiar enlace» sin un solo listener y la respuesta del quiz escrita en el HTML pasaron por ahí sin que nadie chistara. Comprueba cuatro cosas: que copiar copia y lo confirma, que el quiz arranca al primer clic y no revela la respuesta, que la galería filtra, y que ningún `data-*` del proyecto se queda sin quien lo lea (registro cerrado: un gancho nuevo sin declarar hace fallar la suite). Corre en CI después de construir.
+- **Estilos de la galería de proyectos de lectores**: `proyectos-lectores.md` se escribió entera en HTML dentro de un `.md` y nunca tuvo CSS. Las seis tarjetas salían como bloques de texto pegados y el formulario de envío como campos sueltos a ancho completo. Ahora hay rejilla, tarjetas con borde y sombra, etiquetas de tecnología y formulario en una columna decente.
+
+### 🐛 Corregido
+- **Los filtros de la galería de proyectos no hacían nada**: siete botones «Filtrar por nivel» sin script ni CSS que los atendiera. Se pulsaban y la página se quedaba igual. Ahora `filtros-proyectos.js` lee el nivel del texto de cada tarjeta (no hay dato duplicado que mantener), esconde el resto, marca el botón activo con `aria-pressed` y anuncia cuántos proyectos quedan.
 - **Fecha de última revisión real en las 125 páginas**: `mkdocs-git-revision-date-localized-plugin` la saca del último commit de cada fichero y muestra «Última actualización» y «Creado» al pie. `ci.yml` y `qa-pr.yml` pasan a `fetch-depth: 0` para que el plugin vea el historial completo; sin eso pondría la fecha del build en todas.
 - `enable_git_follow`: si un fichero se movió de sitio, la fecha de creación sigue el renombrado. Por eso un capítulo puede decir «creado en octubre» y tener commits de hoy: se creó en octubre.
 - La antigua regla `capitulo/fecha` pedía un `## Última revisión` escrito a mano en cada capítulo. Ahora comprueba que el plugin esté configurado, y el `qa` avisa **una sola vez** si el clon es superficial (`fechas/historial`) en lugar de 38 veces.

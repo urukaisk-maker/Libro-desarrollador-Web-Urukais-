@@ -1,3 +1,6 @@
+# Dependencias de Node (jsdom, sólo para las pruebas de navegador)
+node_modules/
+
 # Entornos virtuales
 .venv/
 venv/
