@@ -14625,9 +14625,6 @@ git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </
 <button class="quiz-option" data-opt="c">C) Empaqueta la app y sus dependencias en un contenedor</button>
 </div>
 </div>
-<div class="chapter-complete-wrapper">
-<button class="chapter-complete-btn" data-chapter="N">✅ He completado este capítulo</button>
-</div>
 <hr/>
 <h2 id="capitulos-20-devops-resumen">🧾 Resumen<a class="headerlink" href="#capitulos-20-devops-resumen" title="Permanent link">¶</a></h2>
 <p>Lo que te llevas de este capítulo:</p>
@@ -31133,6 +31130,9 @@ Si has llegado al final, entra en el **Hall of Fame** y comparte tu logro con la
 <summary>¿Cómo se calcula el porcentaje?</summary>
 <p>Según el número de logros desbloqueados sobre el total (23 logros). El anillo circular se actualiza automáticamente.</p>
 </details>
+<!-- logros.js se carga en TODAS las páginas (extra_javascript) y no solo aquí:
+     si solo estuviera en esta página, el certificado —que vive en otra— nunca
+     podría leer el progreso y sería imposible de emitir. -->
 <script src="../javascripts/logros.js"></script>
 <script src="../javascripts/logros-page.js"></script></div></body></html></section><section class="print-page" heading-number="6.2" id="hall-of-fame"><html><head>
 <script type="text/javascript">
@@ -35258,6 +35258,9 @@ document.addEventListener("DOMContentLoaded", function () {
 <script src="../javascripts/landing.js"></script>
 <script src="../javascripts/music-search.js"></script>
 <script src="../assets/js/certificado.js"></script>
+<script src="../javascripts/logros.js"></script>
+<script src="../assets/js/progreso.js"></script>
+<script src="../assets/js/marcar-progreso.js"></script>
 <script src="../assets/js/share.js"></script>
 <script src="../assets/js/errata.js"></script>
 <script src="../assets/js/aviso-privacidad.js"></script>

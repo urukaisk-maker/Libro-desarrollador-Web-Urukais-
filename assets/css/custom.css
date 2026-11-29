@@ -2442,7 +2442,7 @@ label.md-header__button[for="__drawer"] {
 /* ============================================
    CONTROLES DE CAPÍTULO, FILTROS Y TOAST LOGROS
    ============================================ */
-.uru-cap-completar {
+.uru-marcar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2455,13 +2455,13 @@ label.md-header__button[for="__drawer"] {
   background: var(--md-code-bg-color, rgba(148, 163, 184, 0.08));
 }
 
-.uru-cap-completar__texto {
+.uru-marcar__texto {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
 }
 
-.uru-cap-completar__texto span {
+.uru-marcar__texto span {
   font-size: 0.85rem;
   opacity: 0.82;
 }
