@@ -225,8 +225,18 @@
   // ─────────────────────────────────────────────────────────
   // 5. AI EXPLAIN en bloques de código (solo capítulos)
   // ─────────────────────────────────────────────────────────
+  var AI_EXPLAIN_ACTIVO = false;
+  var AI_URL = 'https://urukais-ai-proxy.urukaisk.workers.dev';
+
   function initAiExplain() {
     if (window.location.pathname.indexOf('/capitulos/') === -1) return;
+
+    // ⛔ Desactivado el 29/11/2026: el proxy de IA
+    // (urukais-ai-proxy.urukaisk.workers.dev) no responde, así que el botón
+    // solo producía "Error: Failed to fetch" en cada bloque de código de los
+    // 38 capítulos. Se vuelve a activar cambiando AI_EXPLAIN_ACTIVO a true y
+    // apuntando AI_URL a un endpoint que funcione.
+    if (!AI_EXPLAIN_ACTIVO) return;
 
     document.querySelectorAll('.highlight').forEach(function (block) {
       if (block.querySelector('.ai-explain-btn')) return;
@@ -247,7 +257,7 @@
         btn.textContent = '⏳ Pensando...';
         btn.disabled = true;
 
-        fetch('https://urukais-ai-proxy.urukaisk.workers.dev', {
+        fetch(AI_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ prompt: 'Explica este código de forma clara y breve en español:\n\n' + codigo })
