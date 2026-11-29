@@ -125,6 +125,15 @@ class BuiltSiteSmokeTests(unittest.TestCase):
 
         # Y en la fuente: sin esto, el test solo vigila el último build y un
         # cambio en docs/index.md pasaría desapercibido hasta reconstruir.
+        # La prosa de la portada también cuenta: dijo «4 apéndices» en tres
+        # sitios distintos mientras la tabla ya decía 3.
+        for ruta in (ROOT / "docs" / "index.md", ROOT / "README.md"):
+            prosa = ruta.read_text(encoding="utf-8")
+            self.assertNotIn("4 apéndices", prosa, f"{ruta.name} sigue diciendo 4 apéndices")
+            self.assertNotIn("cuatro apéndices", prosa, f"{ruta.name} sigue diciendo cuatro apéndices")
+            self.assertNotIn("30 ejercicios", prosa, f"{ruta.name} sigue diciendo 30 ejercicios")
+            self.assertNotIn("14 diagramas Mermaid", prosa, f"{ruta.name} sigue diciendo 14 diagramas")
+
         fuente = (ROOT / "docs" / "index.md").read_text(encoding="utf-8")
         fila = re.search(r"\|\s*\*\*Diagramas Mermaid\*\*\s*\|\s*(\d+)\s*\|", fuente)
         self.assertIsNotNone(fila, "Falta la fila de diagramas en docs/index.md")

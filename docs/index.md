@@ -204,7 +204,7 @@ El manual abierto para aprender desarrollo web en español, desde los fundamento
 
 ### ✨ Características principales
 
-* **Contenido estructurado:** 38 capítulos en 7 niveles, 38 ejercicios comentados, 5 retos semanales y 4 apéndices (glosario, hojas de referencia rápida y recursos por nivel).
+* **Contenido estructurado:** 38 capítulos en 7 niveles, 38 ejercicios comentados, 5 retos semanales y 3 apéndices (glosario, chuletas rápidas y recursos por nivel).
 * **Práctica interactiva:** cuestionarios al final de cada capítulo, editores en vivo de HTML, CSS y JavaScript, y laboratorios Node.js en **StackBlitz**.
 * **Progreso y certificación:** sistema de logros, seguimiento de avance y generación de certificado en **PDF**.
 * **Proyectos guiados:** recorridos paso a paso (Lista de Tareas, Portfolio, proyecto *El Niño*, entre otros).
