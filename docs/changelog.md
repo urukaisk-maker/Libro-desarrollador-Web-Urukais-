@@ -22,6 +22,12 @@
 
 ## [Unreleased]
 
+### 🆕 Añadido
+- **Ocho ejercicios resueltos nuevos (31–38)**: Testing E2E con Playwright y Page Object, Server Components con el filtro en la URL, middleware edge con `Vary` y plan B, Dockerfile multi-stage de 28 MB con healthcheck, GraphQL con DataLoader contra el N+1, micro-frontends que sobreviven a la caída del remoto, RAG con salida estructurada y CSP con nonce más SSRF con lista blanca. Con objetivo, solución comentada, conceptos clave, retos extra y errores frecuentes, como los 30 anteriores.
+- **Ejercicio 33 estaba vacío**: tenía el encabezado `## 🧪 Ejercicio práctico` y nada debajo. Ahora tiene enunciado, pista y solución.
+- Los ocho capítulos de la última tanda enlazan su ejercicio resuelto desde el propio capítulo.
+- `mkdocs.yml`: bloque «Ejercicios (31–38)» en el menú y contador del sitio actualizado a 38 en índice, FAQ, roadmap, certificado y contribuir.
+
 ### 🐛 Corregido
 - **Código generador pegado en 5 páginas** (Retos, Diagramas, Entrevistas, Hall of Fame y Retos de la comunidad): al final de cada fichero quedó el script de Python que las generó (`open('docs/...').write(contenido)`), y se publicaba como texto en la web.
 - **Página imprimible rota**: `mkdocs-print-site-plugin` no resuelve los enlaces "¶" ni los botones de Material. Sus 114 anclas apuntaban a IDs inexistentes y además generaba 1 etiqueta corrupta (`<h2 iapendientes-...>`), porque su función `update_anchor_ids()` sustituye el ID dentro de `id=` cuando el ID tiene una sola letra. Nuevo hook `hooks/print_page_anclas.py` que repara los IDs y reescribe 114 anclas + 47 enlaces a páginas. Verificado: 0 anclas rotas en las 1.612 de la página imprimible.

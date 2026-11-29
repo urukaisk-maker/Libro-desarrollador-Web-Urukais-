@@ -72,7 +72,7 @@
     - Un quiz interactivo
     - En algunos casos, un proyecto guiado
 
-    Además, tienes la sección de [Ejercicios resueltos](ejercicios/index.md) con más de 30 soluciones comentadas.
+    Además, tienes la sección de [Ejercicios resueltos](ejercicios/index.md) con 38 soluciones comentadas, una por capítulo.
 
 ---
 

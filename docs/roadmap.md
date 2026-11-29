@@ -27,7 +27,7 @@ Todo lo que ya está disponible en el libro:
 ### Contenido
 - [x] **Rutas de aprendizaje guiadas**: 30 días, cambio a frontend, full-stack y por proyecto
 - [x] **38 capítulos** organizados en 7 niveles
-- [x] **30 ejercicios resueltos** con soluciones comentadas
+- [x] **38 ejercicios resueltos** con soluciones comentadas
 - [x] **33 diagramas Mermaid** de arquitectura y flujo
 - [x] **5 retos semanales** con validación automática
 - [x] **Glosario** con ~90 términos

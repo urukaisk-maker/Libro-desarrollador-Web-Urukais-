@@ -277,6 +277,18 @@ async function preguntarStreaming(prompt) {
 
 En el backend, la ruta `/api/ia` debe añadir la API key y reenviar la respuesta del modelo como *stream* para que el cliente pueda procesarla sin bloquear la interfaz.
 
+## 🧪 Ejercicio práctico
+
+!!! example "Un asistente que no inventa"
+    Monta un endpoint que responda solo con tus documentos y devuelva `respuesta: null` cuando no haya contexto.
+
+    La clave de API vive en el servidor, y la respuesta sale en JSON estructurado, no en texto libre.
+
+!!! tip "Solución completa"
+    El ejercicio resuelto paso a paso está en **[Ejercicio 37 — Un asistente que no inventa](../ejercicios/37-ia-generativa.md)**: solución comentada, conceptos clave, retos extra y los errores que se cometen siempre.
+
+---
+
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-37">

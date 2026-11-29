@@ -26,7 +26,7 @@ Contribuir a un proyecto open source tiene muchos beneficios:
     La página [**Tu primera contribución en 15 minutos**](contribuir-primera-vez.md) tiene el camino corto: una errata, un enlace roto o una propuesta de ejercicio, con los comandos copiables y el mensaje de commit ya escrito.
 
 !!! tip "¿Quieres promocionar el libro?"
-    Tienes un [póster listo para compartir](#promocionar-el-libro) al final de esta página: una imagen de 1080 × 1350 con código QR, pensada para enviar por WhatsApp, Telegram o mailing.
+    Tienes un [póster listo para compartir](#poster-promocional) al final de esta página: una imagen de 1080 × 1350 con código QR, pensada para enviar por WhatsApp, Telegram o mailing.
 
 ## 🎯 Formas de contribuir
 

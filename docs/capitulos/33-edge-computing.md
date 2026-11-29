@@ -165,6 +165,17 @@ graph TD
 
 ## 🧪 Ejercicio práctico
 
+!!! example "Redirigir por país sin romper nada"
+    Escribe un middleware edge que redirija a `/es`, `/en` o `/fr` según la cabecera `cf-ipcountry`, que respete el idioma si ya viene en la URL y que no toque los assets.
+
+    ??? success "Pista"
+        La cabecera la pone el proveedor: no hace falta geolocalizar la IP. Y antes de redirigir, comprueba si el primer segmento de la ruta **ya es** un idioma.
+
+!!! tip "Solución completa"
+    El ejercicio resuelto, con la matriz de casos y el plan B para cuando el edge falla, está en **[Ejercicio 33 — Edge Computing](../ejercicios/33-edge-computing.md)**.
+
+---
+
 ## 🏗️ Buenas prácticas y errores comunes
 
 En este apartado te mostraremos algunas buenas prácticas para trabajar con Edge Functions y los errores más frecuentes que suelen surgir en la práctica.

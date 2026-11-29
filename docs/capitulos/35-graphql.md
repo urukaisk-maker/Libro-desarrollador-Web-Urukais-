@@ -308,6 +308,18 @@ console.log("Servidor en " + url);
 
 ---
 
+## 🧪 Ejercicio práctico
+
+!!! example "Un listado sin N+1"
+    Diseña el schema de una tienda con `Producto`, `Categoria` y `Pedido`, y resuelve `Pedido.productos` sin lanzar una consulta por pedido.
+
+    El objetivo: 2 consultas a la base de datos para 50 pedidos. Si salen 51, tienes N+1.
+
+!!! tip "Solución completa"
+    El ejercicio resuelto paso a paso está en **[Ejercicio 35 — Un listado sin N+1](../ejercicios/35-graphql.md)**: solución comentada, conceptos clave, retos extra y los errores que se cometen siempre.
+
+---
+
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-35">

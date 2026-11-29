@@ -39,7 +39,7 @@ No hace falta clonar nada. En la página del capítulo en el sitio hay un icono 
 ```text
 docs/
 ├── capitulos/       ← los 38 capítulos (02-html-basico.md, 15-typescript.md…)
-├── ejercicios/      ← los 30 ejercicios
+├── ejercicios/      ← los 38 ejercicios
 ├── proyectos/       ← los proyectos guiados
 └── apendices/       ← glosario, chuletas, recursos
 ```

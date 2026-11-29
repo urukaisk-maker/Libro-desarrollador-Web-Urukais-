@@ -194,6 +194,18 @@ npm audit fix
 
 ---
 
+## 🧪 Ejercicio práctico
+
+!!! example "Endurece tu propia web"
+    Aplica una CSP con nonce sin `unsafe-inline`, audita las dependencias en CI y escribe un proxy con lista blanca de destinos.
+
+    El proxy no puede seguir redirecciones: un 302 puede llevar a `169.254.169.254`.
+
+!!! tip "Solución completa"
+    El ejercicio resuelto paso a paso está en **[Ejercicio 38 — Endurece tu propia web](../ejercicios/38-seguridad-avanzada.md)**: solución comentada, conceptos clave, retos extra y los errores que se cometen siempre.
+
+---
+
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-38">
