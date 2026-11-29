@@ -195,23 +195,23 @@ Los **slots** permiten inyectar contenido desde fuera del componente.
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-21">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué nombre debe tener un Custom Element?</p>
 <button class="quiz-option" data-opt="a">A) Debe empezar por mayúscula</button>
-<button class="quiz-option" data-opt="b">B) Debe contener un guion</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) Debe contener un guion</button>
 <button class="quiz-option" data-opt="c">C) Debe terminar en -element</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué encapsula el Shadow DOM?</p>
-<button class="quiz-option" data-opt="a">A) Estilos y markup del componente</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) Estilos y markup del componente</button>
 <button class="quiz-option" data-opt="b">B) Solo los estilos</button>
 <button class="quiz-option" data-opt="c">C) Solo los scripts</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué elemento permite inyectar contenido externo?</p>
 <button class="quiz-option" data-opt="a">A) &lt;inject&gt;</button>
 <button class="quiz-option" data-opt="b">B) &lt;content&gt;</button>
-<button class="quiz-option" data-opt="c">C) &lt;slot&gt;</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) &lt;slot&gt;</button>
 </div>
 </div>
 

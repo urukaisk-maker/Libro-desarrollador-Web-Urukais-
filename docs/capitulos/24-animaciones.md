@@ -264,23 +264,23 @@ No todas las propiedades CSS se animan igual de rápido:
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-24">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué propiedades CSS son más eficientes de animar?</p>
 <button class="quiz-option" data-opt="a">A) width y height</button>
-<button class="quiz-option" data-opt="b">B) transform y opacity</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) transform y opacity</button>
 <button class="quiz-option" data-opt="c">C) top y left</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué librería es la más potente para animaciones?</p>
-<button class="quiz-option" data-opt="a">A) GSAP</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) GSAP</button>
 <button class="quiz-option" data-opt="b">B) jQuery</button>
 <button class="quiz-option" data-opt="c">C) Bootstrap</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué API nativa permite animar con JavaScript?</p>
 <button class="quiz-option" data-opt="a">A) Canvas</button>
 <button class="quiz-option" data-opt="b">B) SVG</button>
-<button class="quiz-option" data-opt="c">C) Web Animations API</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) Web Animations API</button>
 </div>
 </div>
 

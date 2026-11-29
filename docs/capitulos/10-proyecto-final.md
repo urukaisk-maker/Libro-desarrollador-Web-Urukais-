@@ -406,15 +406,15 @@ Asegúrate de revisar estos puntos antes de publicar.
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-10">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué debe incluir un portfolio profesional?</p>
 <button class="quiz-option" data-opt="a">A) Solo una foto y un email</button>
-<button class="quiz-option" data-opt="b">B) Hero, sobre mí, proyectos, habilidades y contacto</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) Hero, sobre mí, proyectos, habilidades y contacto</button>
 <button class="quiz-option" data-opt="c">C) Solo los proyectos</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué hosting es ideal para un portfolio estático?</p>
-<button class="quiz-option" data-opt="a">A) GitHub Pages o Netlify</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) GitHub Pages o Netlify</button>
 <button class="quiz-option" data-opt="b">B) AWS EC2</button>
 <button class="quiz-option" data-opt="c">C) Un servidor físico propio</button>
 </div>

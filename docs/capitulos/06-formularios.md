@@ -194,23 +194,23 @@ Cuando el usuario envía el formulario, el navegador valida y muestra un mensaje
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-6">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Cómo se asocia un label con un input?</p>
 <button class="quiz-option" data-opt="a">A) Con el atributo name</button>
-<button class="quiz-option" data-opt="b">B) Con el atributo for del label y el id del input</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) Con el atributo for del label y el id del input</button>
 <button class="quiz-option" data-opt="c">C) No se pueden asociar</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué tipo de input valida automáticamente un email?</p>
-<button class="quiz-option" data-opt="a">A) type="email"</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) type="email"</button>
 <button class="quiz-option" data-opt="b">B) type="text"</button>
 <button class="quiz-option" data-opt="c">C) type="mail"</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué atributo hace que un campo sea obligatorio?</p>
 <button class="quiz-option" data-opt="a">A) mandatory</button>
 <button class="quiz-option" data-opt="b">B) force</button>
-<button class="quiz-option" data-opt="c">C) required</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) required</button>
 </div>
 </div>
 

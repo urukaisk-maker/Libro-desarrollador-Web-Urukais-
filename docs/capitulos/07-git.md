@@ -234,23 +234,23 @@ Hasta ahora, cambiar el nombre o el avatar obligaba a abrir un issue.
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-7">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué comando crea un commit?</p>
 <button class="quiz-option" data-opt="a">A) git add</button>
-<button class="quiz-option" data-opt="b">B) git commit -m "mensaje"</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) git commit -m "mensaje"</button>
 <button class="quiz-option" data-opt="c">C) git push</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué comando crea y cambia a una rama nueva?</p>
-<button class="quiz-option" data-opt="a">A) git checkout -b nombre</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) git checkout -b nombre</button>
 <button class="quiz-option" data-opt="b">B) git branch nombre</button>
 <button class="quiz-option" data-opt="c">C) git merge nombre</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué comando sube los cambios al repositorio remoto?</p>
 <button class="quiz-option" data-opt="a">A) git pull</button>
 <button class="quiz-option" data-opt="b">B) git commit</button>
-<button class="quiz-option" data-opt="c">C) git push</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) git push</button>
 </div>
 </div>
 

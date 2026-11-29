@@ -221,23 +221,23 @@ npm audit fix
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-26">
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué ataque inyecta JavaScript en la web?</p>
-<button class="quiz-option" data-opt="a">A) XSS</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) XSS</button>
 <button class="quiz-option" data-opt="b">B) CSRF</button>
 <button class="quiz-option" data-opt="c">C) MITM</button>
 </div>
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué propiedad de cookie evita CSRF?</p>
 <button class="quiz-option" data-opt="a">A">HttpOnly</button>
-<button class="quiz-option" data-opt="b">B) SameSite=Strict</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) SameSite=Strict</button>
 <button class="quiz-option" data-opt="c">C) Secure</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué cabecera restringe qué recursos puede cargar una página?</p>
 <button class="quiz-option" data-opt="a">A) CORS</button>
 <button class="quiz-option" data-opt="b">B) HSTS</button>
-<button class="quiz-option" data-opt="c">C) CSP</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) CSP</button>
 </div>
 </div>
 

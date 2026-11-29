@@ -258,23 +258,23 @@ if ('serviceWorker' in navigator) {
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-22">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué archivo define cómo se instala una PWA?</p>
 <button class="quiz-option" data-opt="a">A) service-worker.js</button>
-<button class="quiz-option" data-opt="b">B) manifest.json</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) manifest.json</button>
 <button class="quiz-option" data-opt="c">C) index.html</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué permite que una PWA funcione offline?</p>
-<button class="quiz-option" data-opt="a">A) El Service Worker</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) El Service Worker</button>
 <button class="quiz-option" data-opt="b">B) El manifest</button>
 <button class="quiz-option" data-opt="c">C) El HTML</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué estrategia devuelve caché y actualiza en segundo plano?</p>
 <button class="quiz-option" data-opt="a">A) Cache first</button>
 <button class="quiz-option" data-opt="b">B) Network first</button>
-<button class="quiz-option" data-opt="c">C) Stale while revalidate</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) Stale while revalidate</button>
 </div>
 </div>
 

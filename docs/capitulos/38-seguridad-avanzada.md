@@ -209,23 +209,23 @@ npm audit fix
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-38">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué ataque hace que el servidor haga peticiones internas?</p>
 <button class="quiz-option" data-opt="a">A) XSS</button>
-<button class="quiz-option" data-opt="b">B) SSRF</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) SSRF</button>
 <button class="quiz-option" data-opt="c">C) CSRF</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué cabecera restringe qué recursos puede cargar una página?</p>
-<button class="quiz-option" data-opt="a">A) Content-Security-Policy</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) Content-Security-Policy</button>
 <button class="quiz-option" data-opt="b">B) Access-Control-Allow-Origin</button>
 <button class="quiz-option" data-opt="c">C) X-Frame-Options</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Dónde NO debes guardar secretos?</p>
 <button class="quiz-option" data-opt="a">A) En variables de entorno</button>
 <button class="quiz-option" data-opt="b">B) En un secrets manager</button>
-<button class="quiz-option" data-opt="c">C">En el código del frontend</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C">En el código del frontend</button>
 </div>
 </div>
 

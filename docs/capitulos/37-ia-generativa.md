@@ -292,23 +292,23 @@ En el backend, la ruta `/api/ia` debe añadir la API key y reenviar la respuesta
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-37">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué es un LLM?</p>
 <button class="quiz-option" data-opt="a">A) Un tipo de base de datos</button>
-<button class="quiz-option" data-opt="b">B) Un modelo de lenguaje grande</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) Un modelo de lenguaje grande</button>
 <button class="quiz-option" data-opt="c">C) Un framework de UI</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Dónde debes poner la API key?</p>
-<button class="quiz-option" data-opt="a">A) En el backend</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) En el backend</button>
 <button class="quiz-option" data-opt="b">B) En el frontend</button>
 <button class="quiz-option" data-opt="c">C) En el HTML</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué es una alucinación de IA?</p>
 <button class="quiz-option" data-opt="a">A) Un error de red</button>
 <button class="quiz-option" data-opt="b">B) Un fallo de CSS</button>
-<button class="quiz-option" data-opt="c">C">Información inventada que suena plausible</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C">Información inventada que suena plausible</button>
 </div>
 </div>
 

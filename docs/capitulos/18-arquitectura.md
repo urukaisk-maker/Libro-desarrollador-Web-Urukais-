@@ -235,23 +235,23 @@ Con esta estructura, cada feature tiene sus componentes, hooks y lógica de nego
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-18">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué estructura de carpetas agrupa por funcionalidad?</p>
 <button class="quiz-option" data-opt="a">A) Layer-first</button>
-<button class="quiz-option" data-opt="b">B) Feature-first</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) Feature-first</button>
 <button class="quiz-option" data-opt="c">C) Flat</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué componente solo recibe props y renderiza UI?</p>
-<button class="quiz-option" data-opt="a">A) Componente de presentación</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) Componente de presentación</button>
 <button class="quiz-option" data-opt="b">B) Componente contenedor</button>
 <button class="quiz-option" data-opt="c">C) Componente de orden superior</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué herramienta es ideal para estado del servidor?</p>
 <button class="quiz-option" data-opt="a">A) Redux</button>
 <button class="quiz-option" data-opt="b">B) Context API</button>
-<button class="quiz-option" data-opt="c">C) TanStack Query</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) TanStack Query</button>
 </div>
 </div>
 

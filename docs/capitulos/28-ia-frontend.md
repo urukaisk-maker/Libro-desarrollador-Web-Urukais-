@@ -209,23 +209,23 @@ const predictions = await model.detect(image);
 ```
 
 <div class="quiz" data-quiz="capitulo-28">
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué librería de Google permite ejecutar ML en el navegador?</p>
-<button class="quiz-option" data-opt="a">A) TensorFlow.js</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) TensorFlow.js</button>
 <button class="quiz-option" data-opt="b">B) PyTorch</button>
 <button class="quiz-option" data-opt="c">C) Scikit-learn</button>
 </div>
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué modelo detecta objetos en imágenes?</p>
 <button class="quiz-option" data-opt="a">A) BERT</button>
-<button class="quiz-option" data-opt="b">B) COCO-SSD</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) COCO-SSD</button>
 <button class="quiz-option" data-opt="c">C) GPT-4</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Dónde NO debes poner una API key?</p>
 <button class="quiz-option" data-opt="a">A) En el backend</button>
 <button class="quiz-option" data-opt="b">B) En variables de entorno</button>
-<button class="quiz-option" data-opt="c">C">En el código del frontend</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C">En el código del frontend</button>
 </div>
 </div>
 

@@ -256,23 +256,23 @@ dist
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-34">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué es una imagen Docker?</p>
 <button class="quiz-option" data-opt="a">A) Un contenedor en ejecución</button>
-<button class="quiz-option" data-opt="b">B) Una plantilla de solo lectura con la app</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) Una plantilla de solo lectura con la app</button>
 <button class="quiz-option" data-opt="c">C) Un archivo de configuración</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué ventaja tiene el multi-stage build?</p>
-<button class="quiz-option" data-opt="a">A) Imagen final mucho más pequeña</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) Imagen final mucho más pequeña</button>
 <button class="quiz-option" data-opt="b">B">Más velocidad de build</button>
 <button class="quiz-option" data-opt="c">C) Más seguridad</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué herramienta orquesta varios contenedores?</p>
 <button class="quiz-option" data-opt="a">A) Dockerfile</button>
 <button class="quiz-option" data-opt="b">B) Kubernetes</button>
-<button class="quiz-option" data-opt="c">C) Docker Compose</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) Docker Compose</button>
 </div>
 </div>
 

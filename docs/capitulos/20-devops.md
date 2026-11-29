@@ -236,23 +236,23 @@ git push origin v1.0.0
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-20">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué significa CI en CI/CD?</p>
 <button class="quiz-option" data-opt="a">A) Code Inspector</button>
-<button class="quiz-option" data-opt="b">B) Continuous Integration</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) Continuous Integration</button>
 <button class="quiz-option" data-opt="c">C) Cloud Infrastructure</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué herramienta se usa para automatizar despliegues en GitHub?</p>
-<button class="quiz-option" data-opt="a">A) GitHub Actions</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) GitHub Actions</button>
 <button class="quiz-option" data-opt="b">B) GitHub Pages</button>
 <button class="quiz-option" data-opt="c">C) GitHub Issues</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué hace Docker?</p>
 <button class="quiz-option" data-opt="a">A) Minifica el código</button>
 <button class="quiz-option" data-opt="b">B) Ejecuta tests</button>
-<button class="quiz-option" data-opt="c">C) Empaqueta la app y sus dependencias en un contenedor</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) Empaqueta la app y sus dependencias en un contenedor</button>
 </div>
 </div>
 

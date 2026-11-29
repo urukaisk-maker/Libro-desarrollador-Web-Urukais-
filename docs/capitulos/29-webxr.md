@@ -178,23 +178,23 @@ renderer.setAnimationLoop(animar);
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-29">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué permite WebXR?</p>
 <button class="quiz-option" data-opt="a">A) Crear apps nativas de VR</button>
-<button class="quiz-option" data-opt="b">B) Crear experiencias VR/AR en el navegador</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) Crear experiencias VR/AR en el navegador</button>
 <button class="quiz-option" data-opt="c">C) Editar vídeos 360</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué librería 3D es la más popular para WebXR?</p>
-<button class="quiz-option" data-opt="a">A) Three.js</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) Three.js</button>
 <button class="quiz-option" data-opt="b">B) jQuery</button>
 <button class="quiz-option" data-opt="c">C) Bootstrap</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué framework permite crear VR con HTML declarativo?</p>
 <button class="quiz-option" data-opt="a">A) React</button>
 <button class="quiz-option" data-opt="b">B) Vue</button>
-<button class="quiz-option" data-opt="c">C) A-Frame</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) A-Frame</button>
 </div>
 </div>
 

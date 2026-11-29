@@ -313,21 +313,21 @@ console.log(sumar(2, 3));
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-13">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué sistema de módulos usa import/export?</p>
 <button class="quiz-option" data-opt="a">A) CommonJS</button>
-<button class="quiz-option" data-opt="b">B) ES Modules</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) ES Modules</button>
 <button class="quiz-option" data-opt="c">C) AMD</button>
 </div>
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué bundler es más rápido en desarrollo?</p>
 <button class="quiz-option" data-opt="a">A) webpack</button>
-<button class="quiz-option" data-opt="b">B) Vite</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) Vite</button>
 <button class="quiz-option" data-opt="c">C) Rollup</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué es tree-shaking?</p>
-<button class="quiz-option" data-opt="a">A) Eliminar código no usado</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) Eliminar código no usado</button>
 <button class="quiz-option" data-opt="b">B) Minificar el código</button>
 <button class="quiz-option" data-opt="c">C) Dividir el bundle</button>
 </div>

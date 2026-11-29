@@ -220,6 +220,37 @@ class BuiltSiteSmokeTests(unittest.TestCase):
         css = (SITE / "assets" / "css" / "share.css").read_text(encoding="utf-8")
         self.assertIn(".share-btn.copied", css)
 
+    def test_el_quiz_no_revela_la_respuesta_en_el_html(self):
+        """`data-answer="b"` resolvía el quiz sin pensar, y sin abrir la consola.
+
+        Basta con «ver código fuente» o inspeccionar el elemento: la letra
+        correcta estaba escrita al lado de la pregunta. Ahora la marca vive en
+        la propia opción (`data-correct`), que es lo que un widget de quiz hace
+        normalmente, y el script la deduce de ahí.
+
+        Los desplegables «??? success» NO se tocan: hay 34 preguntas que solo
+        existen ahí y son contenido del libro, no un duplicado del widget.
+        """
+        capitulos = list(SITE.glob("capitulos/*/index.html"))
+        self.assertGreater(len(capitulos), 30)
+
+        con_quiz = 0
+        for pagina in capitulos:
+            html = pagina.read_text(encoding="utf-8")
+            if "quiz-question" not in html:
+                continue
+            con_quiz += 1
+            with self.subTest(pagina=pagina.parent.name):
+                self.assertNotIn(
+                    "data-answer",
+                    html,
+                    "La respuesta correcta vuelve a estar escrita en el HTML",
+                )
+                if "quiz-option" in html:
+                    self.assertIn("data-correct", html, "Ninguna opción marcada como correcta")
+
+        self.assertGreater(con_quiz, 30, "Se esperaban quizzes en casi todos los capítulos")
+
     def test_404_page_is_not_empty(self):
         page = (SITE / "404.html").read_text(encoding="utf-8")
         self.assertIn("Página no encontrada", page)

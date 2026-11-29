@@ -263,21 +263,21 @@ button:focus-visible { outline: 2px solid #6a5acd; outline-offset: 2px; }
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-3">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué propiedad activa Flexbox en un contenedor?</p>
 <button class="quiz-option" data-opt="a">A) display: grid</button>
-<button class="quiz-option" data-opt="b">B) display: flex</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) display: flex</button>
 <button class="quiz-option" data-opt="c">C) flex: 1</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué hace box-sizing: border-box?</p>
 <button class="quiz-option" data-opt="a">A) Añade un borde</button>
 <button class="quiz-option" data-opt="b">B) Elimina el padding</button>
-<button class="quiz-option" data-opt="c">C) El width incluye padding y border</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) El width incluye padding y border</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué modelo de layout es bidimensional?</p>
-<button class="quiz-option" data-opt="a">A) Grid</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) Grid</button>
 <button class="quiz-option" data-opt="b">B) Flexbox</button>
 <button class="quiz-option" data-opt="c">C) Float</button>
 </div>

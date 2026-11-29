@@ -250,21 +250,21 @@ form.addEventListener('submit', (e) => {
 </style>
 
 <div class="quiz" data-quiz="capitulo-4">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué diferencia hay entre <code>let</code> y <code>const</code>?</p>
 <button class="quiz-option" data-opt="a">A) let es para números, const para texto</button>
-<button class="quiz-option" data-opt="b">B) const no se puede reasignar, let sí</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) const no se puede reasignar, let sí</button>
 <button class="quiz-option" data-opt="c">C) No hay diferencia</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué método añade un elemento al final de un array?</p>
 <button class="quiz-option" data-opt="a">A) append</button>
 <button class="quiz-option" data-opt="b">B) add</button>
-<button class="quiz-option" data-opt="c">C) push</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) push</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué método selecciona el primer elemento que coincida con un selector CSS?</p>
-<button class="quiz-option" data-opt="a">A) querySelector</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) querySelector</button>
 <button class="quiz-option" data-opt="b">B) getElementById</button>
 <button class="quiz-option" data-opt="c">C) querySelectorAll</button>
 </div>
