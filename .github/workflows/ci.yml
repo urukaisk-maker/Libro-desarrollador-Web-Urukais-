@@ -44,10 +44,12 @@ jobs:
       # dos fallos que se colaron a producción (82 botones de copiar sin
       # listener, la respuesta del quiz en el HTML) sólo el segundo se detectaba
       # así. El primero se veía en diez segundos abriendo la página.
+      # jsdom 31 pide Node >= 22.22: con el 20 LTS, `require('jsdom')` falla y
+      # la suite sale con código 2 («falta jsdom») sin haber probado nada.
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: Instalar dependencias de navegador

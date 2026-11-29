@@ -47,7 +47,8 @@ try {
   ({ JSDOM } = require('jsdom'));
 } catch {
   console.error(
-    '✗ Falta jsdom.\n' +
+    `✗ Falta jsdom (Node ${process.version}).\n` +
+      '  jsdom 31 necesita Node >= 22.22. Con Node 20 no se instala.\n' +
       '  Instálalo donde el proyecto lo espera:\n' +
       '    npm install        (lee package.json)\n' +
       '  O suelta el enlace global:\n' +
