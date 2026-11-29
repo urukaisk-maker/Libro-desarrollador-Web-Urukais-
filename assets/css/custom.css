@@ -929,11 +929,19 @@ body {
   background: color-mix(in srgb, var(--md-primary-fg-color) 6%, transparent);
 }
 
+/* Acierto y fallo. Los colores no van solos: el tick y la cruz del
+   pseudo-elemento dan la misma información sin depender de ver el verde.
+   (El par verde/rojo es el que peor distingue la deuteranopia.) */
 .quiz-option.is-correct {
   background: #d4edda;
   border-color: #28a745;
   color: #155724;
   font-weight: 600;
+}
+
+.quiz-option.is-correct::before {
+  content: "✓ ";
+  font-weight: 700;
 }
 
 .quiz-option.is-wrong {
@@ -942,14 +950,43 @@ body {
   color: #721c24;
 }
 
+.quiz-option.is-wrong::before {
+  content: "✗ ";
+  font-weight: 700;
+}
+
 [data-md-color-scheme="slate"] .quiz-option.is-correct {
   background: #1e4d2b;
+  border-color: #4ade80;
   color: #a3e9b0;
 }
 
 [data-md-color-scheme="slate"] .quiz-option.is-wrong {
   background: #4d1e24;
+  border-color: #f87171;
   color: #f5a3ab;
+}
+
+/* Sin puntero después de responder: la pregunta ya no admite otra respuesta,
+   y un cursor de mano invita a intentarlo otra vez en vano. */
+.quiz-question.answered .quiz-option {
+  cursor: default;
+}
+
+.quiz-question.answered .quiz-option:hover {
+  border-color: var(--md-default-fg-color--lightest);
+  background: var(--md-default-bg-color);
+}
+
+.quiz-question.answered .quiz-option.is-correct:hover {
+  background: #d4edda;
+  border-color: #28a745;
+}
+
+/* Teclado: sin foco visible no se puede recorrer el quiz sin ratón. */
+.quiz-option:focus-visible {
+  outline: 3px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
 }
 
 .quiz-container {
