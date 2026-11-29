@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manuel Casimiro Carrasco — Urukais | Desarrollador web</title>
+<meta name="description" content="Desarrollador web en Reus, Tarragona. Creador del Libro del Desarrollador Web, un manual abierto de 38 capítulos para aprender desarrollo web en español.">
+<meta name="author" content="Manuel Casimiro Carrasco">
+<link rel="canonical" href="https://urukais.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236a5acd'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='19' font-weight='800' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Manuel Casimiro Carrasco — Urukais">
+<meta property="og:description" content="Desarrollador web en Reus. Creador del Libro del Desarrollador Web, un manual abierto en español.">
+<meta property="og:url" content="https://urukais.com/">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+
+<style>
+  /* ── Base ────────────────────────────────────────────────────────────── */
+  :root {
+    --tinta:        #0f172a;
+    --tinta-suave:  #475569;
+    --papel:        #ffffff;
+    --papel-hueso:  #f8fafc;
+    --borde:        #e2e8f0;
+    --morado:       #6a5acd;
+    --morado-oscuro:#4c3fb0;
+    --cian:         #22d3ee;
+    --degradado:    linear-gradient(105deg, #a78bfa 0%, #22d3ee 100%);
+    --radio:        16px;
+    --sombra:       0 1px 2px rgba(15, 23, 42, .06), 0 8px 24px rgba(15, 23, 42, .06);
+    --sombra-alta:  0 20px 50px rgba(15, 23, 42, .14);
+    --transicion:   .25s cubic-bezier(.4, 0, .2, 1);
+    --ancho:        1080px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      transition-duration: .01ms !important;
+    }
+  }
+
+  body {
+    margin: 0;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--tinta);
+    background: var(--papel);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: var(--morado-oscuro); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+  a:hover { color: var(--morado); }
+  :focus-visible {
+    outline: 3px solid var(--morado);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  h1, h2, h3 { line-height: 1.15; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+  p { margin: 0 0 1rem; }
+
+  .envoltura {
+    width: 100%;
+    max-width: var(--ancho);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .salto {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+  }
+  .salto:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 100;
+    padding: .75rem 1.25rem;
+    background: var(--papel);
+    border-radius: 10px;
+    box-shadow: var(--sombra-alta);
+  }
+
+  /* ── Cabecera ────────────────────────────────────────────────────────── */
+  .cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, .82);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--borde);
+  }
+
+  .cabecera__interior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: 68px;
+  }
+
+  .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    font-weight: 900;
+    font-size: 1.0625rem;
+    letter-spacing: -.02em;
+    color: var(--tinta);
+    text-decoration: none;
+  }
+  .marca:hover { color: var(--tinta); }
+
+  .marca__inicial {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--degradado);
+    color: #0b1020;
+    font-weight: 900;
+    font-size: 1rem;
+    letter-spacing: 0;
+  }
+
+  .marca__punto { color: var(--morado); }
+
+  .nav { display: flex; gap: 1.75rem; }
+  .nav a {
+    color: var(--tinta-suave);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: .9375rem;
+  }
+  .nav a:hover { color: var(--morado-oscuro); }
+
+  @media (max-width: 720px) {
+    .nav { display: none; }
+  }
+
+  /* ── Portada ─────────────────────────────────────────────────────────── */
+  .heroe {
+    position: relative;
+    overflow: hidden;
+    background: #0b1020;
+    color: #e8edf7;
+    padding: clamp(3.5rem, 9vw, 6.5rem) 0 clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .heroe::before {
+    content: "";
+    position: absolute;
+    inset: -30% -10% auto -10%;
+    height: 130%;
+    background:
+      radial-gradient(closest-side at 22% 30%, rgba(167, 139, 250, .38), transparent 70%),
+      radial-gradient(closest-side at 80% 12%, rgba(34, 211, 238, .28), transparent 70%);
+    pointer-events: none;
+  }
+
+  .heroe__interior { position: relative; }
+
+  .etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .4rem .85rem;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .06);
+    font-size: .8125rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #c7d2fe;
+    margin-bottom: 1.5rem;
+  }
+
+  .punto-vivo {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, .25);
+  }
+
+  .heroe h1 {
+    font-size: clamp(2.25rem, 6.2vw, 4rem);
+    font-weight: 900;
+    max-width: 20ch;
+    margin-bottom: 1.5rem;
+  }
+
+  .heroe h1 em {
+    font-style: normal;
+    background: var(--degradado);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .heroe__entrada {
+    font-size: clamp(1.0625rem, 2.2vw, 1.25rem);
+    color: #b6c2d9;
+    max-width: 58ch;
+    margin-bottom: 2.25rem;
+  }
+
+  .acciones { display: flex; flex-wrap: wrap; gap: .875rem; }
+
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .875rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: .9688rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: transform var(--transicion), box-shadow var(--transicion), background var(--transicion);
+  }
+
+  .boton--principal {
+    background: var(--degradado);
+    color: #0b1020;
+    box-shadow: 0 10px 30px rgba(103, 232, 249, .25);
+  }
+  .boton--principal:hover {
+    color: #0b1020;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(103, 232, 249, .35);
+  }
+
+  .boton--fantasma {
+    border-color: rgba(255, 255, 255, .22);
+    color: #e8edf7;
+    background: rgba(255, 255, 255, .04);
+  }
+  .boton--fantasma:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, .1);
+    transform: translateY(-2px);
+  }
+
+  /* ── Secciones ───────────────────────────────────────────────────────── */
+  .seccion { padding: clamp(3.5rem, 8vw, 5.5rem) 0; }
+  .seccion--hueso { background: var(--papel-hueso); border-block: 1px solid var(--borde); }
+
+  .seccion__titulo {
+    font-size: clamp(1.5rem, 3.4vw, 2.125rem);
+    font-weight: 800;
+    margin-bottom: .625rem;
+  }
+
+  .seccion__entrada {
+    color: var(--tinta-suave);
+    max-width: 62ch;
+    margin-bottom: 2.5rem;
+    font-size: 1.0625rem;
+  }
+
+  /* ── Sobre mí ────────────────────────────────────────────────────────── */
+  .sobre {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .sobre p { color: var(--tinta-suave); }
+  .sobre p strong { color: var(--tinta); }
+
+  .ficha {
+    background: var(--papel);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 1.5rem;
+    box-shadow: var(--sombra);
+  }
+
+  .ficha h3 {
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--tinta-suave);
+    margin-bottom: 1rem;
+  }
+
+  .ficha dl { margin: 0; display: grid; gap: .875rem; }
+  .ficha dt { font-size: .8125rem; color: var(--tinta-suave); }
+  .ficha dd { margin: .1rem 0 0; font-weight: 600; }
+
+  @media (max-width: 860px) {
+    .sobre { grid-template-columns: 1fr; }
+  }
+
+  /* ── El libro (destacado) ────────────────────────────────────────────── */
+  .destacado {
+    border: 1px solid var(--borde);
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--papel);
+    box-shadow: var(--sombra);
+  }
+
+  .destacado__cinta {
+    height: 6px;
+    background: var(--degradado);
+  }
+
+  .destacado__interior {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    padding: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .destacado h3 {
+    font-size: clamp(1.375rem, 3vw, 1.75rem);
+    font-weight: 800;
+    margin-bottom: .75rem;
+  }
+
+  .destacado p { color: var(--tinta-suave); }
+
+  .cifras {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: .75rem;
+    align-content: start;
+  }
+
+  .cifra {
+    background: var(--papel-hueso);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: .875rem 1rem;
+  }
+  .cifra b {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -.03em;
+    line-height: 1.1;
+  }
+  .cifra span { font-size: .8125rem; color: var(--tinta-suave); }
+
+  .boton--oscuro {
+    background: var(--tinta);
+    color: #fff;
+    margin-top: 1.25rem;
+  }
+  .boton--oscuro:hover {
+    color: #fff;
+    background: #1e293b;
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-alta);
+  }
+
+  @media (max-width: 860px) {
+    .destacado__interior { grid-template-columns: 1fr; }
+  }
+
+  /* ── Proyectos ───────────────────────────────────────────────────────── */
+  .rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    padding: 1.5rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--papel);
+    text-decoration: none;
+    color: inherit;
+    transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion);
+  }
+
+  .tarjeta:hover,
+  .tarjeta:focus-visible {
+    color: inherit;
+    transform: translateY(-3px);
+    border-color: #c7bffa;
+    box-shadow: var(--sombra-alta);
+  }
+
+  .tarjeta__icono {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(140deg, #efeaff, #e0f7fd);
+    font-size: 1.25rem;
+  }
+
+  .tarjeta h3 { font-size: 1.125rem; font-weight: 800; }
+  .tarjeta p { margin: 0; color: var(--tinta-suave); font-size: .9375rem; }
+
+  .etiquetas { display: flex; flex-wrap: wrap; gap: .375rem; margin-top: auto; padding-top: .5rem; }
+  .etiquetas span {
+    font-size: .75rem;
+    font-weight: 600;
+    padding: .2rem .55rem;
+    border-radius: 999px;
+    background: var(--papel-hueso);
+    border: 1px solid var(--borde);
+    color: var(--tinta-suave);
+  }
+
+  .tarjeta__flecha {
+    font-weight: 700;
+    font-size: .875rem;
+    color: var(--morado-oscuro);
+  }
+
+  /* ── Newsletter y contacto ───────────────────────────────────────────── */
+  .banda {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .panel {
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    border-radius: 20px;
+    border: 1px solid var(--borde);
+    background: var(--papel);
+  }
+
+  .panel--tinta {
+    background: #0b1020;
+    border-color: #0b1020;
+    color: #e8edf7;
+  }
+  .panel--tinta p { color: #b6c2d9; }
+  .panel--tinta a.boton--principal:hover { color: #0b1020; }
+
+  .panel h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: .5rem;
+  }
+
+  .enlace-correo {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    word-break: break-all;
+  }
+
+  /* ── Pie ─────────────────────────────────────────────────────────────── */
+  .pie {
+    border-top: 1px solid var(--borde);
+    padding: 2.5rem 0;
+    background: var(--papel-hueso);
+    font-size: .875rem;
+    color: var(--tinta-suave);
+  }
+
+  .pie__interior {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pie__enlaces { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+  .pie__enlaces a { color: var(--tinta-suave); text-decoration: none; font-weight: 600; }
+  .pie__enlaces a:hover { color: var(--morado-oscuro); text-decoration: underline; }
+
+  .pie p { margin: 0; }
+</style>
+</head>
+<body>
+
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="envoltura cabecera__interior">
+    <a class="marca" href="./">
+      <span class="marca__inicial" aria-hidden="true">K</span>
+      <span>urukais<span class="marca__punto">.com</span></span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#el-libro">El libro</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- Portada -->
+  <section class="heroe">
+    <div class="envoltura heroe__interior">
+      <p class="etiqueta">
+        <span class="punto-vivo" aria-hidden="true"></span>
+        Reus · Tarragona · Disponible para proyectos
+      </p>
+      <h1>Escribo y construyo <em>cosas para la web</em>.</h1>
+      <p class="heroe__entrada">
+        Soy Manuel Casimiro Carrasco, Urukais. Llevo años explicando desarrollo web
+        como me hubiera gustado que me lo explicaran a mí: sin humo, con ejemplos que
+        funcionan y con el código a la vista.
+      </p>
+      <div class="acciones">
+        <a class="boton boton--principal" href="https://libro.urukais.com/">
+          <span aria-hidden="true">📘</span> Leer el libro
+        </a>
+        <a class="boton boton--fantasma" href="#proyectos">
+          Ver proyectos <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre mí -->
+  <section class="seccion" id="sobre-mi">
+    <div class="envoltura">
+      <h2 class="seccion__titulo">Sobre mí</h2>
+      <p class="seccion__entrada">
+        Empecé por curiosidad: quería una página para un proyecto personal y me topé
+        con que casi todo lo que encontraba estaba en inglés, era de pago o prometía
+        cosas irreales.
+      </p>
+
+      <div class="sobre">
+        <div>
+          <p>
+            Aquellas notas se convirtieron en un archivo de texto gigante. Y ese archivo
+            se convirtió en el <strong>Libro del Desarrollador Web</strong>, un manual
+            abierto que hoy usan lectores de medio mundo.
+          </p>
+          <p>
+            Trabajo como desarrollador web y mantengo el libro en mi tiempo libre: cada
+            capítulo pasa por revisión, cada ejemplo se ejecuta y cada error que alguien
+            reporta se corrige. Me interesa la parte poco glamurosa del oficio — que la
+            página cargue rápido, que funcione con el teclado, que el despliegue no se
+            rompa a las tres de la madrugada.
+          </p>
+          <p>
+            Cuando no estoy delante del editor, me encontrarás escuchando heavy metal,
+            montando proyectos que probablemente no necesite o paseando a Pardo.
+          </p>
+        </div>
+
+        <aside class="ficha" aria-label="Datos rápidos">
+          <h3>En resumen</h3>
+          <dl>
+            <div>
+              <dt>Base</dt>
+              <dd>Reus, Tarragona (España)</dd>
+            </div>
+            <div>
+              <dt>Enfoque</dt>
+              <dd>Front-end, accesibilidad y sitios estáticos rápidos</dd>
+            </div>
+            <div>
+              <dt>Herramientas del día a día</dt>
+              <dd>HTML, CSS, JavaScript, Python, Git y GitHub Actions</dd>
+            </div>
+            <div>
+              <dt>Idiomas</dt>
+              <dd>Español y catalán nativos · inglés avanzado</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- El libro -->
+  <section class="seccion seccion--hueso" id="el-libro">
+    <div class="envoltura">
+      <h2 class="seccion__titulo">El proyecto principal</h2>
+      <p class="seccion__entrada">
+        Un manual completo de desarrollo web en español, gratuito y con licencia MIT.
+        Se lee en el navegador, incluye ejercicios con solución comentada y guarda tu
+        progreso para que puedas retomarlo donde lo dejaste.
+      </p>
+
+      <article class="destacado">
+        <div class="destacado__cinta"></div>
+        <div class="destacado__interior">
+          <div>
+            <h3>📘 Libro del Desarrollador Web</h3>
+            <p>
+              Desde la primera etiqueta HTML hasta arquitecturas con Docker, Server
+              Components y edge computing. Estructurado en siete niveles, con un
+              ejercicio por capítulo y diagramas para entender cómo encajan las piezas.
+            </p>
+            <p>
+              Sin anuncios, sin registro obligatorio y sin muros de pago. El código está
+              en GitHub: cualquiera puede reportar una errata o proponer una mejora.
+            </p>
+            <a class="boton boton--oscuro" href="https://libro.urukais.com/">
+              Abrir el libro <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="cifras">
+            <div class="cifra"><b>38</b><span>capítulos</span></div>
+            <div class="cifra"><b>7</b><span>niveles</span></div>
+            <div class="cifra"><b>38</b><span>ejercicios resueltos</span></div>
+            <div class="cifra"><b>32</b><span>diagramas</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Proyectos -->
+  <section class="seccion" id="proyectos">
+    <div class="envoltura">
+      <h2 class="seccion__titulo">Proyectos</h2>
+      <p class="seccion__entrada">
+        Aplicaciones que he construido y desplegado. Todas están en marcha: si el enlace
+        abre, el proyecto funciona.
+      </p>
+
+      <div class="rejilla">
+
+        <a class="tarjeta" href="https://pardo-agenda.vercel.app/">
+          <span class="tarjeta__icono" aria-hidden="true">🐕</span>
+          <h3>Pardo Agenda</h3>
+          <p>
+            Agenda personal con mascota virtual: diario, hábitos, notas y organización
+            diaria. Tu constancia alimenta a Pardo.
+          </p>
+          <div class="etiquetas"><span>Aplicación web</span><span>Productividad</span></div>
+          <span class="tarjeta__flecha">Abrir proyecto →</span>
+        </a>
+
+        <a class="tarjeta" href="https://la-colmena-beige.vercel.app/">
+          <span class="tarjeta__icono" aria-hidden="true">🐝</span>
+          <h3>La Colmena</h3>
+          <p>
+            Catálogo de herramientas para programar con agentes de IA: 117 fichas con
+            categorías, licencia, estrellas y búsqueda.
+          </p>
+          <div class="etiquetas"><span>Catálogo</span><span>Datos</span></div>
+          <span class="tarjeta__flecha">Abrir proyecto →</span>
+        </a>
+
+        <a class="tarjeta" href="https://thriving-otter-cc1e25.netlify.app/">
+          <span class="tarjeta__icono" aria-hidden="true">🎵</span>
+          <h3>Urukais Music</h3>
+          <p>
+            Explorador de APIs musicales con reproductor, menús desplegables y un blog
+            técnico sobre audio y MIDI.
+          </p>
+          <div class="etiquetas"><span>Front-end</span><span>APIs</span></div>
+          <span class="tarjeta__flecha">Abrir proyecto →</span>
+        </a>
+
+        <a class="tarjeta" href="https://plataforma-el-ni-o.vercel.app/">
+          <span class="tarjeta__icono" aria-hidden="true">🎮</span>
+          <h3>El Niño</h3>
+          <p>
+            Plataforma gamer para un cumpleaños: misiones, experiencia, reproductor y
+            sorpresas que se desbloquean por días.
+          </p>
+          <div class="etiquetas"><span>Gamificación</span><span>Multimedia</span></div>
+          <span class="tarjeta__flecha">Abrir proyecto →</span>
+        </a>
+
+        <a class="tarjeta" href="https://centro-mando-gamer-el-nino.vercel.app/">
+          <span class="tarjeta__icono" aria-hidden="true">🕹️</span>
+          <h3>Centro de Mando Gamer</h3>
+          <p>
+            Launcher portátil que reúne emuladores, 24 juegos libres y utilidades en un
+            solo escritorio.
+          </p>
+          <div class="etiquetas"><span>Herramientas</span><span>Emulación</span></div>
+          <span class="tarjeta__flecha">Abrir proyecto →</span>
+        </a>
+
+        <a class="tarjeta" href="https://github.com/urukaisk-maker">
+          <span class="tarjeta__icono" aria-hidden="true">⌨️</span>
+          <h3>Y algunos más</h3>
+          <p>
+            Experimentos de fin de semana, PWAs y pruebas de concepto. El código está
+            abierto en GitHub, con sus aciertos y sus deudas pendientes.
+          </p>
+          <div class="etiquetas"><span>GitHub</span><span>Código abierto</span></div>
+          <span class="tarjeta__flecha">Ver repositorios →</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter y contacto -->
+  <section class="seccion seccion--hueso" id="contacto">
+    <div class="envoltura">
+      <h2 class="seccion__titulo">Seguir el proyecto</h2>
+      <p class="seccion__entrada">
+        Lo que voy aprendiendo mientras escribo el libro acaba en la newsletter. Y si
+        tienes una duda, una errata o una propuesta, el correo lo leo yo.
+      </p>
+
+      <div class="banda">
+        <div class="panel panel--tinta">
+          <h3>📮 Newsletter Urukais-Klick</h3>
+          <p>
+            Capítulos nuevos, correcciones y lo que voy descubriendo. Sin frecuencia
+            fija: escribo cuando tengo algo que contar.
+          </p>
+          <a class="boton boton--principal" href="https://urukaisklick.substack.com/subscribe">
+            Suscribirme <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="panel">
+          <h3>✉️ Escríbeme</h3>
+          <p>
+            Para dudas sobre el contenido, erratas, colaboraciones o simplemente decir
+            hola. Respondo en uno o dos días.
+          </p>
+          <p>
+            <a class="enlace-correo" href="mailto:urukaisk@gmail.com">
+              <span aria-hidden="true">📧</span> urukaisk@gmail.com
+            </a>
+          </p>
+          <p style="margin:0">
+            <a href="https://libro.urukais.com/contacto/">Formulario de contacto del libro →</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="envoltura pie__interior">
+    <p>© 2026 Manuel Casimiro Carrasco — Urukais. Hecho a mano, sin plantillas.</p>
+    <div class="pie__enlaces">
+      <a href="https://libro.urukais.com/">Libro</a>
+      <a href="https://github.com/urukaisk-maker" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://urukaisklick.substack.com/">Substack</a>
+      <a href="https://www.youtube.com/channel/UCt8Wwz9KOwsq5VN-q2MnSWg" target="_blank" rel="noopener">YouTube</a>
+      <a href="mailto:urukaisk@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
