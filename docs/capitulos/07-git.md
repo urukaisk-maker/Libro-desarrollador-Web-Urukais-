@@ -218,7 +218,16 @@ git push -u origin feat/edicion-perfil
 
 ```markdown
 ## Cambio
-Añá
+Añade el formulario de edición de perfil en `perfil.html`.
+
+## Por qué
+Hasta ahora, cambiar el nombre o el avatar obligaba a abrir un issue.
+
+## Cómo lo pruebo
+1. Abre `perfil.html` con tu cuenta.
+2. Cambia el nombre y guarda.
+3. Recarga: el nombre nuevo sigue ahí.
+```
 
 ---
 

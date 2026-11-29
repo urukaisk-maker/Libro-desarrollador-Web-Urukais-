@@ -113,3 +113,4 @@ graph LR
     D --> E[Experto]
     E --> F[Élite]
     F --> G[Vanguardia]
+```
