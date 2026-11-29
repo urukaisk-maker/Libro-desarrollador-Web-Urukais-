@@ -223,23 +223,23 @@ Con `size-adjust` al 107 % y los tres `*-override`, Arial ocupa casi lo mismo qu
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-17">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué mide LCP?</p>
 <button class="quiz-option" data-opt="a">A) El cambio de layout</button>
-<button class="quiz-option" data-opt="b">B) El tiempo de carga del elemento más grande visible</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) El tiempo de carga del elemento más grande visible</button>
 <button class="quiz-option" data-opt="c">C) La latencia de las interacciones</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué formato de imagen es más ligero?</p>
-<button class="quiz-option" data-opt="a">A) AVIF</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) AVIF</button>
 <button class="quiz-option" data-opt="b">B) PNG</button>
 <button class="quiz-option" data-opt="c">C) BMP</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué atributo carga una imagen solo cuando se acerca al viewport?</p>
 <button class="quiz-option" data-opt="a">A) async</button>
 <button class="quiz-option" data-opt="b">B) defer</button>
-<button class="quiz-option" data-opt="c">C) loading="lazy"</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) loading="lazy"</button>
 </div>
 </div>
 

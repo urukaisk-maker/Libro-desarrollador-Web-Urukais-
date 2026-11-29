@@ -323,23 +323,23 @@ console.log("Servidor en " + url);
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-35">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué ventaja principal tiene GraphQL sobre REST?</p>
 <button class="quiz-option" data-opt="a">A) Es más rápido</button>
-<button class="quiz-option" data-opt="b">B) El cliente pide solo los datos que necesita</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) El cliente pide solo los datos que necesita</button>
 <button class="quiz-option" data-opt="c">C">Usa menos servidores</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué operación se usa para modificar datos?</p>
-<button class="quiz-option" data-opt="a">A) Mutation</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) Mutation</button>
 <button class="quiz-option" data-opt="b">B) Query</button>
 <button class="quiz-option" data-opt="c">C) Subscription</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué librería es la más popular para GraphQL?</p>
 <button class="quiz-option" data-opt="a">A) Axios</button>
 <button class="quiz-option" data-opt="b">B) Fetch</button>
-<button class="quiz-option" data-opt="c">C) Apollo</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) Apollo</button>
 </div>
 </div>
 

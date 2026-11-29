@@ -295,21 +295,21 @@ Las **container queries** permiten aplicar estilos según el tamaño del **conte
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-11">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Cómo se declara una variable CSS?</p>
 <button class="quiz-option" data-opt="a">A) : valor;</button>
-<button class="quiz-option" data-opt="b">B) --variable: valor;</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) --variable: valor;</button>
 <button class="quiz-option" data-opt="c">C) var variable = valor;</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué selector aplica estilos a un padre que contiene un hijo concreto?</p>
 <button class="quiz-option" data-opt="a">A) :is()</button>
 <button class="quiz-option" data-opt="b">B) :where()</button>
-<button class="quiz-option" data-opt="c">C) :has()</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) :has()</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué función limita un valor entre un mínimo y un máximo?</p>
-<button class="quiz-option" data-opt="a">A) clamp()</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) clamp()</button>
 <button class="quiz-option" data-opt="b">B) calc()</button>
 <button class="quiz-option" data-opt="c">C) minmax()</button>
 </div>

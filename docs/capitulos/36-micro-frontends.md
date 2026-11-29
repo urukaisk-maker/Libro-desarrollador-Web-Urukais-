@@ -299,23 +299,23 @@ Abre `http://localhost:5000` y verás los dos micro‑frontends cargados dinámi
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-36">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué son los micro-frontends?</p>
 <button class="quiz-option" data-opt="a">A) Pequeños componentes de React</button>
-<button class="quiz-option" data-opt="b">B) Apps frontend independientes que se componen</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) Apps frontend independientes que se componen</button>
 <button class="quiz-option" data-opt="c">C) Microservicios en el backend</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué herramienta permite compartir código en runtime?</p>
-<button class="quiz-option" data-opt="a">A) Module Federation</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) Module Federation</button>
 <button class="quiz-option" data-opt="b">B) Webpack</button>
 <button class="quiz-option" data-opt="c">C) npm</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Cuándo NO usar micro-frontends?</p>
 <button class="quiz-option" data-opt="a">A) En equipos grandes</button>
 <button class="quiz-option" data-opt="b">B) En migraciones incrementales</button>
-<button class="quiz-option" data-opt="c">C">En proyectos pequeños con 1-3 devs</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C">En proyectos pequeños con 1-3 devs</button>
 </div>
 </div>
 

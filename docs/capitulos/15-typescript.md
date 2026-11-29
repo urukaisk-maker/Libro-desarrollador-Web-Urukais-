@@ -274,23 +274,23 @@ npx tsx src/index.ts
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-15">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué añade TypeScript a JavaScript?</p>
 <button class="quiz-option" data-opt="a">A) Nuevas funciones de runtime</button>
-<button class="quiz-option" data-opt="b">B) Tipos estáticos</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) Tipos estáticos</button>
 <button class="quiz-option" data-opt="c">C) Un nuevo motor de JavaScript</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué palabra clave permite crear tipos genéricos?</p>
-<button class="quiz-option" data-opt="a">A) &lt;T&gt;</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) &lt;T&gt;</button>
 <button class="quiz-option" data-opt="b">B) generic</button>
 <button class="quiz-option" data-opt="c">C) template</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué opción de tsconfig activa el modo estricto?</p>
 <button class="quiz-option" data-opt="a">A) "mode": "strict"</button>
 <button class="quiz-option" data-opt="b">B) "types": "strict"</button>
-<button class="quiz-option" data-opt="c">C) "strict": true</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) "strict": true</button>
 </div>
 </div>
 

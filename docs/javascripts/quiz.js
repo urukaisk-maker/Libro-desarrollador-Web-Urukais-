@@ -11,7 +11,13 @@
       const questions = quiz.querySelectorAll('.quiz-question');
 
       questions.forEach(function (question) {
-        const correct = question.getAttribute('data-answer');
+        // La respuesta no viaja en el HTML. Se pedía con `data-answer`, pero
+        // inspeccionar la página y leer «data-answer=b» resuelve el quiz sin
+        // pensar; y no es un secreto que haga falta proteger fuera del
+        // navegador, es solo que el texto no tiene por qué estar ahí.
+        // Se deduce de la propia opción marcada con `data-correct`.
+        const opcionCorrecta = question.querySelector('.quiz-option[data-correct]');
+        const correct = opcionCorrecta ? opcionCorrecta.getAttribute('data-opt') : null;
         const options = question.querySelectorAll('.quiz-option');
 
         options.forEach(function (option) {
@@ -42,7 +48,13 @@
   if (typeof document$ !== 'undefined') {
     // Material con navigation.instant
     document$.subscribe(initQuizzes);
-  } else {
+  }
+  // Además, una pasada inmediata: si el documento ya está cargado cuando se
+  // evalúa el script, `document$` ya emitió y no volvería a hacerlo hasta la
+  // siguiente navegación. Sin esto, el quiz de la primera página se queda mudo.
+  if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initQuizzes);
+  } else {
+    initQuizzes();
   }
 })();

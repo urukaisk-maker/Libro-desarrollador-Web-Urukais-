@@ -245,23 +245,23 @@ document.getElementById('contact-form').addEventListener('submit', function (e) 
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-14">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué significa WCAG?</p>
 <button class="quiz-option" data-opt="a">A) Web Code Accessibility Guide</button>
-<button class="quiz-option" data-opt="b">B) Web Content Accessibility Guidelines</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) Web Content Accessibility Guidelines</button>
 <button class="quiz-option" data-opt="c">C) World Consortium Access Group</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué ratio de contraste mínimo exige WCAG AA para texto normal?</p>
-<button class="quiz-option" data-opt="a">A) 4.5:1</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) 4.5:1</button>
 <button class="quiz-option" data-opt="b">B) 2:1</button>
 <button class="quiz-option" data-opt="c">C) 10:1</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Cuándo se usa aria-label?</p>
 <button class="quiz-option" data-opt="a">A) Siempre, en todos los elementos</button>
 <button class="quiz-option" data-opt="b">B) Nunca</button>
-<button class="quiz-option" data-opt="c">C) Cuando no hay texto visible que describa el elemento</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) Cuando no hay texto visible que describa el elemento</button>
 </div>
 </div>
 

@@ -185,23 +185,23 @@ npx asc modulo.ts -o modulo.wasm
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-27">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué es WebAssembly?</p>
 <button class="quiz-option" data-opt="a">A) Un framework de JavaScript</button>
-<button class="quiz-option" data-opt="b">B">Un formato binario para ejecutar otros lenguajes en el navegador</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B">Un formato binario para ejecutar otros lenguajes en el navegador</button>
 <button class="quiz-option" data-opt="c">C) Una base de datos</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué lenguaje se usa más con Wasm?</p>
-<button class="quiz-option" data-opt="a">A) Rust</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) Rust</button>
 <button class="quiz-option" data-opt="b">B) PHP</button>
 <button class="quiz-option" data-opt="c">C) Ruby</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Cuándo NO usar WebAssembly?</p>
 <button class="quiz-option" data-opt="a">A) En juegos 3D</button>
 <button class="quiz-option" data-opt="b">B) En edición de imágenes</button>
-<button class="quiz-option" data-opt="c">C) En un formulario de contacto</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) En un formulario de contacto</button>
 </div>
 </div>
 

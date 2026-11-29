@@ -326,21 +326,21 @@ setTimeout(() => controller.abort(), 2000);
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-12">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué palabra clave marca una función como asíncrona?</p>
 <button class="quiz-option" data-opt="a">A) await</button>
-<button class="quiz-option" data-opt="b">B) async</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) async</button>
 <button class="quiz-option" data-opt="c">C) promise</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué método espera a que todas las promesas terminen, aunque algunas fallen?</p>
 <button class="quiz-option" data-opt="a">A) Promise.all</button>
 <button class="quiz-option" data-opt="b">B) Promise.race</button>
-<button class="quiz-option" data-opt="c">C) Promise.allSettled</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) Promise.allSettled</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué se ejecuta primero: una promesa o un setTimeout?</p>
-<button class="quiz-option" data-opt="a">A) La promesa (microtarea)</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) La promesa (microtarea)</button>
 <button class="quiz-option" data-opt="b">B) El setTimeout (macrotarea)</button>
 <button class="quiz-option" data-opt="c">C) Depende del navegador</button>
 </div>

@@ -312,21 +312,21 @@ En esta sección repasamos algunos errores típicos al escribir HTML y buenas pr
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-2">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué etiqueta define el título principal de una página?</p>
 <button class="quiz-option" data-opt="a">A) p</button>
-<button class="quiz-option" data-opt="b">B) h1</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) h1</button>
 <button class="quiz-option" data-opt="c">C) title</button>
 </div>
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Para qué sirve el atributo alt en una imagen?</p>
 <button class="quiz-option" data-opt="a">A) Cambiar el tamaño</button>
-<button class="quiz-option" data-opt="b">B) Describir la imagen</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) Describir la imagen</button>
 <button class="quiz-option" data-opt="c">C) Añadir un borde</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Cuál es la estructura correcta de un documento HTML?</p>
-<button class="quiz-option" data-opt="a">A) DOCTYPE, html, head, body</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) DOCTYPE, html, head, body</button>
 <button class="quiz-option" data-opt="b">B) head, html, body, DOCTYPE</button>
 <button class="quiz-option" data-opt="c">C) html, DOCTYPE, body, head</button>
 </div>

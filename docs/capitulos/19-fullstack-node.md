@@ -244,23 +244,23 @@ mi-api/
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-19">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué es Node.js?</p>
 <button class="quiz-option" data-opt="a">A) Un framework de frontend</button>
-<button class="quiz-option" data-opt="b">B) Un entorno para ejecutar JavaScript en el servidor</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) Un entorno para ejecutar JavaScript en el servidor</button>
 <button class="quiz-option" data-opt="c">C) Una base de datos</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué framework se usa para crear APIs en Node.js?</p>
-<button class="quiz-option" data-opt="a">A) Express</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) Express</button>
 <button class="quiz-option" data-opt="b">B) React</button>
 <button class="quiz-option" data-opt="c">C) Vue</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué estándar se usa para autenticación con tokens?</p>
 <button class="quiz-option" data-opt="a">A) CSS</button>
 <button class="quiz-option" data-opt="b">B) HTML</button>
-<button class="quiz-option" data-opt="c">C) JWT</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) JWT</button>
 </div>
 </div>
 

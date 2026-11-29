@@ -214,23 +214,23 @@ npx vitest run --coverage
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-16">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué tipo de test es más rápido?</p>
 <button class="quiz-option" data-opt="a">A) E2E</button>
-<button class="quiz-option" data-opt="b">B) Unitario</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) Unitario</button>
 <button class="quiz-option" data-opt="c">C) Integración</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué framework de testing está basado en Vite?</p>
-<button class="quiz-option" data-opt="a">A) Vitest</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) Vitest</button>
 <button class="quiz-option" data-opt="b">B) Jest</button>
 <button class="quiz-option" data-opt="c">C) Mocha</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué herramienta se usa para testing E2E?</p>
 <button class="quiz-option" data-opt="a">A) Vitest</button>
 <button class="quiz-option" data-opt="b">B) Testing Library</button>
-<button class="quiz-option" data-opt="c">C) Playwright</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) Playwright</button>
 </div>
 </div>
 

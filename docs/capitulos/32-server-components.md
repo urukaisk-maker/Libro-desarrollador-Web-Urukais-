@@ -322,22 +322,22 @@ graph TD
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-32">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Los Server Components se envían al bundle del navegador?</p>
 <button class="quiz-option" data-opt="a">A) Sí</button>
-<button class="quiz-option" data-opt="b">B) No</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) No</button>
 <button class="quiz-option" data-opt="c">C) Solo si son interactivos</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Para qué sirve use client?</p>
-<button class="quiz-option" data-opt="a">A) Marcar un componente como cliente</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) Marcar un componente como cliente</button>
 <button class="quiz-option" data-opt="b">B) Marcar un componente como servidor</button>
 <button class="quiz-option" data-opt="c">C) Eliminar un componente</button>
 </div>
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Puede un Client Component importar un Server Component?</p>
 <button class="quiz-option" data-opt="a">A) Sí, directamente</button>
-<button class="quiz-option" data-opt="b">B) No, pero puede recibirlo como children</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) No, pero puede recibirlo como children</button>
 <button class="quiz-option" data-opt="c">C) Sí, con lazy loading</button>
 </div>
 </div>

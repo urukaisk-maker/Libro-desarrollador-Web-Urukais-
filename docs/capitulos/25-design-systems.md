@@ -211,23 +211,23 @@ Un design system sin gobernanza muere en 6 meses. Necesitas:
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-25">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué son los design tokens?</p>
 <button class="quiz-option" data-opt="a">A) Componentes de React</button>
-<button class="quiz-option" data-opt="b">B) Valores atómicos del sistema (colores, tipografía, espaciado)</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) Valores atómicos del sistema (colores, tipografía, espaciado)</button>
 <button class="quiz-option" data-opt="c">C) Iconos SVG</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué herramienta documenta componentes de forma aislada?</p>
-<button class="quiz-option" data-opt="a">A) Storybook</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) Storybook</button>
 <button class="quiz-option" data-opt="b">B) Figma</button>
 <button class="quiz-option" data-opt="c">C) Webpack</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué es la gobernanza de un design system?</p>
 <button class="quiz-option" data-opt="a">A) El color de los botones</button>
 <button class="quiz-option" data-opt="b">B) La documentación de componentes</button>
-<button class="quiz-option" data-opt="c">C) Las reglas de contribución, versionado y mantenimiento</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) Las reglas de contribución, versionado y mantenimiento</button>
 </div>
 </div>
 

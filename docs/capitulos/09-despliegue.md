@@ -333,21 +333,21 @@ graph LR
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-9">
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué es CI/CD?</p>
-<button class="quiz-option" data-opt="a">A) Integración y despliegue continuo</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) Integración y despliegue continuo</button>
 <button class="quiz-option" data-opt="b">B) Un lenguaje de programación</button>
 <button class="quiz-option" data-opt="c">C) Un tipo de servidor</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué plataforma es ideal para un sitio estático?</p>
-<button class="quiz-option" data-opt="a">A) GitHub Pages</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) GitHub Pages</button>
 <button class="quiz-option" data-opt="b">B) AWS EC2</button>
 <button class="quiz-option" data-opt="c">C) Heroku</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Por qué no subir .env al repositorio?</p>
-<button class="quiz-option" data-opt="a">A) Porque contiene secretos</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) Porque contiene secretos</button>
 <button class="quiz-option" data-opt="b">B) Porque pesa mucho</button>
 <button class="quiz-option" data-opt="c">C) Porque no es un archivo de texto</button>
 </div>

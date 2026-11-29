@@ -312,23 +312,23 @@ const interval = setInterval(() => {
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-23">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué diferencia principal hay entre HTTP y WebSocket?</p>
 <button class="quiz-option" data-opt="a">A) WebSocket es más lento</button>
-<button class="quiz-option" data-opt="b">B) WebSocket mantiene la conexión abierta y es bidireccional</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) WebSocket mantiene la conexión abierta y es bidireccional</button>
 <button class="quiz-option" data-opt="c">C) HTTP es más moderno</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué protocolo es seguro para WebSockets?</p>
-<button class="quiz-option" data-opt="a">A) wss://</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) wss://</button>
 <button class="quiz-option" data-opt="b">B) ws://</button>
 <button class="quiz-option" data-opt="c">C) http://</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué técnica evita reconectar demasiado rápido?</p>
 <button class="quiz-option" data-opt="a">A) Polling</button>
 <button class="quiz-option" data-opt="b">B) Heartbeat</button>
-<button class="quiz-option" data-opt="c">C) Backoff exponencial</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) Backoff exponencial</button>
 </div>
 </div>
 

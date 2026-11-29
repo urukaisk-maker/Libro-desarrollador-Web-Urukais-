@@ -195,23 +195,23 @@ async function cargarDatos() {
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-8">
-<div class="quiz-question" data-answer="b">
+<div class="quiz-question">
 <p><strong>1.</strong> ¿Qué verbo HTTP se usa para obtener datos?</p>
 <button class="quiz-option" data-opt="a">A) POST</button>
-<button class="quiz-option" data-opt="b">B) GET</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) GET</button>
 <button class="quiz-option" data-opt="c">C) DELETE</button>
 </div>
-<div class="quiz-question" data-answer="a">
+<div class="quiz-question">
 <p><strong>2.</strong> ¿Qué hay que comprobar después de un fetch para saber si hubo error HTTP?</p>
-<button class="quiz-option" data-opt="a">A) res.ok</button>
+<button class="quiz-option" data-opt="a" data-correct="true">A) res.ok</button>
 <button class="quiz-option" data-opt="b">B) res.error</button>
 <button class="quiz-option" data-opt="c">C) res.status === 0</button>
 </div>
-<div class="quiz-question" data-answer="c">
+<div class="quiz-question">
 <p><strong>3.</strong> ¿Qué método espera a que todas las promesas terminen?</p>
 <button class="quiz-option" data-opt="a">A) Promise.race</button>
 <button class="quiz-option" data-opt="b">B) Promise.any</button>
-<button class="quiz-option" data-opt="c">C) Promise.all</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) Promise.all</button>
 </div>
 </div>
 
