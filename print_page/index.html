@@ -6776,11 +6776,17 @@
 <h2 id="changelog-unreleased">[Unreleased]<a class="headerlink" href="#changelog-unreleased" title="Permanent link">¶</a></h2>
 <h3 id="changelog-anadido">🆕 Añadido<a class="headerlink" href="#changelog-anadido" title="Permanent link">¶</a></h3>
 <ul>
+<li><strong>Comprobaciones de navegador (<code>npm run verifica</code>)</strong>: suite en Node con jsdom que carga el <code>site/</code> construido, ejecuta los scripts del sitio y <strong>pulsa los botones</strong>. Los tests de Python leen el HTML y no ven nada de esto: 82 botones de «Copiar enlace» sin un solo listener y la respuesta del quiz escrita en el HTML pasaron por ahí sin que nadie chistara. Comprueba cuatro cosas: que copiar copia y lo confirma, que el quiz arranca al primer clic y no revela la respuesta, que la galería filtra, y que ningún <code>data-*</code> del proyecto se queda sin quien lo lea (registro cerrado: un gancho nuevo sin declarar hace fallar la suite). Corre en CI después de construir.</li>
+<li><strong>Estilos de la galería de proyectos de lectores</strong>: <code>proyectos-lectores.md</code> se escribió entera en HTML dentro de un <code>.md</code> y nunca tuvo CSS. Las seis tarjetas salían como bloques de texto pegados y el formulario de envío como campos sueltos a ancho completo. Ahora hay rejilla, tarjetas con borde y sombra, etiquetas de tecnología y formulario en una columna decente.</li>
+</ul>
+<h3 id="changelog-corregido">🐛 Corregido<a class="headerlink" href="#changelog-corregido" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Los filtros de la galería de proyectos no hacían nada</strong>: siete botones «Filtrar por nivel» sin script ni CSS que los atendiera. Se pulsaban y la página se quedaba igual. Ahora <code>filtros-proyectos.js</code> lee el nivel del texto de cada tarjeta (no hay dato duplicado que mantener), esconde el resto, marca el botón activo con <code>aria-pressed</code> y anuncia cuántos proyectos quedan.</li>
 <li><strong>Fecha de última revisión real en las 125 páginas</strong>: <code>mkdocs-git-revision-date-localized-plugin</code> la saca del último commit de cada fichero y muestra «Última actualización» y «Creado» al pie. <code>ci.yml</code> y <code>qa-pr.yml</code> pasan a <code>fetch-depth: 0</code> para que el plugin vea el historial completo; sin eso pondría la fecha del build en todas.</li>
 <li><code>enable_git_follow</code>: si un fichero se movió de sitio, la fecha de creación sigue el renombrado. Por eso un capítulo puede decir «creado en octubre» y tener commits de hoy: se creó en octubre.</li>
 <li>La antigua regla <code>capitulo/fecha</code> pedía un <code>## Última revisión</code> escrito a mano en cada capítulo. Ahora comprueba que el plugin esté configurado, y el <code>qa</code> avisa <strong>una sola vez</strong> si el clon es superficial (<code>fechas/historial</code>) en lugar de 38 veces.</li>
 </ul>
-<h3 id="changelog-corregido">🐛 Corregido<a class="headerlink" href="#changelog-corregido" title="Permanent link">¶</a></h3>
+<h3 id="changelog-corregido_1">🐛 Corregido<a class="headerlink" href="#changelog-corregido_1" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Quizzes desordenados en 15 capítulos</strong>: el widget interactivo y el bloque de preguntas desplegables estaban en el orden que salió ese día, con tres títulos distintos para lo mismo (<code>Quiz</code>, <code>Quiz de repaso</code>, <code>Pon a prueba tus conocimientos</code>). Ahora todos siguen el mismo patrón: widget primero como <em>Pon a prueba tus conocimientos</em>, desplegable después como <em>Quiz de repaso</em>, y antes del resumen. <strong>No se ha perdido ninguna pregunta</strong>: el desplegable aportaba 34 que el widget no tenía.</li>
 <li><strong>Capítulo 17</strong>: su quiz estaba pegado al párrafo anterior, sin encabezado ni separación.</li>
@@ -6798,7 +6804,7 @@
 <li>Los ocho capítulos de la última tanda enlazan su ejercicio resuelto desde el propio capítulo.</li>
 <li><code>mkdocs.yml</code>: bloque «Ejercicios (31–38)» en el menú y contador del sitio actualizado a 38 en índice, FAQ, roadmap, certificado y contribuir.</li>
 </ul>
-<h3 id="changelog-corregido_1">🐛 Corregido<a class="headerlink" href="#changelog-corregido_1" title="Permanent link">¶</a></h3>
+<h3 id="changelog-corregido_2">🐛 Corregido<a class="headerlink" href="#changelog-corregido_2" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Código generador pegado en 5 páginas</strong> (Retos, Diagramas, Entrevistas, Hall of Fame y Retos de la comunidad): al final de cada fichero quedó el script de Python que las generó (<code>open('docs/...').write(contenido)</code>), y se publicaba como texto en la web.</li>
 <li><strong>Página imprimible rota</strong>: <code>mkdocs-print-site-plugin</code> no resuelve los enlaces "¶" ni los botones de Material. Sus 114 anclas apuntaban a IDs inexistentes y además generaba 1 etiqueta corrupta (<code>&lt;h2 iapendientes-...&gt;</code>), porque su función <code>update_anchor_ids()</code> sustituye el ID dentro de <code>id=</code> cuando el ID tiene una sola letra. Nuevo hook <code>hooks/print_page_anclas.py</code> que repara los IDs y reescribe 114 anclas + 47 enlaces a páginas. Verificado: 0 anclas rotas en las 1.612 de la página imprimible.</li>
@@ -6834,7 +6840,7 @@
 <li><strong>Presentación</strong> (<code>docs/presentacion.html</code>): corregido el móvil (la diapositiva de los 7 niveles no cabía y el pie tapaba el último), datos actualizados a v1.1.0 y 33 diagramas, y el MP3 se carga de forma perezosa para no generar un 404 en cada visita.</li>
 </ul>
 <hr/>
-<h3 id="changelog-corregido_2">🐛 Corregido<a class="headerlink" href="#changelog-corregido_2" title="Permanent link">¶</a></h3>
+<h3 id="changelog-corregido_3">🐛 Corregido<a class="headerlink" href="#changelog-corregido_3" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Doble escapado en 54 ficheros de <code>docs/</code></strong>: se colaron barras invertidas delante de comillas dobles, backticks y apóstrofos (restos de pasar los ficheros por una cadena JSON). Rompían las tablas del capítulo 07, los avisos (<code>!!! quote/tip</code>) de Retos, Hall of Fame, Entrevistas y Diagramas, todos los bloques de código de los 30 ejercicios, y dejaban el HTML de las tarjetas en crudo sin renderizar. Nuevo script <code>scripts/corregir-escapado.py</code> (con modo <code>--check</code> para CI) y nuevo test que lo vigila.</li>
 <li><strong>Entidades HTML escapadas dentro de bloques de código</strong> (<code>&amp;lt;</code>, <code>&amp;gt;</code>) en los capítulos 14, 17, 21, 22, 26, 27 y 29: los ejemplos de HTML se veían como <code>&amp;lt;button&amp;gt;</code> en lugar de <code>&lt;button&gt;</code>.</li>
@@ -6880,7 +6886,7 @@
 <li>Footer premium con 5 columnas y línea de acento superior.</li>
 <li>Mejora de la accesibilidad general del sitio.</li>
 </ul>
-<h3 id="changelog-corregido_3">🐛 Corregido<a class="headerlink" href="#changelog-corregido_3" title="Permanent link">¶</a></h3>
+<h3 id="changelog-corregido_4">🐛 Corregido<a class="headerlink" href="#changelog-corregido_4" title="Permanent link">¶</a></h3>
 <ul>
 <li>Mega-menú visible en móvil (ahora se oculta correctamente con CSS y JS).</li>
 <li>Error MIME de FullCalendar CSS (URL inexistente eliminada).</li>
@@ -6958,7 +6964,7 @@
 <li>Búsqueda con <code>mkdocs-material</code> search.</li>
 <li>Modo oscuro.</li>
 </ul>
-<h3 id="changelog-corregido_4">🐛 Corregido<a class="headerlink" href="#changelog-corregido_4" title="Permanent link">¶</a></h3>
+<h3 id="changelog-corregido_5">🐛 Corregido<a class="headerlink" href="#changelog-corregido_5" title="Permanent link">¶</a></h3>
 <ul>
 <li>Enlaces rotos en el índice.</li>
 <li>Erratas en los capítulos 01–05.</li>
@@ -26976,10 +26982,10 @@ Más contenido.
 <a class="proyecto-card__link" href="#proyectos-lectores-enviar-proyecto">Ver proyecto →</a>
 <div class="proyecto-card__autor">por <a href="https://github.com/urukaisk-maker" rel="noopener" target="_blank">@urukaisk</a></div>
 </div>
-</div>
-<div class="admonition note">
-<p class="admonition-title">Proyectos de ejemplo</p>
-<p>Los proyectos anteriores son <strong>ejemplos</strong> para que veas el formato. Cuando la comunidad empiece a enviar proyectos reales, se sustituirán por los de verdad.</p>
+
+!!! note "Proyectos de ejemplo"
+    Los proyectos anteriores son **ejemplos** para que veas el formato. Cuando la comunidad empiece a enviar proyectos reales, se sustituirán por los de verdad.
+
 </div>
 <hr/>
 <h2 id="proyectos-lectores-filtrar-por-nivel">📊 Filtrar por nivel<a class="headerlink" href="#proyectos-lectores-filtrar-por-nivel" title="Permanent link">¶</a></h2>
@@ -26992,6 +26998,7 @@ Más contenido.
 <button class="proyecto-filtro" data-nivel="experto">🟣 Experto</button>
 <button class="proyecto-filtro" data-nivel="vanguardia">🚀 Vanguardia</button>
 </div>
+<p aria-live="polite" class="proyectos-filtro__aviso" id="proyectos-filtro-aviso" role="status"></p>
 <hr/>
 <h2 id="proyectos-lectores-enviar-proyecto">📬 Enviar proyecto<a class="headerlink" href="#proyectos-lectores-enviar-proyecto" title="Permanent link">¶</a></h2>
 <p>¿Has construido algo que quieres compartir? Rellena el formulario y lo añadiré a la galería (si cumple las normas básicas: que sea tuyo, que funcione y que no sea ofensivo).</p>
@@ -35374,6 +35381,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <script src="../assets/js/marcar-progreso.js"></script>
 <script src="../assets/js/share.js"></script>
 <script src="../assets/js/copiar-enlace.js"></script>
+<script src="../assets/js/filtros-proyectos.js"></script>
 <script src="../assets/js/errata.js"></script>
 <script src="../assets/js/aviso-privacidad.js"></script>
 <script defer="" src="//assets/js/custom.js"></script>

@@ -4922,3 +4922,181 @@ html body {
     gap: 1.25rem;
   }
 }
+
+/* ============================================
+   XX. GALERÍA DE PROYECTOS DE LECTORES
+   La página se escribió entera en HTML dentro de un .md y nunca tuvo estilos:
+   las tarjetas salían como bloques de texto pegados, sin bordes ni rejilla.
+   ============================================ */
+
+.proyectos-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.proyecto-filtro {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  cursor: pointer;
+  transition: var(--uru-transition);
+  transition-property: border-color, background-color, color, transform;
+}
+
+.proyecto-filtro:hover {
+  border-color: var(--uru-accent);
+  transform: translateY(-1px);
+}
+
+.proyecto-filtro:focus-visible {
+  outline: 2px solid var(--uru-accent);
+  outline-offset: 2px;
+}
+
+.proyecto-filtro.is-active {
+  background: var(--uru-gradient);
+  border-color: transparent;
+  color: #fff;
+}
+
+.proyectos-filtro__aviso {
+  font-size: 0.8rem;
+  color: var(--md-default-fg-color--light);
+  margin: 0 0 1.5rem;
+  min-height: 1.2em;
+}
+
+.proyectos-filtro__aviso:empty {
+  margin: 0;
+}
+
+.md-typeset .proyecto-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0 0 1.5rem;
+  padding: 1.4rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.9rem;
+  background: var(--md-default-bg-color);
+  box-shadow: var(--uru-shadow-sm);
+  transition: var(--uru-transition);
+  transition-property: transform, box-shadow, border-color;
+}
+
+.md-typeset .proyecto-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--uru-shadow-md);
+  border-color: var(--uru-accent);
+}
+
+/* `hidden` tiene que ganarle al `display: flex` de arriba. */
+.md-typeset .proyecto-card[hidden] {
+  display: none;
+}
+
+/* Rejilla de tarjetas: auto-fit para que quepan 1, 2 o 3 según la pantalla. */
+.md-typeset .proyectos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem;
+}
+
+.md-typeset .proyecto-card__nivel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .proyecto-card__titulo {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.md-typeset .proyecto-card__desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .proyecto-card__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.proyecto-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--md-code-bg-color);
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .proyecto-card__link {
+  margin-top: auto;
+  font-weight: 600;
+  align-self: flex-start;
+}
+
+.md-typeset .proyecto-card__autor {
+  font-size: 0.75rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Formulario de envío. Mismo tratamiento que las tarjetas. */
+.md-typeset .proyecto-form {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.9rem;
+  background: var(--md-code-bg-color);
+}
+
+.proyecto-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.proyecto-field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.proyecto-field .required {
+  color: var(--md-typeset-color-accent, #ef4444);
+}
+
+.md-typeset .proyecto-field input,
+.md-typeset .proyecto-field textarea,
+.md-typeset .proyecto-field select {
+  width: 100%;
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.5rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .proyecto-field input:focus-visible,
+.md-typeset .proyecto-field textarea:focus-visible,
+.md-typeset .proyecto-field select:focus-visible {
+  outline: 2px solid var(--uru-accent);
+  outline-offset: 1px;
+  border-color: transparent;
+}
