@@ -5340,14 +5340,13 @@
 <h2 id="introduccion-como-leer-este-libro">📖 Cómo leer este libro<a class="headerlink" href="#introduccion-como-leer-este-libro" title="Permanent link">¶</a></h2>
 <h3 id="introduccion-orden-recomendado">Orden recomendado<a class="headerlink" href="#introduccion-orden-recomendado" title="Permanent link">¶</a></h3>
 <p>Sigue los capítulos <strong>en orden</strong> si estás empezando. Cada uno construye sobre el anterior:</p>
-<p>```mermaid
-graph LR
+<pre class="mermaid"><code>graph LR
     A[Fundamentos] --&gt; B[Intermedio]
     B --&gt; C[Avanzado]
     C --&gt; D[Profesional]
     D --&gt; E[Experto]
     E --&gt; F[Élite]
-    F --&gt; G[Vanguardia]</p></div></body></html></section><section class="print-page" heading-number="1.3" id="rutas"><html><head>
+    F --&gt; G[Vanguardia]</code></pre></div></body></html></section><section class="print-page" heading-number="1.3" id="rutas"><html><head>
 <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -6331,25 +6330,24 @@ graph LR
 </div>
 <hr/>
 <h2 id="roadmap-linea-temporal-visual">📊 Línea temporal visual<a class="headerlink" href="#roadmap-linea-temporal-visual" title="Permanent link">¶</a></h2>
-<p>```mermaid
-gantt
+<pre class="mermaid"><code>gantt
     title Roadmap del Libro del Desarrollador Web
     dateFormat YYYY-MM-DD
-    axisFormat %b %Y</p>
-<div class="highlight"><pre><span></span><code>section Completado
-Lanzamiento v1.0           :done, v1, 2026-10-18, 2026-10-18
-Header en una línea         :done, h1, 2026-10-22, 2026-10-22
+    axisFormat %b %Y
 
-section En progreso
-Ampliar páginas vacías      :active, p1, 2026-10-22, 2026-12-31
-Revisión de 38 capítulos    :active, p2, 2026-10-22, 2026-12-31
+    section Completado
+    Lanzamiento v1.0           :done, v1, 2026-10-18, 2026-10-18
+    Header en una línea         :done, h1, 2026-10-22, 2026-10-22
 
-section Planeado
-Traducción al inglés        :p3, 2026-11-01, 2027-01-31
-Certificados verificables   :p4, 2026-12-01, 2027-01-31
-Sistema de cuentas          :p5, 2027-01-01, 2027-03-31
-Rediseño v2.0               :p6, 2027-04-01, 2027-06-30
-</code></pre></div></div></body></html></section><section class="print-page" heading-number="1.6" id="changelog"><html><head>
+    section En progreso
+    Ampliar páginas vacías      :active, p1, 2026-10-22, 2026-12-31
+    Revisión de 38 capítulos    :active, p2, 2026-10-22, 2026-12-31
+
+    section Planeado
+    Traducción al inglés        :p3, 2026-11-01, 2027-01-31
+    Certificados verificables   :p4, 2026-12-01, 2027-01-31
+    Sistema de cuentas          :p5, 2027-01-01, 2027-03-31
+    Rediseño v2.0               :p6, 2027-04-01, 2027-06-30</code></pre></div></body></html></section><section class="print-page" heading-number="1.6" id="changelog"><html><head>
 <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -6411,6 +6409,8 @@ Rediseño v2.0               :p6, 2027-04-01, 2027-06-30
 <li><strong>Código generador pegado en 5 páginas</strong> (Retos, Diagramas, Entrevistas, Hall of Fame y Retos de la comunidad): al final de cada fichero quedó el script de Python que las generó (<code>open('docs/...').write(contenido)</code>), y se publicaba como texto en la web.</li>
 <li><strong>Página imprimible rota</strong>: <code>mkdocs-print-site-plugin</code> no resuelve los enlaces "¶" ni los botones de Material. Sus 114 anclas apuntaban a IDs inexistentes y además generaba 1 etiqueta corrupta (<code>&lt;h2 iapendientes-...&gt;</code>), porque su función <code>update_anchor_ids()</code> sustituye el ID dentro de <code>id=</code> cuando el ID tiene una sola letra. Nuevo hook <code>hooks/print_page_anclas.py</code> que repara los IDs y reescribe 114 anclas + 47 enlaces a páginas. Verificado: 0 anclas rotas en las 1.612 de la página imprimible.</li>
 <li><strong>Glosario</strong>: el índice A–Z no funcionaba en la página imprimible (los IDs de una sola letra se perdían). Ahora las 26 letras llevan ID explícito (<code>## A {#a}</code>).</li>
+<li><strong>Cinco páginas con un bloque de código sin cerrar</strong> (<code>introduccion.md</code>, <code>roadmap.md</code>, <code>contribuir.md</code>, <code>capitulos/07-git.md</code>, <code>capitulos/17-rendimiento.md</code>): Markdown no avisa, así que todo lo que venía detrás se publicaba como texto dentro del bloque. Se perdían el diagrama de niveles, el gantt del roadmap, la plantilla de issue y los quizzes de los capítulos 7 y 17, entre otras cosas. El del capítulo 7 venía además de una plantilla de PR cortada a medias (<code>Añá</code>).</li>
+<li><strong>Tests de Markdown</strong> (<code>tests/test_links.py</code>): detectan bloques sin cerrar en <code>docs/</code> y fences publicados como texto en <code>site/</code>. Distinguen el largo del fence (cuatro backticks anidan bloques de tres) y saltan las admoniciones indentadas; una mención dentro de <code>&lt;code&gt;```js&lt;/code&gt;</code> es contenido legítimo.</li>
 <li><strong>Enlaces muertos a <code>#</code></strong>: 12 tarjetas de <em>Proyectos de lectores</em>, los botones <em>Reservar plaza</em> / <em>Enviar pregunta</em> de la Agenda y los enlaces de calendario. Ahora apuntan a secciones reales o a un issue de GitHub.</li>
 <li><strong>Enlaces a <code>ejemplo.html</code></strong> desde <em>Ejemplos</em>: en modo <code>navigation.instant</code> de Material abrían el HTML en la propia pestaña perdiendo el sitio. Ahora abren en pestaña nueva.</li>
 <li><strong>Hook <code>glightbox_defer.py</code></strong> existía pero no estaba registrado en <code>mkdocs.yml</code>: el script de GLightbox se cargaba bloqueando el parseo. Registrado (defer en 114 páginas).</li>
@@ -6645,11 +6645,13 @@ Rediseño v2.0               :p6, 2027-04-01, 2027-06-30
 <hr/>
 <h2 id="changelog-como-contribuir-al-changelog">🤝 Cómo contribuir al Changelog<a class="headerlink" href="#changelog-como-contribuir-al-changelog" title="Permanent link">¶</a></h2>
 <p>Si haces un cambio importante (nuevo capítulo, corrección de bug, mejora de diseño), añade una entrada al Changelog en la sección <code>[Unreleased]</code>. Sigue el formato:</p>
-<p>```markdown</p>
-<h3 id="changelog-anadido_7">🆕 Añadido<a class="headerlink" href="#changelog-anadido_7" title="Permanent link">¶</a></h3>
-<ul>
-<li>Descripción breve del cambio.</li>
-</ul></div></body></html></section></section>
+<div class="highlight"><pre><span></span><code><span class="gu">### 🆕 Añadido</span>
+<span class="k">-</span><span class="w"> </span>Descripción breve del cambio.
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">No hace falta que sea perfecto</p>
+<p>Con la entrada en <code>[Unreleased]</code> y una frase clara basta. Si el cambio afecta a algo que otros pueden notar, di dónde se ve.</p>
+</div></div></body></html></section></section>
 <section class="print-page md-section" heading-number="2" id="section-2">
 <h1>📚 Capítulos (01–38)<a class="headerlink" href="#section-2" title="Permanent link"></a>
 </h1>
@@ -6783,14 +6785,13 @@ Rediseño v2.0               :p6, 2027-04-01, 2027-06-30
 <h2 id="introduccion-como-leer-este-libro">📖 Cómo leer este libro<a class="headerlink" href="#introduccion-como-leer-este-libro" title="Permanent link">¶</a></h2>
 <h3 id="introduccion-orden-recomendado">Orden recomendado<a class="headerlink" href="#introduccion-orden-recomendado" title="Permanent link">¶</a></h3>
 <p>Sigue los capítulos <strong>en orden</strong> si estás empezando. Cada uno construye sobre el anterior:</p>
-<p>```mermaid
-graph LR
+<pre class="mermaid"><code>graph LR
     A[Fundamentos] --&gt; B[Intermedio]
     B --&gt; C[Avanzado]
     C --&gt; D[Profesional]
     D --&gt; E[Experto]
     E --&gt; F[Élite]
-    F --&gt; G[Vanguardia]</p></div></body></html></section>
+    F --&gt; G[Vanguardia]</code></pre></div></body></html></section>
 <section class="print-page md-section" heading-number="2.2" id="section-2-2">
 <h1>🟢 Nivel 1 — Principiante<a class="headerlink" href="#section-2-2" title="Permanent link"></a>
 </h1>
@@ -9252,9 +9253,17 @@ git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </sp
 git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>feat/edicion-perfil
 </code></pre></div>
 <h3 id="capitulos-07-git-3-se-abre-el-pr-en-github-con-una-plantilla">3. Se abre el PR en GitHub con una plantilla<a class="headerlink" href="#capitulos-07-git-3-se-abre-el-pr-en-github-con-una-plantilla" title="Permanent link">¶</a></h3>
-<p>```markdown</p>
-<h2 id="capitulos-07-git-cambio">Cambio<a class="headerlink" href="#capitulos-07-git-cambio" title="Permanent link">¶</a></h2>
-<p>Añá</p>
+<div class="highlight"><pre><span></span><code><span class="gu">## Cambio</span>
+Añade el formulario de edición de perfil en <span class="sb">`perfil.html`</span>.
+
+<span class="gu">## Por qué</span>
+Hasta ahora, cambiar el nombre o el avatar obligaba a abrir un issue.
+
+<span class="gu">## Cómo lo pruebo</span>
+<span class="k">1.</span> Abre <span class="sb">`perfil.html`</span> con tu cuenta.
+<span class="k">2.</span> Cambia el nombre y guarda.
+<span class="k">3.</span> Recarga: el nombre nuevo sigue ahí.
+</code></pre></div>
 <hr/>
 <h2 id="capitulos-07-git-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-07-git-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
 <div class="quiz" data-quiz="capitulo-7">
@@ -12819,12 +12828,29 @@ https://pagespeed.web.dev/
 </code></pre></div>
 <h3 id="capitulos-17-rendimiento-2-font-display-swap-sin-size-adjust">2. <code>font-display: swap</code> sin <code>size-adjust</code><a class="headerlink" href="#capitulos-17-rendimiento-2-font-display-swap-sin-size-adjust" title="Permanent link">¶</a></h3>
 <p>Con <code>swap</code>, el texto salta de lo ancho de la fuente de respaldo a la custom. Esos micro saltos se acumulan en <strong>CLS</strong>.</p>
-<p>```css
-/* ALIJO: reserva el espacio aproximado de Inter antes de que cargue */
-@font-face {
-  font-family: "Inter";
-  src: url("/fonts/inter.woff2") format("woff2");
-  font-ox:</p>
+<div class="highlight"><pre><span></span><code><span class="c">/* La fuente real: Inter, sin tocar */</span>
+<span class="p">@</span><span class="k">font-face</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">font-family</span><span class="o">:</span><span class="w"> </span><span class="s2">"Inter"</span><span class="o">;</span>
+<span class="w">  </span><span class="nt">src</span><span class="o">:</span><span class="w"> </span><span class="nt">url</span><span class="o">(</span><span class="s2">"/fonts/inter.woff2"</span><span class="o">)</span><span class="w"> </span><span class="nt">format</span><span class="o">(</span><span class="s2">"woff2"</span><span class="o">);</span>
+<span class="w">  </span><span class="nt">font-display</span><span class="o">:</span><span class="w"> </span><span class="nt">swap</span><span class="o">;</span>
+<span class="p">}</span>
+
+<span class="c">/* La suplente local, con las métricas ajustadas a Inter.</span>
+<span class="c">   Así el texto no cambia de ancho al llegar la fuente buena. */</span>
+<span class="p">@</span><span class="k">font-face</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">font-family</span><span class="o">:</span><span class="w"> </span><span class="s2">"Inter Fallback"</span><span class="o">;</span>
+<span class="w">  </span><span class="nt">src</span><span class="o">:</span><span class="w"> </span><span class="nt">local</span><span class="o">(</span><span class="s2">"Arial"</span><span class="o">);</span>
+<span class="w">  </span><span class="nt">size-adjust</span><span class="o">:</span><span class="w"> </span><span class="nt">107</span><span class="o">%;</span>
+<span class="w">  </span><span class="nt">ascent-override</span><span class="o">:</span><span class="w"> </span><span class="nt">90</span><span class="o">%;</span>
+<span class="w">  </span><span class="nt">descent-override</span><span class="o">:</span><span class="w"> </span><span class="nt">22</span><span class="o">%;</span>
+<span class="w">  </span><span class="nt">line-gap-override</span><span class="o">:</span><span class="w"> </span><span class="nt">0</span><span class="o">%;</span>
+<span class="p">}</span>
+
+<span class="nt">body</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="s2">"Inter"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Inter Fallback"</span><span class="p">,</span><span class="w"> </span><span class="kc">sans-serif</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Con <code>size-adjust</code> al 107 % y los tres <code>*-override</code>, Arial ocupa casi lo mismo que Inter. El texto no salta: el CLS de la fuente se queda en 0.</p>
 <div class="quiz" data-quiz="capitulo-17">
 <div class="quiz-question" data-answer="b">
 <p><strong>1.</strong> ¿Qué mide LCP?</p>
@@ -26775,15 +26801,14 @@ git<span class="w"> </span>pull
 </ol>
 <hr/>
 <h2 id="apendices-recursos-por-nivel-resumen-visual">📊 Resumen visual<a class="headerlink" href="#apendices-recursos-por-nivel-resumen-visual" title="Permanent link">¶</a></h2>
-<p>```mermaid
-graph LR
+<pre class="mermaid"><code>graph LR
     A[🟢 Principiante] --&gt; B[🟡 Intermedio]
     B --&gt; C[🟠 Avanzado]
     C --&gt; D[🔴 Profesional]
     D --&gt; E[🟣 Experto]
     E --&gt; F[🔵 Élite]
     F --&gt; G[🚀 Vanguardia]
-    G --&gt; H[🎓 Graduado]</p>
+    G --&gt; H[🎓 Graduado]</code></pre>
 <h3 id="apendices-recursos-por-nivel-recursos-adicionales">💡 Recursos adicionales<a class="headerlink" href="#apendices-recursos-por-nivel-recursos-adicionales" title="Permanent link">¶</a></h3>
 <ul>
 <li><a href="https://developer.mozilla.org/es/">MDN Web Docs</a> — documentación completa sobre HTML, CSS y JavaScript.</li>
@@ -29893,6 +29918,145 @@ Copiar enlace
 <p>Un espacio para compartir notas, ideas, decisiones técnicas y el proceso de creación de este libro. Sin filtros, sin marketing: lo que funciona, lo que no, y por qué.</p>
 </div>
 <hr/>
+<h2 id="diario-29-de-noviembre-2026-el-dia-que-el-libro-aprendio-a-auditarse-solo">🧪 29 de Noviembre, 2026 — El día que el libro aprendió a auditarse solo<a class="headerlink" href="#diario-29-de-noviembre-2026-el-dia-que-el-libro-aprendio-a-auditarse-solo" title="Permanent link">¶</a></h2>
+<p>Hoy no he escrito un capítulo. Hoy he arreglado cosas que estaban publicadas y nadie veía: ni yo, ni los lectores, ni el build.</p>
+<p>Ese es el problema de un sitio estático. <code>mkdocs build --strict</code> te avisa si un enlace apunta a un fichero que no existe, pero <strong>no te avisa de que hay código Python pegado al final de cinco páginas</strong>. Compila sin quejarse y lo publica.</p>
+<h3 id="diario-lo-que-encontre-mirando-de-verdad">🔍 Lo que encontré mirando de verdad<a class="headerlink" href="#diario-lo-que-encontre-mirando-de-verdad" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Qué</th>
+<th style="text-align: left;">Cuánto</th>
+<th style="text-align: left;">Cómo se colaba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Código generador pegado al final de 5 páginas</td>
+<td style="text-align: left;">5 páginas</td>
+<td style="text-align: left;">El script que generó el Markdown acabó dentro del Markdown</td>
+</tr>
+<tr>
+<td style="text-align: left;">Anclas rotas en la versión imprimible</td>
+<td style="text-align: left;">184</td>
+<td style="text-align: left;">Un bug del plugin al reescribir los IDs</td>
+</tr>
+<tr>
+<td style="text-align: left;">Enlaces a <code>#</code> (menú que no lleva a ningún sitio)</td>
+<td style="text-align: left;">16</td>
+<td style="text-align: left;">Tarjetas y botones sin destino</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bloques de código sin lenguaje declarado</td>
+<td style="text-align: left;">24</td>
+<td style="text-align: left;">Diagramas ASCII que nadie etiquetó</td>
+</tr>
+<tr>
+<td style="text-align: left;">Capítulos sin enlace al siguiente</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">Terminaban en los botones de compartir</td>
+</tr>
+<tr>
+<td style="text-align: left;">Capítulos sin ejercicio</td>
+<td style="text-align: left;">8 (31–38)</td>
+<td style="text-align: left;">Nunca se escribieron</td>
+</tr>
+<tr>
+<td style="text-align: left;">Capítulos sin resumen final</td>
+<td style="text-align: left;">38</td>
+<td style="text-align: left;">Todos</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bloques de código abiertos que se tragaban el resto de la página</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Nadie cerró el fence</td>
+</tr>
+</tbody>
+</table>
+<p>Los tres últimos no son errores: son deuda. La diferencia importa. Un enlace roto es un fallo; que falten 8 ejercicios es un proyecto a medias, y eso se decide, no se arregla en un rato.</p>
+<h3 id="diario-el-bug-que-mas-me-costo-la-pagina-imprimible">🐛 El bug que más me costó: la página imprimible<a class="headerlink" href="#diario-el-bug-que-mas-me-costo-la-pagina-imprimible" title="Permanent link">¶</a></h3>
+<p><code>mkdocs-print-site-plugin</code> coge todas las páginas y las junta en una sola. Para que las anclas internas no choquen, las prefija con el nombre de la página:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Lo que hace el plugin, en urls.py</span>
+<span class="n">match_text</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">id_text</span><span class="p">,</span> <span class="n">page_key</span> <span class="o">+</span> <span class="s2">"-"</span> <span class="o">+</span> <span class="n">id_text</span><span class="p">)</span>
+</code></pre></div>
+<p>Suena razonable hasta que el <code>id</code> tiene <strong>una sola letra</strong>. El glosario usa <code>## A</code>, <code>## B</code>, <code>## C</code>… Y esa letra también aparece dentro de <code>id=</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- Supongamos id="d" --&gt;</span>
+<span class="p">&lt;</span><span class="nt">h2</span> <span class="na">id</span><span class="o">=</span><span class="s">"d"</span><span class="p">&gt;</span>D<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+
+<span class="cm">&lt;!-- Después del reemplazo, 'd' se sustituye también dentro de id= --&gt;</span>
+<span class="p">&lt;</span><span class="nt">h2</span> <span class="na">iapendices-glosario-d</span><span class="o">=</span><span class="s">"apendices-glosario-d"</span><span class="p">&gt;</span>D<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>El encabezado se queda <strong>sin <code>id</code></strong>, así que los 184 enlaces «¶» de la versión imprimible apuntan a la nada. La etiqueta sigue viéndose bien en el navegador: por eso pasó desapercibido.</p>
+<p>Lo reproduje aislando el plugin en una configuración sin mis hooks, y lo arreglé con un hook propio que repara el atributo. Pero antes escribí un regex que borró 1.396 IDs buenos: sustituía también los <code>id="..."</code> sanos. Lo detecté comparando el número de IDs antes y después. <strong>Un arreglo que rompe más de lo que arregla y no da error es lo más peligroso que hay</strong>, así que ahora ese hook tiene un test que construye la página y comprueba que no quede ninguna etiqueta corrupta.</p>
+<h3 id="diario-cinco-agentes-que-no-hacian-nada">🤖 Cinco agentes que no hacían nada<a class="headerlink" href="#diario-cinco-agentes-que-no-hacian-nada" title="Permanent link">¶</a></h3>
+<p>El proyecto tenía cinco agentes de IA en <code>.claude/agents/</code>: analista, actualizador, práctica, UI y QA. Estaban escritos, con su prompt y su checklist. Y no se ejecutaban solos.</p>
+<p>Así que escribí lo contrario de un agente: un <strong>orquestador determinista</strong> en Python, sin claves de API y sin red, que tarda medio segundo. Cinco comprobaciones, y solo una puede bloquear un PR.</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>scripts/orquestador.py
+</code></pre></div>
+<p>La regla que me parece importante: <strong>la IA puede frenar un cambio, no aprobarlo</strong>. Está escrita en la página de <a href="#gobernanza">Gobernanza</a>, y el orquestador la respeta: solo <code>qa</code> tiene poder de bloqueo. Si mañana otro agente empieza a bloquear por normas que el libro aún no cumple, ningún PR volvería a fusionarse nunca.</p>
+<h3 id="diario-un-bloque-de-codigo-sin-cerrar-se-come-la-pagina">🕳️ Un bloque de código sin cerrar se come la página<a class="headerlink" href="#diario-un-bloque-de-codigo-sin-cerrar-se-come-la-pagina" title="Permanent link">¶</a></h3>
+<p>Esta es la peor de todas, y la he encontrado <strong>después</strong> de dar la auditoría por terminada.</p>
+<p>Markdown no avisa si te olvidas de cerrar un bloque de código. Todo lo que viene después —párrafos, encabezados, el quiz, los botones de compartir— se convierte en <em>texto literal dentro del bloque</em>. La página se ve un poco rara y ya está. No hay error.</p>
+<p>Cinco páginas lo tenían:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Página</th>
+<th style="text-align: left;">Qué se estaba perdiendo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>introduccion.md</code></td>
+<td style="text-align: left;">El diagrama de niveles, que nunca se dibujó</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>roadmap.md</code></td>
+<td style="text-align: left;">El gantt de la línea temporal, publicado como texto plano</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>contribuir.md</code></td>
+<td style="text-align: left;">La plantilla de issue, en una admonición con fences mal cerrados</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>capitulos/07-git.md</code></td>
+<td style="text-align: left;">El quiz entero del capítulo 7 y el enlace al capítulo 8</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>capitulos/17-rendimiento.md</code></td>
+<td style="text-align: left;">El quiz del capítulo 17 y el ejemplo de <code>size-adjust</code></td>
+</tr>
+</tbody>
+</table>
+<p>En el 07 el estropicio venía de antes: un bloque de plantilla de PR que se llamaba <code>markdown</code> y moría en un <code>Añá</code> a medias. En el 17, un <code>@font-face</code> cortado en <code>font-ox:</code>. Los dos estaban publicados así desde hacía semanas.</p>
+<p>Lo que más me molesta no es el fallo, es que mi propia auditoría no lo vio. Revisé enlaces, anclas, IDs, bloques sin lenguaje… <strong>todo menos que los bloques estuvieran cerrados</strong>. Así que ahora hay un test que lo comprueba en los dos sentidos: que ningún <code>.md</code> deje un bloque abierto y que ningún HTML del sitio publique un fence como texto.</p>
+<p>La primera versión del test daba falsos positivos, y eso también enseñó algo: contar fences no sirve. Un bloque de cuatro backticks contiene bloques de tres dentro, y una admonición los lleva indentados. La versión que ha quedado distingue el largo del fence y salta lo que está indentado. Además, una página puede hablar de la convención y escribir <code>``js dentro de un</code><code>`: eso es contenido, no un fallo.</code></p>
+<div class="highlight"><pre><span></span><code>Antes de arreglar:  25 pruebas, 2 en rojo
+Después de arreglar: 25 pruebas, 25 en verde
+</code></pre></div>
+<h3 id="diario-lo-que-el-test-no-perdona-publicar-con-el-build-en-verde">🔒 Lo que el test no perdona: publicar con el build en verde<a class="headerlink" href="#diario-lo-que-el-test-no-perdona-publicar-con-el-build-en-verde" title="Permanent link">¶</a></h3>
+<p>El resumen de esta sesión, si alguien la repite:</p>
+<div class="highlight"><pre><span></span><code>mkdocs<span class="w"> </span>build<span class="w"> </span>--strict<span class="w">    </span><span class="c1"># 0 avisos</span>
+python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>tests<span class="w">   </span><span class="c1"># 25 pruebas, 25 verdes</span>
+</code></pre></div>
+<p>Ninguno de los dos, por separado, habría encontrado lo de arriba. El build en estricto no entiende de fences abiertos; el test de fences no entiende de anclas del plugin de impresión. Hacen falta los dos, y hacen falta los dos en verde antes de fusionar. Eso es todo el sistema de calidad que tiene el libro: dos comandos y una regla de no fusionar en rojo.</p>
+<h3 id="diario-un-reproductor-de-musica-sin-estilos">🎨 Un reproductor de música sin estilos<a class="headerlink" href="#diario-un-reproductor-de-musica-sin-estilos" title="Permanent link">¶</a></h3>
+<p>La página de música tenía tres averías simultáneas: el script no estaba registrado en <code>mkdocs.yml</code> (nadie lo cargaba), el audio pasaba por un proxy de Cloudflare que ya no existe, y <strong>no había ni una línea de CSS</strong> para el reproductor. Solo estaba estilado el ecualizador.</p>
+<p>Resultado: un buscador que no buscaba, y unos controles con el aspecto por defecto del navegador. Lo he reescrito con tres fuentes públicas de audio y, esta vez, con estilos.</p>
+<h3 id="diario-y-por-fin-rutas">📚 Y por fin, rutas<a class="headerlink" href="#diario-y-por-fin-rutas" title="Permanent link">¶</a></h3>
+<p>Durante meses el libro fue un catálogo: 38 capítulos y ningún itinerario. Alguien que quiere empezar no necesita el temario, necesita que le digan <em>qué leer primero, cuánto se tarda y qué tendrá al final</em>.</p>
+<p>Ahora hay cuatro rutas con prerrequisitos, tiempo real, entregable y una checklist de «lo has conseguido cuando…». Y en la de 30 días hay un día 14 de pausa, porque el día que te atascas no se arregla leyendo el capítulo siguiente.</p>
+<h3 id="diario-lo-que-me-llevo">💭 Lo que me llevo<a class="headerlink" href="#diario-lo-que-me-llevo" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Lo que compila no es lo que funciona.</strong> El build en estricto atrapa enlaces rotos; no atrapa un script que nadie carga ni una página sin estilos.</li>
+<li><strong>Escribe la prueba antes de dar algo por arreglado.</strong> Las tres pruebas nuevas del orquestador se validaron reintroduciendo el fallo a propósito.</li>
+<li><strong>Decir lo que falta también es contenido.</strong> Que la ruta de full-stack diga «aquí no hay SQL» vale más que un temario que promete de todo.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Y mañana</p>
+<p>Quedan los ejercicios de los capítulos 31 a 38 y el resumen final de los 38 capítulos. Eso ya no lo arregla un script: hay que escribirlo. Lo demás —enlaces, anclas, fences, estilos— ya se revisa solo.</p>
+</div>
+<hr/>
 <h2 id="diario-18-de-octubre-2026-el-dia-que-el-libro-cobro-vida">🚀 18 de Octubre, 2026 — El día que el libro cobró vida<a class="headerlink" href="#diario-18-de-octubre-2026-el-dia-que-el-libro-cobro-vida" title="Permanent link">¶</a></h2>
 <p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-title="Mi espacio de trabajo" data-type="image" data-width="90%" href="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=1200&amp;q=80"><img alt="Mi espacio de trabajo" src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=1200&amp;q=80"/></a>
 <em>Mi espacio de trabajo, después de semanas de café y código.</em></p>
@@ -29966,29 +30130,31 @@ Copiar enlace
 </ol>
 <h3 id="diario-lo-que-si-funciono">✅ Lo que sí funcionó<a class="headerlink" href="#diario-lo-que-si-funciono" title="Permanent link">¶</a></h3>
 <p>Un poco de <strong>JavaScript y CSS puro</strong>. Cada quiz es un bloque HTML con <code>data-answer</code> y <code>data-opt</code>, y un script global se encarga de validarlo:</p>
-<p>```html</p>
-<div class="quiz" data-quiz="capitulo-1">
-<div class="quiz-question" data-answer="b">
-<p>¿Cuáles son los tres pilares del desarrollo web?</p>
-<button class="quiz-option" data-opt="a">A) Python, Java y C++</button>
-<button class="quiz-option" data-opt="b">B) HTML, CSS y JavaScript</button>
-<button class="quiz-option" data-opt="c">C) React, Vue y Angular</button>
-</div>
-</div>
-<script>document.querySelectorAll('.quiz-question').forEach(function (q) {
-  var answer = q.dataset.answer;
-  q.querySelectorAll('.quiz-option').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      if (q.dataset.done) return;
-      if (btn.dataset.opt === answer) {
-        btn.classList.add('is-correct');
-        q.dataset.done = '1';
-      } else {
-        btn.classList.add('is-wrong');
-      }
-    });
-  });
-});</script></div></body></html></section><section class="print-page" heading-number="6.6" id="musica"><html><head>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"quiz"</span> <span class="na">data-quiz</span><span class="o">=</span><span class="s">"capitulo-1"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"quiz-question"</span> <span class="na">data-answer</span><span class="o">=</span><span class="s">"b"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>¿Cuáles son los tres pilares del desarrollo web?<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">button</span> <span class="na">class</span><span class="o">=</span><span class="s">"quiz-option"</span> <span class="na">data-opt</span><span class="o">=</span><span class="s">"a"</span><span class="p">&gt;</span>A) Python, Java y C++<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">button</span> <span class="na">class</span><span class="o">=</span><span class="s">"quiz-option"</span> <span class="na">data-opt</span><span class="o">=</span><span class="s">"b"</span><span class="p">&gt;</span>B) HTML, CSS y JavaScript<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">button</span> <span class="na">class</span><span class="o">=</span><span class="s">"quiz-option"</span> <span class="na">data-opt</span><span class="o">=</span><span class="s">"c"</span><span class="p">&gt;</span>C) React, Vue y Angular<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Y el script que lo valida, en un fichero aparte (no pegado al final del artículo):</p>
+<div class="highlight"><pre><span></span><code><span class="nb">document</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="s1">'.quiz-question'</span><span class="p">).</span><span class="nx">forEach</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">q</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">var</span><span class="w"> </span><span class="nx">answer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">q</span><span class="p">.</span><span class="nx">dataset</span><span class="p">.</span><span class="nx">answer</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">q</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="s1">'.quiz-option'</span><span class="p">).</span><span class="nx">forEach</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">btn</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">btn</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'click'</span><span class="p">,</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">q</span><span class="p">.</span><span class="nx">dataset</span><span class="p">.</span><span class="nx">done</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">btn</span><span class="p">.</span><span class="nx">dataset</span><span class="p">.</span><span class="nx">opt</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">answer</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">btn</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s1">'is-correct'</span><span class="p">);</span>
+<span class="w">        </span><span class="nx">q</span><span class="p">.</span><span class="nx">dataset</span><span class="p">.</span><span class="nx">done</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'1'</span><span class="p">;</span>
+<span class="w">      </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">btn</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s1">'is-wrong'</span><span class="p">);</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="p">});</span>
+</code></pre></div></div></body></html></section><section class="print-page" heading-number="6.6" id="musica"><html><head>
 <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -30185,21 +30351,25 @@ Copiar enlace
 </ol>
 <div class="admonition example">
 <p class="admonition-title">Plantilla de issue para errores</p>
-<p>```markdown
-<strong>Descripción</strong>
-Al copiar el código del capítulo 03, la página no muestra el color azul esperado.</p>
-<p><strong>Cómo reproducir</strong>
-1. Ir a <code>https://libro.urukais.com/capitulos/03-css-basico/</code>
-2. Copiar el ejemplo del bloque "Colors"
-3. Pegar en un archivo HTML
-4. Abrir en el navegador</p>
-<p><strong>Esperado</strong>
-El texto debería ser azul (<code>#00bcd4</code>).</p>
-<p><strong>Real</strong>
-El texto aparece negro.</p>
-<p><strong>Entorno</strong>
-- Navegador: Firefox 121
-- Sistema: Garuda Linux</p>
+<div class="highlight"><pre><span></span><code><span class="gs">**Descripción**</span>
+Al copiar el código del capítulo 03, la página no muestra el color azul esperado.
+
+<span class="gs">**Cómo reproducir**</span>
+<span class="k">1.</span> Ir a <span class="sb">`https://libro.urukais.com/capitulos/03-css-basico/`</span>
+<span class="k">2.</span> Copiar el ejemplo del bloque "Colors"
+<span class="k">3.</span> Pegar en un archivo HTML
+<span class="k">4.</span> Abrir en el navegador
+
+<span class="gs">**Esperado**</span>
+El texto debería ser azul (<span class="sb">`#00bcd4`</span>).
+
+<span class="gs">**Real**</span>
+El texto aparece negro.
+
+<span class="gs">**Entorno**</span>
+<span class="k">-</span><span class="w"> </span>Navegador: Firefox 121
+<span class="k">-</span><span class="w"> </span>Sistema: Garuda Linux
+</code></pre></div>
 </div>
 <hr/>
 <h2 id="contribuir-poster-promocional">📣 Promocionar el libro<a class="headerlink" href="#contribuir-poster-promocional" title="Permanent link">¶</a></h2>
