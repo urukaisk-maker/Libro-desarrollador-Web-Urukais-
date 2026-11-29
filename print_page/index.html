@@ -6425,6 +6425,9 @@ Rediseño v2.0               :p6, 2027-04-01, 2027-06-30
 <li>Página <a href="#contribuir-primera-vez"><strong>Tu primera contribución en 15 minutos</strong></a> y página de <a href="#gobernanza"><strong>Gobernanza del contenido</strong></a>: qué hace cada agente, qué decide una persona y qué pruebas pasa un cambio.</li>
 <li><code>CODE_OF_CONDUCT.md</code> y cuatro plantillas de issue nuevas (errata, ejercicio, capítulo, bug de UI), con selector ordenado y <code>config.yml</code>.</li>
 <li>README reescrito: qué es, para quién, cómo empezar y cómo contribuir en la primera pantalla.</li>
+<li><strong>Página de música arreglada</strong>: el buscador no se ejecutaba (faltaba en <code>extra_javascript</code>) y llamaba a un proxy de Cloudflare que ya no responde. Ahora usa tres APIs públicas sin clave (iTunes, Deezer y Openverse de música libre) con respaldo entre ellas, y dice qué fuente ha usado.</li>
+<li><strong>Reproductor rediseñado</strong>: no tenía <strong>ningún</strong> estilo propio (solo el ecualizador y el historial), así que el input, los resultados y los controles salían como HTML crudo. Ahora tiene buscador tipo píldora, tarjetas de resultado, portada, ecualizador y barra de progreso, con estados de carga y error, y adaptado a móvil.</li>
+<li><strong>Botón «✨ Explícame» desactivado</strong> en los 38 capítulos: usaba el mismo proxy muerto y solo producía «Error: Failed to fetch» en cada bloque de código. Queda desactivado con una nota de cómo reactivarlo.</li>
 <li><strong>Rutas de aprendizaje</strong> (<a href="#rutas"><code>rutas.md</code></a>): cuatro itinerarios con prerrequisitos, tiempo real, capítulos, entregable y criterios de «lo has conseguido». Portada y capítulo 01 apuntan ya a la ruta de 30 días en lugar de al capítulo suelto.</li>
 <li><strong>Póster promocional</strong> (<code>assets/poster-libro.png</code>): imagen de 1080 × 1350 con la portada, las cifras y un QR al sitio, pensada para enviar por WhatsApp o imprimir. Se regenera con <code>scripts/poster/generar_poster.py</code>.</li>
 <li><strong>Página imprimible ampliada</strong>: la presentación pasa a ser una página del sitio (<code>presentacion.html</code>) en vez de un fichero huérfano en la raíz.</li>
@@ -29998,33 +30001,45 @@ Copiar enlace
 </div>
 <hr/>
 <h2 id="musica-buscar-musica-preview-30s">🔍 Buscar música (preview 30s)<a class="headerlink" href="#musica-buscar-musica-preview-30s" title="Permanent link">¶</a></h2>
-<p>Escribe el nombre de una canción o artista y pulsa <strong>▶ Escuchar</strong> para reproducir un preview de 30 segundos.</p>
-<div id="music-search-widget">
-<input autocomplete="off" class="music-search-input" id="musica-music-search-input" placeholder="Busca una canción o artista…" type="text"/>
+<p>Escribe el nombre de una canción o artista y pulsa <strong>▶</strong> para escuchar un preview de 30 segundos.</p>
+<div class="admonition info">
+<p class="admonition-title">De dónde sale la música</p>
+<p>Los previews vienen de <strong>iTunes</strong>, <strong>Deezer</strong> y <strong>Openverse</strong> (música con licencia Creative Commons). Son fragmentos de 30 segundos con fines de escucha: no se descarga nada y no hace falta cuenta ni clave de API. Si una fuente no responde, el buscador prueba la siguiente y te dice cuál ha usado.</p>
+</div>
+<div class="music-widget" id="music-search-widget">
+<div class="music-buscador">
+<label class="music-buscador__label" for="musica-music-search-input">Busca una canción o un artista</label>
+<div class="music-buscador__campo">
+<span aria-hidden="true" class="music-buscador__icono">🔍</span>
+<input autocomplete="off" class="music-search-input" enterkeyhint="search" id="musica-music-search-input" placeholder="Daft Punk, Rosalía, lo-fi…" type="search"/>
+</div>
+<p class="music-buscador__ayuda">Previews de 30 segundos. Se buscan primero en iTunes, luego en Deezer y, si fallan, en música libre de Openverse.</p>
+</div>
 <div class="music-history" id="music-history"></div>
 <div class="music-results" id="music-search-results"></div>
 <div class="music-player" id="music-player">
 <div class="music-player__artwork">
-<a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="90%" href="#musica"><img alt="" height="56" id="player-artwork" src="" width="56"/></a>
+<a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="90%" href="#musica"><img alt="" height="64" hidden="" id="player-artwork" src="" width="64"/></a>
+<span aria-hidden="true" class="music-player__nota">♪</span>
 </div>
 <div class="music-player__info">
 <strong id="player-title">Sin reproducción</strong>
 <span id="player-artist">Busca una canción para empezar</span>
 </div>
-<div class="music-player__equalizer" id="player-equalizer">
+<div aria-hidden="true" class="music-player__equalizer" id="player-equalizer">
 <span></span><span></span><span></span><span></span><span></span>
 </div>
 <div class="music-player__controls">
-<button aria-label="Anterior" class="music-player__btn" id="player-prev">⏮</button>
-<button aria-label="Reproducir" class="music-player__btn music-player__btn--play" id="player-play">▶</button>
-<button aria-label="Siguiente" class="music-player__btn" id="player-next">⏭</button>
+<button aria-label="Anterior" class="music-player__btn" id="player-prev" type="button">⏮</button>
+<button aria-label="Reproducir" class="music-player__btn music-player__btn--play" id="player-play" type="button">▶</button>
+<button aria-label="Siguiente" class="music-player__btn" id="player-next" type="button">⏭</button>
 </div>
 <div class="music-player__progress">
 <span id="player-current">0:00</span>
-<input id="musica-player-seek" max="100" min="0" step="0.1" type="range" value="0"/>
-<span id="player-duration">0:00</span>
+<input aria-label="Posición de la canción" id="musica-player-seek" max="30" min="0" step="0.1" type="range" value="0"/>
+<span id="player-duration">0:30</span>
 </div>
-<audio crossorigin="anonymous" id="music-search-player" preload="metadata"></audio>
+<audio crossorigin="anonymous" id="music-search-player" preload="none"></audio>
 </div>
 </div>
 <hr/>
@@ -32628,6 +32643,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <script src="../javascripts/service-worker-registration.js"></script>
 <script src="../javascripts/quiz.js"></script>
 <script src="../javascripts/landing.js"></script>
+<script src="../javascripts/music-search.js"></script>
 <script src="../assets/js/certificado.js"></script>
 <script defer="" src="//assets/js/share.js"></script>
 <script defer="" src="//assets/js/custom.js"></script>

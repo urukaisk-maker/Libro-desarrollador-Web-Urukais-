@@ -1,249 +1,395 @@
-// music-search.js — Buscador de música con iTunes + proxy + reproductor custom
-// + ecualizador + historial de búsquedas
-// Compatible con navigation.instant: se reinicializa en cada navegación.
+/**
+ * music-search.js — Buscador y reproductor de previews de 30 s.
+ *
+ * Estado anterior (roto): usaba la API de iTunes y un proxy propio en
+ * Cloudflare Workers (`urukais-ai-proxy...`) que dejó de responder. La petición
+ * fallaba y la página mostraba "Error al buscar" sin explicar nada.
+ *
+ * Ahora, tres fuentes públicas, sin proxy ni claves de API:
+ *   1. iTunes Search   — previews de 30 s en AAC, la que mejor catálogo tiene.
+ *   2. Deezer          — previews MP3 de 30 s. Sin clave para búsqueda simple.
+ *   3. Openverse (CC)  — música con licencia Creative Commons, para quien
+ *                        prefiera algo libre de derechos (documentación de audio).
+ *
+ * Cada fuente puede fallar por CORS o por caída; si una no responde, se prueba
+ * la siguiente y se avisa al usuario de qué ha pasado.
+ *
+ * Compatible con `navigation.instant`: se reinicializa en cada navegación.
+ */
 (function () {
   'use strict';
 
-  function initMusicSearch() {
-  const input = document.getElementById('music-search-input');
-  const results = document.getElementById('music-search-results');
-  const player = document.getElementById('music-search-player');
-  const playerBox = document.getElementById('music-player');
-  const artwork = document.getElementById('player-artwork');
-  const title = document.getElementById('player-title');
-  const artist = document.getElementById('player-artist');
-  const btnPrev = document.getElementById('player-prev');
-  const btnPlay = document.getElementById('player-play');
-  const btnNext = document.getElementById('player-next');
-  const seek = document.getElementById('player-seek');
-  const timeCurrent = document.getElementById('player-current');
-  const timeDuration = document.getElementById('player-duration');
-  const historyEl = document.getElementById('music-history');
-
-  if (!input || !results || !player) return;
-
-  const AUDIO_PROXY = 'https://urukais-ai-proxy.urukaisk.workers.dev/audio-proxy';
   const HISTORY_KEY = 'uru-music-history';
   const HISTORY_MAX = 6;
+  const MIN_CHARS = 2;
 
-  let timeout = null;
-  let playlist = [];
-  let currentIndex = -1;
+  // Deezer exige JSONP o proxy por CORS. Se intenta directo primero: si el
+  // navegador lo bloquea, el catch pasa a la siguiente fuente y la página sigue
+  // funcionando (no se rompe nada, solo se pierde esa fuente).
+  const FUENTES = [
+    {
+      id: 'itunes',
+      nombre: 'iTunes',
+      buscar: async (q) => {
+        const url = `https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&limit=8`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`iTunes ${res.status}`);
+        const data = await res.json();
+        return (data.results || [])
+          .filter((t) => t.previewUrl)
+          .map((t) => ({
+            preview: t.previewUrl,
+            title: t.trackName,
+            artist: t.artistName,
+            artwork: t.artworkUrl100 || t.artworkUrl60 || '',
+            fuente: 'iTunes',
+          }));
+      },
+    },
+    {
+      id: 'deezer',
+      nombre: 'Deezer',
+      buscar: async (q) => {
+        const url = `https://api.deezer.com/search?q=${encodeURIComponent(q)}&limit=8`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`Deezer ${res.status}`);
+        const data = await res.json();
+        return (data.data || [])
+          .filter((t) => t.preview)
+          .map((t) => ({
+            preview: t.preview,
+            title: t.title,
+            artist: t.artist && t.artist.name,
+            artwork: t.album && t.album.cover_small,
+            fuente: 'Deezer',
+          }));
+      },
+    },
+    {
+      id: 'openverse',
+      nombre: 'Openverse',
+      buscar: async (q) => {
+        const url = `https://api.openverse.org/v1/audio/?q=${encodeURIComponent(q)}&page_size=8`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`Openverse ${res.status}`);
+        const data = await res.json();
+        return (data.results || [])
+          .filter((t) => t.url)
+          .map((t) => ({
+            preview: t.url,
+            title: t.title,
+            artist: t.creator || 'Desconocido',
+            artwork: t.thumbnail || '',
+            fuente: 'Openverse (CC)',
+          }));
+      },
+    },
+  ];
 
-  // ---------- Historial de búsquedas ----------
-  function getHistory() {
-    try {
-      const raw = localStorage.getItem(HISTORY_KEY);
-      return raw ? JSON.parse(raw) : [];
-    } catch { return []; }
+  function fmt(segundos) {
+    if (!isFinite(segundos) || segundos < 0) return '0:00';
+    const m = Math.floor(segundos / 60);
+    const s = Math.floor(segundos % 60);
+    return `${m}:${String(s).padStart(2, '0')}`;
   }
 
-  function saveHistory(query) {
-    const q = query.trim();
-    if (!q) return;
-    const history = getHistory().filter(item => item.toLowerCase() !== q.toLowerCase());
-    history.unshift(q);
-    localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, HISTORY_MAX)));
-    renderHistory();
+  function escapar(texto) {
+    return String(texto == null ? '' : texto)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
-  function clearHistory() {
-    localStorage.removeItem(HISTORY_KEY);
-    renderHistory();
-  }
+  function initMusicSearch() {
+    const input = document.getElementById('music-search-input');
+    const results = document.getElementById('music-search-results');
+    const player = document.getElementById('music-search-player');
+    const playerBox = document.getElementById('music-player');
+    const artwork = document.getElementById('player-artwork');
+    const title = document.getElementById('player-title');
+    const artist = document.getElementById('player-artist');
+    const btnPrev = document.getElementById('player-prev');
+    const btnPlay = document.getElementById('player-play');
+    const btnNext = document.getElementById('player-next');
+    const seek = document.getElementById('player-seek');
+    const timeCurrent = document.getElementById('player-current');
+    const timeDuration = document.getElementById('player-duration');
+    const historyEl = document.getElementById('music-history');
 
-  function renderHistory() {
-    if (!historyEl) return;
-    const history = getHistory();
-    if (!history.length) {
-      historyEl.innerHTML = '';
-      return;
+    if (!input || !results || !player) return;
+
+    // Evita listeners duplicados al volver a la página con navigation.instant
+    if (input.dataset.musicListo === '1') return;
+    input.dataset.musicListo = '1';
+
+    let debounce = null;
+    let peticion = 0; // descarta respuestas viejas si el usuario sigue escribiendo
+    let playlist = [];
+    let currentIndex = -1;
+
+    /* ---------------- Historial de búsquedas ---------------- */
+
+    function getHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
     }
-    historyEl.innerHTML = `
-      <span class="music-history__label">Recientes:</span>
-      ${history.map(q => `<button class="music-history__chip" data-history="${q.replace(/"/g, '&quot;')}">${q}</button>`).join('')}
-      <button class="music-history__clear" data-clear-history>Limpiar</button>
-    `;
-  }
 
-  if (historyEl) {
-    historyEl.addEventListener('click', (e) => {
-      const chip = e.target.closest('[data-history]');
-      if (chip) {
-        input.value = chip.dataset.history;
-        input.dispatchEvent(new Event('input'));
+    function saveHistory(query) {
+      const q = query.trim();
+      if (!q) return;
+      const history = getHistory().filter((item) => item.toLowerCase() !== q.toLowerCase());
+      history.unshift(q);
+      try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, HISTORY_MAX)));
+      } catch {
+        /* modo privado: el historial es opcional */
+      }
+      renderHistory();
+    }
+
+    function renderHistory() {
+      if (!historyEl) return;
+      const history = getHistory();
+      if (!history.length) {
+        historyEl.innerHTML = '';
         return;
       }
-      if (e.target.closest('[data-clear-history]')) {
-        clearHistory();
+      historyEl.innerHTML = `
+        <span class="music-history__label">Recientes</span>
+        ${history.map((q) => `<button type="button" class="music-history__chip" data-history="${escapar(q)}">${escapar(q)}</button>`).join('')}
+        <button type="button" class="music-history__clear" data-clear-history>Limpiar</button>
+      `;
+    }
+
+    if (historyEl) {
+      historyEl.addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-history]');
+        if (chip) {
+          input.value = chip.dataset.history;
+          buscar(input.value);
+          return;
+        }
+        if (e.target.closest('[data-clear-history]')) {
+          try {
+            localStorage.removeItem(HISTORY_KEY);
+          } catch {
+            /* sin historial guardado */
+          }
+          renderHistory();
+        }
+      });
+    }
+
+    /* ---------------- Búsqueda ---------------- */
+
+    function mensaje(texto, tipo) {
+      results.innerHTML = `<p class="music-estado music-estado--${tipo || 'info'}">${texto}</p>`;
+    }
+
+    async function buscar(query) {
+      const q = String(query || '').trim();
+      if (q.length < MIN_CHARS) {
+        mensaje(`Escribe al menos ${MIN_CHARS} letras.`, 'info');
+        return;
       }
-    });
-    renderHistory();
-  }
 
-  // ---------- Utilidades ----------
-  const fmt = (s) => {
-    if (!isFinite(s) || s < 0) return '0:00';
-    const m = Math.floor(s / 60);
-    const sec = Math.floor(s % 60).toString().padStart(2, '0');
-    return `${m}:${sec}`;
-  };
+      const miPeticion = ++peticion;
+      mensaje('<span class="music-spinner" aria-hidden="true"></span> Buscando…', 'cargando');
 
-  // ---------- Buscar ----------
-  input.addEventListener('input', () => {
-    clearTimeout(timeout);
-    const q = input.value.trim();
-    if (q.length < 2) {
-      results.innerHTML = '';
+      const fallos = [];
+      for (const fuente of FUENTES) {
+        try {
+          const pistas = await fuente.buscar(q);
+          if (miPeticion !== peticion) return; // llegó tarde: hay otra búsqueda
+          if (pistas.length) {
+            pintar(pistas, fuente);
+            saveHistory(q);
+            return;
+          }
+          fallos.push(`${fuente.nombre}: sin resultados`);
+        } catch (error) {
+          console.warn(`[music] ${fuente.nombre} no responde:`, error.message);
+          fallos.push(`${fuente.nombre}: no disponible`);
+        }
+        if (miPeticion !== peticion) return;
+      }
+
+      mensaje(
+        `No he encontrado «${escapar(q)}».<br><small>${escapar(fallos.join(' · '))}</small><br>` +
+          'Prueba con otro nombre, o revisa si tu navegador o una extensión está bloqueando las peticiones.',
+        'error'
+      );
       playlist = [];
       currentIndex = -1;
-      return;
     }
-    timeout = setTimeout(() => searchiTunes(q), 400);
-  });
 
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      clearTimeout(timeout);
-      const q = input.value.trim();
-      if (q.length >= 2) {
-        saveHistory(q);
-        searchiTunes(q);
+    function pintar(pistas, fuente) {
+      playlist = pistas;
+      currentIndex = -1;
+      results.innerHTML =
+        `<p class="music-fuente">${pistas.length} resultados · fuente: <strong>${escapar(fuente.nombre)}</strong></p>` +
+        pistas
+          .map(
+            (t, i) => `
+        <div class="music-result" data-track-index="${i}">
+          ${
+            t.artwork
+              ? `<img src="${escapar(t.artwork)}" alt="" width="48" height="48" loading="lazy">`
+              : '<span class="music-result__sinarte" aria-hidden="true">♪</span>'
+          }
+          <div class="music-result__info">
+            <strong>${escapar(t.title)}</strong>
+            <span>${escapar(t.artist)}</span>
+          </div>
+          <button type="button" class="music-result__btn" data-index="${i}" aria-label="Escuchar ${escapar(t.title)}">▶</button>
+        </div>`
+          )
+          .join('');
+    }
+
+    /* ---------------- Reproductor ---------------- */
+
+    function playTrack(index) {
+      if (index < 0 || index >= playlist.length) return;
+      currentIndex = index;
+      const track = playlist[index];
+
+      playerBox.classList.add('is-loading');
+      player.src = track.preview;
+      player.load();
+
+      title.textContent = track.title;
+      artist.textContent = track.artist;
+      if (track.artwork) {
+        artwork.src = track.artwork;
+        artwork.alt = `${track.title}, de ${track.artist}`;
+        artwork.hidden = false;
+      } else {
+        artwork.removeAttribute('src');
+        artwork.hidden = true;
       }
-    }
-  });
+      highlightTrack(index);
 
-  async function searchiTunes(query) {
-    results.innerHTML = '<p>Buscando…</p>';
-    try {
-      const url = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&limit=8`;
-      const res = await fetch(url);
-      const data = await res.json();
-      const tracks = data.results.filter(t => t.previewUrl);
-      if (!tracks.length) {
-        results.innerHTML = '<p>Sin resultados con preview disponible.</p>';
-        playlist = [];
-        currentIndex = -1;
+      player.play().catch((error) => {
+        console.warn('[music] no se pudo reproducir:', error);
+        playerBox.classList.remove('is-loading');
+        artist.textContent = 'No se pudo reproducir el preview. Prueba con otra canción.';
+      });
+    }
+
+    function highlightTrack(index) {
+      results.querySelectorAll('.music-result').forEach((el, i) => {
+        el.classList.toggle('is-playing', i === index);
+      });
+    }
+
+    /* ---------------- Controles ---------------- */
+
+    btnPlay.addEventListener('click', () => {
+      if (currentIndex === -1 && playlist.length) {
+        playTrack(0);
         return;
       }
-
-      playlist = tracks.map(t => ({
-        preview: `${AUDIO_PROXY}?url=${encodeURIComponent(t.previewUrl)}`,
-        title: t.trackName,
-        artist: t.artistName,
-        artwork: t.artworkUrl100 || t.artworkUrl60
-      }));
-      currentIndex = -1;
-
-      results.innerHTML = tracks.map((t, i) => `
-        <div class="music-result" data-track-index="${i}">
-          <img src="${t.artworkUrl60}" alt="" width="40" height="40" style="border-radius:6px;">
-          <div class="music-result__info">
-            <strong>${t.trackName}</strong>
-            <span>${t.artistName}</span>
-          </div>
-          <button class="md-button md-button--primary" data-index="${i}">▶ Escuchar</button>
-        </div>
-      `).join('');
-    } catch (e) {
-      console.error('[music] error búsqueda:', e);
-      results.innerHTML = '<p>Error al buscar. Inténtalo de nuevo.</p>';
-    }
-  }
-
-  // ---------- Reproducir ----------
-  function playTrack(index) {
-    if (index < 0 || index >= playlist.length) return;
-    currentIndex = index;
-    const track = playlist[index];
-
-    player.src = track.preview;
-    player.load();
-    player.play().catch(err => {
-      console.error('[music] error reproducción:', err);
+      if (player.paused) player.play().catch(() => {});
+      else player.pause();
     });
 
-    title.textContent = track.title;
-    artist.textContent = track.artist;
-    artwork.src = track.artwork;
-    artwork.alt = track.title;
-    playerBox.classList.add('is-playing');
-    highlightTrack(index);
-  }
-
-  function highlightTrack(index) {
-    document.querySelectorAll('.music-result').forEach((el, i) => {
-      el.classList.toggle('is-playing', i === index);
+    btnPrev.addEventListener('click', () => {
+      if (currentIndex > 0) playTrack(currentIndex - 1);
+      else if (currentIndex === 0) playTrack(0);
     });
-  }
 
-  // ---------- Controles ----------
-  btnPlay.addEventListener('click', () => {
-    if (currentIndex === -1 && playlist.length) {
-      playTrack(0);
-      return;
-    }
-    if (player.paused) player.play();
-    else player.pause();
-  });
+    btnNext.addEventListener('click', () => {
+      if (currentIndex < playlist.length - 1) playTrack(currentIndex + 1);
+    });
 
-  btnPrev.addEventListener('click', () => {
-    if (currentIndex > 0) playTrack(currentIndex - 1);
-    else if (currentIndex === 0) playTrack(0);
-  });
+    /* ---------------- Eventos del <audio> ---------------- */
 
-  btnNext.addEventListener('click', () => {
-    if (currentIndex < playlist.length - 1) playTrack(currentIndex + 1);
-  });
+    player.addEventListener('playing', () => {
+      playerBox.classList.remove('is-loading');
+      playerBox.classList.add('is-playing');
+      btnPlay.textContent = '⏸';
+      btnPlay.setAttribute('aria-label', 'Pausar');
+    });
 
-  // ---------- Eventos del <audio> ----------
-  player.addEventListener('play', () => {
-    btnPlay.textContent = '⏸';
-    playerBox.classList.add('is-playing');
-  });
-
-  player.addEventListener('pause', () => {
-    btnPlay.textContent = '▶';
-    playerBox.classList.remove('is-playing');
-  });
-
-  player.addEventListener('loadedmetadata', () => {
-    timeDuration.textContent = fmt(player.duration);
-    seek.max = player.duration || 100;
-  });
-
-  player.addEventListener('timeupdate', () => {
-    timeCurrent.textContent = fmt(player.currentTime);
-    if (!seek.matches(':active')) {
-      seek.value = player.currentTime;
-    }
-  });
-
-  player.addEventListener('ended', () => {
-    const next = currentIndex + 1;
-    if (next < playlist.length) playTrack(next);
-    else {
-      highlightTrack(-1);
-      currentIndex = -1;
-      btnPlay.textContent = '▶';
+    player.addEventListener('pause', () => {
       playerBox.classList.remove('is-playing');
-    }
-  });
+      btnPlay.textContent = '▶';
+      btnPlay.setAttribute('aria-label', 'Reproducir');
+    });
 
-  // Seek
-  seek.addEventListener('input', () => {
-    if (player.duration) player.currentTime = parseFloat(seek.value);
-  });
+    player.addEventListener('waiting', () => playerBox.classList.add('is-loading'));
+    player.addEventListener('canplay', () => playerBox.classList.remove('is-loading'));
 
-  // Click en resultado
-  results.addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-index]');
-    if (!btn) return;
-    const index = parseInt(btn.dataset.index, 10);
-    if (!isNaN(index)) playTrack(index);
-  });
-}
+    player.addEventListener('loadedmetadata', () => {
+      const duracion = Number.isFinite(player.duration) ? player.duration : 30;
+      timeDuration.textContent = fmt(duracion);
+      seek.max = duracion;
+    });
+
+    player.addEventListener('timeupdate', () => {
+      timeCurrent.textContent = fmt(player.currentTime);
+      if (!seek.matches(':active')) seek.value = player.currentTime;
+    });
+
+    player.addEventListener('error', () => {
+      playerBox.classList.remove('is-playing', 'is-loading');
+      btnPlay.textContent = '▶';
+      if (currentIndex !== -1) {
+        artist.textContent = 'Preview no disponible. Prueba con otra canción.';
+      }
+    });
+
+    player.addEventListener('ended', () => {
+      const siguiente = currentIndex + 1;
+      if (siguiente < playlist.length) playTrack(siguiente);
+      else {
+        highlightTrack(-1);
+        currentIndex = -1;
+        btnPlay.textContent = '▶';
+        playerBox.classList.remove('is-playing');
+      }
+    });
+
+    seek.addEventListener('input', () => {
+      if (player.duration) player.currentTime = parseFloat(seek.value);
+    });
+
+    results.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-index]');
+      if (!btn) return;
+      const index = parseInt(btn.dataset.index, 10);
+      if (!isNaN(index)) playTrack(index);
+    });
+
+    /* ---------------- Entrada ---------------- */
+
+    input.addEventListener('input', () => {
+      clearTimeout(debounce);
+      const q = input.value.trim();
+      if (q.length < MIN_CHARS) {
+        clearTimeout(debounce);
+        if (!q) results.innerHTML = '';
+        return;
+      }
+      debounce = setTimeout(() => buscar(q), 450);
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        clearTimeout(debounce);
+        buscar(input.value);
+      }
+    });
+
+    renderHistory();
+  }
 
   if (typeof document$ !== 'undefined') {
     document$.subscribe(initMusicSearch);
