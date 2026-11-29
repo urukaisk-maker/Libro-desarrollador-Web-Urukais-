@@ -9,9 +9,7 @@
 
 <div class="autor-hero" markdown>
 
-<div class="autor-hero__avatar" markdown>
-![Manuel Casimiro Carrasco (Urukais)](img/1.jpg)
-</div>
+<div class="autor-hero__avatar" role="img" aria-label="Urukais"></div>
 
 <div class="autor-hero__bio" markdown>
 

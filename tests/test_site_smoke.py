@@ -149,6 +149,28 @@ class BuiltSiteSmokeTests(unittest.TestCase):
         self.assertEqual(len(apendices), 3)
         self.assertIn("3 apéndices", home)
 
+    def test_el_avatar_del_autor_no_es_una_imagen_de_curso(self):
+        """La página del autor mostraba la miniatura de un curso como retrato.
+
+        `docs/autor.md` usaba `img/1.jpg`, que es una imagen promocional de
+        1280×720 con los logos de HTML5/CSS3/JS. Y `.autor-hero__avatar` no
+        tenía CSS: se veía a tamaño completo y se ampliaba en el lightbox.
+        Ahora es un avatar decorativo con las iniciales, sin fichero.
+        """
+        fuente = (ROOT / "docs" / "autor.md").read_text(encoding="utf-8")
+        self.assertNotIn(
+            "img/1.jpg",
+            fuente,
+            "docs/autor.md vuelve a usar la miniatura del curso como retrato",
+        )
+
+        pagina = (SITE / "autor" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("autor-hero__avatar", pagina)
+        self.assertNotIn("img/1.jpg", pagina, "La página del autor sirve la imagen del curso")
+
+        css = (SITE / "assets" / "css" / "custom.css").read_text(encoding="utf-8")
+        self.assertIn(".autor-hero__avatar", css, "El avatar no tiene estilos: se verá a tamaño natural")
+
     def test_404_page_is_not_empty(self):
         page = (SITE / "404.html").read_text(encoding="utf-8")
         self.assertIn("Página no encontrada", page)
