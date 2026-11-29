@@ -171,6 +171,27 @@ class BuiltSiteSmokeTests(unittest.TestCase):
         css = (SITE / "assets" / "css" / "custom.css").read_text(encoding="utf-8")
         self.assertIn(".autor-hero__avatar", css, "El avatar no tiene estilos: se verá a tamaño natural")
 
+    def test_la_imagen_de_compartir_tiene_la_proporcion_correcta(self):
+        """og:image tiene que ser 1.91:1 (1200x630) y existir.
+
+        Antes apuntaba a `portada.png`, que es 768x1376 —vertical—. Al compartir
+        el enlace, las redes recortan o descartan la imagen: la tarjeta sale sin
+        foto. Y nadie lo nota, porque el enlace funciona.
+        """
+        from PIL import Image
+
+        og = SITE / "assets" / "og-libro.png"
+        self.assertTrue(og.is_file(), "Falta la imagen de previsualización")
+        ancho, alto = Image.open(og).size
+        self.assertEqual((ancho, alto), (1200, 630))
+
+        # El minificador quita las comillas: la aserción no puede depender de ellas.
+        home = (SITE / "index.html").read_text(encoding="utf-8")
+        self.assertIn("assets/og-libro.png", home)
+        self.assertNotIn("assets/portada.png\"", home.split("og:image")[1][:200])
+        self.assertRegex(home, r"og:image:width.{0,3}content=.?1200")
+        self.assertRegex(home, r"og:image:height.{0,3}content=.?630")
+
     def test_404_page_is_not_empty(self):
         page = (SITE / "404.html").read_text(encoding="utf-8")
         self.assertIn("Página no encontrada", page)

@@ -316,7 +316,7 @@ extra:
       link: https://github.com/urukaisk-maker
       name: GitHub de Urukais
     - icon: fontawesome/solid/globe
-      link: https://silly-boba-dc057e.netlify.app/
+      link: https://urukais-portafolio.vercel.app/
       name: Portfolio de Urukais
 
   analytics:
