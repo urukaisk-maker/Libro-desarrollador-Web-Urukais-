@@ -122,7 +122,7 @@ Un pequeño juego web experimental hecho con Canvas y Web Audio API.
 
 - **Stack**: HTML5 Canvas, JavaScript vanilla, Web Audio
 - **Rol**: desarrollador
-- **Estado**: terminado (disponible en [mi portfolio](https://silly-boba-dc057e.netlify.app/))
+- **Estado**: terminado (disponible en [mi portfolio](https://urukais-portafolio.vercel.app/))
 
 ### 📝 Blog personal *(2021–actualidad)*
 
@@ -132,7 +132,7 @@ Artículos sobre desarrollo web, accesibilidad y buenas prácticas.
 - **Rol**: autor y editor
 - **Estado**: activo
 
-- **Estado**: terminado (disponible en [mi portfolio](https://soloist.ai/urukaisklick))
+- **Estado**: terminado (disponible en [mi portfolio](https://urukais-portafolio.vercel.app/))
 
 ---
 
@@ -182,10 +182,11 @@ Después de años enseñando, he llegado a estas conclusiones:
 | :--- | :--- |
 | **Email** | [urukaisk@gmail.com](mailto:urukaisk@gmail.com) |
 | **GitHub** | [@urukaisk-maker](https://github.com/urukaisk-maker) |
-| **Twitter / X** | [@urukaisk](https://twitter.com/urukaisk) |
+| **YouTube** | [Canal de Urukais Klick](https://www.youtube.com/channel/UCt8Wwz9KOwsq5VN-q2MnSWg) |
+| **X / Twitter** | [@urukaisk](https://x.com/urukaisk) |
 | **LinkedIn** | [Manuel Casimiro Carrasco](https://www.linkedin.com/in/urukais/) |
 | **Substack** | [urukaisklick.substack.com](https://urukaisklick.substack.com) |
-| **Portfolio** | [silly-boba-dc057e.netlify.app](https://silly-boba-dc057e.netlify.app/) |
+| **Portfolio** | [urukais-portafolio.vercel.app](https://urukais-portafolio.vercel.app/) |
 
 Más detalles en la página de [Contacto](contacto.md).
 

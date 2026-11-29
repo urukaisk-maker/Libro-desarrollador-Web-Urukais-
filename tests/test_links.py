@@ -120,6 +120,25 @@ class DonacionesTests(unittest.TestCase):
     def test_la_tabla_de_transparencia_dice_que_hoy_no_entra_dinero(self):
         self.assertIn("Hoy no entra dinero por esta página", self.apoya)
 
+    def test_el_portfolio_es_el_que_tiene_fichas(self):
+        """El pie y la página de autor enlazaban a una web de plantilla.
+
+        `silly-boba-dc057e.netlify.app` sigue publicada pero conserva los textos
+        de relleno de la plantilla («clonados con el mismo nombre», servicios
+        «placeholder»). El portfolio real, con ficha por proyecto, es el de
+        Vercel. Un enlace de identidad a una web a medio hacer resta más de lo
+        que suma.
+        """
+        raiz = Path(__file__).resolve().parents[1]
+        for rel in ("docs/autor.md", "overrides/partials/footer.html", "mkdocs.yml"):
+            with self.subTest(fichero=rel):
+                texto = (raiz / rel).read_text(encoding="utf-8")
+                self.assertNotIn(
+                    "silly-boba-dc057e",
+                    texto,
+                    f"{rel} enlaza al portfolio de plantilla",
+                )
+
     def test_los_enlaces_de_identidad_son_los_reales(self):
         """Los enlaces que dicen «esto es mi canal» tienen que serlo.
 
