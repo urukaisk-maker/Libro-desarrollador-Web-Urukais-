@@ -221,7 +221,7 @@ railway up
 
 ## 📁 Estructura de un proyecto full-stack
 
-```
+```text
 mi-api/
 ├── src/
 │   ├── routes/

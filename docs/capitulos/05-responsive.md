@@ -463,3 +463,10 @@ Este fragmento muestra cómo combinar `clamp()`, variables CSS y la unidad `dvh`
 <a class="share-btn share-btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F05-responsive%2F" target="_blank" rel="noopener">LinkedIn</a>
 <button class="share-btn share-btn--copy" data-copy-url="https://libro.urukais.com/capitulos/05-responsive/" aria-label="Copiar enlace">Copiar enlace</button>
 </div>
+
+---
+
+## ➡️ Siguiente paso
+
+[Ir al Capítulo 06 — Formularios HTML](06-formularios.md){ .md-button .md-button--primary }
+[Volver al índice](../index.md){ .md-button }

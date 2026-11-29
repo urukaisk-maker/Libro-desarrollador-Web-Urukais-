@@ -1,8 +1,8 @@
 ---
-name: 🐛 Reportar un error
-about: Crea un informe para ayudarnos a mejorar el libro
+name: 🐛 Bug de la web (visual o técnico)
+about: La página se rompe, se ve mal o algo no responde
 title: "[BUG] "
-labels: bug
+labels: bug, ui
 assignees: ''
 ---
 
@@ -34,3 +34,10 @@ Si es posible, añade capturas para ayudar a explicar el problema.
 ## 📋 Información adicional
 
 Cualquier otro contexto sobre el problema.
+
+## Entorno
+
+- **Navegador y versión:**
+- **Sistema:** (Windows / macOS / Linux / Android / iOS)
+- **Tema:** claro / oscuro
+- **¿Con la versión imprimible o con el PDF?** sí / no

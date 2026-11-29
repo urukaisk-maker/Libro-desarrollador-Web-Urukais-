@@ -16,7 +16,7 @@ description: "Capítulo 27 del Libro del Desarrollador Web: 27 — WebAssembly. 
 
 **WebAssembly** (Wasm) es un formato binario que permite ejecutar código de **otros lenguajes** (Rust, C, C++, Go…) en el navegador a **velocidad casi nativa**. No sustituye a JavaScript: lo complementa.
 
-```
+```text
 JavaScript  → rápido, pero no tanto para cálculo intensivo
 WebAssembly → velocidad casi nativa para cálculo intensivo
 ```

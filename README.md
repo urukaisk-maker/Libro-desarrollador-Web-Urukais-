@@ -1,161 +1,112 @@
-
 # 📘 Libro del Desarrollador Web — Urukais
 
-**El manual definitivo para aprender desarrollo web en español.** Desde los cimientos hasta la vanguardia tecnológica.
+**Aprende desarrollo web en español, desde HTML hasta arquitecturas modernas.** Gratis, sin registro y con código que puedes ejecutar.
 
-[![MkDocs](https://img.shields.io/badge/MkDocs-1.6-blue?logo=markdown&logoColor=white)](https://www.mkdocs.org/)
-[![Material for MkDocs](https://img.shields.io/badge/Material_for_MkDocs-9.7-6a5acd?logo=materialdesign&logoColor=white)](https://squidfunk.github.io/mkdocs-material/)
-[![QA Build Estricto](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/actions/workflows/qa-pr.yml/badge.svg)](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/actions/workflows/qa-pr.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-live-success?logo=github)](https://libro.urukais.com)
-[![Version](https://img.shields.io/badge/version-1.1.0-blue)](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/releases)
+[![Sitio](https://img.shields.io/badge/leer-libro.urukais.com-6a5acd?logo=github&logoColor=white)](https://libro.urukais.com)
+[![CI · Build & Validación](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/actions/workflows/ci.yml/badge.svg)](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white)](https://www.python.org/)
 
-[🌐 Ver el libro](https://libro.urukais.com) · [📖 Documentación](https://libro.urukais.com/introduccion/) · [🐛 Reportar error](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new) · [💬 Discussions](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/discussions)
-
-</div>
+[🌐 Leer el libro](https://libro.urukais.com) · [🚀 Empezar por el capítulo 1](https://libro.urukais.com/capitulos/01-introduccion/) · [🤝 Contribuir](CONTRIBUTING.md) · [🐛 Reportar una errata](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new/choose)
 
 ---
 
-## 🎉 Estado del proyecto: **COMPLETO** ✅
+## Qué es
 
-| Métrica | Valor |
+Un manual de desarrollo web **en español y de acceso libre**: 38 capítulos en 7 niveles, 30 ejercicios resueltos, 7 proyectos guiados y 5 retos semanales. Cada capítulo tiene objetivos, ejemplos ejecutables y quiz; los ejercicios incluyen solución comentada, errores frecuentes y retos extra.
+
+No es un curso con certificación oficial ni promete encontrar trabajo. Es material de estudio que puedes leer, copiar, modificar y usar en clase.
+
+## Para quién es
+
+| Si eres… | Te sirve para… |
 | :--- | :--- |
-| **Capítulos** | 38 / 38 ✅ |
-| **Ejercicios resueltos** | 30 / 30 ✅ |
-| **Proyectos guiados** | 7 / 7 ✅ |
-| **Retos semanales** | 5 / 5 ✅ |
-| **Niveles** | 7 / 7 ✅ |
-| **Diagramas Mermaid** | 14 ✅ |
-| **Páginas principales** | 25+ ✅ |
-| **Apéndices** | 4 ✅ |
-| **Commits desde v1.1.0** | ![GitHub commits since latest release](https://img.shields.io/github/commits-since/urukaisk-maker/Libro-desarrollador-Web-Urukais-/v1.1.0) |
-| **Licencia** | MIT |
-| **Coste mensual** | 0 € |
-| **Versión** | 1.1.0 🎉 |
+| **Nunca has programado** | Empezar por el nivel 1 sin instalar nada: el primer capítulo se lee en el navegador. |
+| **Estudiante o autodidacta** | Consolidar fundamentos con ejercicios corregidos y no solo vídeos. |
+| **Desarrollador que quiere cambiar de palo** | Repasar TypeScript, testing, arquitectura y accesibilidad con ejemplos en español. |
+| **Docente o creador de contenido** | Usar material abierto (MIT) en tus clases, con licencia clara. |
 
-> *"Aprender a programar es como aprender a tocar un instrumento: hace falta practicar, equivocarse y volver a intentarlo."*
+## Cómo empezar
 
-Consulta el [Roadmap](https://libro.urukais.com/roadmap/) para ver qué viene a continuación y el [Changelog](https://libro.urukais.com/changelog/) para ver el historial de versiones.
+1. Lee el [capítulo 01](https://libro.urukais.com/capitulos/01-introduccion/) — no necesitas instalar nada.
+2. Sigue el nivel 1 completo (capítulos 01–06).
+3. Al terminar cada capítulo, haz su [ejercicio](https://libro.urukais.com/ejercicios/).
+4. Cuando acabes el nivel 2, construye el [portfolio guiado](https://libro.urukais.com/capitulos/10-proyecto-final/).
 
----
+## Qué encontrarás
 
-## 🚀 Sobre el proyecto
+| Contenido | Cantidad |
+| :--- | ---: |
+| Capítulos | 38, en 7 niveles |
+| Ejercicios resueltos | 30 |
+| Proyectos guiados | 7 |
+| Retos semanales | 5 |
+| Vídeos y clips | 11 |
+| Diagramas Mermaid | 33 bloques |
+| Coste de mantenimiento | 0 €/mes |
 
-**Libro del Desarrollador Web** es una plataforma educativa de código abierto diseñada para llevar a cualquier persona desde sus primeros pasos en HTML hasta las arquitecturas más complejas del desarrollo moderno.
-
-No es solo un libro de texto; es un **entorno de aprendizaje interactivo** con quizzes, editores de código en vivo, sistema de logros y certificados.
-
----
-
-## ✨ Características principales
-
-- **📚 38 capítulos** organizados en **7 niveles** (desde Principiante hasta Vanguardia).
-- **✅ 30 ejercicios resueltos**: soluciones comentadas, errores frecuentes y retos extra.
-- **🧠 Quizzes interactivos**: tests al final de cada capítulo.
-- **💻 Editores de código en vivo**: prueba HTML, CSS y JS directamente en la página.
-- **🧪 Laboratorios StackBlitz**: entornos Node.js reales en el navegador.
-- **🏆 Sistema de logros y certificación**: XP, niveles y certificado en PDF.
-- **📁 7 proyectos guiados**: tutoriales paso a paso (Lista de Tareas, Portfolio, El Niño…) con checklist QA.
-- **📊 14 diagramas de arquitectura**: creados con Mermaid.js.
-- **💬 Comentarios (Giscus)**: debate en cada capítulo usando GitHub Discussions.
-- **🌙 Modo oscuro/claro**: con diseño adaptativo, micro-interacciones accesibles (`prefers-reduced-motion`) y efectos suaves.
-- **📱 PWA**: instalable y funcional sin conexión.
-- **🌍 Comunidad activa**: Diario, Agenda, Retos Semanales y Hall of Fame.
-- **🤖 Calidad y mantenimiento continuo**: validación automática en cada PR (`mkdocs build --strict`) y equipo de agentes IA locales a coste 0 €.
-
----
-
-## 🗺️ Niveles del libro
-
-| Nivel | Capítulos | Descripción |
+| Nivel | Capítulos | Tema |
 | :--- | :--- | :--- |
-| 🟢 **Principiante** | 01–06 | HTML, CSS, JavaScript, responsive, formularios. |
-| 🟡 **Intermedio** | 07–10 | Git, APIs, despliegue, portfolio. |
-| 🟠 **Avanzado** | 11–18 | CSS moderno, JS asíncrono, TypeScript, testing, arquitectura. |
-| 🔴 **Profesional** | 19–20 | Full-stack con Node.js y DevOps para frontend. |
-| 🟣 **Experto** | 21–25 | Web Components, PWA, WebSockets, animaciones, design systems. |
-| 🔵 **Élite** | 26–30 | Seguridad, WebAssembly, IA, WebXR y Web3. |
-| 🚀 **Vanguardia** | 31–38 | Testing E2E, Server Components, Edge Computing, Docker, GraphQL, Micro-frontends, IA Generativa y Seguridad Avanzada. |
+| 🟢 1 — Principiante | 01–06 | HTML, CSS, JavaScript, responsive, formularios |
+| 🟡 2 — Intermedio | 07–10 | Git, APIs, despliegue, portfolio |
+| 🟠 3 — Avanzado | 11–15 | CSS moderno, JS asíncrono, módulos, accesibilidad, TypeScript |
+| 🔵 4 — Testing y arquitectura | 16–20 | Testing, rendimiento, arquitectura, fullstack, DevOps |
+| 🟣 5 — Frontend moderno e IA | 21–28 | Web Components, PWA, WebSockets, animaciones, design systems, seguridad, WASM, IA |
+| 🔴 6 — Fronteras web | 29–30 | WebXR, Web3 |
+| ⚡ 7 — Sistemas y producción | 31–38 | E2E, Server Components, edge, Docker, GraphQL, micro-frontends, IA generativa, seguridad avanzada |
 
----
+## Estructura del repositorio
 
-## 🛠️ Stack tecnológico
+```text
+Libro-desarrollador-Web-Urukais-/
+├── docs/                    # Contenido en Markdown
+│   ├── capitulos/           # 38 capítulos
+│   ├── ejercicios/          # 30 ejercicios resueltos
+│   ├── proyectos/ retos/    # Proyectos guiados y retos
+│   ├── apendices/           # Glosario, chuletas, recursos
+│   └── javascripts/ stylesheets/ assets/
+├── overrides/               # Personalización del tema Material
+├── hooks/                   # Hooks de MkDocs (PWA, anclas, GLightbox)
+├── scripts/
+│   ├── orquestador.py       # Lanza los 5 agentes en paralelo
+│   └── agentes/             # qa, seo, seguridad, practica, analista
+├── tests/                   # Tests del sitio generado
+├── .claude/agents/          # Prompts de los roles de IA
+├── mkdocs.yml               # Configuración del sitio
+└── requirements.txt
+```
 
-| Tecnología | Uso |
-| :--- | :--- |
-| **MkDocs + Material for MkDocs** | Generación del sitio estático y diseño de la interfaz. |
-| **Python 3.12** | Motor de construcción y scripts de automatización. |
-| **HTML/CSS/JS** | Personalización de la UI, efectos accesibles, quizzes, sandbox y gamificación. |
-| **GitHub Actions** | CI/CD automatizado para validación estricta de PRs y despliegues. |
-| **GitHub Pages** | Alojamiento con dominio personalizado (`libro.urukais.com`). |
-| **Giscus** | Comentarios anclados a GitHub Discussions. |
-| **Mermaid.js** | Diagramas de arquitectura y flujo. |
-| **FullCalendar** | Calendario de eventos de la agenda. |
-| **Google Analytics 4** | Analíticas de visitas. |
+## Contribuir
 
----
+Hay tareas para 15 minutos y para un fin de semana. Empieza por [**Tu primera contribución en 15 minutos**](https://libro.urukais.com/contribuir-primera-vez/) o por las issues con etiqueta [`good first issue`](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/labels/good%20first%20issue).
 
-## 🤖 Mantenimiento automatizado y QA (0 €)
+Antes de abrir un PR, lee [CONTRIBUTING.md](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md). Ninguna contribución se fusiona sin pasar `mkdocs build --strict` y los tests.
 
-El proyecto incorpora un flujo de mantenimiento asistido por **5 agentes especializados** en `.claude/agents/`, regidos por las normas de estilo y arquitectura definidas en [`CLAUDE.md`](CLAUDE.md) (enlazado también como [`AGENTS.md`](AGENTS.md)):
+## Desarrollo local
 
-| Agente | Rol | Ámbito |
-| :--- | :--- | :--- |
-| **📊 `analista`** | Detecta carencias, desbalances y oportunidades de mejora | Solo lectura |
-| **🔄 `actualizador`** | Actualiza contenido técnico, ejemplos y apéndices | `docs/capitulos/`, `docs/apendices/` |
-| **🧪 `practica`** | Crea y refuerza ejercicios, quizzes, retos y proyectos | `docs/ejercicios/`, `docs/retos/`, `docs/proyectos/` |
-| **🎨 `ui`** | Cuida estilos, modo claro/oscuro, accesibilidad y PWA | `docs/assets/`, `overrides/` |
-| **🔍 `qa`** | Guardián de calidad: valida `mkdocs build --strict` antes de cada PR | Todo el repo (solo auditoría) |
+```bash
+git clone https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-.git
+cd Libro-desarrollador-Web-Urukais-
+python -m venv .venv
+source .venv/bin/activate      # En Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+mkdocs serve                   # http://127.0.0.1:8000
+```
 
----
+Antes de enviar cambios, reproduce lo que hace la CI:
 
-## 📂 Estructura del proyecto
+```bash
+mkdocs build --strict
+python -m unittest discover -s tests
+python scripts/orquestador.py qa
+```
 
-    Libro-desarrollador-Web-Urukais-/
-    ├── .claude/                       # Sistema de agentes IA locales (0 €/mes)
-    │   ├── agents/                    # Roles: analista, actualizador, practica, ui, qa
-    │   ├── agente.sh                  # Lanzador individual por rol
-    │   └── super_noche.sh             # Orquestador automático por fases con auto-QA
-    ├── .github/workflows/             # CI/CD (GitHub Actions)
-    │   ├── deploy.yml                 # Workflow de despliegue a GitHub Pages
-    │   └── qa-pr.yml                  # Validación automática mkdocs build --strict en PRs
-    ├── docs/                          # Contenido en Markdown
-    │   ├── assets/                    # CSS (custom, share, efectos), JS, imágenes y fuentes
-    │   ├── apendices/                 # Glosario, chuletas, recursos por nivel
-    │   ├── capitulos/                 # Los 38 capítulos del libro
-    │   ├── ejercicios/                # 30 ejercicios resueltos
-    │   ├── proyectos/                 # 7 proyectos guiados
-    │   ├── retos/                     # 5 retos semanales
-    │   └── index.md                   # Portada del libro
-    ├── overrides/                     # Personalización del tema Material
-    │   ├── main.html                  # Plantilla principal
-    │   └── partials/                  # Parciales (footer, copyright, etc.)
-    ├── CLAUDE.md                      # Reglas del proyecto para agentes y colaboradores
-    ├── AGENTS.md                      # Enlace simbólico a CLAUDE.md
-    ├── mkdocs.yml                     # Configuración del sitio
-    ├── requirements.txt               # Dependencias de Python
-    ├── README.md                      # Este archivo
-    └── LICENSE                        # Licencia MIT
+## Agentes de IA y revisión humana
 
----
+El proyecto usa cinco roles de IA para auditar contenido (`analista`, `actualizador`, `practica`, `qa`, `ui`) y un orquestador que ejecuta las comprobaciones automáticas. **La IA no decide qué se publica.** Ningún cambio generado se fusiona sin revisión humana y sin pasar las mismas pruebas que un cambio escrito a mano.
 
-## 💻 Desarrollo local y contribuciones
+Las reglas, los límites de cada rol y qué decisiones requieren revisión están en [CLAUDE.md](CLAUDE.md) y en la página [Gobernanza del contenido](https://libro.urukais.com/gobernanza/).
 
-1. Clona el repositorio y prepara el entorno virtual:
+## Licencia
 
-       git clone https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-.git
-       cd Libro-desarrollador-Web-Urukais-
-       python -m venv .venv
-       source .venv/bin/activate
-       pip install -r requirements.txt
-
-2. Previsualiza en local (`http://127.0.0.1:8000`):
-
-       mkdocs serve
-
-3. Antes de abrir un Pull Request hacia `master`, comprueba que la compilación estricta pasa sin errores:
-
-       mkdocs build --strict
-
-¡Cualquier mejora, corrección de errata o nuevo reto es bienvenida mediante Pull Request!
+[MIT](LICENSE). Puedes copiar, modificar y usar el material citando la fuente.

@@ -22,6 +22,9 @@ Contribuir a un proyecto open source tiene muchos beneficios:
 
 ---
 
+!!! tip "¿Poco tiempo? Empieza por aquí"
+    La página [**Tu primera contribución en 15 minutos**](contribuir-primera-vez.md) tiene el camino corto: una errata, un enlace roto o una propuesta de ejercicio, con los comandos copiables y el mensaje de commit ya escrito.
+
 ## 🎯 Formas de contribuir
 
 ### 1. Reportar un error 🐛

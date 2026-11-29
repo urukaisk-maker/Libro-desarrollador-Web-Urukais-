@@ -36,7 +36,7 @@ Tu portfolio debe incluir:
 
 ## 🏗️ Estructura del proyecto
 
-```
+```text
 portfolio/
 ├── index.html
 ├── styles.css

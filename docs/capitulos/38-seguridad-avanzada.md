@@ -82,7 +82,7 @@ const safe = Object.create(null);
 
 Si parseas XML sin protección, el atacante puede leer archivos del servidor.
 
-```
+```xml
 <!-- Payload malicioso -->
 <?xml version="1.0"?>
 <!DOCTYPE foo [<!ENTITY xxe SYSTEM "file:///etc/passwd">]>
@@ -263,3 +263,10 @@ Si has llegado hasta aquí, has terminado los **38 capítulos** del Libro del De
 [🏅 Ver el Hall of Fame](../hall-of-fame.md){ .md-button }
 [🤝 Contribuir al proyecto](../contribuir.md){ .md-button }
 [📖 Volver al índice](../index.md){ .md-button }
+
+---
+
+## ➡️ Siguiente paso
+
+[Ver los ejercicios](../ejercicios/index.md){ .md-button .md-button--primary }
+[Volver al índice](../index.md){ .md-button }

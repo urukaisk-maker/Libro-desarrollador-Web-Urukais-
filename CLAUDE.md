@@ -17,3 +17,18 @@ Libro educativo de desarrollo web en español. MkDocs Material + GitHub Pages.
 5. Si añades o mueves un .md, actualiza nav en mkdocs.yml.
 6. Enlaces internos SIEMPRE relativos, nunca /docs/...
 7. No rompas la numeración 01-38 ni los 7 niveles.
+
+## Agentes y auditoría automática
+
+Hay dos capas. No las confundas:
+
+- **Deterministas** (`scripts/orquestador.py`): comprobaciones en Python, sin
+  IA, sin claves. Se ejecutan en la CI y en local. Solo `qa` puede bloquear.
+- **Asistidas** (`.claude/agents/` + `.claude/agente.sh`): roles de IA que
+  redactan o proponen. Requieren `GROQ_API_KEY` y revisión humana SIEMPRE.
+
+    python scripts/orquestador.py            # los 5 agentes deterministas
+    python scripts/orquestador.py qa --completo   # + build estricto y tests
+
+Un cambio generado por IA se revisa igual que uno escrito a mano. Ver
+`docs/gobernanza.md`.

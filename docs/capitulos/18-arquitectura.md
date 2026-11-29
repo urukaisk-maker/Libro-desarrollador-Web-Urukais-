@@ -25,7 +25,7 @@ La **arquitectura frontend** es la forma de organizar el código de una aplicaci
 
 ### Layer-first (por capas)
 
-```
+```text
 src/
 ├── components/
 ├── hooks/
@@ -39,7 +39,7 @@ src/
 
 ### Feature-first (por funcionalidad)
 
-```
+```text
 src/
 ├── features/
 │   ├── auth/
@@ -140,7 +140,7 @@ Para cosas que afectan a toda la app: tema, usuario autenticado, carrito.
 
 ## 🧱 Ejemplo de arquitectura completa
 
-```
+```text
 src/
 ├── app/
 │   ├── App.jsx

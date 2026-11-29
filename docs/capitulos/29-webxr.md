@@ -16,7 +16,7 @@ description: "Capítulo 29 del Libro del Desarrollador Web: 29 — WebXR. Aprend
 
 **WebXR** es una API del navegador que permite crear experiencias de **Realidad Virtual (VR)** y **Realidad Aumentada (AR)** directamente en la web, sin instalar apps.
 
-```
+```text
 WebXR = VR + AR + Mixed Reality (MR) en el navegador
 ```
 

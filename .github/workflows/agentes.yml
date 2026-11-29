@@ -1,0 +1,88 @@
+name: Agentes · Auditoría de contenido
+
+on:
+  pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar los cinco agentes
+        id: agentes
+        continue-on-error: true
+        run: |
+          python scripts/orquestador.py --json > informe.json || true
+          cat informe.json
+          python - <<'PY'
+          import json, os
+          datos = json.load(open("informe.json"))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as salida:
+              salida.write(f"ok={'true' if datos['ok'] else 'false'}\n")
+              salida.write(f"bloqueados={','.join(datos['bloqueados']) or 'ninguno'}\n")
+          PY
+
+      - name: Publicar el informe en el PR
+        # En PRs desde forks el token es de solo lectura: sin permiso, se omite.
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/github-script@v7
+        env:
+          INFORME: ${{ steps.agentes.outputs.bloqueados }}
+        with:
+          script: |
+            const fs = require('fs');
+            const datos = JSON.parse(fs.readFileSync('informe.json', 'utf8'));
+            const marca = '<!-- agentes-informe -->';
+            const filas = datos.informes.map(i => {
+              const estado = i.ok ? '✅' : '⛔';
+              const errores = i.errores.length
+                ? i.errores.map(e => `<br><sub><code>${e.fichero}:${e.linea}</code> ${e.mensaje}</sub>`).join('')
+                : '';
+              return `| ${estado} **${i.agente}** | ${i.resumen} | ${errores} |`;
+            }).join('\n');
+            const cuerpo = [
+              marca,
+              '## 🤖 Informe de los agentes',
+              '',
+              '| Agente | Resultado | Detalle |',
+              '| :--- | :--- | :--- |',
+              filas,
+              '',
+              datos.ok
+                ? '> Ningún agente bloquea la fusión. Los avisos se revisan a mano.'
+                : `> ⛔ **Bloqueado por: ${datos.bloqueados.join(', ')}**. Corrige los errores marcados y vuelve a subir.`,
+              '',
+              '<sub>Generado por <code>scripts/orquestador.py</code>. La IA audita; la fusión la decide una persona.</sub>',
+            ].join('\n');
+            const { data: comentarios } = await github.rest.issues.listComments({
+              ...context.repo, issue_number: context.issue.number,
+            });
+            const previo = comentarios.find(c => c.body.includes(marca));
+            if (previo) {
+              await github.rest.issues.updateComment({ ...context.repo, comment_id: previo.id, body: cuerpo });
+            } else {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body: cuerpo });
+            }
+
+      - name: Fallar si un agente bloqueante lo pide
+        if: steps.agentes.outputs.ok == 'false'
+        run: |
+          echo "Bloqueado por: ${{ steps.agentes.outputs.bloqueados }}"
+          exit 1

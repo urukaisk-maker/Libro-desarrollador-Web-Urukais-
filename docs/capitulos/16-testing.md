@@ -23,7 +23,7 @@ Los tests automáticos te permiten **cambiar código sin miedo**. Si algo se rom
 
 ## 📊 La pirámide de testing
 
-```
+```text
         /\
        /E2E\      <- pocos, lentos, frágiles
       /------\

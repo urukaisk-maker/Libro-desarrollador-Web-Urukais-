@@ -23,7 +23,7 @@ Una **API** (*Application Programming Interface*) es un conjunto de reglas que p
 
 ## 🌐 Anatomía de una petición HTTP
 
-```
+```http
 GET https://api.ejemplo.com/usuarios?limit=10
 Headers:
   Authorization: Bearer token123

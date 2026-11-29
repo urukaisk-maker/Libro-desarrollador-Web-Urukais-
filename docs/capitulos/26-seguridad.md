@@ -96,7 +96,7 @@ if (req.body.csrf_token !== req.session.csrf_token) {
 
 HTTPS cifra la comunicación entre el navegador y el servidor. Sin HTTPS, cualquier atacante en la misma red puede leer las credenciales.
 
-```
+```text
 HTTP:  navegador → texto plano → servidor  (❌ inseguro)
 HTTPS: navegador → cifrado TLS → servidor   (✅ seguro)
 ```
