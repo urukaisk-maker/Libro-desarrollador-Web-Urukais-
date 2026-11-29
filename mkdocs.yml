@@ -204,6 +204,14 @@ plugins:
   - mkdocs-video
   - meta
 
+  # Fecha de última revisión real, sacada del último commit de cada página.
+  # Necesita historial completo: actions/checkout con fetch-depth: 0.
+  - git-revision-date-localized:
+      enable_creation_date: true
+      type: date
+      locale: es
+      fallback_to_build_date: false
+
   - glightbox:
       touchNavigation: true
       loop: false

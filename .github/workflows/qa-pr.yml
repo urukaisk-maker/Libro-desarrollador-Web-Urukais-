@@ -14,6 +14,10 @@ jobs:
     steps:
       - name: Checkout del repositorio
         uses: actions/checkout@v4
+        with:
+          # El plugin de fechas lee el último commit de cada página:
+          # sin historial completo pondría la fecha del build en todas.
+          fetch-depth: 0
 
       - name: Configurar Python 3.12
         uses: actions/setup-python@v5
