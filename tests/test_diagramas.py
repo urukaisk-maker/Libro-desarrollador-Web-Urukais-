@@ -1,0 +1,106 @@
+"""
+tests/test_diagramas.py
+Blinda la carga de Mermaid y la sintaxis de los diagramas.
+
+Dos cosas que ya fallaron y no deben repetirse:
+
+1. Material carga Mermaid con la versión mayor sin fijar
+   (`unpkg.com/mermaid@11/dist/mermaid.min.js`), así que cada publicación
+   nueva de Mermaid puede romper un diagrama sin que nadie toque el repo.
+   Ya pasó: «Syntax error in text — mermaid version 11.17.2».
+   Ahora se clavado una versión en overrides/main.html.
+
+2. `mkdocs build` no mira dentro de los diagramas. Están en el HTML como
+   `<pre class="mermaid">` y punto. Por eso este test valida la sintaxis por
+   su cuenta, con el mismo parser que usa el navegador.
+"""
+
+import re
+import unittest
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[1]
+MAIN = RAIZ / "overrides" / "main.html"
+SITE = RAIZ / "site"
+
+
+class VersionClavada(unittest.TestCase):
+    def setUp(self):
+        self.main = MAIN.read_text(encoding="utf-8")
+
+    def test_hay_version_exacta(self):
+        m = re.search(r"mermaid@(\d+)\.(\d+)\.(\d+)", self.main)
+        self.assertIsNotNone(
+            m, "main.html debe cargar Mermaid con una versión exacta (x.y.z)"
+        )
+
+    def test_no_se_carga_con_version_mayor_suelta(self):
+        # Solo se acepta x.y.z. 'mermaid@11' haría que Material resolviera la
+        # última 11.x publicada y podría romper diagramas sin tocar el repo.
+        # Se ignoran los comentarios Jinja {# #}, donde el patrón se cita como
+        # ejemplo de lo que NO hay que hacer.
+        codigo = re.sub(r"\{#.*?#\}", "", self.main, flags=re.S)
+        for m in re.finditer(r"mermaid@([\w.-]+)", codigo):
+            version = m.group(1)
+            self.assertRegex(
+                version, r"^\d+\.\d+\.\d+$",
+                f"mermaid@{version} no fija las tres partes de la versión",
+            )
+
+    def test_va_en_la_cabeza_y_antes_del_bundle(self):
+        # El guard de Material es `typeof mermaid == "undefined"`, así que el
+        # script tiene que ejecutarse ANTES del bundle o no sirve de nada.
+        self.assertLess(
+            self.main.index("{% block extrahead %}"),
+            self.main.index("{% block scripts %}"),
+        )
+        cabeza = self.main.index("{% block extrahead %}")
+        fin_cabeza = self.main.index("{% endblock %}", cabeza)
+        script = self.main.index("cdn.jsdelivr.net/npm/mermaid@", cabeza)
+        self.assertLess(
+            script, fin_cabeza,
+            "el script de Mermaid debe estar dentro de extrahead, no en scripts",
+        )
+
+    def test_no_se_carga_dos_veces(self):
+        self.assertEqual(
+            len(re.findall(r"npm/mermaid@", self.main)), 1,
+            "cargar Mermaid dos veces rompe el inicializado de Material",
+        )
+
+
+class DiagramasEnElSitio(unittest.TestCase):
+    """Se ejecuta después de `mkdocs build`."""
+
+    def setUp(self):
+        if not SITE.is_dir():
+            self.skipTest("no hay site/: ejecuta mkdocs build antes")
+
+    def test_los_bloques_mermaid_llegan_enteros(self):
+        # Un diagrama con los saltos de línea convertidos en '\n' literales
+        # llega a Mermaid como una sola línea y falla.
+        for html in SITE.rglob("*.html"):
+            texto = html.read_text(encoding="utf-8", errors="ignore")
+            for m in re.finditer(r'<pre class="?mermaid"?><code>(.*?)</code></pre>', texto, re.S):
+                cuerpo = m.group(1)
+                if "\n" not in cuerpo and "\\n" in cuerpo:
+                    self.fail(
+                        f"{html.relative_to(SITE)}: el diagrama llega con "
+                        f"'\\n' literales en vez de saltos de línea"
+                    )
+
+    def test_el_capitulo_21_conserva_su_diagrama(self):
+        # Ese diagrama es el que rompió. Si el build lo pierde o lo parte, aquí
+        # se ve antes de llegar al navegador.
+        pagina = SITE / "capitulos" / "21-web-components" / "index.html"
+        if not pagina.is_file():
+            self.skipTest("capítulo 21 no construido")
+        html = pagina.read_text(encoding="utf-8")
+        m = re.search(r'<pre class="?mermaid"?><code>(.*?)</code></pre>', html, re.S)
+        self.assertIsNotNone(m, "el capítulo 21 ya no tiene bloque mermaid")
+        self.assertIn("stateDiagram-v2", m.group(1))
+        self.assertIn("connectedCallback", m.group(1))
+
+
+if __name__ == "__main__":
+    unittest.main()

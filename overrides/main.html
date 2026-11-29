@@ -1,6 +1,28 @@
 {% extends "base.html" %}
 
 {% block extrahead %}
+{# ── Mermaid con versión CLAVADA ────────────────────────────────────────────
+   Material lo carga así (bundle.a5f9d56c.min.js):
+
+       typeof mermaid == "undefined"
+         ? cargar("https://unpkg.com/mermaid@11/dist/mermaid.min.js")
+         : nada
+
+   Es decir: pide la última 11.x que haya en ese momento, sin fijar. Una
+   publicación nueva de Mermaid puede romper un diagrama sin que nadie toque
+   el repositorio. Ya pasó: "Syntax error in text — mermaid version 11.17.2".
+
+   Definiendo window.mermaid aquí, en <head> y ANTES del bundle, el guard de
+   Material se cumple y no descarga la suya.
+
+   Para actualizar: cambiar la versión y pasar `node scripts/valida-diagramas.mjs`. #}
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js"></script>
+<script>
+  if (window.mermaid && window.mermaid.initialize) {
+    window.mermaid.initialize({ startOnLoad: false });
+  }
+</script>
+
 {{ super() }}
 <link rel="stylesheet" href="{{ base_url }}/assets/css/dropdown.css">
 <link rel="stylesheet" href="{{ base_url }}/assets/css/footer.css">
@@ -112,6 +134,7 @@
 
 {% block scripts %}
 {{ super() }}
+
 <script src="{{ base_url }}/assets/js/custom.js" defer></script>
 <script src="{{ base_url }}/assets/js/dropdown.js" defer></script>
 
@@ -181,8 +204,9 @@
      role="region"
      aria-label="Aviso de privacidad">
   <p>
-    🍪 Sin cookies y sin rastreadores. Los comentarios van a GitHub y el
-    formulario abre tu propio correo: nada se guarda aquí.
+    🍪 Este sitio usa <strong>Google Analytics</strong> (cookies de medición) y
+    comentarios con giscus. El formulario abre tu propio correo: nada más se
+    guarda aquí.
     <a href="{{ 'licencia/#privacidad' | url }}">Cómo se tratan tus datos</a>.
   </p>
   <div class="cookie-banner__actions">
