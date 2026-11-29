@@ -25,7 +25,7 @@ Para desbloquear el certificado necesitas:
 
 1. **Completar los 38 capítulos** del libro.
 2. **Marcar cada capítulo como completado** al final de su página.
-3. **Tener al menos 30 ejercicios resueltos** (opcional, pero recomendado).
+3. **Tener al menos 30 de los 38 ejercicios resueltos** (opcional, pero recomendado).
 4. **Haber completado al menos 3 retos semanales** (opcional).
 
 !!! tip "Tu progreso se guarda en tu navegador"

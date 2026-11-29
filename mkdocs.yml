@@ -102,7 +102,7 @@ nav:
           - "37 — IA Generativa": capitulos/37-ia-generativa.md
           - "38 — Seguridad avanzada": capitulos/38-seguridad-avanzada.md
 
-  - 🏋 Ejercicios (01–30):
+  - 🏋 Ejercicios (01–38):
       - 📋 Índice de ejercicios: ejercicios/index.md
       - 🎮 Ejercicios Playground: ejercicios-playground.md
       - 💻 Editor Playground: playground.md
@@ -142,6 +142,15 @@ nav:
       - 🔴 Bloque 6 (29–30):
           - "Ejercicio 29 — WebXR": ejercicios/29-webxr.md
           - "Ejercicio 30 — Web3": ejercicios/30-web3.md
+      - ⚡ Bloque 7 (31–38):
+          - "Ejercicio 31 — Testing E2E": ejercicios/31-testing-e2e.md
+          - "Ejercicio 32 — Server Components": ejercicios/32-server-components.md
+          - "Ejercicio 33 — Edge Computing": ejercicios/33-edge-computing.md
+          - "Ejercicio 34 — Docker": ejercicios/34-docker.md
+          - "Ejercicio 35 — GraphQL": ejercicios/35-graphql.md
+          - "Ejercicio 36 — Micro-frontends": ejercicios/36-micro-frontends.md
+          - "Ejercicio 37 — IA generativa": ejercicios/37-ia-generativa.md
+          - "Ejercicio 38 — Seguridad avanzada": ejercicios/38-seguridad-avanzada.md
 
   - 🛠 Proyectos y Retos:
       - 🧭 Proyectos guiados: proyectos-guiados.md

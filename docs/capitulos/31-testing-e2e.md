@@ -273,6 +273,9 @@ jobs:
 
 ## 🧪 Ejercicio práctico
 
+!!! tip "Solución completa"
+    El ejercicio resuelto paso a paso —con los conceptos clave, retos extra y errores frecuentes— está en **[Ejercicio 31 — Testing E2E](../ejercicios/31-testing-e2e.md)**.
+
 !!! example "Test de login con 3 casos"
     Escribe tests E2E para el login de una app con:
 

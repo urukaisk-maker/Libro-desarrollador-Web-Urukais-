@@ -1,9 +1,9 @@
 ---
-description: "Ejercicios resueltos del Libro del Desarrollador Web: 30 soluciones comentadas paso a paso para practicar HTML, CSS, JavaScript y más."
+description: "Ejercicios resueltos del Libro del Desarrollador Web: 38 soluciones comentadas paso a paso, de HTML a Docker, GraphQL y seguridad avanzada."
 ---
 # Ejercicios resueltos
 
-Soluciones comentadas a **todos los ejercicios** de los 30 capítulos del libro.
+Soluciones comentadas a **todos los ejercicios** de los 38 capítulos del libro.
 
 !!! tip "Cómo usar esta sección"
     1. Intenta resolver el ejercicio **por tu cuenta** primero.
@@ -53,6 +53,16 @@ Soluciones comentadas a **todos los ejercicios** de los 30 capítulos del libro.
 - [Capítulo 28 — IA en el frontend](28-ia-frontend.md)
 - [Capítulo 29 — WebXR](29-webxr.md)
 - [Capítulo 30 — Web3](30-web3.md)
+
+### ⚡ Nivel 7 — Sistemas, edge y producción
+- [Capítulo 31 — Testing E2E](31-testing-e2e.md)
+- [Capítulo 32 — Server Components](32-server-components.md)
+- [Capítulo 33 — Edge Computing](33-edge-computing.md)
+- [Capítulo 34 — Docker](34-docker.md)
+- [Capítulo 35 — GraphQL](35-graphql.md)
+- [Capítulo 36 — Micro-frontends](36-micro-frontends.md)
+- [Capítulo 37 — IA generativa](37-ia-generativa.md)
+- [Capítulo 38 — Seguridad avanzada](38-seguridad-avanzada.md)
 
 ---
 

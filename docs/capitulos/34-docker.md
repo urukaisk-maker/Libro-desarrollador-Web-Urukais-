@@ -241,6 +241,18 @@ dist
 
 ---
 
+## 🧪 Ejercicio práctico
+
+!!! example "Dockerizar una app de Vite"
+    Escribe un `Dockerfile` multi-stage para una app de Vite que sirva con nginx y pese menos de 30 MB.
+
+    La imagen final no debe tener Node ni `node_modules`, y un cambio en el código no puede reinstalar dependencias.
+
+!!! tip "Solución completa"
+    El ejercicio resuelto paso a paso está en **[Ejercicio 34 — Dockerizar una app de Vite](../ejercicios/34-docker.md)**: solución comentada, conceptos clave, retos extra y los errores que se cometen siempre.
+
+---
+
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-34">

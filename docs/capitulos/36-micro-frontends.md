@@ -284,6 +284,18 @@ Abre `http://localhost:5000` y verás los dos micro‑frontends cargados dinámi
 
 ---
 
+## 🧪 Ejercicio práctico
+
+!!! example "Dos apps, un botón"
+    Expón un `BotonCarrito` desde una app remota (Module Federation) y consúmelo desde un host.
+
+    Si el remoto no carga, el host tiene que seguir funcionando y avisar. Nunca pantalla en blanco.
+
+!!! tip "Solución completa"
+    El ejercicio resuelto paso a paso está en **[Ejercicio 36 — Dos apps, un botón](../ejercicios/36-micro-frontends.md)**: solución comentada, conceptos clave, retos extra y los errores que se cometen siempre.
+
+---
+
 ## 🧠 Pon a prueba tus conocimientos
 
 <div class="quiz" data-quiz="capitulo-36">

@@ -225,6 +225,9 @@ graph TD
 
 ## 🧪 Ejercicio práctico
 
+!!! tip "Solución completa"
+    El ejercicio resuelto paso a paso —con los conceptos clave, retos extra y errores frecuentes— está en **[Ejercicio 32 — Server Components](../ejercicios/32-server-components.md)**.
+
 !!! example "Convertir un componente interactivo en híbrido"
     Tienes este componente con un contador. Divídelo en:
 
