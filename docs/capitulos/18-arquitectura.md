@@ -270,6 +270,28 @@ Lo que te llevas de este capítulo:
 
 ---
 
+## 🗺️ El mapa
+
+📁 Feature-first frente a layer-first
+
+```mermaid
+flowchart LR
+    subgraph Layer["layer-first: por tipo"]
+      L1[components/]
+      L2[hooks/]
+      L3[services/]
+      L4[utils/]
+    end
+    subgraph Feature["feature-first: por dominio"]
+      F1[carrito/<br/>componentes + lógica + tests]
+      F2[pedidos/<br/>componentes + lógica + tests]
+      F3[usuario/<br/>componentes + lógica + tests]
+    end
+    Layer -.->|"un cambio toca 4 carpetas"| Feature
+```
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

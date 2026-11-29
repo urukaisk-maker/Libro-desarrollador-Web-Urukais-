@@ -29,7 +29,7 @@ Todo lo que ya está disponible en el libro:
 - [x] **38 capítulos** organizados en 7 niveles
 - [x] **38 ejercicios resueltos** con soluciones comentadas
 - [x] **Resumen final en los 38 capítulos**: qué te llevas y una idea clave por capítulo
-- [x] **33 diagramas Mermaid** de arquitectura y flujo
+- [x] **32 diagramas Mermaid** de arquitectura y flujo, **todos validados con el parser real** (`mermaid.parse`), no solo compilados
 - [x] **5 retos semanales** con validación automática
 - [x] **Glosario** con ~90 términos
 - [x] **Chuletas rápidas** de HTML, CSS, JS y Git

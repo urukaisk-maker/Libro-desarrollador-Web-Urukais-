@@ -230,6 +230,25 @@ Lo que te llevas de este capítulo:
 
 ---
 
+## 🗺️ El mapa
+
+🧩 Ciclo de vida de un componente
+
+```mermaid
+stateDiagram-v2
+    [*] --> constructor
+    constructor --> connectedCallback: se inserta en el DOM
+    connectedCallback --> attributeChangedCallback: cambia un atributo observado
+    attributeChangedCallback --> connectedCallback
+    connectedCallback --> disconnectedCallback: se quita del DOM
+    disconnectedCallback --> [*]
+    note right of connectedCallback
+        aquí se añaden listeners y se pide datos
+    end note
+```
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

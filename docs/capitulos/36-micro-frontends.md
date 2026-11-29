@@ -334,6 +334,22 @@ Lo que te llevas de este capítulo:
 
 ---
 
+## 🗺️ El mapa
+
+🧩 Host y remoto en tiempo de ejecución
+
+```mermaid
+flowchart TD
+    A[Host: tienda] --> B{import carrito/BotonCarrito}
+    B -->|carga| C[remoteEntry.js<br/>de otro equipo]
+    C --> D[Botón del carrito]
+    B -->|falla| E[Error boundary]
+    E --> F[La tienda sigue funcionando<br/>sin carrito]
+    style E fill:#ffd,stroke:#a80
+```
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

@@ -327,6 +327,23 @@ Lo que te llevas de este capítulo:
 
 ---
 
+## 🗺️ El mapa
+
+🤖 RAG: busca antes de preguntar
+
+```mermaid
+flowchart TD
+    A[Pregunta del usuario] --> B[Buscar en tus documentos]
+    B --> C{¿Hay contexto?}
+    C -- no --> D["respuesta: null<br/>no se llama al modelo"]
+    C -- sí --> E[Prompt: contexto + pregunta]
+    E --> F[LLM con salida estructurada]
+    F --> G[JSON validado contra el schema]
+    G --> H[Respuesta + fuentes reales]
+```
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

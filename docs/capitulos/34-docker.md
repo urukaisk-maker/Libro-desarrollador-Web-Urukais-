@@ -291,6 +291,20 @@ Lo que te llevas de este capítulo:
 
 ---
 
+## 🗺️ El mapa
+
+🐳 Qué sobrevive a cada etapa
+
+```mermaid
+flowchart LR
+    A["Etapa 1 · deps<br/>node:22-alpine<br/>node_modules"] --> B["Etapa 2 · build<br/>+ código<br/>dist/"]
+    B --> C["Etapa 3 · final<br/>nginx:alpine<br/>solo dist/ + nginx.conf"]
+    C --> D["~28 MB"]
+    style C fill:#dfd,stroke:#080
+```
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

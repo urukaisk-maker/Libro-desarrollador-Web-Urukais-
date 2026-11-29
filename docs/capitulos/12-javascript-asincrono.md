@@ -361,6 +361,23 @@ Lo que te llevas de este capítulo:
 
 ---
 
+## 🗺️ El mapa
+
+🔁 El event loop, en orden
+
+```mermaid
+flowchart TD
+    A[Pila de llamadas] --> B{¿Pila vacía?}
+    B -- no --> A
+    B -- sí --> C[Microtareas<br/>promesas, queueMicrotask]
+    C --> D{¿Quedan microtareas?}
+    D -- sí --> C
+    D -- no --> E[Macrotareas<br/>setTimeout, eventos, fetch]
+    E --> A
+```
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

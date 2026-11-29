@@ -274,6 +274,23 @@ Lo que te llevas de este capítulo:
 
 ---
 
+## 🗺️ El mapa
+
+🚀 Del commit a producción
+
+```mermaid
+flowchart LR
+    A[git push] --> B[CI: build + tests]
+    B -->|rojo| X[PR bloqueado]
+    B -->|verde| C[Build de la imagen]
+    C --> D[Deploy]
+    D --> E[Smoke test]
+    E -->|falla| F[Rollback]
+    E -->|ok| G[Producción]
+```
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">

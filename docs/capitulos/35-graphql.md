@@ -358,6 +358,28 @@ Lo que te llevas de este capítulo:
 
 ---
 
+## 🗺️ El mapa
+
+🔷 Una query, un viaje
+
+```mermaid
+sequenceDiagram
+    participant C as Cliente
+    participant G as Servidor GraphQL
+    participant DB as Base de datos
+
+    C->>G: query { pedidos { productos { nombre } } }
+    G->>G: valida contra el schema
+    G->>DB: pedidos (1 consulta)
+    DB-->>G: 50 pedidos
+    G->>DB: productos de los 50 (DataLoader, 1 consulta)
+    DB-->>G: filas
+    G-->>C: JSON con la forma exacta pedida
+    Note over G,DB: sin DataLoader serían 51 consultas
+```
+
+---
+
 ## 📢 Comparte este capítulo
 
 <div class="share-buttons">
