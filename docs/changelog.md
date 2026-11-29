@@ -26,6 +26,8 @@
 - **Código generador pegado en 5 páginas** (Retos, Diagramas, Entrevistas, Hall of Fame y Retos de la comunidad): al final de cada fichero quedó el script de Python que las generó (`open('docs/...').write(contenido)`), y se publicaba como texto en la web.
 - **Página imprimible rota**: `mkdocs-print-site-plugin` no resuelve los enlaces "¶" ni los botones de Material. Sus 114 anclas apuntaban a IDs inexistentes y además generaba 1 etiqueta corrupta (`<h2 iapendientes-...>`), porque su función `update_anchor_ids()` sustituye el ID dentro de `id=` cuando el ID tiene una sola letra. Nuevo hook `hooks/print_page_anclas.py` que repara los IDs y reescribe 114 anclas + 47 enlaces a páginas. Verificado: 0 anclas rotas en las 1.612 de la página imprimible.
 - **Glosario**: el índice A–Z no funcionaba en la página imprimible (los IDs de una sola letra se perdían). Ahora las 26 letras llevan ID explícito (`## A {#a}`).
+- **Cinco páginas con un bloque de código sin cerrar** (`introduccion.md`, `roadmap.md`, `contribuir.md`, `capitulos/07-git.md`, `capitulos/17-rendimiento.md`): Markdown no avisa, así que todo lo que venía detrás se publicaba como texto dentro del bloque. Se perdían el diagrama de niveles, el gantt del roadmap, la plantilla de issue y los quizzes de los capítulos 7 y 17, entre otras cosas. El del capítulo 7 venía además de una plantilla de PR cortada a medias (`Añá`).
+- **Tests de Markdown** (`tests/test_links.py`): detectan bloques sin cerrar en `docs/` y fences publicados como texto en `site/`. Distinguen el largo del fence (cuatro backticks anidan bloques de tres) y saltan las admoniciones indentadas; una mención dentro de `<code>```js</code>` es contenido legítimo.
 - **Enlaces muertos a `#`**: 12 tarjetas de *Proyectos de lectores*, los botones *Reservar plaza* / *Enviar pregunta* de la Agenda y los enlaces de calendario. Ahora apuntan a secciones reales o a un issue de GitHub.
 - **Enlaces a `ejemplo.html`** desde *Ejemplos*: en modo `navigation.instant` de Material abrían el HTML en la propia pestaña perdiendo el sitio. Ahora abren en pestaña nueva.
 - **Hook `glightbox_defer.py`** existía pero no estaba registrado en `mkdocs.yml`: el script de GLightbox se cargaba bloqueando el parseo. Registrado (defer en 114 páginas).
@@ -236,3 +238,7 @@ Si haces un cambio importante (nuevo capítulo, corrección de bug, mejora de di
 ```markdown
 ### 🆕 Añadido
 - Descripción breve del cambio.
+```
+
+!!! tip "No hace falta que sea perfecto"
+    Con la entrada en `[Unreleased]` y una frase clara basta. Si el cambio afecta a algo que otros pueden notar, di dónde se ve.

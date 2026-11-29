@@ -153,3 +153,45 @@ class ServiciosExternosTests(unittest.TestCase):
         css = (SITE.parent / "docs" / "assets" / "css" / "custom.css").read_text(encoding="utf-8")
         for clase in (".music-player {", ".music-result", ".music-search-input", ".music-estado"):
             self.assertIn(clase, css, f"Falta el estilo {clase}")
+
+
+class MarkdownTests(unittest.TestCase):
+    """Fallos de formato que MkDocs no considera error y publica tal cual."""
+
+    def test_bloques_de_codigo_cerrados(self):
+        """Un fence sin cerrar publica el ``` y todo lo siguiente como texto.
+
+        Pasó en `diario.md`: la entrada terminaba con un `<script>` suelto y un
+        literal "```html" visible en la página.
+        """
+        offenders = []
+        for md in sorted((SITE.parent / "docs").rglob("*.md")):
+            abierto = 0
+            for linea in md.read_text(encoding="utf-8", errors="ignore").splitlines():
+                sangria = len(linea) - len(linea.lstrip())
+                if sangria >= 4:
+                    continue  # dentro de una admonición o de una lista no abre bloque
+                golpe = linea.strip()
+                if not golpe.startswith("```"):
+                    continue
+                largo = len(golpe) - len(golpe.lstrip("`"))
+                if not abierto:
+                    abierto = largo
+                elif largo >= abierto:
+                    abierto = 0
+            if abierto:
+                offenders.append(str(md.relative_to(SITE.parent)))
+        self.assertEqual(offenders, [], "Bloque de código sin cerrar: " + ", ".join(offenders))
+
+    def test_sin_fences_visibles_en_el_html(self):
+        """Si el HTML contiene ```, es que se publicó como texto."""
+        if not SITE.is_dir():
+            self.skipTest("Sin site/")
+        offenders = []
+        for pagina in SITE.rglob("*.html"):
+            html = pagina.read_text(encoding="utf-8", errors="ignore")
+            # Una mención dentro de <code>```js</code> es legítima: se está
+            # hablando de la convención. Lo que no vale es el fence suelto.
+            if "```" in re.sub(r"<code>.*?</code>", "", html, flags=re.S):
+                offenders.append(str(pagina.relative_to(SITE)))
+        self.assertEqual(offenders, [], "Fence publicado como texto: " + ", ".join(offenders[:5]))

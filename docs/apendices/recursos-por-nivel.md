@@ -280,6 +280,7 @@ graph LR
     E --> F[🔵 Élite]
     F --> G[🚀 Vanguardia]
     G --> H[🎓 Graduado]
+```
 
 ### 💡 Recursos adicionales
 

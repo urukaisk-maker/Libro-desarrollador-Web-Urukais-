@@ -45,7 +45,7 @@ Si encuentras un enlace roto, una errata, un código que no funciona o una expli
    - **Tu entorno** (navegador, sistema operativo…)
 
 !!! example "Plantilla de issue para errores"
-    ```markdown
+    ````markdown
     **Descripción**
     Al copiar el código del capítulo 03, la página no muestra el color azul esperado.
 
@@ -64,6 +64,7 @@ Si encuentras un enlace roto, una errata, un código que no funciona o una expli
     **Entorno**
     - Navegador: Firefox 121
     - Sistema: Garuda Linux
+    ````
 
 ---
 

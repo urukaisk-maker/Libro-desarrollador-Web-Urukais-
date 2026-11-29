@@ -193,11 +193,30 @@ La primera imagen visible (sobre la dobladura) **nunca** debe cargar de forma di
 Con `swap`, el texto salta de lo ancho de la fuente de respaldo a la custom. Esos micro saltos se acumulan en **CLS**.
 
 ```css
-/* ALIJO: reserva el espacio aproximado de Inter antes de que cargue */
+/* La fuente real: Inter, sin tocar */
 @font-face {
   font-family: "Inter";
   src: url("/fonts/inter.woff2") format("woff2");
-  font-ox:
+  font-display: swap;
+}
+
+/* La suplente local, con las métricas ajustadas a Inter.
+   Así el texto no cambia de ancho al llegar la fuente buena. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+body {
+  font-family: "Inter", "Inter Fallback", sans-serif;
+}
+```
+
+Con `size-adjust` al 107 % y los tres `*-override`, Arial ocupa casi lo mismo que Inter. El texto no salta: el CLS de la fuente se queda en 0.
 <div class="quiz" data-quiz="capitulo-17">
 <div class="quiz-question" data-answer="b">
 <p><strong>1.</strong> ¿Qué mide LCP?</p>

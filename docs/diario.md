@@ -1,7 +1,127 @@
+---
+description: "Diario de desarrollo del Libro del Desarrollador Web: decisiones técnicas, errores y lo que hay detrás de cada entrega."
+---
 # 📰 Diario de Desarrollo
 
 !!! quote "El detrás de escena"
     Un espacio para compartir notas, ideas, decisiones técnicas y el proceso de creación de este libro. Sin filtros, sin marketing: lo que funciona, lo que no, y por qué.
+
+---
+
+## 🧪 29 de Noviembre, 2026 — El día que el libro aprendió a auditarse solo
+
+Hoy no he escrito un capítulo. Hoy he arreglado cosas que estaban publicadas y nadie veía: ni yo, ni los lectores, ni el build.
+
+Ese es el problema de un sitio estático. `mkdocs build --strict` te avisa si un enlace apunta a un fichero que no existe, pero **no te avisa de que hay código Python pegado al final de cinco páginas**. Compila sin quejarse y lo publica.
+
+### 🔍 Lo que encontré mirando de verdad
+
+| Qué | Cuánto | Cómo se colaba |
+| :--- | :--- | :--- |
+| Código generador pegado al final de 5 páginas | 5 páginas | El script que generó el Markdown acabó dentro del Markdown |
+| Anclas rotas en la versión imprimible | 184 | Un bug del plugin al reescribir los IDs |
+| Enlaces a `#` (menú que no lleva a ningún sitio) | 16 | Tarjetas y botones sin destino |
+| Bloques de código sin lenguaje declarado | 24 | Diagramas ASCII que nadie etiquetó |
+| Capítulos sin enlace al siguiente | 10 | Terminaban en los botones de compartir |
+| Capítulos sin ejercicio | 8 (31–38) | Nunca se escribieron |
+| Capítulos sin resumen final | 38 | Todos |
+| Bloques de código abiertos que se tragaban el resto de la página | 5 | Nadie cerró el fence |
+
+Los tres últimos no son errores: son deuda. La diferencia importa. Un enlace roto es un fallo; que falten 8 ejercicios es un proyecto a medias, y eso se decide, no se arregla en un rato.
+
+### 🐛 El bug que más me costó: la página imprimible
+
+`mkdocs-print-site-plugin` coge todas las páginas y las junta en una sola. Para que las anclas internas no choquen, las prefija con el nombre de la página:
+
+```python
+# Lo que hace el plugin, en urls.py
+match_text.replace(id_text, page_key + "-" + id_text)
+```
+
+Suena razonable hasta que el `id` tiene **una sola letra**. El glosario usa `## A`, `## B`, `## C`… Y esa letra también aparece dentro de `id=`:
+
+```html
+<!-- Supongamos id="d" -->
+<h2 id="d">D</h2>
+
+<!-- Después del reemplazo, 'd' se sustituye también dentro de id= -->
+<h2 iapendices-glosario-d="apendices-glosario-d">D</h2>
+```
+
+El encabezado se queda **sin `id`**, así que los 184 enlaces «¶» de la versión imprimible apuntan a la nada. La etiqueta sigue viéndose bien en el navegador: por eso pasó desapercibido.
+
+Lo reproduje aislando el plugin en una configuración sin mis hooks, y lo arreglé con un hook propio que repara el atributo. Pero antes escribí un regex que borró 1.396 IDs buenos: sustituía también los `id="..."` sanos. Lo detecté comparando el número de IDs antes y después. **Un arreglo que rompe más de lo que arregla y no da error es lo más peligroso que hay**, así que ahora ese hook tiene un test que construye la página y comprueba que no quede ninguna etiqueta corrupta.
+
+### 🤖 Cinco agentes que no hacían nada
+
+El proyecto tenía cinco agentes de IA en `.claude/agents/`: analista, actualizador, práctica, UI y QA. Estaban escritos, con su prompt y su checklist. Y no se ejecutaban solos.
+
+Así que escribí lo contrario de un agente: un **orquestador determinista** en Python, sin claves de API y sin red, que tarda medio segundo. Cinco comprobaciones, y solo una puede bloquear un PR.
+
+```bash
+python scripts/orquestador.py
+```
+
+La regla que me parece importante: **la IA puede frenar un cambio, no aprobarlo**. Está escrita en la página de [Gobernanza](gobernanza.md), y el orquestador la respeta: solo `qa` tiene poder de bloqueo. Si mañana otro agente empieza a bloquear por normas que el libro aún no cumple, ningún PR volvería a fusionarse nunca.
+
+### 🕳️ Un bloque de código sin cerrar se come la página
+
+Esta es la peor de todas, y la he encontrado **después** de dar la auditoría por terminada.
+
+Markdown no avisa si te olvidas de cerrar un bloque de código. Todo lo que viene después —párrafos, encabezados, el quiz, los botones de compartir— se convierte en *texto literal dentro del bloque*. La página se ve un poco rara y ya está. No hay error.
+
+Cinco páginas lo tenían:
+
+| Página | Qué se estaba perdiendo |
+| :--- | :--- |
+| `introduccion.md` | El diagrama de niveles, que nunca se dibujó |
+| `roadmap.md` | El gantt de la línea temporal, publicado como texto plano |
+| `contribuir.md` | La plantilla de issue, en una admonición con fences mal cerrados |
+| `capitulos/07-git.md` | El quiz entero del capítulo 7 y el enlace al capítulo 8 |
+| `capitulos/17-rendimiento.md` | El quiz del capítulo 17 y el ejemplo de `size-adjust` |
+
+En el 07 el estropicio venía de antes: un bloque de plantilla de PR que se llamaba `markdown` y moría en un `Añá` a medias. En el 17, un `@font-face` cortado en `font-ox:`. Los dos estaban publicados así desde hacía semanas.
+
+Lo que más me molesta no es el fallo, es que mi propia auditoría no lo vio. Revisé enlaces, anclas, IDs, bloques sin lenguaje… **todo menos que los bloques estuvieran cerrados**. Así que ahora hay un test que lo comprueba en los dos sentidos: que ningún `.md` deje un bloque abierto y que ningún HTML del sitio publique un fence como texto.
+
+La primera versión del test daba falsos positivos, y eso también enseñó algo: contar fences no sirve. Un bloque de cuatro backticks contiene bloques de tres dentro, y una admonición los lleva indentados. La versión que ha quedado distingue el largo del fence y salta lo que está indentado. Además, una página puede hablar de la convención y escribir ```js dentro de un `<code>`: eso es contenido, no un fallo.
+
+```text
+Antes de arreglar:  25 pruebas, 2 en rojo
+Después de arreglar: 25 pruebas, 25 en verde
+```
+
+### 🔒 Lo que el test no perdona: publicar con el build en verde
+
+El resumen de esta sesión, si alguien la repite:
+
+```bash
+mkdocs build --strict    # 0 avisos
+python -m unittest discover -s tests   # 25 pruebas, 25 verdes
+```
+
+Ninguno de los dos, por separado, habría encontrado lo de arriba. El build en estricto no entiende de fences abiertos; el test de fences no entiende de anclas del plugin de impresión. Hacen falta los dos, y hacen falta los dos en verde antes de fusionar. Eso es todo el sistema de calidad que tiene el libro: dos comandos y una regla de no fusionar en rojo.
+
+### 🎨 Un reproductor de música sin estilos
+
+La página de música tenía tres averías simultáneas: el script no estaba registrado en `mkdocs.yml` (nadie lo cargaba), el audio pasaba por un proxy de Cloudflare que ya no existe, y **no había ni una línea de CSS** para el reproductor. Solo estaba estilado el ecualizador.
+
+Resultado: un buscador que no buscaba, y unos controles con el aspecto por defecto del navegador. Lo he reescrito con tres fuentes públicas de audio y, esta vez, con estilos.
+
+### 📚 Y por fin, rutas
+
+Durante meses el libro fue un catálogo: 38 capítulos y ningún itinerario. Alguien que quiere empezar no necesita el temario, necesita que le digan *qué leer primero, cuánto se tarda y qué tendrá al final*.
+
+Ahora hay cuatro rutas con prerrequisitos, tiempo real, entregable y una checklist de «lo has conseguido cuando…». Y en la de 30 días hay un día 14 de pausa, porque el día que te atascas no se arregla leyendo el capítulo siguiente.
+
+### 💭 Lo que me llevo
+
+- **Lo que compila no es lo que funciona.** El build en estricto atrapa enlaces rotos; no atrapa un script que nadie carga ni una página sin estilos.
+- **Escribe la prueba antes de dar algo por arreglado.** Las tres pruebas nuevas del orquestador se validaron reintroduciendo el fallo a propósito.
+- **Decir lo que falta también es contenido.** Que la ruta de full-stack diga «aquí no hay SQL» vale más que un temario que promete de todo.
+
+!!! tip "Y mañana"
+    Quedan los ejercicios de los capítulos 31 a 38 y el resumen final de los 38 capítulos. Eso ya no lo arregla un script: hay que escribirlo. Lo demás —enlaces, anclas, fences, estilos— ya se revisa solo.
 
 ---
 
@@ -66,7 +186,12 @@ Un poco de **JavaScript y CSS puro**. Cada quiz es un bloque HTML con `data-answ
     <button class="quiz-option" data-opt="c">C) React, Vue y Angular</button>
   </div>
 </div>
-<script>document.querySelectorAll('.quiz-question').forEach(function (q) {
+```
+
+Y el script que lo valida, en un fichero aparte (no pegado al final del artículo):
+
+```javascript
+document.querySelectorAll('.quiz-question').forEach(function (q) {
   var answer = q.dataset.answer;
   q.querySelectorAll('.quiz-option').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -79,4 +204,5 @@ Un poco de **JavaScript y CSS puro**. Cada quiz es un bloque HTML con `data-answ
       }
     });
   });
-});</script>
+});
+```
