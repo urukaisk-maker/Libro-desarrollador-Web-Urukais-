@@ -25,9 +25,10 @@ Antes de ver las listas, conviene entender **cómo se prioriza** en este proyect
 Todo lo que ya está disponible en el libro:
 
 ### Contenido
+- [x] **Rutas de aprendizaje guiadas**: 30 días, cambio a frontend, full-stack y por proyecto
 - [x] **38 capítulos** organizados en 7 niveles
 - [x] **30 ejercicios resueltos** con soluciones comentadas
-- [x] **14 diagramas Mermaid** de arquitectura y flujo
+- [x] **33 diagramas Mermaid** de arquitectura y flujo
 - [x] **5 retos semanales** con validación automática
 - [x] **Glosario** con ~90 términos
 - [x] **Chuletas rápidas** de HTML, CSS, JS y Git
@@ -89,7 +90,6 @@ Estado medido el 29 de noviembre de 2026 con `python scripts/orquestador.py`:
 - [ ] **Más ejercicios resueltos** (objetivo: 50)
 
 ### Funcionalidades
-- [ ] **Rutas de aprendizaje guiadas** (30 días, cambio a frontend, full-stack, por proyecto) con prerrequisitos, tiempo y entregable
 - [ ] **Página «Mi progreso»** con capítulos completados, quizzes superados y proyectos entregados
 - [ ] **Datos estructurados JSON-LD** (`Course` + `LearningResource`) para mejorar la indexación
 - [ ] **Búsqueda semántica** con embeddings (experimental)

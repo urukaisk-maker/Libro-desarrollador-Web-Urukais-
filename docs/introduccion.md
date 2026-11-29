@@ -18,7 +18,11 @@ Este material está pensado para **tres perfiles** muy concretos:
 | 🔄 **Profesional en transición** | Capítulos avanzados sobre arquitectura, testing, rendimiento y despliegue en producción. |
 
 !!! tip "¿No sabes por dónde empezar?"
-    Si es tu primera vez programando, ve directo al [Nivel Principiante](capitulos/01-introduccion.md). Si ya tienes experiencia, salta al nivel que corresponda a tu conocimiento actual con el botón **🗂️ Explorar** del menú superior.
+    Ve a las [**rutas de aprendizaje**](rutas.md): cuatro itinerarios según tu objetivo (empezar de cero, pasar a frontend, full-stack o construir algo concreto), cada uno con sus capítulos, el tiempo real y qué deberías saber hacer al terminar.
+
+    - Si es tu primera vez programando: **[ruta de 30 días](rutas.md#ruta-de-30-dias)**.
+    - Si ya programas en otro lenguaje: **[ruta de cambio a frontend](rutas.md#ruta-cambio-a-frontend)**.
+    - Si tienes prisa y un objetivo concreto: **[ruta por proyecto](rutas.md#ruta-por-proyecto)**.
 
 ---
 
