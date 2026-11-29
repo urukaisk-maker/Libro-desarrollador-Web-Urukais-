@@ -40,11 +40,11 @@ hide:
     <span class="book-stat__label">Niveles</span>
   </div>
   <div class="book-stat">
-    <span class="book-stat__number">30</span>
+    <span class="book-stat__number">38</span>
     <span class="book-stat__label">Ejercicios</span>
   </div>
   <div class="book-stat">
-    <span class="book-stat__number">14</span>
+    <span class="book-stat__number">32</span>
     <span class="book-stat__label">Diagramas</span>
   </div>
 </div>
@@ -208,7 +208,7 @@ El manual abierto para aprender desarrollo web en español, desde los fundamento
 * **Práctica interactiva:** cuestionarios al final de cada capítulo, editores en vivo de HTML, CSS y JavaScript, y laboratorios Node.js en **StackBlitz**.
 * **Progreso y certificación:** sistema de logros, seguimiento de avance y generación de certificado en **PDF**.
 * **Proyectos guiados:** recorridos paso a paso (Lista de Tareas, Portfolio, proyecto *El Niño*, entre otros).
-* **Visualización y comunidad:** 14 diagramas con **Mermaid.js**, comentarios con **Giscus** (*GitHub Discussions*), agenda con **FullCalendar**, diario y *Hall of Fame*.
+* **Visualización y comunidad:** 32 diagramas con **Mermaid.js**, comentarios con **Giscus** (*GitHub Discussions*), agenda con **FullCalendar**, diario y *Hall of Fame*.
 * **Experiencia de uso:** modo claro/oscuro adaptativo y soporte **PWA** instalable y utilizable sin conexión.
 
 ---

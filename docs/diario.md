@@ -156,8 +156,8 @@ Para los curiosos, este libro está construido con:
 
 - **38 capítulos** publicados
 - **7 niveles** de dificultad progresiva
-- **14 diagramas** Mermaid
-- **30 ejercicios** resueltos
+- **32 diagramas** Mermaid
+- **38 ejercicios** resueltos
 - **5 retos** semanales activos
 - **0 €** de coste mensual (todo gratis y open source)
 

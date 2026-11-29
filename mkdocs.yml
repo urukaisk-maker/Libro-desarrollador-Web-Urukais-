@@ -302,6 +302,8 @@ extra_javascript:
   - javascripts/music-search.js
   - assets/js/certificado.js
   - assets/js/share.js
+  - assets/js/errata.js
+  - assets/js/aviso-privacidad.js
 
 extra:
   generator: false

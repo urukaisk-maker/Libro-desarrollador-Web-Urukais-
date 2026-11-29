@@ -169,18 +169,24 @@
   </div>
 </div>
 
-{# Cookie banner #}
+{# Aviso de privacidad.
+   Antes era un «banner de cookies» que pedía consentimiento para un Google
+   Analytics que no existe, y cuya clase lo dejaba en display:none. No hay
+   nada que consentir: este sitio no instala cookies ni carga analítica.
+   Se deja como aviso informativo, descartable, enlazando a la sección real
+   de privacidad. Si algún día se añade analítica, esto vuelve a ser un
+   banner de consentimiento de verdad (no antes de cargar el script). #}
 <div id="cookieBanner"
      class="cookie-banner"
-     role="dialog"
-     aria-modal="true"
-     aria-label="Aviso de cookies">
+     role="region"
+     aria-label="Aviso de privacidad">
   <p>
-    🍪 Este sitio usa cookies para analíticas (Google Analytics) y comentarios (Giscus).
-    Al continuar navegando, aceptas su uso.
+    🍪 Sin cookies y sin rastreadores. Los comentarios van a GitHub y el
+    formulario abre tu propio correo: nada se guarda aquí.
+    <a href="{{ 'licencia/#privacidad' | url }}">Cómo se tratan tus datos</a>.
   </p>
   <div class="cookie-banner__actions">
-    <button id="acceptCookies" class="cookie-banner__btn">Aceptar</button>
+    <button id="acceptCookies" class="cookie-banner__btn">Entendido</button>
   </div>
 </div>
 
