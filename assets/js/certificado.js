@@ -96,6 +96,13 @@
       color: #777;
       margin-bottom: 4px;
     }
+    .nota {
+      max-width: 560px;
+      margin: 14px auto 0;
+      font-size: 11px;
+      line-height: 1.4;
+      color: #8a8a99;
+    }
     @media print {
       body { background: #fff; }
       .sheet { box-shadow: none; width: 100%; height: 100%; padding: 0; }
@@ -114,10 +121,11 @@
         <p class="label">Se otorga el presente certificado a</p>
         <div class="name">${safeNombre}</div>
         <p class="desc">por haber completado los 38 capítulos del libro, demostrando constancia y dedicación en el aprendizaje del desarrollo web.</p>
+        <p class="nota">Este certificado lo genera el propio lector en su navegador: es un reconocimiento simbólico y no un título oficial.</p>
       </div>
       <div class="footer">
         <div><small>Fecha</small><strong>${safeFecha}</strong></div>
-        <div><small>Autor</small><strong>Urukais KLick</strong></div>
+        <div><small>Autor</small><strong>Urukais Klick</strong></div>
       </div>
     </div>
   </div>
@@ -125,6 +133,26 @@
 </body>
 </html>`);
     win.document.close();
+  }
+
+  /** 'Manuel Casimiro Carrasco' -> 'manuel-casimiro-carrasco' */
+  function slugNombre(nombre) {
+    return String(nombre || 'certificado')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')   // quitar tildes
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'certificado';
+  }
+
+  // Parámetros del enlace autocomprobable (?nombre=&fecha=).
+  function leerParametros() {
+    try {
+      const p = new URLSearchParams(window.location.search);
+      return { nombre: (p.get('nombre') || '').trim(), fecha: (p.get('fecha') || '').trim() };
+    } catch (e) {
+      return { nombre: '', fecha: '' };
+    }
   }
 
   function initCertificado() {
@@ -141,6 +169,13 @@
     const btnGenerar = document.getElementById('certificado-generar');
     const btnDescargar = document.getElementById('certificado-descargar');
 
+    const desdeUrl = leerParametros();
+    if (inputNombre && desdeUrl.nombre && !inputNombre.value) {
+      inputNombre.value = desdeUrl.nombre;
+    }
+    if (inputFecha && desdeUrl.fecha && !inputFecha.value) {
+      inputFecha.value = desdeUrl.fecha;
+    }
     if (inputFecha && !inputFecha.value) {
       inputFecha.value = new Date().toISOString().slice(0, 10);
     }

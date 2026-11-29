@@ -4,9 +4,11 @@
  * El banner existía pero nunca se veía: su clase base es display:none y
  * ningún script lo gestionaba, así que el botón «Aceptar» no hacía nada.
  *
- * No se pide consentimiento porque no hay nada que consentir: el sitio no
- * instala cookies ni carga analítica. Es un aviso informativo, y se recuerda
- * que ya se leyó para no repetirlo en cada página.
+ * OJO: el sitio SÍ carga Google Analytics (mkdocs.yml -> extra.analytics), y
+ * GA4 instala cookies (_ga). Por tanto esto NO es un banner de consentimiento
+ * válido: se muestra en todas las páginas y solo informa. Convertirlo en
+ * consentimiento real exige cargar GA únicamente tras aceptar, y decidir qué
+ * pasa con quien rechaza (hoy no hay opción de rechazar).
  */
 (function () {
   'use strict';

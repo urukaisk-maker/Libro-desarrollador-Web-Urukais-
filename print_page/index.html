@@ -22,6 +22,12 @@
 <script>__md_scope=new URL("/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
 <script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-61PDYH5BZN"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-61PDYH5BZN",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-61PDYH5BZN",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
 <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js"></script>
+<script>
+  if (window.mermaid && window.mermaid.initialize) {
+    window.mermaid.initialize({ startOnLoad: false });
+  }
+</script>
 <link href="../assets/css/dropdown.css" rel="stylesheet"/>
 <link href="../assets/css/footer.css" rel="stylesheet"/>
 <link href="../manifest.json" rel="manifest"/>
@@ -5554,7 +5560,7 @@
 <p><a href="#filosofia">Filosofía</a> · <a href="#roadmap">Roadmap</a> · <a href="#changelog">Changelog</a> · <a href="#contribuir">Contribuir</a> · <a href="#faq">FAQ</a> · <a href="#contacto">Contacto</a></p>
 <hr/>
 <h2 id="index-sobre-el-autor">👤 Sobre el autor<a class="headerlink" href="#index-sobre-el-autor" title="Permanent link">¶</a></h2>
-<p><strong>Libro del Desarrollador Web — Urukais</strong> ha sido creado y mantenido por <strong>Manuel Casimiro Carrasco</strong> (<em>Urukais</em> / <em>Urukais KLick</em>), desarrollador web autodidacta enfocado en tecnologías web modernas, documentación técnica, automatización y recursos educativos abiertos.</p>
+<p><strong>Libro del Desarrollador Web — Urukais</strong> ha sido creado y mantenido por <strong>Manuel Casimiro Carrasco</strong> (<em>Urukais</em> / <em>Urukais Klick</em>), desarrollador web autodidacta enfocado en tecnologías web modernas, documentación técnica, automatización y recursos educativos abiertos.</p>
 <p>El proyecto nace con el objetivo de ofrecer un recorrido práctico y estructurado en español —con ejemplos reales, ejercicios resueltos, laboratorios y herramientas interactivas— para quienes aprenden programación web de forma autónoma o complementan su formación técnica.</p>
 <ul>
 <li><strong>Web y proyectos:</strong> <a href="https://urukais-portafolio.vercel.app/">urukais.com</a></li>
@@ -34288,7 +34294,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>Páginas que visitas</strong></td>
-<td style="text-align: left;">No se mide. No hay Google Analytics ni ningún otro rastreador.</td>
+<td style="text-align: left;">Google Analytics (GA4), configurado en <code>mkdocs.yml</code>. Solo cuenta visitas; no se usa para publicidad ni para perfilar.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Comentarios (giscus)</strong></td>
@@ -34309,9 +34315,9 @@ document.addEventListener("DOMContentLoaded", function () {
 </tbody>
 </table>
 <div class="admonition info">
-<p class="admonition-title">Cookies</p>
-<p><strong>Este sitio no instala cookies propias.</strong> giscus y GitHub pueden usar <code>localStorage</code>, pero no cookies de seguimiento, y solo cuando interactúas con los comentarios.</p>
-<p>Si en algún momento se añade analítica, se avisará aquí y se pedirá consentimiento <strong>antes</strong> de cargarla.</p>
+<p class="admonition-title">Cookies y analítica</p>
+<p><strong>Google Analytics instala sus propias cookies</strong> (<code>_ga</code>, <code>_ga_*</code>) para distinguir visitas. Se ejecuta en todas las páginas, así que este sitio <strong>no es libre de cookies</strong>.</p>
+<p>giscus y GitHub pueden usar <code>localStorage</code>, pero no cookies de seguimiento, y solo cuando interactúas con los comentarios.</p>
 </div></div></body></html></section><section class="print-page" heading-number="6.17" id="autor"><html><head>
 <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
@@ -35078,8 +35084,9 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 <div aria-label="Aviso de privacidad" class="cookie-banner" id="cookieBanner" role="region">
 <p>
-    🍪 Sin cookies y sin rastreadores. Los comentarios van a GitHub y el
-    formulario abre tu propio correo: nada se guarda aquí.
+    🍪 Este sitio usa <strong>Google Analytics</strong> (cookies de medición) y
+    comentarios con giscus. El formulario abre tu propio correo: nada más se
+    guarda aquí.
     <a href="../licencia/#privacidad">Cómo se tratan tus datos</a>.
   </p>
 <div class="cookie-banner__actions">
@@ -35150,7 +35157,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <span class="uru-footer__version">v1.1.0</span>
 </div>
 <p class="uru-footer__tagline">
-          De Reus Tarragona Urukais KLick<br/>
+          De Reus Tarragona Urukais Klick<br/>
           38 capítulos · 7 niveles · 100% open source.
         </p>
 <a class="uru-footer__cta" href="../apoya/">
