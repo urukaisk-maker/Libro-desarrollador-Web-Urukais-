@@ -48,6 +48,41 @@
 <meta content="iyoQTiCncmOuxAaleg0Ch9Y1zVNbizkgHqX86SWojOM" name="google-site-verification"/>
 <link href="https://libro.urukais.com/print_page/" hreflang="es" rel="alternate"/>
 <link href="https://libro.urukais.com/print_page/" hreflang="x-default" rel="alternate"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://libro.urukais.com/#website",
+      "url": "https://libro.urukais.com/",
+      "name": "Libro del Desarrollador Web \u2014 Urukais",
+      "description": "Material completo para aprender desarrollo web desde cero: HTML, CSS, JavaScript y m\u00e1s.",
+      "inLanguage": "es-ES",
+      "publisher": { "@id": "https://libro.urukais.com/#autor" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://libro.urukais.com/#autor",
+      "name": "Manuel Casimiro Carrasco (Urukais)",
+      "url": "https://github.com/urukaisk-maker"
+    },
+    {
+      "@type": "Book",
+      "@id": "https://libro.urukais.com/#libro",
+      "name": "Libro del Desarrollador Web \u2014 Urukais",
+      "description": "Material completo para aprender desarrollo web desde cero: HTML, CSS, JavaScript y m\u00e1s.",
+      "url": "https://libro.urukais.com/",
+      "inLanguage": "es-ES",
+      "bookFormat": "https://schema.org/EBook",
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/licenses/MIT",
+      "author": { "@id": "https://libro.urukais.com/#autor" },
+      "publisher": { "@id": "https://libro.urukais.com/#autor" }
+    }
+  ]
+}
+</script>
 <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             remove_material_navigation();remove_mkdocs_theme_navigation();generate_toc();
@@ -6699,8 +6734,17 @@
 </table>
 <hr/>
 <h2 id="changelog-unreleased">[Unreleased]<a class="headerlink" href="#changelog-unreleased" title="Permanent link">¶</a></h2>
+<h3 id="changelog-corregido">🐛 Corregido<a class="headerlink" href="#changelog-corregido" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Quizzes desordenados en 15 capítulos</strong>: el widget interactivo y el bloque de preguntas desplegables estaban en el orden que salió ese día, con tres títulos distintos para lo mismo (<code>Quiz</code>, <code>Quiz de repaso</code>, <code>Pon a prueba tus conocimientos</code>). Ahora todos siguen el mismo patrón: widget primero como <em>Pon a prueba tus conocimientos</em>, desplegable después como <em>Quiz de repaso</em>, y antes del resumen. <strong>No se ha perdido ninguna pregunta</strong>: el desplegable aportaba 34 que el widget no tenía.</li>
+<li><strong>Capítulo 17</strong>: su quiz estaba pegado al párrafo anterior, sin encabezado ni separación.</li>
+<li><strong>Capítulo 16</strong>: dos secciones de «Cobertura de tests» con el mismo comando. Los umbrales por tipo de proyecto del segundo bloque se han movido al primero y la repetición se ha eliminado.</li>
+<li><strong>Capítulo 32</strong>: dos secciones de «Errores comunes» que repetían 4 de 5 errores. El ejemplo TypeScript (lo único propio del segundo bloque) se conserva dentro del bloque que queda.</li>
+<li>Nueva regla del <code>qa</code>: <code>capitulo/quizzes</code> comprueba orden, títulos y que el quiz vaya antes del resumen. Validada rompiendo un capítulo a propósito.</li>
+</ul>
 <h3 id="changelog-anadido">🆕 Añadido<a class="headerlink" href="#changelog-anadido" title="Permanent link">¶</a></h3>
 <ul>
+<li><strong>Datos estructurados schema.org</strong>: <code>WebSite</code>, <code>Person</code> y <code>Book</code> en todas las páginas, más <code>BreadcrumbList</code> en las que tienen navegación. Valores tomados de <code>mkdocs.yml</code>, no escritos a mano. Antes el sitio no decía en ninguna parte «esto es un libro»: Google lo trataba como una web cualquiera. Dos tests nuevos: que el JSON-LD sea parseable en las 125 páginas y que la portada declare el libro.</li>
 <li><strong>Quince diagramas nuevos</strong> en los capítulos que explican un concepto de flujo o arquitectura: el viaje de una petición (08), el event loop (12), la pirámide de tests (16), feature-first frente a layer-first (18), una petición full-stack (19), del commit a producción (20), el ciclo de vida de un web component (21), PWA sin red (22), WebSocket frente a polling (23), dónde se corta cada ataque (26), las etapas de Docker (34), GraphQL sin N+1 (35), host y remoto (36), RAG (37) y capas de defensa (38). De 29 capítulos sin diagrama se pasa a 14: los 15 que lo necesitaban ya lo tienen. Los 32 del sitio validados con <code>mermaid.parse</code> —el parser real—, no solo compilados: <code>mkdocs build</code> no detecta un diagrama roto.</li>
 <li><strong>Resumen final en los 38 capítulos</strong>: cada uno cierra con «Lo que te llevas» (tres puntos concretos, sacados de lo que el propio capítulo promete enseñar) y un aviso «Si solo te llevas una idea». Era la última deuda de contenido: los 38 capítulos acababan en los botones de compartir.</li>
 <li><strong>Ocho ejercicios resueltos nuevos (31–38)</strong>: Testing E2E con Playwright y Page Object, Server Components con el filtro en la URL, middleware edge con <code>Vary</code> y plan B, Dockerfile multi-stage de 28 MB con healthcheck, GraphQL con DataLoader contra el N+1, micro-frontends que sobreviven a la caída del remoto, RAG con salida estructurada y CSP con nonce más SSRF con lista blanca. Con objetivo, solución comentada, conceptos clave, retos extra y errores frecuentes, como los 30 anteriores.</li>
@@ -6708,7 +6752,7 @@
 <li>Los ocho capítulos de la última tanda enlazan su ejercicio resuelto desde el propio capítulo.</li>
 <li><code>mkdocs.yml</code>: bloque «Ejercicios (31–38)» en el menú y contador del sitio actualizado a 38 en índice, FAQ, roadmap, certificado y contribuir.</li>
 </ul>
-<h3 id="changelog-corregido">🐛 Corregido<a class="headerlink" href="#changelog-corregido" title="Permanent link">¶</a></h3>
+<h3 id="changelog-corregido_1">🐛 Corregido<a class="headerlink" href="#changelog-corregido_1" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Código generador pegado en 5 páginas</strong> (Retos, Diagramas, Entrevistas, Hall of Fame y Retos de la comunidad): al final de cada fichero quedó el script de Python que las generó (<code>open('docs/...').write(contenido)</code>), y se publicaba como texto en la web.</li>
 <li><strong>Página imprimible rota</strong>: <code>mkdocs-print-site-plugin</code> no resuelve los enlaces "¶" ni los botones de Material. Sus 114 anclas apuntaban a IDs inexistentes y además generaba 1 etiqueta corrupta (<code>&lt;h2 iapendientes-...&gt;</code>), porque su función <code>update_anchor_ids()</code> sustituye el ID dentro de <code>id=</code> cuando el ID tiene una sola letra. Nuevo hook <code>hooks/print_page_anclas.py</code> que repara los IDs y reescribe 114 anclas + 47 enlaces a páginas. Verificado: 0 anclas rotas en las 1.612 de la página imprimible.</li>
@@ -6744,7 +6788,7 @@
 <li><strong>Presentación</strong> (<code>docs/presentacion.html</code>): corregido el móvil (la diapositiva de los 7 niveles no cabía y el pie tapaba el último), datos actualizados a v1.1.0 y 33 diagramas, y el MP3 se carga de forma perezosa para no generar un 404 en cada visita.</li>
 </ul>
 <hr/>
-<h3 id="changelog-corregido_1">🐛 Corregido<a class="headerlink" href="#changelog-corregido_1" title="Permanent link">¶</a></h3>
+<h3 id="changelog-corregido_2">🐛 Corregido<a class="headerlink" href="#changelog-corregido_2" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Doble escapado en 54 ficheros de <code>docs/</code></strong>: se colaron barras invertidas delante de comillas dobles, backticks y apóstrofos (restos de pasar los ficheros por una cadena JSON). Rompían las tablas del capítulo 07, los avisos (<code>!!! quote/tip</code>) de Retos, Hall of Fame, Entrevistas y Diagramas, todos los bloques de código de los 30 ejercicios, y dejaban el HTML de las tarjetas en crudo sin renderizar. Nuevo script <code>scripts/corregir-escapado.py</code> (con modo <code>--check</code> para CI) y nuevo test que lo vigila.</li>
 <li><strong>Entidades HTML escapadas dentro de bloques de código</strong> (<code>&amp;lt;</code>, <code>&amp;gt;</code>) en los capítulos 14, 17, 21, 22, 26, 27 y 29: los ejemplos de HTML se veían como <code>&amp;lt;button&amp;gt;</code> en lugar de <code>&lt;button&gt;</code>.</li>
@@ -6790,7 +6834,7 @@
 <li>Footer premium con 5 columnas y línea de acento superior.</li>
 <li>Mejora de la accesibilidad general del sitio.</li>
 </ul>
-<h3 id="changelog-corregido_2">🐛 Corregido<a class="headerlink" href="#changelog-corregido_2" title="Permanent link">¶</a></h3>
+<h3 id="changelog-corregido_3">🐛 Corregido<a class="headerlink" href="#changelog-corregido_3" title="Permanent link">¶</a></h3>
 <ul>
 <li>Mega-menú visible en móvil (ahora se oculta correctamente con CSS y JS).</li>
 <li>Error MIME de FullCalendar CSS (URL inexistente eliminada).</li>
@@ -6868,7 +6912,7 @@
 <li>Búsqueda con <code>mkdocs-material</code> search.</li>
 <li>Modo oscuro.</li>
 </ul>
-<h3 id="changelog-corregido_3">🐛 Corregido<a class="headerlink" href="#changelog-corregido_3" title="Permanent link">¶</a></h3>
+<h3 id="changelog-corregido_4">🐛 Corregido<a class="headerlink" href="#changelog-corregido_4" title="Permanent link">¶</a></h3>
 <ul>
 <li>Enlaces rotos en el índice.</li>
 <li>Erratas en los capítulos 01–05.</li>
@@ -7310,7 +7354,29 @@
 </code></pre></div>
 </details>
 <hr/>
-<h2 id="capitulos-01-introduccion-quiz">🧠 Quiz<a class="headerlink" href="#capitulos-01-introduccion-quiz" title="Permanent link">¶</a></h2>
+<h2 id="capitulos-01-introduccion-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-01-introduccion-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
+<div class="quiz" data-quiz="capitulo-1">
+<div class="quiz-question" data-answer="b">
+<p><strong>1.</strong> ¿Cuáles son los tres pilares del desarrollo web?</p>
+<button class="quiz-option" data-opt="a">A) HTML, Python, SQL</button>
+<button class="quiz-option" data-opt="b">B) HTML, CSS, JavaScript</button>
+<button class="quiz-option" data-opt="c">C) React, Vue, Angular</button>
+</div>
+<div class="quiz-question" data-answer="c">
+<p><strong>2.</strong> ¿Dónde se ejecuta el frontend?</p>
+<button class="quiz-option" data-opt="a">A) En el servidor</button>
+<button class="quiz-option" data-opt="b">B) En la base de datos</button>
+<button class="quiz-option" data-opt="c">C) En el navegador</button>
+</div>
+<div class="quiz-question" data-answer="a">
+<p><strong>3.</strong> ¿Qué hace el DNS?</p>
+<button class="quiz-option" data-opt="a">A) Traduce dominio a IP</button>
+<button class="quiz-option" data-opt="b">B) Guarda la base de datos</button>
+<button class="quiz-option" data-opt="c">C) Pinta la página</button>
+</div>
+</div>
+<hr/>
+<h2 id="capitulos-01-introduccion-quiz-de-repaso">🧠 Quiz de repaso<a class="headerlink" href="#capitulos-01-introduccion-quiz-de-repaso" title="Permanent link">¶</a></h2>
 <div class="admonition question">
 <p class="admonition-title">Comprueba lo aprendido</p>
 </div>
@@ -7400,28 +7466,6 @@
 <p><strong>Tip:</strong> Usa <code>tsc --watch</code> para compilar automáticamente el TypeScript a JavaScript mientras desarrollas.</p>
 </blockquote>
 <p>➡️ Siguiente capítulo: <a href="#capitulos-02-html-basico">02 — HTML básico</a></p>
-<hr/>
-<h2 id="capitulos-01-introduccion-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-01-introduccion-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
-<div class="quiz" data-quiz="capitulo-1">
-<div class="quiz-question" data-answer="b">
-<p><strong>1.</strong> ¿Cuáles son los tres pilares del desarrollo web?</p>
-<button class="quiz-option" data-opt="a">A) HTML, Python, SQL</button>
-<button class="quiz-option" data-opt="b">B) HTML, CSS, JavaScript</button>
-<button class="quiz-option" data-opt="c">C) React, Vue, Angular</button>
-</div>
-<div class="quiz-question" data-answer="c">
-<p><strong>2.</strong> ¿Dónde se ejecuta el frontend?</p>
-<button class="quiz-option" data-opt="a">A) En el servidor</button>
-<button class="quiz-option" data-opt="b">B) En la base de datos</button>
-<button class="quiz-option" data-opt="c">C) En el navegador</button>
-</div>
-<div class="quiz-question" data-answer="a">
-<p><strong>3.</strong> ¿Qué hace el DNS?</p>
-<button class="quiz-option" data-opt="a">A) Traduce dominio a IP</button>
-<button class="quiz-option" data-opt="b">B) Guarda la base de datos</button>
-<button class="quiz-option" data-opt="c">C) Pinta la página</button>
-</div>
-</div>
 <hr/>
 <h2 id="capitulos-01-introduccion-resumen">🧾 Resumen<a class="headerlink" href="#capitulos-01-introduccion-resumen" title="Permanent link">¶</a></h2>
 <p>Lo que te llevas de este capítulo:</p>
@@ -7759,7 +7803,29 @@
 </code></pre></div>
 </details>
 <hr/>
-<h2 id="capitulos-02-html-basico-quiz">🧠 Quiz<a class="headerlink" href="#capitulos-02-html-basico-quiz" title="Permanent link">¶</a></h2>
+<h2 id="capitulos-02-html-basico-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-02-html-basico-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
+<div class="quiz" data-quiz="capitulo-2">
+<div class="quiz-question" data-answer="b">
+<p><strong>1.</strong> ¿Qué etiqueta define el título principal de una página?</p>
+<button class="quiz-option" data-opt="a">A) p</button>
+<button class="quiz-option" data-opt="b">B) h1</button>
+<button class="quiz-option" data-opt="c">C) title</button>
+</div>
+<div class="quiz-question" data-answer="b">
+<p><strong>2.</strong> ¿Para qué sirve el atributo alt en una imagen?</p>
+<button class="quiz-option" data-opt="a">A) Cambiar el tamaño</button>
+<button class="quiz-option" data-opt="b">B) Describir la imagen</button>
+<button class="quiz-option" data-opt="c">C) Añadir un borde</button>
+</div>
+<div class="quiz-question" data-answer="a">
+<p><strong>3.</strong> ¿Cuál es la estructura correcta de un documento HTML?</p>
+<button class="quiz-option" data-opt="a">A) DOCTYPE, html, head, body</button>
+<button class="quiz-option" data-opt="b">B) head, html, body, DOCTYPE</button>
+<button class="quiz-option" data-opt="c">C) html, DOCTYPE, body, head</button>
+</div>
+</div>
+<hr/>
+<h2 id="capitulos-02-html-basico-quiz-de-repaso">🧠 Quiz de repaso<a class="headerlink" href="#capitulos-02-html-basico-quiz-de-repaso" title="Permanent link">¶</a></h2>
 <div class="admonition question">
 <p class="admonition-title">Comprueba lo aprendido</p>
 </div>
@@ -7789,28 +7855,6 @@
 </ul>
 <hr/>
 <p>➡️ Siguiente capítulo: <a href="#capitulos-03-css-basico">03 — CSS básico</a></p>
-<hr/>
-<h2 id="capitulos-02-html-basico-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-02-html-basico-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
-<div class="quiz" data-quiz="capitulo-2">
-<div class="quiz-question" data-answer="b">
-<p><strong>1.</strong> ¿Qué etiqueta define el título principal de una página?</p>
-<button class="quiz-option" data-opt="a">A) p</button>
-<button class="quiz-option" data-opt="b">B) h1</button>
-<button class="quiz-option" data-opt="c">C) title</button>
-</div>
-<div class="quiz-question" data-answer="b">
-<p><strong>2.</strong> ¿Para qué sirve el atributo alt en una imagen?</p>
-<button class="quiz-option" data-opt="a">A) Cambiar el tamaño</button>
-<button class="quiz-option" data-opt="b">B) Describir la imagen</button>
-<button class="quiz-option" data-opt="c">C) Añadir un borde</button>
-</div>
-<div class="quiz-question" data-answer="a">
-<p><strong>3.</strong> ¿Cuál es la estructura correcta de un documento HTML?</p>
-<button class="quiz-option" data-opt="a">A) DOCTYPE, html, head, body</button>
-<button class="quiz-option" data-opt="b">B) head, html, body, DOCTYPE</button>
-<button class="quiz-option" data-opt="c">C) html, DOCTYPE, body, head</button>
-</div>
-</div>
 <hr/>
 <h2 id="capitulos-02-html-basico-resumen">🧾 Resumen<a class="headerlink" href="#capitulos-02-html-basico-resumen" title="Permanent link">¶</a></h2>
 <p>Lo que te llevas de este capítulo:</p>
@@ -9029,7 +9073,29 @@
 <p><strong>Claves:</strong> <code>clamp()</code> para tipografía y espaciado, <code>max-width</code> con <code>ch</code> (ancho de carácter) para lectura cómoda, <code>margin: 0 auto</code> para centrar.</p>
 </details>
 <hr/>
-<h2 id="capitulos-05-responsive-quiz">🧠 Quiz<a class="headerlink" href="#capitulos-05-responsive-quiz" title="Permanent link">¶</a></h2>
+<h2 id="capitulos-05-responsive-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-05-responsive-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
+<div class="quiz" data-quiz="capitulo-5">
+<div class="quiz-question" data-answer="b">
+<p><strong>1.</strong> ¿Qué metaetiqueta es imprescindible para el responsive?</p>
+<button class="quiz-option" data-opt="a">A) meta charset</button>
+<button class="quiz-option" data-opt="b">B) meta viewport</button>
+<button class="quiz-option" data-opt="c">C) meta description</button>
+</div>
+<div class="quiz-question" data-answer="b">
+<p><strong>2.</strong> ¿Qué hace clamp(1rem, 4vw, 3rem)?</p>
+<button class="quiz-option" data-opt="a">A) Fija el tamaño en 1rem</button>
+<button class="quiz-option" data-opt="b">B) Escala entre 1rem y 3rem</button>
+<button class="quiz-option" data-opt="c">C) Elimina el tamaño</button>
+</div>
+<div class="quiz-question" data-answer="a">
+<p><strong>3.</strong> ¿Qué significa mobile-first?</p>
+<button class="quiz-option" data-opt="a">A) Diseñar primero para móvil</button>
+<button class="quiz-option" data-opt="b">B) Diseñar primero para escritorio</button>
+<button class="quiz-option" data-opt="c">C) Diseñar solo para móvil</button>
+</div>
+</div>
+<hr/>
+<h2 id="capitulos-05-responsive-quiz-de-repaso">🧠 Quiz de repaso<a class="headerlink" href="#capitulos-05-responsive-quiz-de-repaso" title="Permanent link">¶</a></h2>
 <div class="admonition question">
 <p class="admonition-title">Comprueba lo aprendido</p>
 </div>
@@ -9092,28 +9158,6 @@
 <span class="p">}</span>
 </code></pre></div>
 <p>Este fragmento muestra cómo combinar <code>clamp()</code>, variables CSS y la unidad <code>dvh</code> para evitar los errores mencionados.</p>
-<hr/>
-<h2 id="capitulos-05-responsive-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-05-responsive-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
-<div class="quiz" data-quiz="capitulo-5">
-<div class="quiz-question" data-answer="b">
-<p><strong>1.</strong> ¿Qué metaetiqueta es imprescindible para el responsive?</p>
-<button class="quiz-option" data-opt="a">A) meta charset</button>
-<button class="quiz-option" data-opt="b">B) meta viewport</button>
-<button class="quiz-option" data-opt="c">C) meta description</button>
-</div>
-<div class="quiz-question" data-answer="b">
-<p><strong>2.</strong> ¿Qué hace clamp(1rem, 4vw, 3rem)?</p>
-<button class="quiz-option" data-opt="a">A) Fija el tamaño en 1rem</button>
-<button class="quiz-option" data-opt="b">B) Escala entre 1rem y 3rem</button>
-<button class="quiz-option" data-opt="c">C) Elimina el tamaño</button>
-</div>
-<div class="quiz-question" data-answer="a">
-<p><strong>3.</strong> ¿Qué significa mobile-first?</p>
-<button class="quiz-option" data-opt="a">A) Diseñar primero para móvil</button>
-<button class="quiz-option" data-opt="b">B) Diseñar primero para escritorio</button>
-<button class="quiz-option" data-opt="c">C) Diseñar solo para móvil</button>
-</div>
-</div>
 <hr/>
 <h2 id="capitulos-05-responsive-resumen">🧾 Resumen<a class="headerlink" href="#capitulos-05-responsive-resumen" title="Permanent link">¶</a></h2>
 <p>Lo que te llevas de este capítulo:</p>
@@ -10349,7 +10393,29 @@ sudo<span class="w"> </span>certbot<span class="w"> </span>renew<span class="w">
 <p><strong>Nota:</strong> si tu sitio está en la raíz del repo, <code>path: "."</code>. Si está compilado en <code>dist/</code>, <code>path: "dist"</code>.</p>
 </details>
 <hr/>
-<h2 id="capitulos-09-despliegue-quiz">🧠 Quiz<a class="headerlink" href="#capitulos-09-despliegue-quiz" title="Permanent link">¶</a></h2>
+<h2 id="capitulos-09-despliegue-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-09-despliegue-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
+<div class="quiz" data-quiz="capitulo-9">
+<div class="quiz-question" data-answer="a">
+<p><strong>1.</strong> ¿Qué es CI/CD?</p>
+<button class="quiz-option" data-opt="a">A) Integración y despliegue continuo</button>
+<button class="quiz-option" data-opt="b">B) Un lenguaje de programación</button>
+<button class="quiz-option" data-opt="c">C) Un tipo de servidor</button>
+</div>
+<div class="quiz-question" data-answer="a">
+<p><strong>2.</strong> ¿Qué plataforma es ideal para un sitio estático?</p>
+<button class="quiz-option" data-opt="a">A) GitHub Pages</button>
+<button class="quiz-option" data-opt="b">B) AWS EC2</button>
+<button class="quiz-option" data-opt="c">C) Heroku</button>
+</div>
+<div class="quiz-question" data-answer="a">
+<p><strong>3.</strong> ¿Por qué no subir .env al repositorio?</p>
+<button class="quiz-option" data-opt="a">A) Porque contiene secretos</button>
+<button class="quiz-option" data-opt="b">B) Porque pesa mucho</button>
+<button class="quiz-option" data-opt="c">C) Porque no es un archivo de texto</button>
+</div>
+</div>
+<hr/>
+<h2 id="capitulos-09-despliegue-quiz-de-repaso">🧠 Quiz de repaso<a class="headerlink" href="#capitulos-09-despliegue-quiz-de-repaso" title="Permanent link">¶</a></h2>
 <div class="admonition question">
 <p class="admonition-title">Comprueba lo aprendido</p>
 </div>
@@ -10398,28 +10464,6 @@ sudo<span class="w"> </span>certbot<span class="w"> </span>renew<span class="w">
 </ul>
 <hr/>
 <p>➡️ Siguiente capítulo: <a href="#capitulos-10-proyecto-final">10 — Proyecto final</a></p>
-<hr/>
-<h2 id="capitulos-09-despliegue-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-09-despliegue-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
-<div class="quiz" data-quiz="capitulo-9">
-<div class="quiz-question" data-answer="a">
-<p><strong>1.</strong> ¿Qué es CI/CD?</p>
-<button class="quiz-option" data-opt="a">A) Integración y despliegue continuo</button>
-<button class="quiz-option" data-opt="b">B) Un lenguaje de programación</button>
-<button class="quiz-option" data-opt="c">C) Un tipo de servidor</button>
-</div>
-<div class="quiz-question" data-answer="a">
-<p><strong>2.</strong> ¿Qué plataforma es ideal para un sitio estático?</p>
-<button class="quiz-option" data-opt="a">A) GitHub Pages</button>
-<button class="quiz-option" data-opt="b">B) AWS EC2</button>
-<button class="quiz-option" data-opt="c">C) Heroku</button>
-</div>
-<div class="quiz-question" data-answer="a">
-<p><strong>3.</strong> ¿Por qué no subir .env al repositorio?</p>
-<button class="quiz-option" data-opt="a">A) Porque contiene secretos</button>
-<button class="quiz-option" data-opt="b">B) Porque pesa mucho</button>
-<button class="quiz-option" data-opt="c">C) Porque no es un archivo de texto</button>
-</div>
-</div>
 <hr/>
 <h2 id="capitulos-09-despliegue-resumen">🧾 Resumen<a class="headerlink" href="#capitulos-09-despliegue-resumen" title="Permanent link">¶</a></h2>
 <p>Lo que te llevas de este capítulo:</p>
@@ -11847,7 +11891,29 @@ npm<span class="w"> </span>run<span class="w"> </span>dev
 <p><strong>HMR:</strong> con <code>npm run dev</code>, al editar <code>saludar.js</code> o <code>main.js</code>, el navegador actualiza sin recargar la página.</p>
 </details>
 <hr/>
-<h2 id="capitulos-13-modulos-bundlers-quiz">🧠 Quiz<a class="headerlink" href="#capitulos-13-modulos-bundlers-quiz" title="Permanent link">¶</a></h2>
+<h2 id="capitulos-13-modulos-bundlers-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-13-modulos-bundlers-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
+<div class="quiz" data-quiz="capitulo-13">
+<div class="quiz-question" data-answer="b">
+<p><strong>1.</strong> ¿Qué sistema de módulos usa import/export?</p>
+<button class="quiz-option" data-opt="a">A) CommonJS</button>
+<button class="quiz-option" data-opt="b">B) ES Modules</button>
+<button class="quiz-option" data-opt="c">C) AMD</button>
+</div>
+<div class="quiz-question" data-answer="b">
+<p><strong>2.</strong> ¿Qué bundler es más rápido en desarrollo?</p>
+<button class="quiz-option" data-opt="a">A) webpack</button>
+<button class="quiz-option" data-opt="b">B) Vite</button>
+<button class="quiz-option" data-opt="c">C) Rollup</button>
+</div>
+<div class="quiz-question" data-answer="a">
+<p><strong>3.</strong> ¿Qué es tree-shaking?</p>
+<button class="quiz-option" data-opt="a">A) Eliminar código no usado</button>
+<button class="quiz-option" data-opt="b">B) Minificar el código</button>
+<button class="quiz-option" data-opt="c">C) Dividir el bundle</button>
+</div>
+</div>
+<hr/>
+<h2 id="capitulos-13-modulos-bundlers-quiz-de-repaso">🧠 Quiz de repaso<a class="headerlink" href="#capitulos-13-modulos-bundlers-quiz-de-repaso" title="Permanent link">¶</a></h2>
 <div class="admonition question">
 <p class="admonition-title">Comprueba lo aprendido</p>
 </div>
@@ -11884,28 +11950,6 @@ npm<span class="w"> </span>run<span class="w"> </span>dev
 </ul>
 <hr/>
 <p>➡️ Siguiente capítulo: <a href="#capitulos-14-accesibilidad">14 — Accesibilidad</a></p>
-<hr/>
-<h2 id="capitulos-13-modulos-bundlers-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-13-modulos-bundlers-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
-<div class="quiz" data-quiz="capitulo-13">
-<div class="quiz-question" data-answer="b">
-<p><strong>1.</strong> ¿Qué sistema de módulos usa import/export?</p>
-<button class="quiz-option" data-opt="a">A) CommonJS</button>
-<button class="quiz-option" data-opt="b">B) ES Modules</button>
-<button class="quiz-option" data-opt="c">C) AMD</button>
-</div>
-<div class="quiz-question" data-answer="b">
-<p><strong>2.</strong> ¿Qué bundler es más rápido en desarrollo?</p>
-<button class="quiz-option" data-opt="a">A) webpack</button>
-<button class="quiz-option" data-opt="b">B) Vite</button>
-<button class="quiz-option" data-opt="c">C) Rollup</button>
-</div>
-<div class="quiz-question" data-answer="a">
-<p><strong>3.</strong> ¿Qué es tree-shaking?</p>
-<button class="quiz-option" data-opt="a">A) Eliminar código no usado</button>
-<button class="quiz-option" data-opt="b">B) Minificar el código</button>
-<button class="quiz-option" data-opt="c">C) Dividir el bundle</button>
-</div>
-</div>
 <hr/>
 <h2 id="capitulos-13-modulos-bundlers-errores-comunes">⚠️ Errores comunes<a class="headerlink" href="#capitulos-13-modulos-bundlers-errores-comunes" title="Permanent link">¶</a></h2>
 <ol>
@@ -12803,6 +12847,33 @@ npx<span class="w"> </span>playwright<span class="w"> </span>show-report
 </tr>
 </tbody>
 </table>
+<h3 id="capitulos-16-testing-umbrales-recomendados">Umbrales recomendados<a class="headerlink" href="#capitulos-16-testing-umbrales-recomendados" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Proyecto</th>
+<th style="text-align: left;">Cobertura mínima</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Prototipo</td>
+<td style="text-align: left;">30-50%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Proyecto personal</td>
+<td style="text-align: left;">60-70%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Producción</td>
+<td style="text-align: left;">80%+</td>
+</tr>
+<tr>
+<td style="text-align: left;">Librería</td>
+<td style="text-align: left;">90%+</td>
+</tr>
+</tbody>
+</table>
 <div class="admonition warning">
 <p class="admonition-title">La cobertura no lo es todo</p>
 <p>Un 100% de cobertura no significa que los tests sean buenos. Puedes tener un test que ejecute una línea sin comprobar su resultado.</p>
@@ -13052,43 +13123,6 @@ Si cambias el estado interno pero el comportamiento es el mismo, el test no debe
 <div class="admonition tip">
 <p class="admonition-title">Mockea lo mínimo necesario</p>
 <p>Mockear todo hace tests frágiles. Mockea solo lo que sea <strong>lento</strong>, <strong>caro</strong> o <strong>no determinista</strong> (APIs, fechas, <code>Math.random</code>, <code>localStorage</code>).</p>
-</div>
-<hr/>
-<h2 id="capitulos-16-testing-cobertura-de-tests_1">📊 Cobertura de tests<a class="headerlink" href="#capitulos-16-testing-cobertura-de-tests_1" title="Permanent link">¶</a></h2>
-<p>La <strong>cobertura</strong> mide qué porcentaje del código ejecutan tus tests. No es una métrica perfecta (100% cobertura no significa 0 bugs), pero ayuda a detectar zonas sin testear.</p>
-<div class="highlight"><pre><span></span><code>npx<span class="w"> </span>vitest<span class="w"> </span>run<span class="w"> </span>--coverage
-</code></pre></div>
-<p>Salida típica:</p>
-<h3 id="capitulos-16-testing-umbrales-recomendados">Umbrales recomendados<a class="headerlink" href="#capitulos-16-testing-umbrales-recomendados" title="Permanent link">¶</a></h3>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Proyecto</th>
-<th style="text-align: left;">Cobertura mínima</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Prototipo</td>
-<td style="text-align: left;">30-50%</td>
-</tr>
-<tr>
-<td style="text-align: left;">Proyecto personal</td>
-<td style="text-align: left;">60-70%</td>
-</tr>
-<tr>
-<td style="text-align: left;">Producción</td>
-<td style="text-align: left;">80%+</td>
-</tr>
-<tr>
-<td style="text-align: left;">Librería</td>
-<td style="text-align: left;">90%+</td>
-</tr>
-</tbody>
-</table>
-<div class="admonition warning">
-<p class="admonition-title">La cobertura no lo es todo</p>
-<p>Un test puede ejecutar una línea y no comprobar nada. La cobertura mide <strong>ejecución</strong>, no <strong>calidad</strong>. Combínala con tests que verifiquen comportamiento real.</p>
 </div>
 <hr/>
 <h2 id="capitulos-16-testing-quiz-de-repaso">🧠 Quiz de repaso<a class="headerlink" href="#capitulos-16-testing-quiz-de-repaso" title="Permanent link">¶</a></h2>
@@ -13385,6 +13419,8 @@ https://pagespeed.web.dev/
 <span class="p">}</span>
 </code></pre></div>
 <p>Con <code>size-adjust</code> al 107 % y los tres <code>*-override</code>, Arial ocupa casi lo mismo que Inter. El texto no salta: el CLS de la fuente se queda en 0.</p>
+<hr/>
+<h2 id="capitulos-17-rendimiento-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-17-rendimiento-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
 <div class="quiz" data-quiz="capitulo-17">
 <div class="quiz-question" data-answer="b">
 <p><strong>1.</strong> ¿Qué mide LCP?</p>
@@ -18421,6 +18457,7 @@ Ahora:  navegador → modelo → respuesta (todo local)
 <span class="w">  </span><span class="nx">cubo</span><span class="p">.</span><span class="nx">material</span><span class="p">.</span><span class="nx">color</span><span class="p">.</span><span class="nx">setScalar</span><span class="p">(</span><span class="nb">Math</span><span class="p">.</span><span class="nx">random</span><span class="p">());</span>
 <span class="p">});</span>
 </code></pre></div>
+<hr/>
 <h2 id="capitulos-29-webxr-quiz-de-repaso">🧠 Quiz de repaso<a class="headerlink" href="#capitulos-29-webxr-quiz-de-repaso" title="Permanent link">¶</a></h2>
 <div class="admonition question">
 <p class="admonition-title">Comprueba lo aprendido</p>
@@ -18791,7 +18828,29 @@ Ahora:  navegador → modelo → respuesta (todo local)
 <p><strong>Nota:</strong> para leer no necesitas wallet ni gas, solo un RPC. Para escribir, sí.</p>
 </details>
 <hr/>
-<h2 id="capitulos-30-web3-quiz">🧠 Quiz<a class="headerlink" href="#capitulos-30-web3-quiz" title="Permanent link">¶</a></h2>
+<h2 id="capitulos-30-web3-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-30-web3-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
+<div class="quiz" data-quiz="capitulo-30">
+<div class="quiz-question" data-answer="b">
+<p><strong>1.</strong> ¿Qué es un smart contract?</p>
+<button class="quiz-option" data-opt="a">A) Un contrato legal</button>
+<button class="quiz-option" data-opt="b">B) Código en la blockchain</button>
+<button class="quiz-option" data-opt="c">C) Una wallet</button>
+</div>
+<div class="quiz-question" data-answer="b">
+<p><strong>2.</strong> ¿Qué red es la más usada para smart contracts?</p>
+<button class="quiz-option" data-opt="a">A) Bitcoin</button>
+<button class="quiz-option" data-opt="b">B) Ethereum</button>
+<button class="quiz-option" data-opt="c">C) Solana</button>
+</div>
+<div class="quiz-question" data-answer="a">
+<p><strong>3.</strong> ¿Cuándo NO usar Web3?</p>
+<button class="quiz-option" data-opt="a">A) Cuando la confianza entre partes no es el problema</button>
+<button class="quiz-option" data-opt="b">B) Cuando hay muchas transacciones</button>
+<button class="quiz-option" data-opt="c">C) Cuando necesitas NFTs</button>
+</div>
+</div>
+<hr/>
+<h2 id="capitulos-30-web3-quiz-de-repaso">🧠 Quiz de repaso<a class="headerlink" href="#capitulos-30-web3-quiz-de-repaso" title="Permanent link">¶</a></h2>
 <div class="admonition question">
 <p class="admonition-title">Comprueba lo aprendido</p>
 </div>
@@ -18843,29 +18902,6 @@ Ahora:  navegador → modelo → respuesta (todo local)
 <ul>
 <li><strong>No manejar <code>await</code> correctamente</strong>: olvidarse de <code>await</code> en llamadas async hace que la promesa nunca se resuelva.</li>
 </ul>
-<hr/>
-<hr/>
-<h2 id="capitulos-30-web3-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-30-web3-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
-<div class="quiz" data-quiz="capitulo-30">
-<div class="quiz-question" data-answer="b">
-<p><strong>1.</strong> ¿Qué es un smart contract?</p>
-<button class="quiz-option" data-opt="a">A) Un contrato legal</button>
-<button class="quiz-option" data-opt="b">B) Código en la blockchain</button>
-<button class="quiz-option" data-opt="c">C) Una wallet</button>
-</div>
-<div class="quiz-question" data-answer="b">
-<p><strong>2.</strong> ¿Qué red es la más usada para smart contracts?</p>
-<button class="quiz-option" data-opt="a">A) Bitcoin</button>
-<button class="quiz-option" data-opt="b">B) Ethereum</button>
-<button class="quiz-option" data-opt="c">C) Solana</button>
-</div>
-<div class="quiz-question" data-answer="a">
-<p><strong>3.</strong> ¿Cuándo NO usar Web3?</p>
-<button class="quiz-option" data-opt="a">A) Cuando la confianza entre partes no es el problema</button>
-<button class="quiz-option" data-opt="b">B) Cuando hay muchas transacciones</button>
-<button class="quiz-option" data-opt="c">C) Cuando necesitas NFTs</button>
-</div>
-</div>
 <hr/>
 <h2 id="capitulos-30-web3-resumen">🧾 Resumen<a class="headerlink" href="#capitulos-30-web3-resumen" title="Permanent link">¶</a></h2>
 <p>Lo que te llevas de este capítulo:</p>
@@ -19316,7 +19352,29 @@ npx<span class="w"> </span>playwright<span class="w"> </span>show-report<span cl
 <div class="highlight"><pre><span></span><code><span class="nx">test</span><span class="p">.</span><span class="nx">use</span><span class="p">({</span><span class="w"> </span><span class="nx">storageState</span><span class="o">:</span><span class="w"> </span><span class="s1">'auth.json'</span><span class="w"> </span><span class="p">});</span>
 </code></pre></div>
 <p>Aplica estos consejos y tus pruebas serán más estables y mantenibles.</p>
-<h2 id="capitulos-31-testing-e2e-quiz">🧠 Quiz<a class="headerlink" href="#capitulos-31-testing-e2e-quiz" title="Permanent link">¶</a></h2>
+<h2 id="capitulos-31-testing-e2e-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-31-testing-e2e-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
+<div class="quiz" data-quiz="capitulo-31">
+<div class="quiz-question" data-answer="b">
+<p><strong>1.</strong> ¿Qué prueba un test E2E?</p>
+<button class="quiz-option" data-opt="a">A) Una función aislada</button>
+<button class="quiz-option" data-opt="b">B) La app completa desde el navegador</button>
+<button class="quiz-option" data-opt="c">C) Un componente</button>
+</div>
+<div class="quiz-question" data-answer="b">
+<p><strong>2.</strong> ¿Qué herramienta es recomendada en 2026 para E2E?</p>
+<button class="quiz-option" data-opt="a">A) Selenium</button>
+<button class="quiz-option" data-opt="b">B) Playwright</button>
+<button class="quiz-option" data-opt="c">C) Puppeteer</button>
+</div>
+<div class="quiz-question" data-answer="b">
+<p><strong>3.</strong> ¿Qué es un test flaky?</p>
+<button class="quiz-option" data-opt="a">A) Un test que falla siempre</button>
+<button class="quiz-option" data-opt="b">B) Un test que a veces pasa y a veces falla</button>
+<button class="quiz-option" data-opt="c">C) Un test que no se ejecuta</button>
+</div>
+</div>
+<hr/>
+<h2 id="capitulos-31-testing-e2e-quiz-de-repaso">🧠 Quiz de repaso<a class="headerlink" href="#capitulos-31-testing-e2e-quiz-de-repaso" title="Permanent link">¶</a></h2>
 <div class="admonition question">
 <p class="admonition-title">Comprueba lo aprendido</p>
 </div>
@@ -19352,28 +19410,6 @@ npx<span class="w"> </span>playwright<span class="w"> </span>show-report<span cl
 </ul>
 <hr/>
 <p>➡️ Siguiente capítulo: <a href="#capitulos-32-server-components">32 — Server Components</a></p>
-<hr/>
-<h2 id="capitulos-31-testing-e2e-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-31-testing-e2e-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
-<div class="quiz" data-quiz="capitulo-31">
-<div class="quiz-question" data-answer="b">
-<p><strong>1.</strong> ¿Qué prueba un test E2E?</p>
-<button class="quiz-option" data-opt="a">A) Una función aislada</button>
-<button class="quiz-option" data-opt="b">B) La app completa desde el navegador</button>
-<button class="quiz-option" data-opt="c">C) Un componente</button>
-</div>
-<div class="quiz-question" data-answer="b">
-<p><strong>2.</strong> ¿Qué herramienta es recomendada en 2026 para E2E?</p>
-<button class="quiz-option" data-opt="a">A) Selenium</button>
-<button class="quiz-option" data-opt="b">B) Playwright</button>
-<button class="quiz-option" data-opt="c">C) Puppeteer</button>
-</div>
-<div class="quiz-question" data-answer="b">
-<p><strong>3.</strong> ¿Qué es un test flaky?</p>
-<button class="quiz-option" data-opt="a">A) Un test que falla siempre</button>
-<button class="quiz-option" data-opt="b">B) Un test que a veces pasa y a veces falla</button>
-<button class="quiz-option" data-opt="c">C) Un test que no se ejecuta</button>
-</div>
-</div>
 <hr/>
 <h2 id="capitulos-31-testing-e2e-resumen">🧾 Resumen<a class="headerlink" href="#capitulos-31-testing-e2e-resumen" title="Permanent link">¶</a></h2>
 <p>Lo que te llevas de este capítulo:</p>
@@ -19648,6 +19684,49 @@ npx<span class="w"> </span>playwright<span class="w"> </span>show-report<span cl
 <p class="admonition-title">El error más común</p>
 <p><code>Event handlers cannot be passed to Client Component props</code>. Ocurre cuando intentas pasar una función (como <code>onClick</code>) desde un Server Component a un Client Component. Las props que pasan de Server a Client deben ser <strong>serializables</strong> (números, strings, arrays, objetos planos). No funciones.</p>
 </div>
+<h3 id="capitulos-32-server-components-ejemplo-moderno-typescript">Ejemplo moderno (TypeScript)<a class="headerlink" href="#capitulos-32-server-components-ejemplo-moderno-typescript" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1">// app/products/page.tsx (Server Component)</span>
+<span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">Page</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">productos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s1">'https://api.example.com/productos'</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="nx">then</span><span class="p">(</span><span class="nx">r</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">json</span><span class="p">());</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">section</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span><span class="nx">Catálogo</span><span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">{</span><span class="cm">/* Pasamos datos tipados al componente cliente */</span><span class="p">}</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">ListaProductos</span><span class="w"> </span><span class="na">productos</span><span class="o">=</span><span class="p">{</span><span class="nx">productos</span><span class="p">}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// app/products/ListaProductos.tsx (Client Component)</span>
+<span class="s2">"use client"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">useState</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'react'</span><span class="p">;</span>
+
+<span class="kd">interface</span><span class="w"> </span><span class="nx">Producto</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">nombre</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">precio</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">interface</span><span class="w"> </span><span class="nx">Props</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">productos</span><span class="o">:</span><span class="w"> </span><span class="kt">Producto</span><span class="p">[];</span>
+<span class="p">}</span>
+
+<span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">ListaProductos</span><span class="p">({</span><span class="w"> </span><span class="nx">productos</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="nx">Props</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">seleccionado</span><span class="p">,</span><span class="w"> </span><span class="nx">setSeleccionado</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">&lt;</span><span class="nt">Producto</span><span class="w"> </span><span class="err">|</span><span class="w"> </span><span class="na">null</span><span class="p">&gt;(</span><span class="kc">null</span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">ul</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">{</span><span class="nx">productos</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">p</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span>
+<span class="w">        </span><span class="p">&lt;</span><span class="nt">li</span><span class="w"> </span><span class="na">key</span><span class="o">=</span><span class="p">{</span><span class="nx">p</span><span class="p">.</span><span class="nx">id</span><span class="p">}</span><span class="w"> </span><span class="na">onClick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setSeleccionado</span><span class="p">(</span><span class="nx">p</span><span class="p">)}&gt;</span>
+<span class="w">          </span><span class="p">{</span><span class="nx">p</span><span class="p">.</span><span class="nx">nombre</span><span class="p">}</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="err">€</span><span class="p">{</span><span class="nx">p</span><span class="p">.</span><span class="nx">precio</span><span class="p">}</span>
+<span class="w">        </span><span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">))}</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
 <hr/>
 <h2 id="capitulos-32-server-components-arquitectura-recomendada">🏗 Arquitectura recomendada<a class="headerlink" href="#capitulos-32-server-components-arquitectura-recomendada" title="Permanent link">¶</a></h2>
 <pre class="mermaid"><code>graph TD
@@ -19709,59 +19788,29 @@ npx<span class="w"> </span>playwright<span class="w"> </span>show-report<span cl
 <span class="p">}</span>
 </code></pre></div>
 </details>
-<h2 id="capitulos-32-server-components-errores-comunes-y-ejemplo-practico">⚠️ Errores comunes y ejemplo práctico<a class="headerlink" href="#capitulos-32-server-components-errores-comunes-y-ejemplo-practico" title="Permanent link">¶</a></h2>
-<h3 id="capitulos-32-server-components-errores-habituales">Errores habituales<a class="headerlink" href="#capitulos-32-server-components-errores-habituales" title="Permanent link">¶</a></h3>
-<ul>
-<li><strong>Olvidar <code>"use client"</code></strong> en componentes que usan hooks o acceso al DOM.</li>
-<li><strong>Pasar funciones o clases</strong> como props desde un Server Component; no son serializables y provocan errores en tiempo de ejecución.</li>
-<li><strong>Intentar hacer fetch en un Client Component</strong> sin <code>useEffect</code>; el código se ejecutará en el cliente y no aprovechará el renderizado en el servidor.</li>
-<li><strong>Importar directamente un Server Component</strong> dentro de un Client Component; la compilación fallará.</li>
-</ul>
-<h3 id="capitulos-32-server-components-ejemplo-moderno-typescript">Ejemplo moderno (TypeScript)<a class="headerlink" href="#capitulos-32-server-components-ejemplo-moderno-typescript" title="Permanent link">¶</a></h3>
-<div class="highlight"><pre><span></span><code><span class="c1">// app/products/page.tsx (Server Component)</span>
-<span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">Page</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">productos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s1">'https://api.example.com/productos'</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="nx">then</span><span class="p">(</span><span class="nx">r</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">json</span><span class="p">());</span>
-
-<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="p">&lt;</span><span class="nt">section</span><span class="p">&gt;</span>
-<span class="w">      </span><span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span><span class="nx">Catálogo</span><span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
-<span class="w">      </span><span class="p">{</span><span class="cm">/* Pasamos datos tipados al componente cliente */</span><span class="p">}</span>
-<span class="w">      </span><span class="p">&lt;</span><span class="nt">ListaProductos</span><span class="w"> </span><span class="na">productos</span><span class="o">=</span><span class="p">{</span><span class="nx">productos</span><span class="p">}</span><span class="w"> </span><span class="p">/&gt;</span>
-<span class="w">    </span><span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
-<span class="w">  </span><span class="p">);</span>
-<span class="p">}</span>
-
-<span class="c1">// app/products/ListaProductos.tsx (Client Component)</span>
-<span class="s2">"use client"</span><span class="p">;</span>
-<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">useState</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'react'</span><span class="p">;</span>
-
-<span class="kd">interface</span><span class="w"> </span><span class="nx">Producto</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
-<span class="w">  </span><span class="nx">nombre</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
-<span class="w">  </span><span class="nx">precio</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
-<span class="p">}</span>
-
-<span class="kd">interface</span><span class="w"> </span><span class="nx">Props</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">productos</span><span class="o">:</span><span class="w"> </span><span class="kt">Producto</span><span class="p">[];</span>
-<span class="p">}</span>
-
-<span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">ListaProductos</span><span class="p">({</span><span class="w"> </span><span class="nx">productos</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="nx">Props</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">seleccionado</span><span class="p">,</span><span class="w"> </span><span class="nx">setSeleccionado</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">&lt;</span><span class="nt">Producto</span><span class="w"> </span><span class="err">|</span><span class="w"> </span><span class="na">null</span><span class="p">&gt;(</span><span class="kc">null</span><span class="p">);</span>
-
-<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="p">&lt;</span><span class="nt">ul</span><span class="p">&gt;</span>
-<span class="w">      </span><span class="p">{</span><span class="nx">productos</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">p</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span>
-<span class="w">        </span><span class="p">&lt;</span><span class="nt">li</span><span class="w"> </span><span class="na">key</span><span class="o">=</span><span class="p">{</span><span class="nx">p</span><span class="p">.</span><span class="nx">id</span><span class="p">}</span><span class="w"> </span><span class="na">onClick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setSeleccionado</span><span class="p">(</span><span class="nx">p</span><span class="p">)}&gt;</span>
-<span class="w">          </span><span class="p">{</span><span class="nx">p</span><span class="p">.</span><span class="nx">nombre</span><span class="p">}</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="err">€</span><span class="p">{</span><span class="nx">p</span><span class="p">.</span><span class="nx">precio</span><span class="p">}</span>
-<span class="w">        </span><span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
-<span class="w">      </span><span class="p">))}</span>
-<span class="w">    </span><span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
-<span class="w">  </span><span class="p">);</span>
-<span class="p">}</span>
-</code></pre></div>
+<h2 id="capitulos-32-server-components-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-32-server-components-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
+<div class="quiz" data-quiz="capitulo-32">
+<div class="quiz-question" data-answer="b">
+<p><strong>1.</strong> ¿Los Server Components se envían al bundle del navegador?</p>
+<button class="quiz-option" data-opt="a">A) Sí</button>
+<button class="quiz-option" data-opt="b">B) No</button>
+<button class="quiz-option" data-opt="c">C) Solo si son interactivos</button>
+</div>
+<div class="quiz-question" data-answer="a">
+<p><strong>2.</strong> ¿Para qué sirve use client?</p>
+<button class="quiz-option" data-opt="a">A) Marcar un componente como cliente</button>
+<button class="quiz-option" data-opt="b">B) Marcar un componente como servidor</button>
+<button class="quiz-option" data-opt="c">C) Eliminar un componente</button>
+</div>
+<div class="quiz-question" data-answer="b">
+<p><strong>3.</strong> ¿Puede un Client Component importar un Server Component?</p>
+<button class="quiz-option" data-opt="a">A) Sí, directamente</button>
+<button class="quiz-option" data-opt="b">B) No, pero puede recibirlo como children</button>
+<button class="quiz-option" data-opt="c">C) Sí, con lazy loading</button>
+</div>
+</div>
 <hr/>
-<h2 id="capitulos-32-server-components-quiz">🧠 Quiz<a class="headerlink" href="#capitulos-32-server-components-quiz" title="Permanent link">¶</a></h2>
+<h2 id="capitulos-32-server-components-quiz-de-repaso">🧠 Quiz de repaso<a class="headerlink" href="#capitulos-32-server-components-quiz-de-repaso" title="Permanent link">¶</a></h2>
 <div class="admonition question">
 <p class="admonition-title">Comprueba lo aprendido</p>
 </div>
@@ -19796,28 +19845,6 @@ npx<span class="w"> </span>playwright<span class="w"> </span>show-report<span cl
 </ul>
 <hr/>
 <p>➡️ Siguiente capítulo: <a href="#capitulos-33-edge-computing">33 — Edge Computing</a></p>
-<hr/>
-<h2 id="capitulos-32-server-components-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-32-server-components-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
-<div class="quiz" data-quiz="capitulo-32">
-<div class="quiz-question" data-answer="b">
-<p><strong>1.</strong> ¿Los Server Components se envían al bundle del navegador?</p>
-<button class="quiz-option" data-opt="a">A) Sí</button>
-<button class="quiz-option" data-opt="b">B) No</button>
-<button class="quiz-option" data-opt="c">C) Solo si son interactivos</button>
-</div>
-<div class="quiz-question" data-answer="a">
-<p><strong>2.</strong> ¿Para qué sirve use client?</p>
-<button class="quiz-option" data-opt="a">A) Marcar un componente como cliente</button>
-<button class="quiz-option" data-opt="b">B) Marcar un componente como servidor</button>
-<button class="quiz-option" data-opt="c">C) Eliminar un componente</button>
-</div>
-<div class="quiz-question" data-answer="b">
-<p><strong>3.</strong> ¿Puede un Client Component importar un Server Component?</p>
-<button class="quiz-option" data-opt="a">A) Sí, directamente</button>
-<button class="quiz-option" data-opt="b">B) No, pero puede recibirlo como children</button>
-<button class="quiz-option" data-opt="c">C) Sí, con lazy loading</button>
-</div>
-</div>
 <hr/>
 <h2 id="capitulos-32-server-components-resumen">🧾 Resumen<a class="headerlink" href="#capitulos-32-server-components-resumen" title="Permanent link">¶</a></h2>
 <p>Lo que te llevas de este capítulo:</p>
@@ -20172,7 +20199,29 @@ npx<span class="w"> </span>playwright<span class="w"> </span>show-report<span cl
 </code></pre></div>
 </details>
 <hr/>
-<h2 id="capitulos-33-edge-computing-quiz">🧠 Quiz<a class="headerlink" href="#capitulos-33-edge-computing-quiz" title="Permanent link">¶</a></h2>
+<h2 id="capitulos-33-edge-computing-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-33-edge-computing-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
+<div class="quiz" data-quiz="capitulo-33">
+<div class="quiz-question" data-answer="b">
+<p><strong>1.</strong> ¿Qué diferencia hay entre CDN y Edge Function?</p>
+<button class="quiz-option" data-opt="a">A) Ninguna</button>
+<button class="quiz-option" data-opt="b">B) CDN sirve archivos, Edge ejecuta código</button>
+<button class="quiz-option" data-opt="c">C) Edge solo sirve imágenes</button>
+</div>
+<div class="quiz-question" data-answer="b">
+<p><strong>2.</strong> ¿Por qué Cloudflare Workers es rápido?</p>
+<button class="quiz-option" data-opt="a">A) Usa contenedores</button>
+<button class="quiz-option" data-opt="b">B) Usa V8 Isolates</button>
+<button class="quiz-option" data-opt="c">C) Usa bases de datos</button>
+</div>
+<div class="quiz-question" data-answer="c">
+<p><strong>3.</strong> ¿Cuándo NO usar edge?</p>
+<button class="quiz-option" data-opt="a">A) Para autenticación</button>
+<button class="quiz-option" data-opt="b">B) Para redirecciones</button>
+<button class="quiz-option" data-opt="c">C) Para procesamiento pesado</button>
+</div>
+</div>
+<hr/>
+<h2 id="capitulos-33-edge-computing-quiz-de-repaso">🧠 Quiz de repaso<a class="headerlink" href="#capitulos-33-edge-computing-quiz-de-repaso" title="Permanent link">¶</a></h2>
 <div class="admonition question">
 <p class="admonition-title">Comprueba lo aprendido</p>
 </div>
@@ -20207,28 +20256,6 @@ npx<span class="w"> </span>playwright<span class="w"> </span>show-report<span cl
 </ul>
 <hr/>
 <p>➡️ Siguiente capítulo: <a href="#capitulos-34-docker">34 — Docker</a></p>
-<hr/>
-<h2 id="capitulos-33-edge-computing-pon-a-prueba-tus-conocimientos">🧠 Pon a prueba tus conocimientos<a class="headerlink" href="#capitulos-33-edge-computing-pon-a-prueba-tus-conocimientos" title="Permanent link">¶</a></h2>
-<div class="quiz" data-quiz="capitulo-33">
-<div class="quiz-question" data-answer="b">
-<p><strong>1.</strong> ¿Qué diferencia hay entre CDN y Edge Function?</p>
-<button class="quiz-option" data-opt="a">A) Ninguna</button>
-<button class="quiz-option" data-opt="b">B) CDN sirve archivos, Edge ejecuta código</button>
-<button class="quiz-option" data-opt="c">C) Edge solo sirve imágenes</button>
-</div>
-<div class="quiz-question" data-answer="b">
-<p><strong>2.</strong> ¿Por qué Cloudflare Workers es rápido?</p>
-<button class="quiz-option" data-opt="a">A) Usa contenedores</button>
-<button class="quiz-option" data-opt="b">B) Usa V8 Isolates</button>
-<button class="quiz-option" data-opt="c">C) Usa bases de datos</button>
-</div>
-<div class="quiz-question" data-answer="c">
-<p><strong>3.</strong> ¿Cuándo NO usar edge?</p>
-<button class="quiz-option" data-opt="a">A) Para autenticación</button>
-<button class="quiz-option" data-opt="b">B) Para redirecciones</button>
-<button class="quiz-option" data-opt="c">C) Para procesamiento pesado</button>
-</div>
-</div>
 <hr/>
 <h2 id="capitulos-33-edge-computing-resumen">🧾 Resumen<a class="headerlink" href="#capitulos-33-edge-computing-resumen" title="Permanent link">¶</a></h2>
 <p>Lo que te llevas de este capítulo:</p>
