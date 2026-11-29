@@ -7,11 +7,21 @@
 
 ## 🔍 Buscar música (preview 30s)
 
-Escribe el nombre de una canción o artista y pulsa **▶ Escuchar** para reproducir un preview de 30 segundos.
+Escribe el nombre de una canción o artista y pulsa **▶** para escuchar un preview de 30 segundos.
 
-<div id="music-search-widget">
+!!! info "De dónde sale la música"
+    Los previews vienen de **iTunes**, **Deezer** y **Openverse** (música con licencia Creative Commons). Son fragmentos de 30 segundos con fines de escucha: no se descarga nada y no hace falta cuenta ni clave de API. Si una fuente no responde, el buscador prueba la siguiente y te dice cuál ha usado.
 
-<input type="text" id="music-search-input" placeholder="Busca una canción o artista…" class="music-search-input" autocomplete="off">
+<div id="music-search-widget" class="music-widget">
+
+<div class="music-buscador">
+  <label class="music-buscador__label" for="music-search-input">Busca una canción o un artista</label>
+  <div class="music-buscador__campo">
+    <span class="music-buscador__icono" aria-hidden="true">🔍</span>
+    <input type="search" id="music-search-input" placeholder="Daft Punk, Rosalía, lo-fi…" class="music-search-input" autocomplete="off" enterkeyhint="search">
+  </div>
+  <p class="music-buscador__ayuda">Previews de 30 segundos. Se buscan primero en iTunes, luego en Deezer y, si fallan, en música libre de Openverse.</p>
+</div>
 
 <div id="music-history" class="music-history"></div>
 
@@ -19,26 +29,32 @@ Escribe el nombre de una canción o artista y pulsa **▶ Escuchar** para reprod
 
 <div class="music-player" id="music-player">
   <div class="music-player__artwork">
-    <img id="player-artwork" src="" alt="" width="56" height="56">
+    <img id="player-artwork" src="" alt="" width="64" height="64" hidden>
+    <span class="music-player__nota" aria-hidden="true">♪</span>
   </div>
+
   <div class="music-player__info">
     <strong id="player-title">Sin reproducción</strong>
     <span id="player-artist">Busca una canción para empezar</span>
   </div>
-  <div class="music-player__equalizer" id="player-equalizer">
+
+  <div class="music-player__equalizer" id="player-equalizer" aria-hidden="true">
     <span></span><span></span><span></span><span></span><span></span>
   </div>
+
   <div class="music-player__controls">
-    <button id="player-prev" class="music-player__btn" aria-label="Anterior">⏮</button>
-    <button id="player-play" class="music-player__btn music-player__btn--play" aria-label="Reproducir">▶</button>
-    <button id="player-next" class="music-player__btn" aria-label="Siguiente">⏭</button>
+    <button type="button" id="player-prev" class="music-player__btn" aria-label="Anterior">⏮</button>
+    <button type="button" id="player-play" class="music-player__btn music-player__btn--play" aria-label="Reproducir">▶</button>
+    <button type="button" id="player-next" class="music-player__btn" aria-label="Siguiente">⏭</button>
   </div>
+
   <div class="music-player__progress">
     <span id="player-current">0:00</span>
-    <input type="range" id="player-seek" min="0" max="100" value="0" step="0.1">
-    <span id="player-duration">0:00</span>
+    <input type="range" id="player-seek" min="0" max="30" value="0" step="0.1" aria-label="Posición de la canción">
+    <span id="player-duration">0:30</span>
   </div>
-  <audio id="music-search-player" crossorigin="anonymous" preload="metadata"></audio>
+
+  <audio id="music-search-player" crossorigin="anonymous" preload="none"></audio>
 </div>
 
 </div>

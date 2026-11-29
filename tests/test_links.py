@@ -119,3 +119,37 @@ class AnclasTests(unittest.TestCase):
             if txt.rstrip().endswith(chr(34)):  # script pegado: termina en comilla
                 offenders.append(str(md.relative_to(SITE.parent)))
         self.assertEqual(offenders, [], "Código Python pegado en: " + ", ".join(offenders))
+
+
+class ServiciosExternosTests(unittest.TestCase):
+    """Tropiezos ya conocidos: no repetirlos.
+
+    El 29/11/2026 la página de música y el botón «Explícame» de los capítulos
+    llamaban a un proxy de Cloudflare que ya no existe. El usuario solo veía
+    "Error" y no había forma de saber por qué.
+    """
+
+    MUERTOS = ("urukais-ai-proxy.urukaisk.workers.dev",)
+
+    def test_sin_endpoints_muertos_en_codigo_activo(self):
+        offenders = []
+        for fichero in list((SITE.parent / "docs").rglob("*.js")):
+            for numero, linea in enumerate(fichero.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
+                limpia = linea.strip()
+                if limpia.startswith(("//", "*", "/*")):
+                    continue
+                for muerto in self.MUERTOS:
+                    if muerto in limpia and not limpia.startswith(("var AI_URL", "const ", "let ")):
+                        offenders.append(f"{fichero.name}:{numero}")
+        self.assertEqual(offenders, [], "Endpoint muerto en código activo: " + ", ".join(offenders))
+
+    def test_music_search_esta_cargado(self):
+        """Estaba escrito pero no registrado en mkdocs.yml: nadie lo ejecutaba."""
+        config = (SITE.parent / "mkdocs.yml").read_text(encoding="utf-8")
+        self.assertIn("javascripts/music-search.js", config)
+
+    def test_el_buscador_tiene_estilos(self):
+        """Sin CSS el reproductor salía como HTML crudo."""
+        css = (SITE.parent / "docs" / "assets" / "css" / "custom.css").read_text(encoding="utf-8")
+        for clase in (".music-player {", ".music-result", ".music-search-input", ".music-estado"):
+            self.assertIn(clase, css, f"Falta el estilo {clase}")

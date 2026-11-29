@@ -39,6 +39,9 @@
 - Página [**Tu primera contribución en 15 minutos**](contribuir-primera-vez.md) y página de [**Gobernanza del contenido**](gobernanza.md): qué hace cada agente, qué decide una persona y qué pruebas pasa un cambio.
 - `CODE_OF_CONDUCT.md` y cuatro plantillas de issue nuevas (errata, ejercicio, capítulo, bug de UI), con selector ordenado y `config.yml`.
 - README reescrito: qué es, para quién, cómo empezar y cómo contribuir en la primera pantalla.
+- **Página de música arreglada**: el buscador no se ejecutaba (faltaba en `extra_javascript`) y llamaba a un proxy de Cloudflare que ya no responde. Ahora usa tres APIs públicas sin clave (iTunes, Deezer y Openverse de música libre) con respaldo entre ellas, y dice qué fuente ha usado.
+- **Reproductor rediseñado**: no tenía **ningún** estilo propio (solo el ecualizador y el historial), así que el input, los resultados y los controles salían como HTML crudo. Ahora tiene buscador tipo píldora, tarjetas de resultado, portada, ecualizador y barra de progreso, con estados de carga y error, y adaptado a móvil.
+- **Botón «✨ Explícame» desactivado** en los 38 capítulos: usaba el mismo proxy muerto y solo producía «Error: Failed to fetch» en cada bloque de código. Queda desactivado con una nota de cómo reactivarlo.
 - **Rutas de aprendizaje** ([`rutas.md`](rutas.md)): cuatro itinerarios con prerrequisitos, tiempo real, capítulos, entregable y criterios de «lo has conseguido». Portada y capítulo 01 apuntan ya a la ruta de 30 días en lugar de al capítulo suelto.
 - **Póster promocional** (`assets/poster-libro.png`): imagen de 1080 × 1350 con la portada, las cifras y un QR al sitio, pensada para enviar por WhatsApp o imprimir. Se regenera con `scripts/poster/generar_poster.py`.
 - **Página imprimible ampliada**: la presentación pasa a ser una página del sitio (`presentacion.html`) en vez de un fichero huérfano en la raíz.

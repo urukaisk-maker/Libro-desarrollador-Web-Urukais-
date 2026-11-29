@@ -275,6 +275,7 @@ extra_javascript:
   - javascripts/service-worker-registration.js
   - javascripts/quiz.js
   - javascripts/landing.js
+  - javascripts/music-search.js
   - assets/js/certificado.js
 
 extra:
