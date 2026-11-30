@@ -23,6 +23,12 @@
 ## [Unreleased]
 
 ### 🎨 Estilo
+- **Retrato de perfil en la portada de `urukais.com`**: la sección «Sobre mí»
+  gana una foto de Manuel Casimiro Carrasco en la ficha «En resumen». La imagen
+  va **incrustada en el propio fichero** como data URI (10 KB, recortado y
+  comprimido), para que la portada siga siendo un único fichero sin dependencias
+  locales, con `alt` descriptivo y `loading="lazy"`.
+
 - **Música ambiente y efectos visuales en la portada de `urukais.com`**: el `index.html`
   gana un botón de reproducción en la cabecera que arranca una **ambientación sonora
   con Web Audio** (progresión Am → F → C → G con pad, arpegio y bajo), sin ficheros
