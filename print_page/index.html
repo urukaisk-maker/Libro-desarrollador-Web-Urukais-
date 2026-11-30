@@ -6819,6 +6819,8 @@
 <hr/>
 <h3 id="changelog-corregido">🐛 Corregido<a class="headerlink" href="#changelog-corregido" title="Permanent link">¶</a></h3>
 <ul>
+<li><strong>«Proponer un reto» salía sin estilos</strong>: cinco campos a ancho completo, uno debajo de otro, con la flecha nativa del <code>&lt;select&gt;</code> (que cambia de tamaño según el navegador), el asterisco de obligatorio en rojo suelto y los dos botones de salida como botones de Material genéricos, sin relación con el formulario. Ahora es una rejilla de dos columnas (una en móvil), la descripción ocupa la fila entera, el <code>select</code> lleva flecha propia dibujada, el asterisco usa el color de marca y los botones van agrupados a la derecha, separados por una línea. Los formularios de Hall of Fame y de proyectos comparten las reglas.</li>
+<li><strong>La tarjeta del Centro de Mando Gamer apuntaba a un despliegue viejo</strong>: <code>centro-mando-gamer-el-nino.vercel.app</code> (sin <code>-mmcq</code>), que ya no es el que funciona. Corregida, con el repositorio enlazado justo debajo. El enlace al repo va <em>fuera</em> de la tarjeta a propósito: un <code>&lt;a&gt;</code> dentro de otro <code>&lt;a&gt;</code> es HTML inválido y el navegador acaba partiendo el marcado.</li>
 <li>
 <p><strong>Tres formularios enviaban a un 404</strong>: los de <em>Proyectos de lectores</em>, <em>Hall of Fame</em> y <em>Retos de la comunidad</em> llevaban <code>action="https://formspree.io/f/TU_FORM_ID"</code>, el identificador de ejemplo de Formspree, sin sustituir nunca. Al pulsar «Enviar» el navegador salía del sitio y aterrizaba en un 404: quien se molestaba en rellenar perdía lo escrito. Y contradecían la política de privacidad del propio libro, que promete que no hay servidores de terceros.</p>
 <p>Ahora hacen lo mismo que el formulario de contacto, que sí funcionaba: <code>colaborar.js</code> valida los obligatorios (marca y enfoca el primero que falta) y ofrece <strong>dos salidas reales</strong> —tu gestor de correo o un issue prerrellenado en GitHub—. Sin <code>action</code>, sin terceros, sin perder nada. Los dos formularios que nunca tuvieron estilos ya los tienen.</p>
@@ -26996,14 +26998,17 @@ Más contenido.
 </div>
 <div class="proyecto-card">
 <div class="proyecto-card__nivel">🚀 Vanguardia</div>
-<h3 class="proyecto-card__titulo">Micro-frontend con Module Federation</h3>
-<p class="proyecto-card__desc">Un ejemplo de micro-frontend con Vite, Module Federation y despliegue en el edge.</p>
+<h3 class="proyecto-card__titulo">Centro de mando gamer «El Niño»</h3>
+<p class="proyecto-card__desc">Panel de control para una estación gamer: estado de los componentes, ajustes y despliegue en Vercel. Micro-frontend con Module Federation y Vite.</p>
 <div class="proyecto-card__tech">
 <span class="proyecto-tag">Vite</span>
 <span class="proyecto-tag">Module Federation</span>
-<span class="proyecto-tag">Edge</span>
+<span class="proyecto-tag">Vercel</span>
 </div>
-<a class="proyecto-card__link" href="#proyectos-lectores-enviar-proyecto">Ver proyecto →</a>
+<div class="proyecto-card__enlaces">
+<a class="proyecto-card__link" href="https://centro-mando-gamer-el-nino-mmcq.vercel.app/" rel="noopener" target="_blank">Ver en vivo →</a>
+<a class="proyecto-card__link proyecto-card__link--secundario" href="https://github.com/urukaisk-maker/centro-mando-gamer-el-nino" rel="noopener" target="_blank">Código ↗</a>
+</div>
 <div class="proyecto-card__autor">por <a href="https://github.com/urukaisk-maker" rel="noopener" target="_blank">@urukaisk</a></div>
 </div>
 
@@ -28148,7 +28153,7 @@ button { padding: .75rem 1.5rem; background: #6a5acd; color: #fff; border: none;
 <label for="retos-comunidad-reto-titulo">Título del reto <span class="required">*</span></label>
 <input id="retos-comunidad-reto-titulo" name="retos-comunidad-titulo" placeholder="Ej: Generador de contraseñas seguras" required="" type="text"/>
 </div>
-<div class="reto-field">
+<div class="reto-field reto-field--desc">
 <label for="retos-comunidad-reto-desc">Descripción <span class="required">*</span></label>
 <textarea id="reto-desc" name="descripcion" placeholder="¿Qué hay que construir? ¿Qué requisitos debe cumplir?" required="" rows="4"></textarea>
 </div>
@@ -31328,7 +31333,7 @@ Si has llegado al final, entra en el **Hall of Fame** y comparte tu logro con la
 <label for="hall-of-fame-hall-web">Web o portfolio (opcional)</label>
 <input id="hall-of-fame-hall-web" name="hall-of-fame-web" placeholder="https://tu-web.com" type="url"/>
 </div>
-<div class="hall-field">
+<div class="hall-field reto-field--ancho">
 <label for="hall-of-fame-hall-mensaje">¿Qué te ha parecido el libro? (opcional)</label>
 <textarea id="hall-mensaje" name="mensaje" placeholder="Tu testimonio ayuda a otros a decidirse…" rows="3"></textarea>
 </div>
