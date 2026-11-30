@@ -70,11 +70,31 @@ jobs:
           echo "No se encontró Chrome en el runner" >&2
           exit 1
 
-      - name: Capturar
+      # La portada de urukais.com todavía no está publicada (espera el FTP),
+      # así que se sirve desde el propio runner y se captura en localhost.
+      - name: Servir la portada de urukais.com
+        run: |
+          cd deploy/urukais.com && python3 -m http.server 8010 --bind 127.0.0.1 &
+          for i in $(seq 1 20); do
+            curl -sf -o /dev/null http://127.0.0.1:8010/ && break || sleep 0.5
+          done
+
+      # Ojo: con el disparo por `push` los `inputs` llegan vacíos. Los valores
+      # por defecto tienen que estar aquí, no en el `default` del input.
+      - name: Capturar el libro
         env:
-          ORIGEN: ${{ inputs.origen }}
-          RUTAS: ${{ inputs.rutas }}
+          ORIGEN: ${{ inputs.origen || 'https://libro.urukais.com/' }}
+          RUTAS: ${{ inputs.rutas || '/ /retos-comunidad/ /hall-of-fame/ /proyectos-lectores/ /capitulos/33-edge-computing/' }}
           CHROME: ${{ steps.chrome.outputs.ruta }}
+          PREFIJO: libro
+        run: node scripts/capturar.mjs
+
+      - name: Capturar la portada de urukais.com
+        env:
+          ORIGEN: 'http://127.0.0.1:8010/'
+          RUTAS: '/'
+          CHROME: ${{ steps.chrome.outputs.ruta }}
+          PREFIJO: urukais-com
         run: node scripts/capturar.mjs
 
       # Los PNG se devuelven como un commit en la propia rama de trabajo: es la

@@ -19,6 +19,8 @@ const ORIGEN = process.env.ORIGEN || 'https://libro.urukais.com/';
 const RUTAS = (process.env.RUTAS || '/').trim().split(/\s+/).filter(Boolean);
 const CHROME = process.env.CHROME;
 const DESTINO = '.capturas';
+// Dos orígenes distintos escriben aquí; el prefijo evita que se pisen.
+const PREFIJO = process.env.PREFIJO ? `${process.env.PREFIJO}-` : '';
 
 const VISTAS = [
   { sufijo: 'escritorio', width: 1280, height: 900, dsf: 1 },
@@ -27,7 +29,7 @@ const VISTAS = [
 
 function nombreArchivo(ruta, sufijo) {
   const limpio = ruta.replace(/^\/|\/$/g, '').replace(/[^a-zA-Z0-9]+/g, '-') || 'portada';
-  return `${limpio}-${sufijo}.png`;
+  return `${PREFIJO}${limpio}-${sufijo}.png`;
 }
 
 async function main() {
