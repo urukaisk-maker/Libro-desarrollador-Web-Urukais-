@@ -23,6 +23,7 @@
 ## [Unreleased]
 
 ### 🆕 Añadido
+- **`.github/workflows/capturas.yml`** y **`scripts/capturar.mjs`**: vacío de herramientas visuales. El firewall de este entorno sólo deja GitHub, npm y PyPI (E2B, binarios de GitHub Releases y librerías del sistema quedan fuera), y jsdom comprueba el DOM pero no pinta. Un runner de `ubuntu-latest` sí trae Chrome: el workflow compila la rama, la sirve en local, captura escritorio y móvil y deja los PNG en una rama de usar y tirar. A la primera encontró tres defectos que ningún test podía ver.
 - **Comprobaciones de navegador (`npm run verifica`)**: suite en Node con jsdom que carga el `site/` construido, ejecuta los scripts del sitio y **pulsa los botones**. Los tests de Python leen el HTML y no ven nada de esto: 82 botones de «Copiar enlace» sin un solo listener y la respuesta del quiz escrita en el HTML pasaron por ahí sin que nadie chistara. Comprueba cuatro cosas: que copiar copia y lo confirma, que el quiz arranca al primer clic y no revela la respuesta, que la galería filtra, y que ningún `data-*` del proyecto se queda sin quien lo lea (registro cerrado: un gancho nuevo sin declarar hace fallar la suite). Corre en CI después de construir.
 - **Estilos de la galería de proyectos de lectores**: `proyectos-lectores.md` se escribió entera en HTML dentro de un `.md` y nunca tuvo CSS. Las seis tarjetas salían como bloques de texto pegados y el formulario de envío como campos sueltos a ancho completo. Ahora hay rejilla, tarjetas con borde y sombra, etiquetas de tecnología y formulario en una columna decente.
 
