@@ -90,14 +90,17 @@ Un escaparate de los proyectos que los lectores del libro han creado mientras ap
 
 <div class="proyecto-card">
 <div class="proyecto-card__nivel">🚀 Vanguardia</div>
-<h3 class="proyecto-card__titulo">Micro-frontend con Module Federation</h3>
-<p class="proyecto-card__desc">Un ejemplo de micro-frontend con Vite, Module Federation y despliegue en el edge.</p>
+<h3 class="proyecto-card__titulo">Centro de mando gamer «El Niño»</h3>
+<p class="proyecto-card__desc">Panel de control para una estación gamer: estado de los componentes, ajustes y despliegue en Vercel. Micro-frontend con Module Federation y Vite.</p>
 <div class="proyecto-card__tech">
 <span class="proyecto-tag">Vite</span>
 <span class="proyecto-tag">Module Federation</span>
-<span class="proyecto-tag">Edge</span>
+<span class="proyecto-tag">Vercel</span>
 </div>
-<a href="#enviar-proyecto" class="proyecto-card__link">Ver proyecto →</a>
+<div class="proyecto-card__enlaces">
+<a href="https://centro-mando-gamer-el-nino-mmcq.vercel.app/" class="proyecto-card__link" target="_blank" rel="noopener">Ver en vivo →</a>
+<a href="https://github.com/urukaisk-maker/centro-mando-gamer-el-nino" class="proyecto-card__link proyecto-card__link--secundario" target="_blank" rel="noopener">Código ↗</a>
+</div>
 <div class="proyecto-card__autor">por <a href="https://github.com/urukaisk-maker" target="_blank" rel="noopener">@urukaisk</a></div>
 </div>
 

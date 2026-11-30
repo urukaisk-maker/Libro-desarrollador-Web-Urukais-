@@ -88,6 +88,42 @@ class Conectados(unittest.TestCase):
             self.assertIn(f"'{clase}'", js, f"{clase} no está en colaborar.js")
 
 
+class EstilosDelFormulario(unittest.TestCase):
+    """«Proponer un reto» salía sin estilos: campos a ancho completo, uno por
+    fila, con la flecha nativa del <select> y el asterisco en rojo suelto."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.md = (DOCS / "retos-comunidad.md").read_text(encoding="utf-8")
+        cls.css = (DOCS / "assets" / "css" / "custom.css").read_text(encoding="utf-8")
+
+    def test_el_formulario_tiene_rejilla_de_dos_columnas(self):
+        regla = re.search(r"\.md-typeset \.hall-form,\s*\n\.md-typeset \.reto-form \{(.*?)\}", self.css, re.S)
+        self.assertIsNotNone(regla)
+        self.assertIn("grid-template-columns", regla.group(1))
+        self.assertIn("repeat(2", regla.group(1))
+
+    def test_la_descripcion_ocupa_la_fila_entera(self):
+        self.assertIn("reto-field--desc", self.md, "la descripción debe ocupar las dos columnas")
+        self.assertIn(".reto-field--desc", self.css)
+
+    def test_el_select_lleva_flecha_propia(self):
+        """La nativa cambia de tamaño según el navegador y descuadra la altura."""
+        self.assertIn("appearance: none", self.css)
+        self.assertIn(".reto-field select", self.css)
+
+    def test_el_asterisco_de_obligatorio_tiene_estilo(self):
+        self.assertIn(".reto-field .required", self.css)
+        self.assertIn('<span class="required">*</span>', self.md)
+
+    def test_los_botones_de_salida_van_agrupados(self):
+        self.assertIn(".colaborar-acciones", self.css)
+        self.assertIn("justify-content: flex-end", self.css)
+
+    def test_en_movil_una_sola_columna(self):
+        self.assertIn("max-width: 44.9375em", self.css, "sin esto, dos columnas en un móvil")
+
+
 class Comportamiento(unittest.TestCase):
     """Ejecuta el script con jsdom. Se salta si no hay sitio construido o jsdom."""
 

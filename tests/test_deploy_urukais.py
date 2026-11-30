@@ -42,6 +42,33 @@ class PortadaUrukaisTest(unittest.TestCase):
         # El canonical importa: la copia de OVH y la de GH Pages no deben competir.
         self.assertIn('rel="canonical" href="https://urukais.com/"', self.html)
 
+    def test_cada_proyecto_enlaza_su_demo_y_su_codigo(self):
+        """La tarjeta del centro de mando existía con una URL de despliegue vieja.
+
+        Los proyectos de Vercel cambian de dominio al redesplegar (`-mmcq` es
+        el que funciona). Y el repo no aparecía en ningún lado. Se comprueba
+        que la demo enlazada es la buena y que el código está a un clic.
+        """
+        # La tarjeta entera, más el párrafo con el enlace al repo que va justo
+        # debajo (dentro sería un <a> anidado, que es HTML inválido).
+        bloque = re.search(
+            r'<a class="tarjeta"[^>]*href="([^"]*centro-mando[^"]*)"[^>]*>(.*?)</a>\s*'
+            r'(<p class="tarjeta__fuente">.*?</p>)?',
+            self.html,
+            re.S,
+        )
+        self.assertIsNotNone(bloque, "no hay tarjeta del centro de mando")
+        url, cuerpo, fuente = bloque.group(1), bloque.group(2), bloque.group(3) or ""
+        self.assertIn("-mmcq", url, "la demo enlazada no es el despliegue que funciona")
+        self.assertIn(
+            "github.com/urukaisk-maker/centro-mando-gamer-el-nino",
+            fuente,
+            "el código del proyecto no está enlazado junto a la tarjeta",
+        )
+        # Un <a> dentro de otro <a> rompe el enlace exterior.
+        self.assertNotIn("<a ", cuerpo, "enlace anidado dentro de la tarjeta")
+        self.assertNotIn('target="_blank"><a', cuerpo + fuente)
+
     def test_los_enlaces_externos_abren_con_noopener(self):
         """`target="_blank"` sin `rel="noopener"` deja la pestaña de origen accesible."""
         sueltos = re.findall(r'<a[^>]+target="_blank"[^>]*>', self.html)
