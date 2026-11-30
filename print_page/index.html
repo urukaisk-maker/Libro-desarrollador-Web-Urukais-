@@ -6817,8 +6817,15 @@
 <li>CI: comprobación de escapado, tests de humo y artefacto con el sitio construido.</li>
 </ul>
 <hr/>
+<h3 id="changelog-anadido_1">🆕 Añadido<a class="headerlink" href="#changelog-anadido_1" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong><code>tests/test_quiz_calidad.py</code></strong>: los quizzes se veían revisados porque «hay 113», no porque ninguna fuera buena. Esta batería mira lo que se puede medir sin opinar: que toda pregunta tenga su respuesta marcada, que no haya opciones repetidas ni preguntas con una sola opción, que las opciones no sean perezosas («Todas las anteriores», «Ninguna»), y un límite a la pista de longitud —si la correcta casi triplica a la media de las demás, el lector acierta midiendo, no sabiendo—. En el primer pase no encontró nada roto (113 preguntas, todas con respuesta marcada, sin opciones repetidas ni perezosas) pero sí once donde la correcta casi triplica a las demás: ahí se acierta midiendo, no sabiendo.</li>
+</ul>
 <h3 id="changelog-corregido">🐛 Corregido<a class="headerlink" href="#changelog-corregido" title="Permanent link">¶</a></h3>
 <ul>
+<li><strong>Ocho preguntas del quiz enseñaban basura en la respuesta correcta</strong>: la opción se leía <code>B) &gt;Un formato binario…</code>, con el cierre de la etiqueta pegado al texto. Era un resto de la migración de <code>data-answer</code> a <code>data-correct</code> (PR #57) que se comió el cierre de la etiqueta. Y caía <strong>siempre en la correcta</strong>, así que además delataba cuál era: ocho de 113 se acertaban mirando. Corregidas las ocho.</li>
+<li><strong>Una pregunta del 33 regalaba la respuesta</strong>: la opción falsa era «A) Ninguna», que se descarta sin saber nada. Sustituida por una falsa que parece buena («la CDN ejecuta código y la Edge Function solo cachea»).</li>
+<li><strong>Cinco preguntas donde la correcta se distinguía por tamaño</strong>: la buena era una frase larga y las falsas un sintagma de dos palabras, así que se acertaba midiendo en vez de sabiendo. Se han alargado las falsas; la respuesta correcta no se ha tocado.</li>
 <li><strong>«Proponer un reto» salía sin estilos</strong>: cinco campos a ancho completo, uno debajo de otro, con la flecha nativa del <code>&lt;select&gt;</code> (que cambia de tamaño según el navegador), el asterisco de obligatorio en rojo suelto y los dos botones de salida como botones de Material genéricos, sin relación con el formulario. Ahora es una rejilla de dos columnas (una en móvil), la descripción ocupa la fila entera, el <code>select</code> lleva flecha propia dibujada, el asterisco usa el color de marca y los botones van agrupados a la derecha, separados por una línea. Los formularios de Hall of Fame y de proyectos comparten las reglas.</li>
 <li><strong>La tarjeta del Centro de Mando Gamer apuntaba a un despliegue viejo</strong>: <code>centro-mando-gamer-el-nino.vercel.app</code> (sin <code>-mmcq</code>), que ya no es el que funciona. Corregida, con el repositorio enlazado justo debajo. El enlace al repo va <em>fuera</em> de la tarjeta a propósito: un <code>&lt;a&gt;</code> dentro de otro <code>&lt;a&gt;</code> es HTML inválido y el navegador acaba partiendo el marcado.</li>
 <li>
@@ -6885,14 +6892,14 @@
 </ul>
 <hr/>
 <h2 id="changelog-110-2026-11-27">[1.1.0] - 2026-11-27<a class="headerlink" href="#changelog-110-2026-11-27" title="Permanent link">¶</a></h2>
-<h3 id="changelog-anadido_1">🆕 Añadido<a class="headerlink" href="#changelog-anadido_1" title="Permanent link">¶</a></h3>
+<h3 id="changelog-anadido_2">🆕 Añadido<a class="headerlink" href="#changelog-anadido_2" title="Permanent link">¶</a></h3>
 <ul>
 <li>Sistema de 5 agentes IA locales (<code>.claude/agents/</code>) junto con <code>CLAUDE.md</code> y <code>AGENTS.md</code> para mantenimiento a 0 €/mes.</li>
 <li>Workflow de CI estricta en <code>.github/workflows/qa-pr.yml</code> (<code>mkdocs build --strict</code> obligatorio en cada Pull Request).</li>
 <li>Hoja de estilos <code>docs/assets/css/efectos.css</code> con aparición suave y soporte <code>prefers-reduced-motion</code>.</li>
 <li>Refuerzo práctico completo: errores comunes, ejemplos modernos, variantes extra y checklists QA en los <strong>38 capítulos</strong>, <strong>30 ejercicios</strong>, <strong>5 retos</strong>, <strong>7 proyectos</strong> y <strong>apéndices</strong>.</li>
 </ul>
-<h3 id="changelog-anadido_2">🆕 Añadido<a class="headerlink" href="#changelog-anadido_2" title="Permanent link">¶</a></h3>
+<h3 id="changelog-anadido_3">🆕 Añadido<a class="headerlink" href="#changelog-anadido_3" title="Permanent link">¶</a></h3>
 <ul>
 <li>Página de Música para programar con playlists embebidas de YouTube.</li>
 <li>Página de <a href="#prensa">Prensa y medios</a> con kit de prensa completo.</li>
@@ -6937,7 +6944,7 @@
 <h2 id="changelog-100-2026-10-18">[1.0.0] — 2026-10-18<a class="headerlink" href="#changelog-100-2026-10-18" title="Permanent link">¶</a></h2>
 <h3 id="changelog-lanzamiento-inicial">🎉 Lanzamiento inicial<a class="headerlink" href="#changelog-lanzamiento-inicial" title="Permanent link">¶</a></h3>
 <p>Primera versión pública del libro, con todo el contenido fundamental.</p>
-<h3 id="changelog-anadido_3">🆕 Añadido<a class="headerlink" href="#changelog-anadido_3" title="Permanent link">¶</a></h3>
+<h3 id="changelog-anadido_4">🆕 Añadido<a class="headerlink" href="#changelog-anadido_4" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>38 capítulos</strong> organizados en <strong>7 niveles</strong>:</li>
 <li>🟢 Principiante (capítulos 01–06)</li>
@@ -6983,7 +6990,7 @@
 </ul>
 <hr/>
 <h2 id="changelog-090-2026-10-10">[0.9.0] — 2026-10-10<a class="headerlink" href="#changelog-090-2026-10-10" title="Permanent link">¶</a></h2>
-<h3 id="changelog-anadido_4">🆕 Añadido<a class="headerlink" href="#changelog-anadido_4" title="Permanent link">¶</a></h3>
+<h3 id="changelog-anadido_5">🆕 Añadido<a class="headerlink" href="#changelog-anadido_5" title="Permanent link">¶</a></h3>
 <ul>
 <li>Primeros 20 capítulos del libro.</li>
 <li>Sistema básico de navegación con tabs.</li>
@@ -6997,7 +7004,7 @@
 </ul>
 <hr/>
 <h2 id="changelog-050-2026-09-25">[0.5.0] — 2026-09-25<a class="headerlink" href="#changelog-050-2026-09-25" title="Permanent link">¶</a></h2>
-<h3 id="changelog-anadido_5">🆕 Añadido<a class="headerlink" href="#changelog-anadido_5" title="Permanent link">¶</a></h3>
+<h3 id="changelog-anadido_6">🆕 Añadido<a class="headerlink" href="#changelog-anadido_6" title="Permanent link">¶</a></h3>
 <ul>
 <li>Estructura inicial del proyecto.</li>
 <li>10 primeros capítulos del nivel principiante.</li>
@@ -12359,8 +12366,8 @@ npm<span class="w"> </span>run<span class="w"> </span>dev
 </div>
 <div class="quiz-question">
 <p><strong>3.</strong> ¿Cuándo se usa aria-label?</p>
-<button class="quiz-option" data-opt="a">A) Siempre, en todos los elementos</button>
-<button class="quiz-option" data-opt="b">B) Nunca</button>
+<button class="quiz-option" data-opt="a">A) Siempre: es la forma recomendada de etiquetar cualquier elemento</button>
+<button class="quiz-option" data-opt="b">B) Nunca: el texto visible siempre basta para describirlo</button>
 <button class="quiz-option" data-correct="true" data-opt="c">C) Cuando no hay texto visible que describa el elemento</button>
 </div>
 </div>
@@ -14661,8 +14668,8 @@ git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </
 </div>
 <div class="quiz-question">
 <p><strong>3.</strong> ¿Qué hace Docker?</p>
-<button class="quiz-option" data-opt="a">A) Minifica el código</button>
-<button class="quiz-option" data-opt="b">B) Ejecuta tests</button>
+<button class="quiz-option" data-opt="a">A) Minifica el código y lo comprime antes de servirlo</button>
+<button class="quiz-option" data-opt="b">B) Ejecuta los tests en cada despliegue automáticamente</button>
 <button class="quiz-option" data-correct="true" data-opt="c">C) Empaqueta la app y sus dependencias en un contenedor</button>
 </div>
 </div>
@@ -15703,9 +15710,9 @@ npm<span class="w"> </span>install<span class="w"> </span>ws<span class="w"> </s
 <div class="quiz" data-quiz="capitulo-23">
 <div class="quiz-question">
 <p><strong>1.</strong> ¿Qué diferencia principal hay entre HTTP y WebSocket?</p>
-<button class="quiz-option" data-opt="a">A) WebSocket es más lento</button>
+<button class="quiz-option" data-opt="a">A) WebSocket es más lento porque mantiene el canal siempre ocupado</button>
 <button class="quiz-option" data-correct="true" data-opt="b">B) WebSocket mantiene la conexión abierta y es bidireccional</button>
-<button class="quiz-option" data-opt="c">C) HTTP es más moderno</button>
+<button class="quiz-option" data-opt="c">C) HTTP es más moderno porque permite enviar mensajes en ambos sentidos</button>
 </div>
 <div class="quiz-question">
 <p><strong>2.</strong> ¿Qué protocolo es seguro para WebSockets?</p>
@@ -16615,9 +16622,9 @@ npm<span class="w"> </span>run<span class="w"> </span>storybook
 <div class="quiz" data-quiz="capitulo-25">
 <div class="quiz-question">
 <p><strong>1.</strong> ¿Qué son los design tokens?</p>
-<button class="quiz-option" data-opt="a">A) Componentes de React</button>
+<button class="quiz-option" data-opt="a">A) Los componentes de React que reutiliza la aplicación</button>
 <button class="quiz-option" data-correct="true" data-opt="b">B) Valores atómicos del sistema (colores, tipografía, espaciado)</button>
-<button class="quiz-option" data-opt="c">C) Iconos SVG</button>
+<button class="quiz-option" data-opt="c">C) Los iconos SVG y las ilustraciones del sistema</button>
 </div>
 <div class="quiz-question">
 <p><strong>2.</strong> ¿Qué herramienta documenta componentes de forma aislada?</p>
@@ -16911,7 +16918,7 @@ npm<span class="w"> </span>audit<span class="w"> </span>fix
 </div>
 <div class="quiz-question">
 <p><strong>2.</strong> ¿Qué propiedad de cookie evita CSRF?</p>
-<button class="quiz-option" data-opt="a">A"&gt;HttpOnly</button>
+<button class="quiz-option" data-opt="a">A) HttpOnly</button>
 <button class="quiz-option" data-correct="true" data-opt="b">B) SameSite=Strict</button>
 <button class="quiz-option" data-opt="c">C) Secure</button>
 </div>
@@ -17242,9 +17249,9 @@ npx<span class="w"> </span>asc<span class="w"> </span>modulo.ts<span class="w"> 
 <div class="quiz" data-quiz="capitulo-27">
 <div class="quiz-question">
 <p><strong>1.</strong> ¿Qué es WebAssembly?</p>
-<button class="quiz-option" data-opt="a">A) Un framework de JavaScript</button>
-<button class="quiz-option" data-correct="true" data-opt="b">B"&gt;Un formato binario para ejecutar otros lenguajes en el navegador</button>
-<button class="quiz-option" data-opt="c">C) Una base de datos</button>
+<button class="quiz-option" data-opt="a">A) Un framework de JavaScript para aplicaciones rápidas</button>
+<button class="quiz-option" data-correct="true" data-opt="b">B) Un formato binario para ejecutar otros lenguajes en el navegador</button>
+<button class="quiz-option" data-opt="c">C) Una base de datos que se ejecuta dentro del navegador</button>
 </div>
 <div class="quiz-question">
 <p><strong>2.</strong> ¿Qué lenguaje se usa más con Wasm?</p>
@@ -17905,7 +17912,7 @@ Ahora:  navegador → modelo → respuesta (todo local)
 <p><strong>3.</strong> ¿Dónde NO debes poner una API key?</p>
 <button class="quiz-option" data-opt="a">A) En el backend</button>
 <button class="quiz-option" data-opt="b">B) En variables de entorno</button>
-<button class="quiz-option" data-correct="true" data-opt="c">C"&gt;En el código del frontend</button>
+<button class="quiz-option" data-correct="true" data-opt="c">C) En el código del frontend</button>
 </div>
 </div>
 <hr/>
@@ -20278,9 +20285,9 @@ npx<span class="w"> </span>playwright<span class="w"> </span>show-report<span cl
 <div class="quiz" data-quiz="capitulo-33">
 <div class="quiz-question">
 <p><strong>1.</strong> ¿Qué diferencia hay entre CDN y Edge Function?</p>
-<button class="quiz-option" data-opt="a">A) Ninguna</button>
-<button class="quiz-option" data-correct="true" data-opt="b">B) CDN sirve archivos, Edge ejecuta código</button>
-<button class="quiz-option" data-opt="c">C) Edge solo sirve imágenes</button>
+<button class="quiz-option" data-opt="a">A) La CDN ejecuta código y la Edge Function solo cachea</button>
+<button class="quiz-option" data-correct="true" data-opt="b">B) La CDN sirve archivos; la Edge Function ejecuta código cerca del usuario</button>
+<button class="quiz-option" data-opt="c">C) La Edge Function sirve imágenes y la CDN solo sirve texto</button>
 </div>
 <div class="quiz-question">
 <p><strong>2.</strong> ¿Por qué Cloudflare Workers es rápido?</p>
@@ -20644,7 +20651,7 @@ dist
 <div class="quiz-question">
 <p><strong>2.</strong> ¿Qué ventaja tiene el multi-stage build?</p>
 <button class="quiz-option" data-correct="true" data-opt="a">A) Imagen final mucho más pequeña</button>
-<button class="quiz-option" data-opt="b">B"&gt;Más velocidad de build</button>
+<button class="quiz-option" data-opt="b">B) Más velocidad de build</button>
 <button class="quiz-option" data-opt="c">C) Más seguridad</button>
 </div>
 <div class="quiz-question">
@@ -20968,7 +20975,7 @@ Si necesitas más campos, añade solo lo necesario.
 <p><strong>1.</strong> ¿Qué ventaja principal tiene GraphQL sobre REST?</p>
 <button class="quiz-option" data-opt="a">A) Es más rápido</button>
 <button class="quiz-option" data-correct="true" data-opt="b">B) El cliente pide solo los datos que necesita</button>
-<button class="quiz-option" data-opt="c">C"&gt;Usa menos servidores</button>
+<button class="quiz-option" data-opt="c">C) Usa menos servidores</button>
 </div>
 <div class="quiz-question">
 <p><strong>2.</strong> ¿Qué operación se usa para modificar datos?</p>
@@ -21393,7 +21400,7 @@ Micro-frontends:    N apps pequeñas, N equipos, N despliegues
 <p><strong>3.</strong> ¿Cuándo NO usar micro-frontends?</p>
 <button class="quiz-option" data-opt="a">A) En equipos grandes</button>
 <button class="quiz-option" data-opt="b">B) En migraciones incrementales</button>
-<button class="quiz-option" data-correct="true" data-opt="c">C"&gt;En proyectos pequeños con 1-3 devs</button>
+<button class="quiz-option" data-correct="true" data-opt="c">C) En proyectos pequeños con 1-3 devs</button>
 </div>
 </div>
 <hr/>
@@ -21813,7 +21820,7 @@ Micro-frontends:    N apps pequeñas, N equipos, N despliegues
 <p><strong>3.</strong> ¿Qué es una alucinación de IA?</p>
 <button class="quiz-option" data-opt="a">A) Un error de red</button>
 <button class="quiz-option" data-opt="b">B) Un fallo de CSS</button>
-<button class="quiz-option" data-correct="true" data-opt="c">C"&gt;Información inventada que suena plausible</button>
+<button class="quiz-option" data-correct="true" data-opt="c">C) Información inventada que suena plausible</button>
 </div>
 </div>
 <hr/>
@@ -22145,7 +22152,7 @@ npm<span class="w"> </span>audit<span class="w"> </span>fix
 <p><strong>3.</strong> ¿Dónde NO debes guardar secretos?</p>
 <button class="quiz-option" data-opt="a">A) En variables de entorno</button>
 <button class="quiz-option" data-opt="b">B) En un secrets manager</button>
-<button class="quiz-option" data-correct="true" data-opt="c">C"&gt;En el código del frontend</button>
+<button class="quiz-option" data-correct="true" data-opt="c">C) En el código del frontend</button>
 </div>
 </div>
 <hr/>
