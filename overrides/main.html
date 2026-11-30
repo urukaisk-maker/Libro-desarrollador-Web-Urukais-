@@ -29,6 +29,14 @@
 <link rel="manifest" href="{{ base_url }}/manifest.json">
 <meta name="theme-color" content="#6a5acd">
 
+{# El identificador de GA4 sale de mkdocs.yml (extra.analytics.property), así
+   que sigue viviendo en un solo sitio. analitica-consentida.js lo lee de aquí
+   y solo entonces decide cargar el script de Google. Si no hay propiedad
+   configurada, la etiqueta no se imprime y no se carga nada. #}
+{% if config.extra.analytics and config.extra.analytics.property %}
+<meta name="ga4-id" content="{{ config.extra.analytics.property }}">
+{% endif %}
+
 {# ---------- Fuentes: preconnect + carga no-bloqueante ---------- #}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -195,25 +203,29 @@
   </div>
 </div>
 
-{# Aviso de privacidad.
-   Antes era un «banner de cookies» que pedía consentimiento para un Google
-   Analytics que no existe, y cuya clase lo dejaba en display:none. No hay
-   nada que consentir: este sitio no instala cookies ni carga analítica.
-   Se deja como aviso informativo, descartable, enlazando a la sección real
-   de privacidad. Si algún día se añade analítica, esto vuelve a ser un
-   banner de consentimiento de verdad (no antes de cargar el script). #}
+{# Consentimiento de analítica — de verdad, no informativo.
+   Antes este bloque decía «este sitio usa Google Analytics» y ofrecía un solo
+   botón, «Entendido», mientras Material ya había cargado gtag.js en el <head>:
+   se pedía permiso para algo que ya estaba hecho, y no se podía decir que no.
+
+   Ahora mkdocs.yml usa `provider: custom` (no se inyecta nada), y
+   assets/js/analitica-consentida.js carga Google solo al pulsar «Aceptar».
+   «Rechazar» pesa lo mismo: misma clase, mismo tamaño, al lado. #}
 <div id="cookieBanner"
      class="cookie-banner"
      role="region"
-     aria-label="Aviso de privacidad">
+     aria-label="Consentimiento de analítica"
+     aria-hidden="true">
   <p>
-    🍪 Este sitio usa <strong>Google Analytics</strong> (cookies de medición) y
-    comentarios con giscus. El formulario abre tu propio correo: nada más se
-    guarda aquí.
+    🍪 ¿Te parece bien que mida las visitas con <strong>Google Analytics</strong>?
+    Instala cookies de medición y sirve para saber qué capítulos se leen.
+    Nada de publicidad ni de perfilarte. Si dices que no, el sitio funciona
+    exactamente igual.
     <a href="{{ 'licencia/#privacidad' | url }}">Cómo se tratan tus datos</a>.
   </p>
   <div class="cookie-banner__actions">
-    <button id="acceptCookies" class="cookie-banner__btn">Entendido</button>
+    <button id="rejectCookies" class="cookie-banner__btn cookie-banner__btn--secondary">Rechazar</button>
+    <button id="acceptCookies" class="cookie-banner__btn">Aceptar</button>
   </div>
 </div>
 

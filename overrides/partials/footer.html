@@ -155,6 +155,9 @@
         <li><a href="{{ 'contacto/' | url }}">{{ 'Contact' if is_en else 'Contacto' }}</a></li>
         <li><a href="{{ 'prensa/' | url }}">{{ 'Press' if is_en else 'Prensa' }}</a></li>
         <li><a href="https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-" target="_blank" rel="noopener">GitHub</a></li>
+        {# Abre otra vez el consentimiento de analítica: se puede cambiar de idea.
+           Lo rellena analitica-consentida.js (aquí no habría JS sin él). #}
+        <li><button type="button" class="uru-cookies" hidden>{{ 'Cookies' if is_en else 'Cookies' }}</button></li>
       </ul>
     </div>
   </div>

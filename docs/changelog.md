@@ -26,6 +26,13 @@
 - **Comprobaciones de navegador (`npm run verifica`)**: suite en Node con jsdom que carga el `site/` construido, ejecuta los scripts del sitio y **pulsa los botones**. Los tests de Python leen el HTML y no ven nada de esto: 82 botones de «Copiar enlace» sin un solo listener y la respuesta del quiz escrita en el HTML pasaron por ahí sin que nadie chistara. Comprueba cuatro cosas: que copiar copia y lo confirma, que el quiz arranca al primer clic y no revela la respuesta, que la galería filtra, y que ningún `data-*` del proyecto se queda sin quien lo lea (registro cerrado: un gancho nuevo sin declarar hace fallar la suite). Corre en CI después de construir.
 - **Estilos de la galería de proyectos de lectores**: `proyectos-lectores.md` se escribió entera en HTML dentro de un `.md` y nunca tuvo CSS. Las seis tarjetas salían como bloques de texto pegados y el formulario de envío como campos sueltos a ancho completo. Ahora hay rejilla, tarjetas con borde y sombra, etiquetas de tecnología y formulario en una columna decente.
 
+### 🔒 Seguridad
+- **Google Analytics ya pide permiso**: `mkdocs.yml` declaraba `analytics.provider: google`, y Material incrustaba el snippet de gtag.js en las 126 páginas. Las cookies `_ga` se instalaban al abrir cualquier página, antes de que el aviso se leyera. El aviso, además, tenía un solo botón —«Entendido»—: pedía permiso para algo ya hecho y no permitía decir que no.
+
+    Ahora el proveedor es `custom`, con una plantilla propia vacía a propósito para que Material no emita nada, y `analitica-consentida.js` carga Google **solo tras pulsar «Aceptar»**. «Rechazar» pesa lo mismo, está al lado, y deja el sitio sin una sola cookie de terceros. El identificador sigue viviendo únicamente en `mkdocs.yml` y viaja al script en un `<meta>`. La elección se guarda y se puede cambiar desde el botón «Cookies» del pie.
+
+    Once pruebas nuevas: cinco ejecutan el script con jsdom (sin elección, rechazando, aceptando y en las dos visitas siguientes) y una las seis comprobaciones del arnés de navegador. Comprobado por sabotaje: devolver el proveedor a `google` vuelve a meter GA en 40 páginas y los tests se ponen rojos.
+
 ### 🆕 Añadido
 - **`scripts/estado-dominio.py`**: cuenta en un vistazo si el dominio caduca, si el correo tiene SPF, DKIM y DMARC, si `libro.` apunta a GitHub Pages y si `urukais.com` ya sirve la portada o sigue la página de cortesía de OVH. Sin dependencias. Enseñó un caso que a mano parecía una mentira: OVH ya tiene el dominio pagado hasta 2027 (`registrar expiration`) mientras el registro raíz aún dice 2026. Las dos cosas son ciertas. Distingue «el registro no existe» de «no se pudo preguntar»: sin conexión no acusa a nadie.
 

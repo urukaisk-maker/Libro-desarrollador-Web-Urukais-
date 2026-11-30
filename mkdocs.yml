@@ -308,7 +308,7 @@ extra_javascript:
   - assets/js/copiar-enlace.js
   - assets/js/filtros-proyectos.js
   - assets/js/errata.js
-  - assets/js/aviso-privacidad.js
+  - assets/js/analitica-consentida.js
 
 extra:
   generator: false
@@ -321,8 +321,13 @@ extra:
       link: https://urukais-portafolio.vercel.app/
       name: Portfolio de Urukais
 
+  # Proveedor «custom» = Material NO inyecta nada por su cuenta.
+  # El identificador sigue aquí (único sitio donde vive) y lo lee
+  # analitica-consentida.js desde la etiqueta <meta name="ga4-id"> que
+  # imprime overrides/main.html. El script de Google solo se carga si el
+  # lector pulsa «Aceptar» en el aviso.
   analytics:
-    provider: google
+    provider: custom
     property: G-61PDYH5BZN
     feedback: false
 

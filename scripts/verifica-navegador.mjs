@@ -391,9 +391,68 @@ nuevaSeccion('3. Filtros de la galería de proyectos');
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   4. Los scripts del sitio no revientan al cargar
+   4. Consentimiento de analítica: Google no carga hasta que se acepta
    ══════════════════════════════════════════════════════════════════════════ */
-nuevaSeccion('4. Errores de JavaScript al cargar');
+nuevaSeccion('4. Consentimiento de analítica');
+
+{
+  const ruta = path.join(SITE, 'index.html');
+  const scriptsDeGoogle = (w) =>
+    [...w.document.querySelectorAll('script[src]')].filter((s) =>
+      (s.getAttribute('src') || '').includes('googletagmanager')
+    ).length;
+
+  // 4a. En el HTML construido: nada inyectado por Material.
+  const html = fs.readFileSync(ruta, 'utf8');
+  comprueba(
+    'El HTML no trae el script de Google inyectado',
+    !/googletagmanager/.test(html),
+    'Material lo está inyectando antes de preguntar: revisa analytics.provider'
+  );
+
+  const { window } = monta(ruta);
+  const banner = window.document.getElementById('cookieBanner');
+  const aceptar = window.document.getElementById('acceptCookies');
+  const rechazar = window.document.getElementById('rejectCookies');
+
+  comprueba('El aviso tiene «Aceptar» y «Rechazar»', Boolean(aceptar && rechazar));
+  if (aceptar && rechazar) {
+    comprueba(
+      'Al llegar no se ha cargado Google',
+      scriptsDeGoogle(window) === 0,
+      'se carga analítica antes de que el lector diga nada'
+    );
+    comprueba('El aviso se ve', banner.classList.contains('cookie-banner--visible'));
+
+    // 4b. Rechazar: ni carga ni se le vuelve a preguntar.
+    rechazar.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+    comprueba(
+      'Rechazar no carga Google',
+      scriptsDeGoogle(window) === 0,
+      'rechazar tiene que dejar el sitio sin analítica'
+    );
+    comprueba(
+      'Rechazar cierra el aviso',
+      !banner.classList.contains('cookie-banner--visible')
+    );
+
+    // 4c. Aceptar (en una página limpia): carga una sola vez.
+    const limpia = monta(ruta);
+    limpia.window.document
+      .getElementById('acceptCookies')
+      .dispatchEvent(new limpia.window.MouseEvent('click', { bubbles: true }));
+    comprueba(
+      'Aceptar carga Google una vez',
+      scriptsDeGoogle(limpia.window) === 1,
+      `se han cargado ${scriptsDeGoogle(limpia.window)} scripts`
+    );
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   5. Los scripts del sitio no revientan al cargar
+   ══════════════════════════════════════════════════════════════════════════ */
+nuevaSeccion('5. Errores de JavaScript al cargar');
 
 {
   // Un error de sintaxis o una excepción al evaluar deja una función muerta
@@ -424,7 +483,7 @@ nuevaSeccion('4. Errores de JavaScript al cargar');
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   5. Ganchos sin nadie que los use
+   6. Ganchos sin nadie que los use
    ══════════════════════════════════════════════════════════════════════════ */
 
 /**
@@ -478,7 +537,7 @@ const AJENOS = new Set([
   'data-lang',
 ]);
 
-nuevaSeccion('5. Ganchos de datos sin nadie que los escuche');
+nuevaSeccion('6. Ganchos de datos sin nadie que los escuche');
 
 {
   // Todo lo que puede leer un atributo: JS, CSS, plantillas e incluso el guion

@@ -1,0 +1,18 @@
+{#- Analítica: aquí no se inyecta nada, y es a propósito. -#}
+
+{#-
+  mkdocs.yml declara `analytics.provider: custom` para que Material NO emita su
+  etiqueta de Google Analytics en las 126 páginas. Con `provider: google` el
+  script de gtag.js viajaba en el HTML y arrancaba en cuanto se abría la página:
+  cookies `_ga` puestas antes de que nadie dijera nada. Para un sitio en la UE
+  eso no es un aviso, es una decisión tomada por el lector… que no la tomó.
+
+  Ahora ese script lo carga docs/assets/js/analitica-consentida.js, y solo si
+  se pulsa «Aceptar» en el aviso. Quien rechaza navega sin analítica y sin una
+  cookie de terceros.
+
+  Este fichero tiene que existir porque Material busca la plantilla del
+  proveedor `custom`. Que esté vacío es el objetivo, no un olvido: si alguien
+  mete aquí el snippet de Google, se lo salta el consentimiento y hay un test
+  que lo detecta (tests/test_analitica_consentida.py).
+-#}
