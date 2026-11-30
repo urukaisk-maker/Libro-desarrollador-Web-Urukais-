@@ -95,7 +95,7 @@ Cada reto incluye el nombre del autor (o alias) y una descripción. Si quieres p
 
 ¿Tienes una idea para un reto? Rellena este formulario o abre un issue en GitHub.
 
-<form class="reto-form" action="https://formspree.io/f/TU_FORM_ID" method="POST">
+<form class="reto-form" novalidate>
   <div class="reto-field">
     <label for="reto-titulo">Título del reto <span class="required">*</span></label>
     <input type="text" id="reto-titulo" name="titulo" required placeholder="Ej: Generador de contraseñas seguras">
@@ -130,8 +130,8 @@ Cada reto incluye el nombre del autor (o alias) y una descripción. Si quieres p
   <button type="submit" class="md-button md-button--primary">💡 Proponer reto</button>
 </form>
 
-!!! note "¿No funciona el formulario?"
-    Si el formulario no responde, abre un [issue en GitHub](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new) con la etiqueta `reto`.
+!!! note "Sin servidores de terceros"
+    El formulario no envía nada a ningún servidor: abre tu gestor de correo con la propuesta escrita, o prepara un [issue en GitHub](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new) con la etiqueta `reto`.
 
 ---
 

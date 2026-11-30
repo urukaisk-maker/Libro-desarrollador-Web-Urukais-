@@ -26,30 +26,8 @@
 - **Comprobaciones de navegador (`npm run verifica`)**: suite en Node con jsdom que carga el `site/` construido, ejecuta los scripts del sitio y **pulsa los botones**. Los tests de Python leen el HTML y no ven nada de esto: 82 botones de «Copiar enlace» sin un solo listener y la respuesta del quiz escrita en el HTML pasaron por ahí sin que nadie chistara. Comprueba cuatro cosas: que copiar copia y lo confirma, que el quiz arranca al primer clic y no revela la respuesta, que la galería filtra, y que ningún `data-*` del proyecto se queda sin quien lo lea (registro cerrado: un gancho nuevo sin declarar hace fallar la suite). Corre en CI después de construir.
 - **Estilos de la galería de proyectos de lectores**: `proyectos-lectores.md` se escribió entera en HTML dentro de un `.md` y nunca tuvo CSS. Las seis tarjetas salían como bloques de texto pegados y el formulario de envío como campos sueltos a ancho completo. Ahora hay rejilla, tarjetas con borde y sombra, etiquetas de tecnología y formulario en una columna decente.
 
-### 🔒 Seguridad
-- **Google Analytics ya pide permiso**: `mkdocs.yml` declaraba `analytics.provider: google`, y Material incrustaba el snippet de gtag.js en las 126 páginas. Las cookies `_ga` se instalaban al abrir cualquier página, antes de que el aviso se leyera. El aviso, además, tenía un solo botón —«Entendido»—: pedía permiso para algo ya hecho y no permitía decir que no.
-
-    Ahora el proveedor es `custom`, con una plantilla propia vacía a propósito para que Material no emita nada, y `analitica-consentida.js` carga Google **solo tras pulsar «Aceptar»**. «Rechazar» pesa lo mismo, está al lado, y deja el sitio sin una sola cookie de terceros. El identificador sigue viviendo únicamente en `mkdocs.yml` y viaja al script en un `<meta>`. La elección se guarda y se puede cambiar desde el botón «Cookies» del pie.
-
-    Once pruebas nuevas: cinco ejecutan el script con jsdom (sin elección, rechazando, aceptando y en las dos visitas siguientes) y una las seis comprobaciones del arnés de navegador. Comprobado por sabotaje: devolver el proveedor a `google` vuelve a meter GA en 40 páginas y los tests se ponen rojos.
-
-### 🆕 Añadido
 - **`scripts/estado-dominio.py`**: cuenta en un vistazo si el dominio caduca, si el correo tiene SPF, DKIM y DMARC, si `libro.` apunta a GitHub Pages y si `urukais.com` ya sirve la portada o sigue la página de cortesía de OVH. Sin dependencias. Enseñó un caso que a mano parecía una mentira: OVH ya tiene el dominio pagado hasta 2027 (`registrar expiration`) mientras el registro raíz aún dice 2026. Las dos cosas son ciertas. Distingue «el registro no existe» de «no se pudo preguntar»: sin conexión no acusa a nadie.
 
-### 🐛 Corregido
-- **Los filtros de la galería de proyectos no hacían nada**: siete botones «Filtrar por nivel» sin script ni CSS que los atendiera. Se pulsaban y la página se quedaba igual. Ahora `filtros-proyectos.js` lee el nivel del texto de cada tarjeta (no hay dato duplicado que mantener), esconde el resto, marca el botón activo con `aria-pressed` y anuncia cuántos proyectos quedan.
-- **Fecha de última revisión real en las 125 páginas**: `mkdocs-git-revision-date-localized-plugin` la saca del último commit de cada fichero y muestra «Última actualización» y «Creado» al pie. `ci.yml` y `qa-pr.yml` pasan a `fetch-depth: 0` para que el plugin vea el historial completo; sin eso pondría la fecha del build en todas.
-- `enable_git_follow`: si un fichero se movió de sitio, la fecha de creación sigue el renombrado. Por eso un capítulo puede decir «creado en octubre» y tener commits de hoy: se creó en octubre.
-- La antigua regla `capitulo/fecha` pedía un `## Última revisión` escrito a mano en cada capítulo. Ahora comprueba que el plugin esté configurado, y el `qa` avisa **una sola vez** si el clon es superficial (`fechas/historial`) en lugar de 38 veces.
-
-### 🐛 Corregido
-- **Quizzes desordenados en 15 capítulos**: el widget interactivo y el bloque de preguntas desplegables estaban en el orden que salió ese día, con tres títulos distintos para lo mismo (`Quiz`, `Quiz de repaso`, `Pon a prueba tus conocimientos`). Ahora todos siguen el mismo patrón: widget primero como *Pon a prueba tus conocimientos*, desplegable después como *Quiz de repaso*, y antes del resumen. **No se ha perdido ninguna pregunta**: el desplegable aportaba 34 que el widget no tenía.
-- **Capítulo 17**: su quiz estaba pegado al párrafo anterior, sin encabezado ni separación.
-- **Capítulo 16**: dos secciones de «Cobertura de tests» con el mismo comando. Los umbrales por tipo de proyecto del segundo bloque se han movido al primero y la repetición se ha eliminado.
-- **Capítulo 32**: dos secciones de «Errores comunes» que repetían 4 de 5 errores. El ejemplo TypeScript (lo único propio del segundo bloque) se conserva dentro del bloque que queda.
-- Nueva regla del `qa`: `capitulo/quizzes` comprueba orden, títulos y que el quiz vaya antes del resumen. Validada rompiendo un capítulo a propósito.
-
-### 🆕 Añadido
 - **Datos estructurados schema.org**: `WebSite`, `Person` y `Book` en todas las páginas, más `BreadcrumbList` en las que tienen navegación. Valores tomados de `mkdocs.yml`, no escritos a mano. Antes el sitio no decía en ninguna parte «esto es un libro»: Google lo trataba como una web cualquiera. Dos tests nuevos: que el JSON-LD sea parseable en las 125 páginas y que la portada declare el libro.
 - **Quince diagramas nuevos** en los capítulos que explican un concepto de flujo o arquitectura: el viaje de una petición (08), el event loop (12), la pirámide de tests (16), feature-first frente a layer-first (18), una petición full-stack (19), del commit a producción (20), el ciclo de vida de un web component (21), PWA sin red (22), WebSocket frente a polling (23), dónde se corta cada ataque (26), las etapas de Docker (34), GraphQL sin N+1 (35), host y remoto (36), RAG (37) y capas de defensa (38). De 29 capítulos sin diagrama se pasa a 14: los 15 que lo necesitaban ya lo tienen. Los 32 del sitio validados con `mermaid.parse` —el parser real—, no solo compilados: `mkdocs build` no detecta un diagrama roto.
 - **Resumen final en los 38 capítulos**: cada uno cierra con «Lo que te llevas» (tres puntos concretos, sacados de lo que el propio capítulo promete enseñar) y un aviso «Si solo te llevas una idea». Era la última deuda de contenido: los 38 capítulos acababan en los botones de compartir.
@@ -58,18 +36,6 @@
 - Los ocho capítulos de la última tanda enlazan su ejercicio resuelto desde el propio capítulo.
 - `mkdocs.yml`: bloque «Ejercicios (31–38)» en el menú y contador del sitio actualizado a 38 en índice, FAQ, roadmap, certificado y contribuir.
 
-### 🐛 Corregido
-- **Código generador pegado en 5 páginas** (Retos, Diagramas, Entrevistas, Hall of Fame y Retos de la comunidad): al final de cada fichero quedó el script de Python que las generó (`open('docs/...').write(contenido)`), y se publicaba como texto en la web.
-- **Página imprimible rota**: `mkdocs-print-site-plugin` no resuelve los enlaces "¶" ni los botones de Material. Sus 114 anclas apuntaban a IDs inexistentes y además generaba 1 etiqueta corrupta (`<h2 iapendientes-...>`), porque su función `update_anchor_ids()` sustituye el ID dentro de `id=` cuando el ID tiene una sola letra. Nuevo hook `hooks/print_page_anclas.py` que repara los IDs y reescribe 114 anclas + 47 enlaces a páginas. Verificado: 0 anclas rotas en las 1.612 de la página imprimible.
-- **Glosario**: el índice A–Z no funcionaba en la página imprimible (los IDs de una sola letra se perdían). Ahora las 26 letras llevan ID explícito (`## A {#a}`).
-- **Cinco páginas con un bloque de código sin cerrar** (`introduccion.md`, `roadmap.md`, `contribuir.md`, `capitulos/07-git.md`, `capitulos/17-rendimiento.md`): Markdown no avisa, así que todo lo que venía detrás se publicaba como texto dentro del bloque. Se perdían el diagrama de niveles, el gantt del roadmap, la plantilla de issue y los quizzes de los capítulos 7 y 17, entre otras cosas. El del capítulo 7 venía además de una plantilla de PR cortada a medias (`Añá`).
-- **Tests de Markdown** (`tests/test_links.py`): detectan bloques sin cerrar en `docs/` y fences publicados como texto en `site/`. Distinguen el largo del fence (cuatro backticks anidan bloques de tres) y saltan las admoniciones indentadas; una mención dentro de `<code>```js</code>` es contenido legítimo.
-- **Enlaces muertos a `#`**: 12 tarjetas de *Proyectos de lectores*, los botones *Reservar plaza* / *Enviar pregunta* de la Agenda y los enlaces de calendario. Ahora apuntan a secciones reales o a un issue de GitHub.
-- **Enlaces a `ejemplo.html`** desde *Ejemplos*: en modo `navigation.instant` de Material abrían el HTML en la propia pestaña perdiendo el sitio. Ahora abren en pestaña nueva.
-- **Hook `glightbox_defer.py`** existía pero no estaba registrado en `mkdocs.yml`: el script de GLightbox se cargaba bloqueando el parseo. Registrado (defer en 114 páginas).
-- `mkdocs-static-i18n` figuraba en `requirements.txt` pero no se usaba (0 referencias en la configuración). Eliminada.
-
-### 🆕 Añadido
 - Tests nuevos: anclas rotas, etiquetas corruptas en la página imprimible y código Python pegado en las páginas.
 - `beautifulsoup4` declarado explícitamente en `requirements.txt` (antes era dependencia transitiva).
 - **Orquestador de agentes** (`scripts/orquestador.py`): lanza en paralelo cinco auditores en Python —`qa`, `seo`, `seguridad`, `practica` y `analista`— sin claves de API ni conexión. Solo `qa` puede bloquear un PR. Nuevo workflow `Agentes · Auditoría de contenido` que publica el informe como comentario en cada Pull Request.
@@ -84,15 +50,39 @@
 - **Póster promocional** (`assets/poster-libro.png`): imagen de 1080 × 1350 con la portada, las cifras y un QR al sitio, pensada para enviar por WhatsApp o imprimir. Se regenera con `scripts/poster/generar_poster.py`.
 - **Página imprimible ampliada**: la presentación pasa a ser una página del sitio (`presentacion.html`) en vez de un fichero huérfano en la raíz.
 
-### 🔧 Cambiado
-- **Navegación de capítulos**: 10 capítulos (01, 02, 05, 09, 10, 13, 30, 31, 32, 33) terminaban en los botones de compartir, sin enlace al siguiente. Ahora todos cierran con «Siguiente paso».
-- **Roadmap**: la primera línea pendiente (rutas guiadas) pasa a completada.
-- **Roadmap** con el estado real medido por los agentes: 8 capítulos sin ejercicio, 38 sin resumen, 29 sin diagrama.
-- **Presentación** (`docs/presentacion.html`): corregido el móvil (la diapositiva de los 7 niveles no cabía y el pie tapaba el último), datos actualizados a v1.1.0 y 33 diagramas, y el MP3 se carga de forma perezosa para no generar un 404 en cada visita.
+- Test `tests/test_links.py`: falla si queda cualquier enlace interno roto o escapado sin reparar en el sitio generado.
+- CI: comprobación de escapado, tests de humo y artefacto con el sitio construido.
 
 ---
 
 ### 🐛 Corregido
+- **Tres formularios enviaban a un 404**: los de *Proyectos de lectores*, *Hall of Fame* y *Retos de la comunidad* llevaban `action="https://formspree.io/f/TU_FORM_ID"`, el identificador de ejemplo de Formspree, sin sustituir nunca. Al pulsar «Enviar» el navegador salía del sitio y aterrizaba en un 404: quien se molestaba en rellenar perdía lo escrito. Y contradecían la política de privacidad del propio libro, que promete que no hay servidores de terceros.
+
+    Ahora hacen lo mismo que el formulario de contacto, que sí funcionaba: `colaborar.js` valida los obligatorios (marca y enfoca el primero que falta) y ofrece **dos salidas reales** —tu gestor de correo o un issue prerrellenado en GitHub—. Sin `action`, sin terceros, sin perder nada. Los dos formularios que nunca tuvieron estilos ya los tienen.
+
+    Ocho pruebas: una de ellas busca marcadores de posición (`TU_`, `XXXX`, `example.com`) en cualquier `action` del libro, para que no vuelva a colarse uno. Comprobado por sabotaje: devolver el `action` roto pone tres tests en rojo.
+
+- **Los filtros de la galería de proyectos no hacían nada**: siete botones «Filtrar por nivel» sin script ni CSS que los atendiera. Se pulsaban y la página se quedaba igual. Ahora `filtros-proyectos.js` lee el nivel del texto de cada tarjeta (no hay dato duplicado que mantener), esconde el resto, marca el botón activo con `aria-pressed` y anuncia cuántos proyectos quedan.
+- **Fecha de última revisión real en las 125 páginas**: `mkdocs-git-revision-date-localized-plugin` la saca del último commit de cada fichero y muestra «Última actualización» y «Creado» al pie. `ci.yml` y `qa-pr.yml` pasan a `fetch-depth: 0` para que el plugin vea el historial completo; sin eso pondría la fecha del build en todas.
+- `enable_git_follow`: si un fichero se movió de sitio, la fecha de creación sigue el renombrado. Por eso un capítulo puede decir «creado en octubre» y tener commits de hoy: se creó en octubre.
+- La antigua regla `capitulo/fecha` pedía un `## Última revisión` escrito a mano en cada capítulo. Ahora comprueba que el plugin esté configurado, y el `qa` avisa **una sola vez** si el clon es superficial (`fechas/historial`) en lugar de 38 veces.
+
+- **Quizzes desordenados en 15 capítulos**: el widget interactivo y el bloque de preguntas desplegables estaban en el orden que salió ese día, con tres títulos distintos para lo mismo (`Quiz`, `Quiz de repaso`, `Pon a prueba tus conocimientos`). Ahora todos siguen el mismo patrón: widget primero como *Pon a prueba tus conocimientos*, desplegable después como *Quiz de repaso*, y antes del resumen. **No se ha perdido ninguna pregunta**: el desplegable aportaba 34 que el widget no tenía.
+- **Capítulo 17**: su quiz estaba pegado al párrafo anterior, sin encabezado ni separación.
+- **Capítulo 16**: dos secciones de «Cobertura de tests» con el mismo comando. Los umbrales por tipo de proyecto del segundo bloque se han movido al primero y la repetición se ha eliminado.
+- **Capítulo 32**: dos secciones de «Errores comunes» que repetían 4 de 5 errores. El ejemplo TypeScript (lo único propio del segundo bloque) se conserva dentro del bloque que queda.
+- Nueva regla del `qa`: `capitulo/quizzes` comprueba orden, títulos y que el quiz vaya antes del resumen. Validada rompiendo un capítulo a propósito.
+
+- **Código generador pegado en 5 páginas** (Retos, Diagramas, Entrevistas, Hall of Fame y Retos de la comunidad): al final de cada fichero quedó el script de Python que las generó (`open('docs/...').write(contenido)`), y se publicaba como texto en la web.
+- **Página imprimible rota**: `mkdocs-print-site-plugin` no resuelve los enlaces "¶" ni los botones de Material. Sus 114 anclas apuntaban a IDs inexistentes y además generaba 1 etiqueta corrupta (`<h2 iapendientes-...>`), porque su función `update_anchor_ids()` sustituye el ID dentro de `id=` cuando el ID tiene una sola letra. Nuevo hook `hooks/print_page_anclas.py` que repara los IDs y reescribe 114 anclas + 47 enlaces a páginas. Verificado: 0 anclas rotas en las 1.612 de la página imprimible.
+- **Glosario**: el índice A–Z no funcionaba en la página imprimible (los IDs de una sola letra se perdían). Ahora las 26 letras llevan ID explícito (`## A {#a}`).
+- **Cinco páginas con un bloque de código sin cerrar** (`introduccion.md`, `roadmap.md`, `contribuir.md`, `capitulos/07-git.md`, `capitulos/17-rendimiento.md`): Markdown no avisa, así que todo lo que venía detrás se publicaba como texto dentro del bloque. Se perdían el diagrama de niveles, el gantt del roadmap, la plantilla de issue y los quizzes de los capítulos 7 y 17, entre otras cosas. El del capítulo 7 venía además de una plantilla de PR cortada a medias (`Añá`).
+- **Tests de Markdown** (`tests/test_links.py`): detectan bloques sin cerrar en `docs/` y fences publicados como texto en `site/`. Distinguen el largo del fence (cuatro backticks anidan bloques de tres) y saltan las admoniciones indentadas; una mención dentro de `<code>```js</code>` es contenido legítimo.
+- **Enlaces muertos a `#`**: 12 tarjetas de *Proyectos de lectores*, los botones *Reservar plaza* / *Enviar pregunta* de la Agenda y los enlaces de calendario. Ahora apuntan a secciones reales o a un issue de GitHub.
+- **Enlaces a `ejemplo.html`** desde *Ejemplos*: en modo `navigation.instant` de Material abrían el HTML en la propia pestaña perdiendo el sitio. Ahora abren en pestaña nueva.
+- **Hook `glightbox_defer.py`** existía pero no estaba registrado en `mkdocs.yml`: el script de GLightbox se cargaba bloqueando el parseo. Registrado (defer en 114 páginas).
+- `mkdocs-static-i18n` figuraba en `requirements.txt` pero no se usaba (0 referencias en la configuración). Eliminada.
+
 - **Doble escapado en 54 ficheros de `docs/`**: se colaron barras invertidas delante de comillas dobles, backticks y apóstrofos (restos de pasar los ficheros por una cadena JSON). Rompían las tablas del capítulo 07, los avisos (`!!! quote/tip`) de Retos, Hall of Fame, Entrevistas y Diagramas, todos los bloques de código de los 30 ejercicios, y dejaban el HTML de las tarjetas en crudo sin renderizar. Nuevo script `scripts/corregir-escapado.py` (con modo `--check` para CI) y nuevo test que lo vigila.
 - **Entidades HTML escapadas dentro de bloques de código** (`&lt;`, `&gt;`) en los capítulos 14, 17, 21, 22, 26, 27 y 29: los ejemplos de HTML se veían como `&lt;button&gt;` en lugar de `<button>`.
 - **Service Worker descuadrado**: el hook copiaba `javascripts/service-worker.js` mientras el registro esperaba un SW con `navigator.serviceWorker.register`. Ahora `docs/sw.js` es la única fuente de verdad (verificado por test), usa rutas relativas (funciona en subdirectorios) y estrena estrategia *stale-while-revalidate* para assets.
@@ -103,9 +93,18 @@
 - **Iconos PWA**: el manifest solo declaraba un SVG, así que la app no era instalable en Android/Chrome. Añadidos `icon-192.png`, `icon-512.png` (+ variante `maskable`), generados con `scripts/generar-iconos-pwa.py`.
 - **Duplicados eliminados**: scripts de `javascripts/` en la raíz del repo que eran copias divergentes y sin uso de los de `docs/javascripts/`.
 
-### 🆕 Añadido
-- Test `tests/test_links.py`: falla si queda cualquier enlace interno roto o escapado sin reparar en el sitio generado.
-- CI: comprobación de escapado, tests de humo y artefacto con el sitio construido.
+### 🔒 Seguridad
+- **Google Analytics ya pide permiso**: `mkdocs.yml` declaraba `analytics.provider: google`, y Material incrustaba el snippet de gtag.js en las 126 páginas. Las cookies `_ga` se instalaban al abrir cualquier página, antes de que el aviso se leyera. El aviso, además, tenía un solo botón —«Entendido»—: pedía permiso para algo ya hecho y no permitía decir que no.
+
+    Ahora el proveedor es `custom`, con una plantilla propia vacía a propósito para que Material no emita nada, y `analitica-consentida.js` carga Google **solo tras pulsar «Aceptar»**. «Rechazar» pesa lo mismo, está al lado, y deja el sitio sin una sola cookie de terceros. El identificador sigue viviendo únicamente en `mkdocs.yml` y viaja al script en un `<meta>`. La elección se guarda y se puede cambiar desde el botón «Cookies» del pie.
+
+    Once pruebas nuevas: cinco ejecutan el script con jsdom (sin elección, rechazando, aceptando y en las dos visitas siguientes) y una las seis comprobaciones del arnés de navegador. Comprobado por sabotaje: devolver el proveedor a `google` vuelve a meter GA en 40 páginas y los tests se ponen rojos.
+
+### 🔧 Cambiado
+- **Navegación de capítulos**: 10 capítulos (01, 02, 05, 09, 10, 13, 30, 31, 32, 33) terminaban en los botones de compartir, sin enlace al siguiente. Ahora todos cierran con «Siguiente paso».
+- **Roadmap**: la primera línea pendiente (rutas guiadas) pasa a completada.
+- **Roadmap** con el estado real medido por los agentes: 8 capítulos sin ejercicio, 38 sin resumen, 29 sin diagrama.
+- **Presentación** (`docs/presentacion.html`): corregido el móvil (la diapositiva de los 7 niveles no cabía y el pie tapaba el último), datos actualizados a v1.1.0 y 33 diagramas, y el MP3 se carga de forma perezosa para no generar un 404 en cada visita.
 
 ---
 

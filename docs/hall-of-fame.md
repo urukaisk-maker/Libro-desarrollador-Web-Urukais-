@@ -93,7 +93,7 @@ No todos los graduados son iguales. Estos son los niveles de reconocimiento:
 
 Si has completado el libro y quieres aparecer en el Hall of Fame, rellena este formulario:
 
-<form class="hall-form" action="https://formspree.io/f/TU_FORM_ID" method="POST">
+<form class="hall-form" novalidate>
   <div class="hall-field">
     <label for="hall-nombre">Nombre o alias <span class="required">*</span></label>
     <input type="text" id="hall-nombre" name="nombre" required placeholder="Ej: Ana García o @anagarcia">
@@ -127,8 +127,8 @@ Si has completado el libro y quieres aparecer en el Hall of Fame, rellena este f
   <button type="submit" class="md-button md-button--primary">🎓 Enviar perfil</button>
 </form>
 
-!!! note "¿No funciona el formulario?"
-    Si el formulario no responde, escríbeme a [urukaisk@gmail.com](mailto:urukaisk@gmail.com) con los datos y lo añado manualmente.
+!!! note "Sin servidores de terceros"
+    El formulario no envía nada a ningún servidor: abre tu gestor de correo con los datos escritos, o prepara un issue en GitHub. Si prefieres el camino corto, escríbeme a [urukaisk@gmail.com](mailto:urukaisk@gmail.com).
 
 ---
 
