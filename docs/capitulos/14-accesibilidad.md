@@ -259,8 +259,8 @@ document.getElementById('contact-form').addEventListener('submit', function (e) 
 </div>
 <div class="quiz-question">
 <p><strong>3.</strong> ¿Cuándo se usa aria-label?</p>
-<button class="quiz-option" data-opt="a">A) Siempre, en todos los elementos</button>
-<button class="quiz-option" data-opt="b">B) Nunca</button>
+<button class="quiz-option" data-opt="a">A) Siempre: es la forma recomendada de etiquetar cualquier elemento</button>
+<button class="quiz-option" data-opt="b">B) Nunca: el texto visible siempre basta para describirlo</button>
 <button class="quiz-option" data-opt="c" data-correct="true">C) Cuando no hay texto visible que describa el elemento</button>
 </div>
 </div>

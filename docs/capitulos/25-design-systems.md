@@ -213,9 +213,9 @@ Un design system sin gobernanza muere en 6 meses. Necesitas:
 <div class="quiz" data-quiz="capitulo-25">
 <div class="quiz-question">
 <p><strong>1.</strong> ¿Qué son los design tokens?</p>
-<button class="quiz-option" data-opt="a">A) Componentes de React</button>
+<button class="quiz-option" data-opt="a">A) Los componentes de React que reutiliza la aplicación</button>
 <button class="quiz-option" data-opt="b" data-correct="true">B) Valores atómicos del sistema (colores, tipografía, espaciado)</button>
-<button class="quiz-option" data-opt="c">C) Iconos SVG</button>
+<button class="quiz-option" data-opt="c">C) Los iconos SVG y las ilustraciones del sistema</button>
 </div>
 <div class="quiz-question">
 <p><strong>2.</strong> ¿Qué herramienta documenta componentes de forma aislada?</p>

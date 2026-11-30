@@ -315,7 +315,7 @@ Abre `http://localhost:5000` y verás los dos micro‑frontends cargados dinámi
 <p><strong>3.</strong> ¿Cuándo NO usar micro-frontends?</p>
 <button class="quiz-option" data-opt="a">A) En equipos grandes</button>
 <button class="quiz-option" data-opt="b">B) En migraciones incrementales</button>
-<button class="quiz-option" data-opt="c" data-correct="true">C">En proyectos pequeños con 1-3 devs</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) En proyectos pequeños con 1-3 devs</button>
 </div>
 </div>
 

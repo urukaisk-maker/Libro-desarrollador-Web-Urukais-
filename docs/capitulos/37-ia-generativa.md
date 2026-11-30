@@ -308,7 +308,7 @@ En el backend, la ruta `/api/ia` debe añadir la API key y reenviar la respuesta
 <p><strong>3.</strong> ¿Qué es una alucinación de IA?</p>
 <button class="quiz-option" data-opt="a">A) Un error de red</button>
 <button class="quiz-option" data-opt="b">B) Un fallo de CSS</button>
-<button class="quiz-option" data-opt="c" data-correct="true">C">Información inventada que suena plausible</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) Información inventada que suena plausible</button>
 </div>
 </div>
 

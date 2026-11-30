@@ -225,7 +225,7 @@ const predictions = await model.detect(image);
 <p><strong>3.</strong> ¿Dónde NO debes poner una API key?</p>
 <button class="quiz-option" data-opt="a">A) En el backend</button>
 <button class="quiz-option" data-opt="b">B) En variables de entorno</button>
-<button class="quiz-option" data-opt="c" data-correct="true">C">En el código del frontend</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) En el código del frontend</button>
 </div>
 </div>
 
