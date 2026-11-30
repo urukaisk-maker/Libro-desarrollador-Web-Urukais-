@@ -5117,3 +5117,92 @@ html body {
   outline: 2px solid var(--uru-accent);
   outline-offset: 2px;
 }
+
+/* ============================================
+   YY. FORMULARIOS DE COLABORACIÓN
+   Hall of Fame y Retos de la comunidad nunca tuvieron estilos; el de proyectos
+   los tiene desde hace poco. Los tres comparten estructura, así que comparten
+   reglas. El botón «Enviar a Formspree», que llevaba a un 404, ya no existe:
+   en su lugar hay dos salidas (correo e issue) que pinta colaborar.js.
+   ============================================ */
+
+.md-typeset .hall-form,
+.md-typeset .reto-form {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.9rem;
+  background: var(--md-code-bg-color);
+}
+
+.hall-field,
+.reto-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.hall-field label,
+.reto-field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.md-typeset .hall-field input,
+.md-typeset .hall-field textarea,
+.md-typeset .reto-field input,
+.md-typeset .reto-field textarea,
+.md-typeset .reto-field select {
+  width: 100%;
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.5rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .hall-field input:focus-visible,
+.md-typeset .hall-field textarea:focus-visible,
+.md-typeset .reto-field input:focus-visible,
+.md-typeset .reto-field textarea:focus-visible,
+.md-typeset .reto-field select:focus-visible {
+  outline: 2px solid var(--uru-accent);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+/* Campo obligatorio vacío tras pulsar: se marca, y se explica arriba. */
+.md-typeset [aria-invalid="true"] {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 1px #ef4444;
+}
+
+/* Las dos salidas de los formularios de colaboración. */
+.colaborar-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.colaborar-aviso {
+  margin: 0;
+  font-size: 0.8rem;
+  min-height: 1.2em;
+  color: var(--md-default-fg-color--light);
+}
+
+.colaborar-aviso.is-ok {
+  color: var(--md-default-fg-color);
+}
+
+.colaborar-aviso.is-error {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+[data-md-color-scheme="slate"] .colaborar-aviso.is-error {
+  color: #f87171;
+}

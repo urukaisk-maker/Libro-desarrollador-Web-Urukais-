@@ -307,6 +307,7 @@ extra_javascript:
   - assets/js/share.js
   - assets/js/copiar-enlace.js
   - assets/js/filtros-proyectos.js
+  - assets/js/colaborar.js
   - assets/js/errata.js
   - assets/js/analitica-consentida.js
 

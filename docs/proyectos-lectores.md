@@ -127,7 +127,7 @@ Un escaparate de los proyectos que los lectores del libro han creado mientras ap
 
 ¿Has construido algo que quieres compartir? Rellena el formulario y lo añadiré a la galería (si cumple las normas básicas: que sea tuyo, que funcione y que no sea ofensivo).
 
-<form class="proyecto-form" action="https://formspree.io/f/TU_FORM_ID" method="POST">
+<form class="proyecto-form" novalidate>
   <div class="proyecto-field">
     <label for="proyecto-titulo">Título del proyecto <span class="required">*</span></label>
     <input type="text" id="proyecto-titulo" name="titulo" required placeholder="Ej: Lista de tareas con localStorage">
@@ -174,8 +174,8 @@ Un escaparate de los proyectos que los lectores del libro han creado mientras ap
   <button type="submit" class="md-button md-button--primary">📤 Enviar proyecto</button>
 </form>
 
-!!! note "¿No funciona el formulario?"
-    Si el formulario no responde (porque Formspree está caído o el ID no es válido), escríbeme directamente a [urukaisk@gmail.com](mailto:urukaisk@gmail.com) con los datos del proyecto.
+!!! note "Sin servidores de terceros"
+    El formulario no envía nada a ningún servidor: abre tu gestor de correo con los datos del proyecto, o prepara un issue en GitHub. Si prefieres el camino corto, escríbeme a [urukaisk@gmail.com](mailto:urukaisk@gmail.com).
 
 ---
 
