@@ -70,20 +70,37 @@ jobs:
           echo "No se encontró Chrome en el runner" >&2
           exit 1
 
-      # La portada de urukais.com todavía no está publicada (espera el FTP),
-      # así que se sirve desde el propio runner y se captura en localhost.
-      - name: Servir la portada de urukais.com
+      # OJO: el libro NO se captura desde libro.urukais.com. Esa es producción,
+      # y aquí se está trabajando en una rama: las capturas enseñarían una
+      # versión vieja y uno creería que su arreglo no funciona. Se construye y
+      # se sirve desde la propia rama.
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Construir el sitio
         run: |
-          cd deploy/urukais.com && python3 -m http.server 8010 --bind 127.0.0.1 &
-          for i in $(seq 1 20); do
-            curl -sf -o /dev/null http://127.0.0.1:8010/ && break || sleep 0.5
+          pip install --quiet -r requirements.txt
+          mkdocs build --strict
+
+      - name: Servir libro y portada
+        run: |
+          python3 -m http.server 8010 --bind 127.0.0.1 --directory site &
+          ( cd deploy/urukais.com && python3 -m http.server 8011 --bind 127.0.0.1 ) &
+          for puerto in 8010 8011; do
+            for i in $(seq 1 40); do
+              curl -sf -o /dev/null "http://127.0.0.1:$puerto/" && break || sleep 0.5
+            done
           done
+          echo "sitio en 8010, portada en 8011"
 
       # Ojo: con el disparo por `push` los `inputs` llegan vacíos. Los valores
       # por defecto tienen que estar aquí, no en el `default` del input.
       - name: Capturar el libro
         env:
-          ORIGEN: ${{ inputs.origen || 'https://libro.urukais.com/' }}
+          # Sin `inputs` en el disparo por push: el valor por defecto va aquí.
+          ORIGEN: ${{ inputs.origen || 'http://127.0.0.1:8010/' }}
           RUTAS: ${{ inputs.rutas || '/ /retos-comunidad/ /hall-of-fame/ /proyectos-lectores/ /capitulos/33-edge-computing/' }}
           CHROME: ${{ steps.chrome.outputs.ruta }}
           PREFIJO: libro
@@ -91,7 +108,7 @@ jobs:
 
       - name: Capturar la portada de urukais.com
         env:
-          ORIGEN: 'http://127.0.0.1:8010/'
+          ORIGEN: 'http://127.0.0.1:8011/'
           RUTAS: '/'
           CHROME: ${{ steps.chrome.outputs.ruta }}
           PREFIJO: urukais-com
