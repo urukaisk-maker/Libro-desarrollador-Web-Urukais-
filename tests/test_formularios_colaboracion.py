@@ -211,6 +211,31 @@ console.log(JSON.stringify(salida));
         for valor in ("Ana%20Garc%C3%ADa", "Espa%C3%B1a", "2026-11-30"):
             self.assertIn(valor, datos["abierto"], f"falta «{valor}» en el issue")
 
+    def test_el_titulo_del_reto_ocupa_la_fila_entera(self):
+        """Su marcador no cabe en media columna y se cortaba a mitad de frase.
+
+        En una captura del navegador real se leía «Ej: Generador de contraseñas
+        se…». Con la clase `--ancho` el campo usa las dos columnas de la
+        rejilla, donde el texto entra entero.
+        """
+        html = (SITE / "retos-comunidad" / "index.html").read_text(encoding="utf-8")
+        campo = re.search(
+            # El minificador deja `for=reto-titulo` sin comillas.
+            r'<div class="reto-field[^"]*"[^>]*>\s*<label\s+for=["\']?reto-titulo', html
+        )
+        self.assertIsNotNone(campo, "no encuentro el campo del título")
+        self.assertIn(
+            "reto-field--ancho",
+            campo.group(0),
+            "el título del reto debe ocupar la fila entera",
+        )
+        css = (SITE / "assets" / "css" / "custom.css").read_text(encoding="utf-8")
+        self.assertRegex(
+            css,
+            r"\.reto-field--ancho[^{]*\{[^}]*grid-column:\s*1\s*/\s*-1",
+            "la clase --ancho no tiene regla de fila entera",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

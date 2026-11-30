@@ -96,9 +96,9 @@ Cada reto incluye el nombre del autor (o alias) y una descripción. Si quieres p
 ¿Tienes una idea para un reto? Rellena este formulario o abre un issue en GitHub.
 
 <form class="reto-form" novalidate>
-  <div class="reto-field">
+  <div class="reto-field reto-field--ancho">
     <label for="reto-titulo">Título del reto <span class="required">*</span></label>
-    <input type="text" id="reto-titulo" name="titulo" required placeholder="Ej: Generador de contraseñas seguras">
+    <input type="text" id="reto-titulo" name="titulo" required placeholder="Ej: Generador de contraseñas seguras, sin dependencias">
   </div>
 
   <div class="reto-field reto-field--desc">

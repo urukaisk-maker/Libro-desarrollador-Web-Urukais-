@@ -1,0 +1,160 @@
+name: Capturas · Sitio renderizado
+
+# Para qué existe esto: aquí no hay navegador. Las comprobaciones de CI pulsan
+# botones con jsdom, que no pinta nada, así que todo lo visual —la rejilla de
+# un formulario, el hueco de un select, la alineación de dos botones— no lo
+# mira nadie hasta que alguien abre la página y lo ve torcido. Un runner de
+# ubuntu-latest sí tiene Chrome: aquí se hacen capturas de verdad y se suben a
+# una rama aparte, `capturas`, desde donde se pueden mirar sin descargar nada.
+
+on:
+  push:
+    paths:
+      # Marcador: tocar este fichero lanza las capturas. Un workflow nuevo no
+      # aparece en `gh workflow list` hasta estar en la rama por defecto, así
+      # que `workflow_dispatch` no sirve desde una rama de trabajo.
+      - '.capturas-disparo'
+  workflow_dispatch:
+    inputs:
+      origen:
+        description: 'URL base del sitio a capturar'
+        required: false
+        default: 'https://libro.urukais.com/'
+        type: string
+      rutas:
+        description: 'Rutas separadas por espacio'
+        required: false
+        default: '/ /retos-comunidad/ /hall-of-fame/ /proyectos-lectores/ /capitulos/33-edge-computing/'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: capturas
+  cancel-in-progress: true
+
+jobs:
+  capturar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # Chrome ya viene en el runner; puppeteer-core sólo lo maneja y así no
+      # se descargan 150 MB de navegador propio.
+      - name: Instalar puppeteer-core
+        run: npm install --no-audit --no-fund puppeteer-core@23
+
+      - name: Localizar Chrome
+        id: chrome
+        run: |
+          for ruta in \
+            /usr/bin/google-chrome-stable \
+            /usr/bin/google-chrome \
+            /opt/google/chrome/chrome \
+            /usr/bin/chromium-browser \
+            /usr/bin/chromium; do
+            if [ -x "$ruta" ]; then
+              echo "ruta=$ruta" >> "$GITHUB_OUTPUT"
+              echo "Chrome: $ruta"
+              exit 0
+            fi
+          done
+          echo "No se encontró Chrome en el runner" >&2
+          exit 1
+
+      # OJO: el libro NO se captura desde libro.urukais.com. Esa es producción,
+      # y aquí se está trabajando en una rama: las capturas enseñarían una
+      # versión vieja y uno creería que su arreglo no funciona. Se construye y
+      # se sirve desde la propia rama.
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      # Si algo falla aquí, el log no se puede leer desde fuera (va por un host
+      # bloqueado). El error se escribe también en el resumen del run, que sí.
+      - name: Construir el sitio
+        run: |
+          set -o pipefail
+          pip install -r requirements.txt 2>&1 | tail -5
+          mkdocs build --strict > /tmp/build.log 2>&1 || {
+            # Las anotaciones del check run sí se leen desde fuera.
+            tail -6 /tmp/build.log | sed 's/^/error::/'
+            cp /tmp/build.log /tmp/build-final.log
+          }
+          tail -20 /tmp/build.log
+          estado=${PIPESTATUS[0]:-0}
+          if [ ! -f site/index.html ]; then estado=1; fi
+          {
+            echo "### Construcción del sitio"
+            echo '```'
+            tail -40 /tmp/build.log 2>/dev/null || echo "sin log"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$estado"
+
+      - name: Servir libro y portada
+        run: |
+          python3 -m http.server 8010 --bind 127.0.0.1 --directory site &
+          ( cd deploy/urukais.com && python3 -m http.server 8011 --bind 127.0.0.1 ) &
+          for puerto in 8010 8011; do
+            for i in $(seq 1 40); do
+              curl -sf -o /dev/null "http://127.0.0.1:$puerto/" && break || sleep 0.5
+            done
+          done
+          echo "sitio en 8010, portada en 8011"
+
+      # Ojo: con el disparo por `push` los `inputs` llegan vacíos. Los valores
+      # por defecto tienen que estar aquí, no en el `default` del input.
+      - name: Capturar el libro
+        env:
+          # Sin `inputs` en el disparo por push: el valor por defecto va aquí.
+          ORIGEN: ${{ inputs.origen || 'http://127.0.0.1:8010/' }}
+          RUTAS: ${{ inputs.rutas || '/ /retos-comunidad/ /hall-of-fame/ /proyectos-lectores/ /capitulos/33-edge-computing/' }}
+          CHROME: ${{ steps.chrome.outputs.ruta }}
+          PREFIJO: libro
+        run: node scripts/capturar.mjs
+
+      - name: Capturar la portada de urukais.com
+        env:
+          ORIGEN: 'http://127.0.0.1:8011/'
+          RUTAS: '/'
+          CHROME: ${{ steps.chrome.outputs.ruta }}
+          PREFIJO: urukais-com
+        run: node scripts/capturar.mjs
+
+      # Los PNG se devuelven como un commit en la propia rama de trabajo: es la
+      # única a la que esta sesión puede publicar. Son un medio para mirar el
+      # sitio, no un entregable, así que se borran en cuanto se han visto.
+      # No hace falta cambiar de rama: checkout ya dejó la correcta.
+      - name: Publicar los PNG en esta misma rama
+        run: |
+          set -e
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ls -la .capturas
+          git add -f .capturas
+          if git diff --cached --quiet; then
+            echo "sin cambios que publicar"
+          else
+            git commit --quiet -m "capturas: PNG del sitio renderizado ($(date -u +%Y-%m-%dT%H:%MZ))"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Guardar como artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: .capturas/
+          retention-days: 7
+          if-no-files-found: warn
