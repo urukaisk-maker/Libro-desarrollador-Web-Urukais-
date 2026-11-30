@@ -86,7 +86,12 @@ jobs:
         run: |
           set -o pipefail
           pip install -r requirements.txt 2>&1 | tail -5
-          mkdocs build --strict 2>&1 | tee /tmp/build.log | tail -30
+          mkdocs build --strict > /tmp/build.log 2>&1 || {
+            # Las anotaciones del check run sí se leen desde fuera.
+            tail -6 /tmp/build.log | sed 's/^/error::/'
+            cp /tmp/build.log /tmp/build-final.log
+          }
+          tail -20 /tmp/build.log
           estado=${PIPESTATUS[0]:-0}
           if [ ! -f site/index.html ]; then estado=1; fi
           {
