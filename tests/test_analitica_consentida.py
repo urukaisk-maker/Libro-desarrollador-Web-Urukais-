@@ -78,9 +78,27 @@ class Comportamiento(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
+        import os
+
         cls.node = shutil.which("node")
         if not cls.node or not (SITE / "index.html").exists():
             raise unittest.SkipTest("hace falta node y un site/ construido")
+
+        # jsdom no se instala hasta más tarde en CI (npm install va después de
+        # los tests de Python). Sin él, esto se salta: un test que falla por el
+        # entorno es peor que uno que no corre.
+        cls.jsdom_path = str(RAIZ / "node_modules" / "jsdom")
+        entorno = dict(os.environ)
+        if (RAIZ / "node_modules" / "jsdom").is_dir():
+            entorno["JSDOM_PATH"] = cls.jsdom_path
+        sonda = subprocess.run(
+            [cls.node, "-e", "require(process.env.JSDOM_PATH || 'jsdom')"],
+            capture_output=True, text=True, timeout=30, env=entorno, cwd=RAIZ,
+        )
+        if sonda.returncode != 0:
+            raise unittest.SkipTest(
+                "jsdom no disponible todavía (npm install corre después en CI)"
+            )
 
     def ejecuta(self, eleccion: str | None) -> dict:
         """Devuelve cuántos scripts de Google hay, si el aviso se ve, etc."""
@@ -123,7 +141,7 @@ console.log(JSON.stringify(salida));
         entorno = dict(os.environ)
         # jsdom puede estar en node_modules (CI) o suelto vía NODE_PATH (aquí).
         if (RAIZ / "node_modules" / "jsdom").is_dir():
-            entorno["JSDOM_PATH"] = str(RAIZ / "node_modules" / "jsdom")
+            entorno["JSDOM_PATH"] = self.jsdom_path
         proceso = subprocess.run(
             [self.node, "-e", programa, str(SITE / "index.html"), str(SCRIPT),
              eleccion or "ninguna", self.accion or ""],
