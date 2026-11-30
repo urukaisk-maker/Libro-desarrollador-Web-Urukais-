@@ -327,7 +327,7 @@ console.log("Servidor en " + url);
 <p><strong>1.</strong> ¿Qué ventaja principal tiene GraphQL sobre REST?</p>
 <button class="quiz-option" data-opt="a">A) Es más rápido</button>
 <button class="quiz-option" data-opt="b" data-correct="true">B) El cliente pide solo los datos que necesita</button>
-<button class="quiz-option" data-opt="c">C">Usa menos servidores</button>
+<button class="quiz-option" data-opt="c">C) Usa menos servidores</button>
 </div>
 <div class="quiz-question">
 <p><strong>2.</strong> ¿Qué operación se usa para modificar datos?</p>

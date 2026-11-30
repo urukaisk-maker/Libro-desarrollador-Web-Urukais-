@@ -265,7 +265,7 @@ dist
 <div class="quiz-question">
 <p><strong>2.</strong> ¿Qué ventaja tiene el multi-stage build?</p>
 <button class="quiz-option" data-opt="a" data-correct="true">A) Imagen final mucho más pequeña</button>
-<button class="quiz-option" data-opt="b">B">Más velocidad de build</button>
+<button class="quiz-option" data-opt="b">B) Más velocidad de build</button>
 <button class="quiz-option" data-opt="c">C) Más seguridad</button>
 </div>
 <div class="quiz-question">

@@ -275,9 +275,9 @@ Con estas pautas, tu Edge Function será más robusta, segura y fácil de manten
 <div class="quiz" data-quiz="capitulo-33">
 <div class="quiz-question">
 <p><strong>1.</strong> ¿Qué diferencia hay entre CDN y Edge Function?</p>
-<button class="quiz-option" data-opt="a">A) Ninguna</button>
-<button class="quiz-option" data-opt="b" data-correct="true">B) CDN sirve archivos, Edge ejecuta código</button>
-<button class="quiz-option" data-opt="c">C) Edge solo sirve imágenes</button>
+<button class="quiz-option" data-opt="a">A) La CDN ejecuta código y la Edge Function solo cachea</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) La CDN sirve archivos; la Edge Function ejecuta código cerca del usuario</button>
+<button class="quiz-option" data-opt="c">C) La Edge Function sirve imágenes y la CDN solo sirve texto</button>
 </div>
 <div class="quiz-question">
 <p><strong>2.</strong> ¿Por qué Cloudflare Workers es rápido?</p>

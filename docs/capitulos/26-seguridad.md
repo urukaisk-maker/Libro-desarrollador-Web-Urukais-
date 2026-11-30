@@ -229,7 +229,7 @@ npm audit fix
 </div>
 <div class="quiz-question">
 <p><strong>2.</strong> ¿Qué propiedad de cookie evita CSRF?</p>
-<button class="quiz-option" data-opt="a">A">HttpOnly</button>
+<button class="quiz-option" data-opt="a">A) HttpOnly</button>
 <button class="quiz-option" data-opt="b" data-correct="true">B) SameSite=Strict</button>
 <button class="quiz-option" data-opt="c">C) Secure</button>
 </div>

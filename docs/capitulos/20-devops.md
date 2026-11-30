@@ -250,8 +250,8 @@ git push origin v1.0.0
 </div>
 <div class="quiz-question">
 <p><strong>3.</strong> ¿Qué hace Docker?</p>
-<button class="quiz-option" data-opt="a">A) Minifica el código</button>
-<button class="quiz-option" data-opt="b">B) Ejecuta tests</button>
+<button class="quiz-option" data-opt="a">A) Minifica el código y lo comprime antes de servirlo</button>
+<button class="quiz-option" data-opt="b">B) Ejecuta los tests en cada despliegue automáticamente</button>
 <button class="quiz-option" data-opt="c" data-correct="true">C) Empaqueta la app y sus dependencias en un contenedor</button>
 </div>
 </div>

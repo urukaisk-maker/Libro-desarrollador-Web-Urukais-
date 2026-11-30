@@ -225,7 +225,7 @@ npm audit fix
 <p><strong>3.</strong> ¿Dónde NO debes guardar secretos?</p>
 <button class="quiz-option" data-opt="a">A) En variables de entorno</button>
 <button class="quiz-option" data-opt="b">B) En un secrets manager</button>
-<button class="quiz-option" data-opt="c" data-correct="true">C">En el código del frontend</button>
+<button class="quiz-option" data-opt="c" data-correct="true">C) En el código del frontend</button>
 </div>
 </div>
 

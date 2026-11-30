@@ -187,9 +187,9 @@ npx asc modulo.ts -o modulo.wasm
 <div class="quiz" data-quiz="capitulo-27">
 <div class="quiz-question">
 <p><strong>1.</strong> ¿Qué es WebAssembly?</p>
-<button class="quiz-option" data-opt="a">A) Un framework de JavaScript</button>
-<button class="quiz-option" data-opt="b" data-correct="true">B">Un formato binario para ejecutar otros lenguajes en el navegador</button>
-<button class="quiz-option" data-opt="c">C) Una base de datos</button>
+<button class="quiz-option" data-opt="a">A) Un framework de JavaScript para aplicaciones rápidas</button>
+<button class="quiz-option" data-opt="b" data-correct="true">B) Un formato binario para ejecutar otros lenguajes en el navegador</button>
+<button class="quiz-option" data-opt="c">C) Una base de datos que se ejecuta dentro del navegador</button>
 </div>
 <div class="quiz-question">
 <p><strong>2.</strong> ¿Qué lenguaje se usa más con Wasm?</p>

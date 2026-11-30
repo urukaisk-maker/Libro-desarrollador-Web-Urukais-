@@ -314,9 +314,9 @@ const interval = setInterval(() => {
 <div class="quiz" data-quiz="capitulo-23">
 <div class="quiz-question">
 <p><strong>1.</strong> ¿Qué diferencia principal hay entre HTTP y WebSocket?</p>
-<button class="quiz-option" data-opt="a">A) WebSocket es más lento</button>
+<button class="quiz-option" data-opt="a">A) WebSocket es más lento porque mantiene el canal siempre ocupado</button>
 <button class="quiz-option" data-opt="b" data-correct="true">B) WebSocket mantiene la conexión abierta y es bidireccional</button>
-<button class="quiz-option" data-opt="c">C) HTTP es más moderno</button>
+<button class="quiz-option" data-opt="c">C) HTTP es más moderno porque permite enviar mensajes en ambos sentidos</button>
 </div>
 <div class="quiz-question">
 <p><strong>2.</strong> ¿Qué protocolo es seguro para WebSockets?</p>
