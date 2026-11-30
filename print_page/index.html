@@ -6777,60 +6777,26 @@
 <h3 id="changelog-anadido">🆕 Añadido<a class="headerlink" href="#changelog-anadido" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Comprobaciones de navegador (<code>npm run verifica</code>)</strong>: suite en Node con jsdom que carga el <code>site/</code> construido, ejecuta los scripts del sitio y <strong>pulsa los botones</strong>. Los tests de Python leen el HTML y no ven nada de esto: 82 botones de «Copiar enlace» sin un solo listener y la respuesta del quiz escrita en el HTML pasaron por ahí sin que nadie chistara. Comprueba cuatro cosas: que copiar copia y lo confirma, que el quiz arranca al primer clic y no revela la respuesta, que la galería filtra, y que ningún <code>data-*</code> del proyecto se queda sin quien lo lea (registro cerrado: un gancho nuevo sin declarar hace fallar la suite). Corre en CI después de construir.</li>
-<li><strong>Estilos de la galería de proyectos de lectores</strong>: <code>proyectos-lectores.md</code> se escribió entera en HTML dentro de un <code>.md</code> y nunca tuvo CSS. Las seis tarjetas salían como bloques de texto pegados y el formulario de envío como campos sueltos a ancho completo. Ahora hay rejilla, tarjetas con borde y sombra, etiquetas de tecnología y formulario en una columna decente.</li>
-</ul>
-<h3 id="changelog-seguridad">🔒 Seguridad<a class="headerlink" href="#changelog-seguridad" title="Permanent link">¶</a></h3>
-<ul>
 <li>
-<p><strong>Google Analytics ya pide permiso</strong>: <code>mkdocs.yml</code> declaraba <code>analytics.provider: google</code>, y Material incrustaba el snippet de gtag.js en las 126 páginas. Las cookies <code>_ga</code> se instalaban al abrir cualquier página, antes de que el aviso se leyera. El aviso, además, tenía un solo botón —«Entendido»—: pedía permiso para algo ya hecho y no permitía decir que no.</p>
-<p>Ahora el proveedor es <code>custom</code>, con una plantilla propia vacía a propósito para que Material no emita nada, y <code>analitica-consentida.js</code> carga Google <strong>solo tras pulsar «Aceptar»</strong>. «Rechazar» pesa lo mismo, está al lado, y deja el sitio sin una sola cookie de terceros. El identificador sigue viviendo únicamente en <code>mkdocs.yml</code> y viaja al script en un <code>&lt;meta&gt;</code>. La elección se guarda y se puede cambiar desde el botón «Cookies» del pie.</p>
-<p>Once pruebas nuevas: cinco ejecutan el script con jsdom (sin elección, rechazando, aceptando y en las dos visitas siguientes) y una las seis comprobaciones del arnés de navegador. Comprobado por sabotaje: devolver el proveedor a <code>google</code> vuelve a meter GA en 40 páginas y los tests se ponen rojos.</p>
+<p><strong>Estilos de la galería de proyectos de lectores</strong>: <code>proyectos-lectores.md</code> se escribió entera en HTML dentro de un <code>.md</code> y nunca tuvo CSS. Las seis tarjetas salían como bloques de texto pegados y el formulario de envío como campos sueltos a ancho completo. Ahora hay rejilla, tarjetas con borde y sombra, etiquetas de tecnología y formulario en una columna decente.</p>
 </li>
-</ul>
-<h3 id="changelog-anadido_1">🆕 Añadido<a class="headerlink" href="#changelog-anadido_1" title="Permanent link">¶</a></h3>
-<ul>
-<li><strong><code>scripts/estado-dominio.py</code></strong>: cuenta en un vistazo si el dominio caduca, si el correo tiene SPF, DKIM y DMARC, si <code>libro.</code> apunta a GitHub Pages y si <code>urukais.com</code> ya sirve la portada o sigue la página de cortesía de OVH. Sin dependencias. Enseñó un caso que a mano parecía una mentira: OVH ya tiene el dominio pagado hasta 2027 (<code>registrar expiration</code>) mientras el registro raíz aún dice 2026. Las dos cosas son ciertas. Distingue «el registro no existe» de «no se pudo preguntar»: sin conexión no acusa a nadie.</li>
-</ul>
-<h3 id="changelog-corregido">🐛 Corregido<a class="headerlink" href="#changelog-corregido" title="Permanent link">¶</a></h3>
-<ul>
-<li><strong>Los filtros de la galería de proyectos no hacían nada</strong>: siete botones «Filtrar por nivel» sin script ni CSS que los atendiera. Se pulsaban y la página se quedaba igual. Ahora <code>filtros-proyectos.js</code> lee el nivel del texto de cada tarjeta (no hay dato duplicado que mantener), esconde el resto, marca el botón activo con <code>aria-pressed</code> y anuncia cuántos proyectos quedan.</li>
-<li><strong>Fecha de última revisión real en las 125 páginas</strong>: <code>mkdocs-git-revision-date-localized-plugin</code> la saca del último commit de cada fichero y muestra «Última actualización» y «Creado» al pie. <code>ci.yml</code> y <code>qa-pr.yml</code> pasan a <code>fetch-depth: 0</code> para que el plugin vea el historial completo; sin eso pondría la fecha del build en todas.</li>
-<li><code>enable_git_follow</code>: si un fichero se movió de sitio, la fecha de creación sigue el renombrado. Por eso un capítulo puede decir «creado en octubre» y tener commits de hoy: se creó en octubre.</li>
-<li>La antigua regla <code>capitulo/fecha</code> pedía un <code>## Última revisión</code> escrito a mano en cada capítulo. Ahora comprueba que el plugin esté configurado, y el <code>qa</code> avisa <strong>una sola vez</strong> si el clon es superficial (<code>fechas/historial</code>) en lugar de 38 veces.</li>
-</ul>
-<h3 id="changelog-corregido_1">🐛 Corregido<a class="headerlink" href="#changelog-corregido_1" title="Permanent link">¶</a></h3>
-<ul>
-<li><strong>Quizzes desordenados en 15 capítulos</strong>: el widget interactivo y el bloque de preguntas desplegables estaban en el orden que salió ese día, con tres títulos distintos para lo mismo (<code>Quiz</code>, <code>Quiz de repaso</code>, <code>Pon a prueba tus conocimientos</code>). Ahora todos siguen el mismo patrón: widget primero como <em>Pon a prueba tus conocimientos</em>, desplegable después como <em>Quiz de repaso</em>, y antes del resumen. <strong>No se ha perdido ninguna pregunta</strong>: el desplegable aportaba 34 que el widget no tenía.</li>
-<li><strong>Capítulo 17</strong>: su quiz estaba pegado al párrafo anterior, sin encabezado ni separación.</li>
-<li><strong>Capítulo 16</strong>: dos secciones de «Cobertura de tests» con el mismo comando. Los umbrales por tipo de proyecto del segundo bloque se han movido al primero y la repetición se ha eliminado.</li>
-<li><strong>Capítulo 32</strong>: dos secciones de «Errores comunes» que repetían 4 de 5 errores. El ejemplo TypeScript (lo único propio del segundo bloque) se conserva dentro del bloque que queda.</li>
-<li>Nueva regla del <code>qa</code>: <code>capitulo/quizzes</code> comprueba orden, títulos y que el quiz vaya antes del resumen. Validada rompiendo un capítulo a propósito.</li>
-</ul>
-<h3 id="changelog-anadido_2">🆕 Añadido<a class="headerlink" href="#changelog-anadido_2" title="Permanent link">¶</a></h3>
-<ul>
-<li><strong>Datos estructurados schema.org</strong>: <code>WebSite</code>, <code>Person</code> y <code>Book</code> en todas las páginas, más <code>BreadcrumbList</code> en las que tienen navegación. Valores tomados de <code>mkdocs.yml</code>, no escritos a mano. Antes el sitio no decía en ninguna parte «esto es un libro»: Google lo trataba como una web cualquiera. Dos tests nuevos: que el JSON-LD sea parseable en las 125 páginas y que la portada declare el libro.</li>
+<li>
+<p><strong><code>scripts/estado-dominio.py</code></strong>: cuenta en un vistazo si el dominio caduca, si el correo tiene SPF, DKIM y DMARC, si <code>libro.</code> apunta a GitHub Pages y si <code>urukais.com</code> ya sirve la portada o sigue la página de cortesía de OVH. Sin dependencias. Enseñó un caso que a mano parecía una mentira: OVH ya tiene el dominio pagado hasta 2027 (<code>registrar expiration</code>) mientras el registro raíz aún dice 2026. Las dos cosas son ciertas. Distingue «el registro no existe» de «no se pudo preguntar»: sin conexión no acusa a nadie.</p>
+</li>
+<li>
+<p><strong>Datos estructurados schema.org</strong>: <code>WebSite</code>, <code>Person</code> y <code>Book</code> en todas las páginas, más <code>BreadcrumbList</code> en las que tienen navegación. Valores tomados de <code>mkdocs.yml</code>, no escritos a mano. Antes el sitio no decía en ninguna parte «esto es un libro»: Google lo trataba como una web cualquiera. Dos tests nuevos: que el JSON-LD sea parseable en las 125 páginas y que la portada declare el libro.</p>
+</li>
 <li><strong>Quince diagramas nuevos</strong> en los capítulos que explican un concepto de flujo o arquitectura: el viaje de una petición (08), el event loop (12), la pirámide de tests (16), feature-first frente a layer-first (18), una petición full-stack (19), del commit a producción (20), el ciclo de vida de un web component (21), PWA sin red (22), WebSocket frente a polling (23), dónde se corta cada ataque (26), las etapas de Docker (34), GraphQL sin N+1 (35), host y remoto (36), RAG (37) y capas de defensa (38). De 29 capítulos sin diagrama se pasa a 14: los 15 que lo necesitaban ya lo tienen. Los 32 del sitio validados con <code>mermaid.parse</code> —el parser real—, no solo compilados: <code>mkdocs build</code> no detecta un diagrama roto.</li>
 <li><strong>Resumen final en los 38 capítulos</strong>: cada uno cierra con «Lo que te llevas» (tres puntos concretos, sacados de lo que el propio capítulo promete enseñar) y un aviso «Si solo te llevas una idea». Era la última deuda de contenido: los 38 capítulos acababan en los botones de compartir.</li>
 <li><strong>Ocho ejercicios resueltos nuevos (31–38)</strong>: Testing E2E con Playwright y Page Object, Server Components con el filtro en la URL, middleware edge con <code>Vary</code> y plan B, Dockerfile multi-stage de 28 MB con healthcheck, GraphQL con DataLoader contra el N+1, micro-frontends que sobreviven a la caída del remoto, RAG con salida estructurada y CSP con nonce más SSRF con lista blanca. Con objetivo, solución comentada, conceptos clave, retos extra y errores frecuentes, como los 30 anteriores.</li>
 <li><strong>Ejercicio 33 estaba vacío</strong>: tenía el encabezado <code>## 🧪 Ejercicio práctico</code> y nada debajo. Ahora tiene enunciado, pista y solución.</li>
 <li>Los ocho capítulos de la última tanda enlazan su ejercicio resuelto desde el propio capítulo.</li>
-<li><code>mkdocs.yml</code>: bloque «Ejercicios (31–38)» en el menú y contador del sitio actualizado a 38 en índice, FAQ, roadmap, certificado y contribuir.</li>
-</ul>
-<h3 id="changelog-corregido_2">🐛 Corregido<a class="headerlink" href="#changelog-corregido_2" title="Permanent link">¶</a></h3>
-<ul>
-<li><strong>Código generador pegado en 5 páginas</strong> (Retos, Diagramas, Entrevistas, Hall of Fame y Retos de la comunidad): al final de cada fichero quedó el script de Python que las generó (<code>open('docs/...').write(contenido)</code>), y se publicaba como texto en la web.</li>
-<li><strong>Página imprimible rota</strong>: <code>mkdocs-print-site-plugin</code> no resuelve los enlaces "¶" ni los botones de Material. Sus 114 anclas apuntaban a IDs inexistentes y además generaba 1 etiqueta corrupta (<code>&lt;h2 iapendientes-...&gt;</code>), porque su función <code>update_anchor_ids()</code> sustituye el ID dentro de <code>id=</code> cuando el ID tiene una sola letra. Nuevo hook <code>hooks/print_page_anclas.py</code> que repara los IDs y reescribe 114 anclas + 47 enlaces a páginas. Verificado: 0 anclas rotas en las 1.612 de la página imprimible.</li>
-<li><strong>Glosario</strong>: el índice A–Z no funcionaba en la página imprimible (los IDs de una sola letra se perdían). Ahora las 26 letras llevan ID explícito (<code>## A {#a}</code>).</li>
-<li><strong>Cinco páginas con un bloque de código sin cerrar</strong> (<code>introduccion.md</code>, <code>roadmap.md</code>, <code>contribuir.md</code>, <code>capitulos/07-git.md</code>, <code>capitulos/17-rendimiento.md</code>): Markdown no avisa, así que todo lo que venía detrás se publicaba como texto dentro del bloque. Se perdían el diagrama de niveles, el gantt del roadmap, la plantilla de issue y los quizzes de los capítulos 7 y 17, entre otras cosas. El del capítulo 7 venía además de una plantilla de PR cortada a medias (<code>Añá</code>).</li>
-<li><strong>Tests de Markdown</strong> (<code>tests/test_links.py</code>): detectan bloques sin cerrar en <code>docs/</code> y fences publicados como texto en <code>site/</code>. Distinguen el largo del fence (cuatro backticks anidan bloques de tres) y saltan las admoniciones indentadas; una mención dentro de <code>&lt;code&gt;```js&lt;/code&gt;</code> es contenido legítimo.</li>
-<li><strong>Enlaces muertos a <code>#</code></strong>: 12 tarjetas de <em>Proyectos de lectores</em>, los botones <em>Reservar plaza</em> / <em>Enviar pregunta</em> de la Agenda y los enlaces de calendario. Ahora apuntan a secciones reales o a un issue de GitHub.</li>
-<li><strong>Enlaces a <code>ejemplo.html</code></strong> desde <em>Ejemplos</em>: en modo <code>navigation.instant</code> de Material abrían el HTML en la propia pestaña perdiendo el sitio. Ahora abren en pestaña nueva.</li>
-<li><strong>Hook <code>glightbox_defer.py</code></strong> existía pero no estaba registrado en <code>mkdocs.yml</code>: el script de GLightbox se cargaba bloqueando el parseo. Registrado (defer en 114 páginas).</li>
-<li><code>mkdocs-static-i18n</code> figuraba en <code>requirements.txt</code> pero no se usaba (0 referencias en la configuración). Eliminada.</li>
-</ul>
-<h3 id="changelog-anadido_3">🆕 Añadido<a class="headerlink" href="#changelog-anadido_3" title="Permanent link">¶</a></h3>
-<ul>
-<li>Tests nuevos: anclas rotas, etiquetas corruptas en la página imprimible y código Python pegado en las páginas.</li>
+<li>
+<p><code>mkdocs.yml</code>: bloque «Ejercicios (31–38)» en el menú y contador del sitio actualizado a 38 en índice, FAQ, roadmap, certificado y contribuir.</p>
+</li>
+<li>
+<p>Tests nuevos: anclas rotas, etiquetas corruptas en la página imprimible y código Python pegado en las páginas.</p>
+</li>
 <li><code>beautifulsoup4</code> declarado explícitamente en <code>requirements.txt</code> (antes era dependencia transitiva).</li>
 <li><strong>Orquestador de agentes</strong> (<code>scripts/orquestador.py</code>): lanza en paralelo cinco auditores en Python —<code>qa</code>, <code>seo</code>, <code>seguridad</code>, <code>practica</code> y <code>analista</code>— sin claves de API ni conexión. Solo <code>qa</code> puede bloquear un PR. Nuevo workflow <code>Agentes · Auditoría de contenido</code> que publica el informe como comentario en cada Pull Request.</li>
 <li><strong>Contratos de contenido</strong> (<code>scripts/agentes/contratos.py</code>): lo mínimo que debe cumplir un capítulo (descripción, objetivos, práctica, lenguaje en el código) y un ejercicio (plantilla de cinco secciones). Las reglas son datos, no código escondido.</li>
@@ -6842,19 +6808,55 @@
 <li><strong>Botón «✨ Explícame» desactivado</strong> en los 38 capítulos: usaba el mismo proxy muerto y solo producía «Error: Failed to fetch» en cada bloque de código. Queda desactivado con una nota de cómo reactivarlo.</li>
 <li><strong>Rutas de aprendizaje</strong> (<a href="#rutas"><code>rutas.md</code></a>): cuatro itinerarios con prerrequisitos, tiempo real, capítulos, entregable y criterios de «lo has conseguido». Portada y capítulo 01 apuntan ya a la ruta de 30 días en lugar de al capítulo suelto.</li>
 <li><strong>Póster promocional</strong> (<code>assets/poster-libro.png</code>): imagen de 1080 × 1350 con la portada, las cifras y un QR al sitio, pensada para enviar por WhatsApp o imprimir. Se regenera con <code>scripts/poster/generar_poster.py</code>.</li>
-<li><strong>Página imprimible ampliada</strong>: la presentación pasa a ser una página del sitio (<code>presentacion.html</code>) en vez de un fichero huérfano en la raíz.</li>
-</ul>
-<h3 id="changelog-cambiado">🔧 Cambiado<a class="headerlink" href="#changelog-cambiado" title="Permanent link">¶</a></h3>
-<ul>
-<li><strong>Navegación de capítulos</strong>: 10 capítulos (01, 02, 05, 09, 10, 13, 30, 31, 32, 33) terminaban en los botones de compartir, sin enlace al siguiente. Ahora todos cierran con «Siguiente paso».</li>
-<li><strong>Roadmap</strong>: la primera línea pendiente (rutas guiadas) pasa a completada.</li>
-<li><strong>Roadmap</strong> con el estado real medido por los agentes: 8 capítulos sin ejercicio, 38 sin resumen, 29 sin diagrama.</li>
-<li><strong>Presentación</strong> (<code>docs/presentacion.html</code>): corregido el móvil (la diapositiva de los 7 niveles no cabía y el pie tapaba el último), datos actualizados a v1.1.0 y 33 diagramas, y el MP3 se carga de forma perezosa para no generar un 404 en cada visita.</li>
+<li>
+<p><strong>Página imprimible ampliada</strong>: la presentación pasa a ser una página del sitio (<code>presentacion.html</code>) en vez de un fichero huérfano en la raíz.</p>
+</li>
+<li>
+<p>Test <code>tests/test_links.py</code>: falla si queda cualquier enlace interno roto o escapado sin reparar en el sitio generado.</p>
+</li>
+<li>CI: comprobación de escapado, tests de humo y artefacto con el sitio construido.</li>
 </ul>
 <hr/>
-<h3 id="changelog-corregido_3">🐛 Corregido<a class="headerlink" href="#changelog-corregido_3" title="Permanent link">¶</a></h3>
+<h3 id="changelog-corregido">🐛 Corregido<a class="headerlink" href="#changelog-corregido" title="Permanent link">¶</a></h3>
 <ul>
-<li><strong>Doble escapado en 54 ficheros de <code>docs/</code></strong>: se colaron barras invertidas delante de comillas dobles, backticks y apóstrofos (restos de pasar los ficheros por una cadena JSON). Rompían las tablas del capítulo 07, los avisos (<code>!!! quote/tip</code>) de Retos, Hall of Fame, Entrevistas y Diagramas, todos los bloques de código de los 30 ejercicios, y dejaban el HTML de las tarjetas en crudo sin renderizar. Nuevo script <code>scripts/corregir-escapado.py</code> (con modo <code>--check</code> para CI) y nuevo test que lo vigila.</li>
+<li>
+<p><strong>Tres formularios enviaban a un 404</strong>: los de <em>Proyectos de lectores</em>, <em>Hall of Fame</em> y <em>Retos de la comunidad</em> llevaban <code>action="https://formspree.io/f/TU_FORM_ID"</code>, el identificador de ejemplo de Formspree, sin sustituir nunca. Al pulsar «Enviar» el navegador salía del sitio y aterrizaba en un 404: quien se molestaba en rellenar perdía lo escrito. Y contradecían la política de privacidad del propio libro, que promete que no hay servidores de terceros.</p>
+<p>Ahora hacen lo mismo que el formulario de contacto, que sí funcionaba: <code>colaborar.js</code> valida los obligatorios (marca y enfoca el primero que falta) y ofrece <strong>dos salidas reales</strong> —tu gestor de correo o un issue prerrellenado en GitHub—. Sin <code>action</code>, sin terceros, sin perder nada. Los dos formularios que nunca tuvieron estilos ya los tienen.</p>
+<p>Ocho pruebas: una de ellas busca marcadores de posición (<code>TU_</code>, <code>XXXX</code>, <code>example.com</code>) en cualquier <code>action</code> del libro, para que no vuelva a colarse uno. Comprobado por sabotaje: devolver el <code>action</code> roto pone tres tests en rojo.</p>
+</li>
+<li>
+<p><strong>Los filtros de la galería de proyectos no hacían nada</strong>: siete botones «Filtrar por nivel» sin script ni CSS que los atendiera. Se pulsaban y la página se quedaba igual. Ahora <code>filtros-proyectos.js</code> lee el nivel del texto de cada tarjeta (no hay dato duplicado que mantener), esconde el resto, marca el botón activo con <code>aria-pressed</code> y anuncia cuántos proyectos quedan.</p>
+</li>
+<li><strong>Fecha de última revisión real en las 125 páginas</strong>: <code>mkdocs-git-revision-date-localized-plugin</code> la saca del último commit de cada fichero y muestra «Última actualización» y «Creado» al pie. <code>ci.yml</code> y <code>qa-pr.yml</code> pasan a <code>fetch-depth: 0</code> para que el plugin vea el historial completo; sin eso pondría la fecha del build en todas.</li>
+<li><code>enable_git_follow</code>: si un fichero se movió de sitio, la fecha de creación sigue el renombrado. Por eso un capítulo puede decir «creado en octubre» y tener commits de hoy: se creó en octubre.</li>
+<li>
+<p>La antigua regla <code>capitulo/fecha</code> pedía un <code>## Última revisión</code> escrito a mano en cada capítulo. Ahora comprueba que el plugin esté configurado, y el <code>qa</code> avisa <strong>una sola vez</strong> si el clon es superficial (<code>fechas/historial</code>) en lugar de 38 veces.</p>
+</li>
+<li>
+<p><strong>Quizzes desordenados en 15 capítulos</strong>: el widget interactivo y el bloque de preguntas desplegables estaban en el orden que salió ese día, con tres títulos distintos para lo mismo (<code>Quiz</code>, <code>Quiz de repaso</code>, <code>Pon a prueba tus conocimientos</code>). Ahora todos siguen el mismo patrón: widget primero como <em>Pon a prueba tus conocimientos</em>, desplegable después como <em>Quiz de repaso</em>, y antes del resumen. <strong>No se ha perdido ninguna pregunta</strong>: el desplegable aportaba 34 que el widget no tenía.</p>
+</li>
+<li><strong>Capítulo 17</strong>: su quiz estaba pegado al párrafo anterior, sin encabezado ni separación.</li>
+<li><strong>Capítulo 16</strong>: dos secciones de «Cobertura de tests» con el mismo comando. Los umbrales por tipo de proyecto del segundo bloque se han movido al primero y la repetición se ha eliminado.</li>
+<li><strong>Capítulo 32</strong>: dos secciones de «Errores comunes» que repetían 4 de 5 errores. El ejemplo TypeScript (lo único propio del segundo bloque) se conserva dentro del bloque que queda.</li>
+<li>
+<p>Nueva regla del <code>qa</code>: <code>capitulo/quizzes</code> comprueba orden, títulos y que el quiz vaya antes del resumen. Validada rompiendo un capítulo a propósito.</p>
+</li>
+<li>
+<p><strong>Código generador pegado en 5 páginas</strong> (Retos, Diagramas, Entrevistas, Hall of Fame y Retos de la comunidad): al final de cada fichero quedó el script de Python que las generó (<code>open('docs/...').write(contenido)</code>), y se publicaba como texto en la web.</p>
+</li>
+<li><strong>Página imprimible rota</strong>: <code>mkdocs-print-site-plugin</code> no resuelve los enlaces "¶" ni los botones de Material. Sus 114 anclas apuntaban a IDs inexistentes y además generaba 1 etiqueta corrupta (<code>&lt;h2 iapendientes-...&gt;</code>), porque su función <code>update_anchor_ids()</code> sustituye el ID dentro de <code>id=</code> cuando el ID tiene una sola letra. Nuevo hook <code>hooks/print_page_anclas.py</code> que repara los IDs y reescribe 114 anclas + 47 enlaces a páginas. Verificado: 0 anclas rotas en las 1.612 de la página imprimible.</li>
+<li><strong>Glosario</strong>: el índice A–Z no funcionaba en la página imprimible (los IDs de una sola letra se perdían). Ahora las 26 letras llevan ID explícito (<code>## A {#a}</code>).</li>
+<li><strong>Cinco páginas con un bloque de código sin cerrar</strong> (<code>introduccion.md</code>, <code>roadmap.md</code>, <code>contribuir.md</code>, <code>capitulos/07-git.md</code>, <code>capitulos/17-rendimiento.md</code>): Markdown no avisa, así que todo lo que venía detrás se publicaba como texto dentro del bloque. Se perdían el diagrama de niveles, el gantt del roadmap, la plantilla de issue y los quizzes de los capítulos 7 y 17, entre otras cosas. El del capítulo 7 venía además de una plantilla de PR cortada a medias (<code>Añá</code>).</li>
+<li><strong>Tests de Markdown</strong> (<code>tests/test_links.py</code>): detectan bloques sin cerrar en <code>docs/</code> y fences publicados como texto en <code>site/</code>. Distinguen el largo del fence (cuatro backticks anidan bloques de tres) y saltan las admoniciones indentadas; una mención dentro de <code>&lt;code&gt;```js&lt;/code&gt;</code> es contenido legítimo.</li>
+<li><strong>Enlaces muertos a <code>#</code></strong>: 12 tarjetas de <em>Proyectos de lectores</em>, los botones <em>Reservar plaza</em> / <em>Enviar pregunta</em> de la Agenda y los enlaces de calendario. Ahora apuntan a secciones reales o a un issue de GitHub.</li>
+<li><strong>Enlaces a <code>ejemplo.html</code></strong> desde <em>Ejemplos</em>: en modo <code>navigation.instant</code> de Material abrían el HTML en la propia pestaña perdiendo el sitio. Ahora abren en pestaña nueva.</li>
+<li><strong>Hook <code>glightbox_defer.py</code></strong> existía pero no estaba registrado en <code>mkdocs.yml</code>: el script de GLightbox se cargaba bloqueando el parseo. Registrado (defer en 114 páginas).</li>
+<li>
+<p><code>mkdocs-static-i18n</code> figuraba en <code>requirements.txt</code> pero no se usaba (0 referencias en la configuración). Eliminada.</p>
+</li>
+<li>
+<p><strong>Doble escapado en 54 ficheros de <code>docs/</code></strong>: se colaron barras invertidas delante de comillas dobles, backticks y apóstrofos (restos de pasar los ficheros por una cadena JSON). Rompían las tablas del capítulo 07, los avisos (<code>!!! quote/tip</code>) de Retos, Hall of Fame, Entrevistas y Diagramas, todos los bloques de código de los 30 ejercicios, y dejaban el HTML de las tarjetas en crudo sin renderizar. Nuevo script <code>scripts/corregir-escapado.py</code> (con modo <code>--check</code> para CI) y nuevo test que lo vigila.</p>
+</li>
 <li><strong>Entidades HTML escapadas dentro de bloques de código</strong> (<code>&amp;lt;</code>, <code>&amp;gt;</code>) en los capítulos 14, 17, 21, 22, 26, 27 y 29: los ejemplos de HTML se veían como <code>&amp;lt;button&amp;gt;</code> en lugar de <code>&lt;button&gt;</code>.</li>
 <li><strong>Service Worker descuadrado</strong>: el hook copiaba <code>javascripts/service-worker.js</code> mientras el registro esperaba un SW con <code>navigator.serviceWorker.register</code>. Ahora <code>docs/sw.js</code> es la única fuente de verdad (verificado por test), usa rutas relativas (funciona en subdirectorios) y estrena estrategia <em>stale-while-revalidate</em> para assets.</li>
 <li><strong>Página 404 vacía</strong>: <code>overrides/404.html</code> era una plantilla Jinja que envolvía a <code>docs/404.md</code>, pero <code>404.html</code> es una <em>static template</em> del tema Material: se renderizaba la plantilla y se descartaba el Markdown, así que la 404 se publicaba con el título del sitio y sin contenido. Ahora el contenido vive en <code>overrides/404.html</code> con enlaces absolutos (funciona desde cualquier URL inexistente) y se ha eliminado el <code>docs/404.md</code> duplicado.</li>
@@ -6864,21 +6866,31 @@
 <li><strong>Iconos PWA</strong>: el manifest solo declaraba un SVG, así que la app no era instalable en Android/Chrome. Añadidos <code>icon-192.png</code>, <code>icon-512.png</code> (+ variante <code>maskable</code>), generados con <code>scripts/generar-iconos-pwa.py</code>.</li>
 <li><strong>Duplicados eliminados</strong>: scripts de <code>javascripts/</code> en la raíz del repo que eran copias divergentes y sin uso de los de <code>docs/javascripts/</code>.</li>
 </ul>
-<h3 id="changelog-anadido_4">🆕 Añadido<a class="headerlink" href="#changelog-anadido_4" title="Permanent link">¶</a></h3>
+<h3 id="changelog-seguridad">🔒 Seguridad<a class="headerlink" href="#changelog-seguridad" title="Permanent link">¶</a></h3>
 <ul>
-<li>Test <code>tests/test_links.py</code>: falla si queda cualquier enlace interno roto o escapado sin reparar en el sitio generado.</li>
-<li>CI: comprobación de escapado, tests de humo y artefacto con el sitio construido.</li>
+<li>
+<p><strong>Google Analytics ya pide permiso</strong>: <code>mkdocs.yml</code> declaraba <code>analytics.provider: google</code>, y Material incrustaba el snippet de gtag.js en las 126 páginas. Las cookies <code>_ga</code> se instalaban al abrir cualquier página, antes de que el aviso se leyera. El aviso, además, tenía un solo botón —«Entendido»—: pedía permiso para algo ya hecho y no permitía decir que no.</p>
+<p>Ahora el proveedor es <code>custom</code>, con una plantilla propia vacía a propósito para que Material no emita nada, y <code>analitica-consentida.js</code> carga Google <strong>solo tras pulsar «Aceptar»</strong>. «Rechazar» pesa lo mismo, está al lado, y deja el sitio sin una sola cookie de terceros. El identificador sigue viviendo únicamente en <code>mkdocs.yml</code> y viaja al script en un <code>&lt;meta&gt;</code>. La elección se guarda y se puede cambiar desde el botón «Cookies» del pie.</p>
+<p>Once pruebas nuevas: cinco ejecutan el script con jsdom (sin elección, rechazando, aceptando y en las dos visitas siguientes) y una las seis comprobaciones del arnés de navegador. Comprobado por sabotaje: devolver el proveedor a <code>google</code> vuelve a meter GA en 40 páginas y los tests se ponen rojos.</p>
+</li>
+</ul>
+<h3 id="changelog-cambiado">🔧 Cambiado<a class="headerlink" href="#changelog-cambiado" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Navegación de capítulos</strong>: 10 capítulos (01, 02, 05, 09, 10, 13, 30, 31, 32, 33) terminaban en los botones de compartir, sin enlace al siguiente. Ahora todos cierran con «Siguiente paso».</li>
+<li><strong>Roadmap</strong>: la primera línea pendiente (rutas guiadas) pasa a completada.</li>
+<li><strong>Roadmap</strong> con el estado real medido por los agentes: 8 capítulos sin ejercicio, 38 sin resumen, 29 sin diagrama.</li>
+<li><strong>Presentación</strong> (<code>docs/presentacion.html</code>): corregido el móvil (la diapositiva de los 7 niveles no cabía y el pie tapaba el último), datos actualizados a v1.1.0 y 33 diagramas, y el MP3 se carga de forma perezosa para no generar un 404 en cada visita.</li>
 </ul>
 <hr/>
 <h2 id="changelog-110-2026-11-27">[1.1.0] - 2026-11-27<a class="headerlink" href="#changelog-110-2026-11-27" title="Permanent link">¶</a></h2>
-<h3 id="changelog-anadido_5">🆕 Añadido<a class="headerlink" href="#changelog-anadido_5" title="Permanent link">¶</a></h3>
+<h3 id="changelog-anadido_1">🆕 Añadido<a class="headerlink" href="#changelog-anadido_1" title="Permanent link">¶</a></h3>
 <ul>
 <li>Sistema de 5 agentes IA locales (<code>.claude/agents/</code>) junto con <code>CLAUDE.md</code> y <code>AGENTS.md</code> para mantenimiento a 0 €/mes.</li>
 <li>Workflow de CI estricta en <code>.github/workflows/qa-pr.yml</code> (<code>mkdocs build --strict</code> obligatorio en cada Pull Request).</li>
 <li>Hoja de estilos <code>docs/assets/css/efectos.css</code> con aparición suave y soporte <code>prefers-reduced-motion</code>.</li>
 <li>Refuerzo práctico completo: errores comunes, ejemplos modernos, variantes extra y checklists QA en los <strong>38 capítulos</strong>, <strong>30 ejercicios</strong>, <strong>5 retos</strong>, <strong>7 proyectos</strong> y <strong>apéndices</strong>.</li>
 </ul>
-<h3 id="changelog-anadido_6">🆕 Añadido<a class="headerlink" href="#changelog-anadido_6" title="Permanent link">¶</a></h3>
+<h3 id="changelog-anadido_2">🆕 Añadido<a class="headerlink" href="#changelog-anadido_2" title="Permanent link">¶</a></h3>
 <ul>
 <li>Página de Música para programar con playlists embebidas de YouTube.</li>
 <li>Página de <a href="#prensa">Prensa y medios</a> con kit de prensa completo.</li>
@@ -6898,7 +6910,7 @@
 <li>Footer premium con 5 columnas y línea de acento superior.</li>
 <li>Mejora de la accesibilidad general del sitio.</li>
 </ul>
-<h3 id="changelog-corregido_4">🐛 Corregido<a class="headerlink" href="#changelog-corregido_4" title="Permanent link">¶</a></h3>
+<h3 id="changelog-corregido_1">🐛 Corregido<a class="headerlink" href="#changelog-corregido_1" title="Permanent link">¶</a></h3>
 <ul>
 <li>Mega-menú visible en móvil (ahora se oculta correctamente con CSS y JS).</li>
 <li>Error MIME de FullCalendar CSS (URL inexistente eliminada).</li>
@@ -6923,7 +6935,7 @@
 <h2 id="changelog-100-2026-10-18">[1.0.0] — 2026-10-18<a class="headerlink" href="#changelog-100-2026-10-18" title="Permanent link">¶</a></h2>
 <h3 id="changelog-lanzamiento-inicial">🎉 Lanzamiento inicial<a class="headerlink" href="#changelog-lanzamiento-inicial" title="Permanent link">¶</a></h3>
 <p>Primera versión pública del libro, con todo el contenido fundamental.</p>
-<h3 id="changelog-anadido_7">🆕 Añadido<a class="headerlink" href="#changelog-anadido_7" title="Permanent link">¶</a></h3>
+<h3 id="changelog-anadido_3">🆕 Añadido<a class="headerlink" href="#changelog-anadido_3" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>38 capítulos</strong> organizados en <strong>7 niveles</strong>:</li>
 <li>🟢 Principiante (capítulos 01–06)</li>
@@ -6969,21 +6981,21 @@
 </ul>
 <hr/>
 <h2 id="changelog-090-2026-10-10">[0.9.0] — 2026-10-10<a class="headerlink" href="#changelog-090-2026-10-10" title="Permanent link">¶</a></h2>
-<h3 id="changelog-anadido_8">🆕 Añadido<a class="headerlink" href="#changelog-anadido_8" title="Permanent link">¶</a></h3>
+<h3 id="changelog-anadido_4">🆕 Añadido<a class="headerlink" href="#changelog-anadido_4" title="Permanent link">¶</a></h3>
 <ul>
 <li>Primeros 20 capítulos del libro.</li>
 <li>Sistema básico de navegación con tabs.</li>
 <li>Búsqueda con <code>mkdocs-material</code> search.</li>
 <li>Modo oscuro.</li>
 </ul>
-<h3 id="changelog-corregido_5">🐛 Corregido<a class="headerlink" href="#changelog-corregido_5" title="Permanent link">¶</a></h3>
+<h3 id="changelog-corregido_2">🐛 Corregido<a class="headerlink" href="#changelog-corregido_2" title="Permanent link">¶</a></h3>
 <ul>
 <li>Enlaces rotos en el índice.</li>
 <li>Erratas en los capítulos 01–05.</li>
 </ul>
 <hr/>
 <h2 id="changelog-050-2026-09-25">[0.5.0] — 2026-09-25<a class="headerlink" href="#changelog-050-2026-09-25" title="Permanent link">¶</a></h2>
-<h3 id="changelog-anadido_9">🆕 Añadido<a class="headerlink" href="#changelog-anadido_9" title="Permanent link">¶</a></h3>
+<h3 id="changelog-anadido_5">🆕 Añadido<a class="headerlink" href="#changelog-anadido_5" title="Permanent link">¶</a></h3>
 <ul>
 <li>Estructura inicial del proyecto.</li>
 <li>10 primeros capítulos del nivel principiante.</li>
@@ -27014,7 +27026,7 @@ Más contenido.
 <hr/>
 <h2 id="proyectos-lectores-enviar-proyecto">📬 Enviar proyecto<a class="headerlink" href="#proyectos-lectores-enviar-proyecto" title="Permanent link">¶</a></h2>
 <p>¿Has construido algo que quieres compartir? Rellena el formulario y lo añadiré a la galería (si cumple las normas básicas: que sea tuyo, que funcione y que no sea ofensivo).</p>
-<form action="https://formspree.io/f/TU_FORM_ID" class="proyecto-form" method="POST">
+<form class="proyecto-form" novalidate="">
 <div class="proyecto-field">
 <label for="proyectos-lectores-proyecto-titulo">Título del proyecto <span class="required">*</span></label>
 <input id="proyectos-lectores-proyecto-titulo" name="proyectos-lectores-titulo" placeholder="Ej: Lista de tareas con localStorage" required="" type="text"/>
@@ -27054,8 +27066,8 @@ Más contenido.
 <button class="md-button md-button--primary" type="submit">📤 Enviar proyecto</button>
 </form>
 <div class="admonition note">
-<p class="admonition-title">¿No funciona el formulario?</p>
-<p>Si el formulario no responde (porque Formspree está caído o el ID no es válido), escríbeme directamente a <a href="mailto:urukaisk@gmail.com">urukaisk@gmail.com</a> con los datos del proyecto.</p>
+<p class="admonition-title">Sin servidores de terceros</p>
+<p>El formulario no envía nada a ningún servidor: abre tu gestor de correo con los datos del proyecto, o prepara un issue en GitHub. Si prefieres el camino corto, escríbeme a <a href="mailto:urukaisk@gmail.com">urukaisk@gmail.com</a>.</p>
 </div>
 <hr/>
 <h2 id="proyectos-lectores-normas-de-la-galeria">📜 Normas de la galería<a class="headerlink" href="#proyectos-lectores-normas-de-la-galeria" title="Permanent link">¶</a></h2>
@@ -28131,7 +28143,7 @@ button { padding: .75rem 1.5rem; background: #6a5acd; color: #fff; border: none;
 <hr/>
 <h2 id="retos-comunidad-proponer-reto">📬 Proponer un reto<a class="headerlink" href="#retos-comunidad-proponer-reto" title="Permanent link">¶</a></h2>
 <p>¿Tienes una idea para un reto? Rellena este formulario o abre un issue en GitHub.</p>
-<form action="https://formspree.io/f/TU_FORM_ID" class="reto-form" method="POST">
+<form class="reto-form" novalidate="">
 <div class="reto-field">
 <label for="retos-comunidad-reto-titulo">Título del reto <span class="required">*</span></label>
 <input id="retos-comunidad-reto-titulo" name="retos-comunidad-titulo" placeholder="Ej: Generador de contraseñas seguras" required="" type="text"/>
@@ -28161,8 +28173,8 @@ button { padding: .75rem 1.5rem; background: #6a5acd; color: #fff; border: none;
 <button class="md-button md-button--primary" type="submit">💡 Proponer reto</button>
 </form>
 <div class="admonition note">
-<p class="admonition-title">¿No funciona el formulario?</p>
-<p>Si el formulario no responde, abre un <a href="https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new">issue en GitHub</a> con la etiqueta <code>reto</code>.</p>
+<p class="admonition-title">Sin servidores de terceros</p>
+<p>El formulario no envía nada a ningún servidor: abre tu gestor de correo con la propuesta escrita, o prepara un <a href="https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new">issue en GitHub</a> con la etiqueta <code>reto</code>.</p>
 </div>
 <hr/>
 <h2 id="retos-comunidad-historial-de-retos-propuestos">📜 Historial de retos propuestos<a class="headerlink" href="#retos-comunidad-historial-de-retos-propuestos" title="Permanent link">¶</a></h2>
@@ -31295,7 +31307,7 @@ Si has llegado al final, entra en el **Hall of Fame** y comparte tu logro con la
 <hr/>
 <h2 id="hall-of-fame-enviar-perfil">📬 Enviar perfil<a class="headerlink" href="#hall-of-fame-enviar-perfil" title="Permanent link">¶</a></h2>
 <p>Si has completado el libro y quieres aparecer en el Hall of Fame, rellena este formulario:</p>
-<form action="https://formspree.io/f/TU_FORM_ID" class="hall-form" method="POST">
+<form class="hall-form" novalidate="">
 <div class="hall-field">
 <label for="hall-of-fame-hall-nombre">Nombre o alias <span class="required">*</span></label>
 <input id="hall-of-fame-hall-nombre" name="hall-of-fame-nombre" placeholder="Ej: Ana García o @anagarcia" required="" type="text"/>
@@ -31323,8 +31335,8 @@ Si has llegado al final, entra en el **Hall of Fame** y comparte tu logro con la
 <button class="md-button md-button--primary" type="submit">🎓 Enviar perfil</button>
 </form>
 <div class="admonition note">
-<p class="admonition-title">¿No funciona el formulario?</p>
-<p>Si el formulario no responde, escríbeme a <a href="mailto:urukaisk@gmail.com">urukaisk@gmail.com</a> con los datos y lo añado manualmente.</p>
+<p class="admonition-title">Sin servidores de terceros</p>
+<p>El formulario no envía nada a ningún servidor: abre tu gestor de correo con los datos escritos, o prepara un issue en GitHub. Si prefieres el camino corto, escríbeme a <a href="mailto:urukaisk@gmail.com">urukaisk@gmail.com</a>.</p>
 </div>
 <hr/>
 <h2 id="hall-of-fame-testimonios">🗣️ Testimonios<a class="headerlink" href="#hall-of-fame-testimonios" title="Permanent link">¶</a></h2>
@@ -35398,6 +35410,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <script src="../assets/js/share.js"></script>
 <script src="../assets/js/copiar-enlace.js"></script>
 <script src="../assets/js/filtros-proyectos.js"></script>
+<script src="../assets/js/colaborar.js"></script>
 <script src="../assets/js/errata.js"></script>
 <script src="../assets/js/analitica-consentida.js"></script>
 <script defer="" src="//assets/js/custom.js"></script>
