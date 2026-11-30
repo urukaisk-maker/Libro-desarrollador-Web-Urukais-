@@ -438,10 +438,23 @@
   /* Enlace secundario dentro de una tarjeta: el repo del proyecto.
      Va debajo de la flecha, más discreto, para que la tarjeta siga llevando
      a la demo y el código quede a un clic sin competir con ella. */
+  /* Cada tarjeta vive en su bloque para que el enlace al código no sea una
+     celda aparte: como hijo suelto de la rejilla, caía en la celda siguiente
+     y el «Código en GitHub» aparecía flotando lejos de su proyecto. */
+  .tarjeta__bloque {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .tarjeta__bloque > .tarjeta {
+    flex: 1;
+  }
+
   .tarjeta__fuente {
     font-size: .78rem;
     font-weight: 600;
-    margin: -.35rem 0 0;
+    margin: .55rem 0 0 .25rem;
   }
 
   .tarjeta__fuente a {
@@ -667,87 +680,103 @@
 
       <div class="rejilla">
 
-        <a class="tarjeta" href="https://pardo-agenda.vercel.app/">
-          <span class="tarjeta__icono" aria-hidden="true">🐕</span>
-          <h3>Pardo Agenda</h3>
-          <p>
-            Agenda personal con mascota virtual: diario, hábitos, notas y organización
-            diaria. Tu constancia alimenta a Pardo.
-          </p>
-          <div class="etiquetas"><span>Aplicación web</span><span>Productividad</span></div>
-          <span class="tarjeta__flecha">Abrir proyecto →</span>
-        </a>
+        <div class="tarjeta__bloque">
+          <a class="tarjeta" href="https://pardo-agenda.vercel.app/">
+            <span class="tarjeta__icono" aria-hidden="true">🐕</span>
+            <h3>Pardo Agenda</h3>
+            <p>
+              Agenda personal con mascota virtual: diario, hábitos, notas y organización
+              diaria. Tu constancia alimenta a Pardo.
+            </p>
+            <div class="etiquetas"><span>Aplicación web</span><span>Productividad</span></div>
+            <span class="tarjeta__flecha">Abrir proyecto →</span>
+          </a>
+        </div>
 
-        <a class="tarjeta" href="https://la-colmena-beige.vercel.app/">
-          <span class="tarjeta__icono" aria-hidden="true">🐝</span>
-          <h3>La Colmena</h3>
-          <p>
-            Catálogo de herramientas para programar con agentes de IA: 117 fichas con
-            categorías, licencia, estrellas y búsqueda.
-          </p>
-          <div class="etiquetas"><span>Catálogo</span><span>Datos</span></div>
-          <span class="tarjeta__flecha">Abrir proyecto →</span>
-        </a>
+        <div class="tarjeta__bloque">
+          <a class="tarjeta" href="https://la-colmena-beige.vercel.app/">
+            <span class="tarjeta__icono" aria-hidden="true">🐝</span>
+            <h3>La Colmena</h3>
+            <p>
+              Catálogo de herramientas para programar con agentes de IA: 117 fichas con
+              categorías, licencia, estrellas y búsqueda.
+            </p>
+            <div class="etiquetas"><span>Catálogo</span><span>Datos</span></div>
+            <span class="tarjeta__flecha">Abrir proyecto →</span>
+          </a>
+        </div>
 
-        <a class="tarjeta" href="https://thriving-otter-cc1e25.netlify.app/">
-          <span class="tarjeta__icono" aria-hidden="true">🎵</span>
-          <h3>Urukais Music</h3>
-          <p>
-            Explorador de APIs musicales con reproductor, menús desplegables y un blog
-            técnico sobre audio y MIDI.
-          </p>
-          <div class="etiquetas"><span>Front-end</span><span>APIs</span></div>
-          <span class="tarjeta__flecha">Abrir proyecto →</span>
-        </a>
+        <div class="tarjeta__bloque">
+          <a class="tarjeta" href="https://thriving-otter-cc1e25.netlify.app/">
+            <span class="tarjeta__icono" aria-hidden="true">🎵</span>
+            <h3>Urukais Music</h3>
+            <p>
+              Explorador de APIs musicales con reproductor, menús desplegables y un blog
+              técnico sobre audio y MIDI.
+            </p>
+            <div class="etiquetas"><span>Front-end</span><span>APIs</span></div>
+            <span class="tarjeta__flecha">Abrir proyecto →</span>
+          </a>
 
         
+        </div>
 
-        <a class="tarjeta" href="https://plataforma-el-ni-o.vercel.app/">
-          <span class="tarjeta__icono" aria-hidden="true">🎮</span>
-          <h3>El Niño</h3>
-          <p>
-            Plataforma gamer para un cumpleaños: misiones, experiencia, reproductor y
-            sorpresas que se desbloquean por días.
-          </p>
-          <div class="etiquetas"><span>Gamificación</span><span>Multimedia</span></div>
-          <span class="tarjeta__flecha">Abrir proyecto →</span>
-        </a>
+        <div class="tarjeta__bloque">
+          <a class="tarjeta" href="https://plataforma-el-ni-o.vercel.app/">
+            <span class="tarjeta__icono" aria-hidden="true">🎮</span>
+            <h3>El Niño</h3>
+            <p>
+              Plataforma gamer para un cumpleaños: misiones, experiencia, reproductor y
+              sorpresas que se desbloquean por días.
+            </p>
+            <div class="etiquetas"><span>Gamificación</span><span>Multimedia</span></div>
+            <span class="tarjeta__flecha">Abrir proyecto →</span>
+          </a>
+        </div>
 
-        <a class="tarjeta" href="https://centro-mando-gamer-el-nino-mmcq.vercel.app/" target="_blank" rel="noopener">
-          <span class="tarjeta__icono" aria-hidden="true">🕹️</span>
-          <h3>Centro de Mando Gamer</h3>
-          <p>
-            Panel de control de la estación gamer: estado del equipo, ajustes y
-            despliegue. Micro-frontend con Vite y Module Federation.
+        <div class="tarjeta__bloque">
+          <a class="tarjeta" href="https://centro-mando-gamer-el-nino-mmcq.vercel.app/" target="_blank" rel="noopener">
+            <span class="tarjeta__icono" aria-hidden="true">🕹️</span>
+            <h3>Centro de Mando Gamer</h3>
+            <p>
+              Panel de control de la estación gamer: estado del equipo, ajustes y
+              despliegue. Micro-frontend con Vite y Module Federation.
+            </p>
+            <div class="etiquetas"><span>Micro-frontend</span><span>Vite</span></div>
+            <span class="tarjeta__flecha">Abrir proyecto →</span>
+          </a>
+          <p class="tarjeta__fuente">
+            <a href="https://github.com/urukaisk-maker/centro-mando-gamer-el-nino" target="_blank" rel="noopener">Código en GitHub ↗</a>
           </p>
-          <div class="etiquetas"><span>Micro-frontend</span><span>Vite</span></div>
-          <span class="tarjeta__flecha">Abrir proyecto →</span>
-        </a>
-        <p class="tarjeta__fuente">
-          <a href="https://github.com/urukaisk-maker/centro-mando-gamer-el-nino" target="_blank" rel="noopener">Código en GitHub ↗</a>
-        </p>
+        </div>
 
-        <a class="tarjeta" href="https://urukais-portafolio.vercel.app/">
-          <span class="tarjeta__icono" aria-hidden="true">🗂️</span>
-          <h3>Portfolio completo</h3>
-          <p>
-            GameVerse, Klick Social, tu guía de remedios naturales y una web de
-            seguridad tecnológica, con ficha y estado de cada uno.
-          </p>
-          <div class="etiquetas"><span>Portfolio</span><span>Fichas de proyecto</span></div>
-          <span class="tarjeta__flecha">Ver los cuatro →</span>
-        </a>
+        <div class="tarjeta__bloque">
+          <a class="tarjeta" href="https://urukais-portafolio.vercel.app/">
+            <span class="tarjeta__icono" aria-hidden="true">🗂️</span>
+            <h3>Portfolio completo</h3>
+            <p>
+              GameVerse, Klick Social, tu guía de remedios naturales y una web de
+              seguridad tecnológica, con ficha y estado de cada uno.
+            </p>
+            <div class="etiquetas"><span>Portfolio</span><span>Fichas de proyecto</span></div>
+            <span class="tarjeta__flecha">Ver los cuatro →</span>
+          </a>
+        </div>
 
-        <a class="tarjeta" href="https://github.com/urukaisk-maker">
-          <span class="tarjeta__icono" aria-hidden="true">⌨️</span>
-          <h3>Y algunos más</h3>
-          <p>
-            Experimentos de fin de semana, PWAs y pruebas de concepto. El código está
-            abierto en GitHub, con sus aciertos y sus deudas pendientes.
-          </p>
-          <div class="etiquetas"><span>GitHub</span><span>Código abierto</span></div>
-          <span class="tarjeta__flecha">Ver repositorios →</span>
-        </a>
+        <div class="tarjeta__bloque">
+          <a class="tarjeta" href="https://github.com/urukaisk-maker">
+            <span class="tarjeta__icono" aria-hidden="true">⌨️</span>
+            <h3>Y algunos más</h3>
+            <p>
+              Experimentos de fin de semana, PWAs y pruebas de concepto. El código está
+              abierto en GitHub, con sus aciertos y sus deudas pendientes.
+            </p>
+            <div class="etiquetas"><span>GitHub</span><span>Código abierto</span></div>
+            <span class="tarjeta__flecha">Ver repositorios →</span>
+          </a>
+        </div>
+
+
 
       </div>
     </div>

@@ -69,6 +69,26 @@ class PortadaUrukaisTest(unittest.TestCase):
         self.assertNotIn("<a ", cuerpo, "enlace anidado dentro de la tarjeta")
         self.assertNotIn('target="_blank"><a', cuerpo + fuente)
 
+    def test_el_enlace_al_codigo_va_en_el_bloque_de_su_tarjeta(self):
+        """El repo no puede ser una celda suelta de la rejilla.
+
+        `.rejilla` es un grid: un `<p>` hijo suelto ocupa una celda propia y el
+        «Código en GitHub» aparece flotando lejos de su proyecto. Se comprueba
+        que cada `.tarjeta__bloque` tiene exactamente una tarjeta y que el
+        enlace al repo está dentro del mismo bloque que la del centro de mando.
+        """
+        bloques = re.findall(
+            r'<div class="tarjeta__bloque">(.*?)\n\s*</div>', self.html, re.S
+        )
+        self.assertEqual(len(bloques), 7, "deben ser 7 bloques, uno por proyecto")
+        for numero, bloque in enumerate(bloques, 1):
+            tarjetas = len(re.findall(r'<a class="tarjeta"', bloque))
+            self.assertEqual(tarjetas, 1, f"el bloque {numero} no tiene una sola tarjeta")
+
+        con_repo = [b for b in bloques if "centro-mando-gamer-el-nino" in b and 'class="tarjeta"' in b]
+        self.assertEqual(len(con_repo), 1, "el repo debe estar en el bloque del centro de mando")
+        self.assertIn("Centro de Mando", con_repo[0])
+
     def test_los_enlaces_externos_abren_con_noopener(self):
         """`target="_blank"` sin `rel="noopener"` deja la pestaña de origen accesible."""
         sueltos = re.findall(r'<a[^>]+target="_blank"[^>]*>', self.html)
