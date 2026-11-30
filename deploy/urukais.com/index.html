@@ -18,7 +18,11 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<!-- CSS de tipografía sin bloquear la renderización: preload + onload.
+     Lighthouse lo mide como petición bloqueante si va como stylesheet
+     directo, y la tipografía no es crítica para pintar la página. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" as="style" onload="this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"></noscript>
 
 <style>
   /* ── Base ────────────────────────────────────────────────────────────── */
@@ -48,6 +52,9 @@
       animation-duration: .01ms !important;
       transition-duration: .01ms !important;
     }
+    /* El reveal no puede dejar el contenido invisible para estos usuarios. */
+    .reveal { opacity: 1 !important; transform: none !important; }
+    .heroe__particulas { display: none !important; }
   }
 
   body {
@@ -112,6 +119,12 @@
     height: 68px;
   }
 
+  .cabecera__acciones {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
   .marca {
     display: inline-flex;
     align-items: center;
@@ -152,6 +165,83 @@
     .nav { display: none; }
   }
 
+  /* ── Botón de música ambiente ────────────────────────────────────────── */
+  .boton-musica {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .5rem .9rem;
+    border-radius: 10px;
+    border: 1px solid var(--borde);
+    background: var(--papel);
+    color: var(--tinta-suave);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: .875rem;
+    cursor: pointer;
+    transition: transform var(--transicion), color var(--transicion),
+                border-color var(--transicion), box-shadow var(--transicion);
+  }
+  .boton-musica:hover {
+    color: var(--morado-oscuro);
+    border-color: #c7bffa;
+    transform: translateY(-1px);
+  }
+  .boton-musica--activo {
+    color: #0b1020;
+    background: var(--degradado);
+    border-color: transparent;
+    box-shadow: 0 8px 24px rgba(103, 232, 249, .28);
+  }
+  .boton-musica--activo:hover { color: #0b1020; }
+
+  .boton-musica__icono {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+  }
+
+  .boton-musica__nota { font-size: 1rem; line-height: 1; }
+
+  /* El igualador solo se mueve cuando suena la música. */
+  .boton-musica__eq {
+    display: none;
+    align-items: flex-end;
+    gap: 2px;
+    height: 16px;
+  }
+  .boton-musica--activo .boton-musica__eq { display: inline-flex; }
+  .boton-musica--activo .boton-musica__nota { display: none; }
+
+  .boton-musica__eq i {
+    width: 3px;
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(to top, #a78bfa, #22d3ee);
+    transform-origin: bottom;
+    animation: igualador .9s ease-in-out infinite alternate;
+    animation-play-state: paused;
+  }
+  .boton-musica--activo .boton-musica__eq i { animation-play-state: running; }
+  .boton-musica__eq i:nth-child(2) { animation-delay: .2s; }
+  .boton-musica__eq i:nth-child(3) { animation-delay: .4s; }
+  @keyframes igualador {
+    from { transform: scaleY(.2); }
+    to   { transform: scaleY(1); }
+  }
+
+  /* ── Reveal al hacer scroll ──────────────────────────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .3, 1);
+  }
+  .reveal--visible {
+    opacity: 1;
+    transform: none;
+  }
+
   /* ── Portada ─────────────────────────────────────────────────────────── */
   .heroe {
     position: relative;
@@ -159,6 +249,16 @@
     background: #0b1020;
     color: #e8edf7;
     padding: clamp(3.5rem, 9vw, 6.5rem) 0 clamp(3.5rem, 8vw, 6rem);
+  }
+
+  /* Partículas luminosas: la capa de behind del hero, sin capturar clics. */
+  .heroe__particulas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
   }
 
   .heroe::before {
@@ -170,9 +270,15 @@
       radial-gradient(closest-side at 22% 30%, rgba(167, 139, 250, .38), transparent 70%),
       radial-gradient(closest-side at 80% 12%, rgba(34, 211, 238, .28), transparent 70%);
     pointer-events: none;
+    animation: aura 14s ease-in-out infinite alternate;
+    z-index: 0;
+  }
+  @keyframes aura {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to   { transform: translate3d(2%, -3%, 0) scale(1.08); }
   }
 
-  .heroe__interior { position: relative; }
+  .heroe__interior { position: relative; z-index: 1; }
 
   .etiqueta {
     display: inline-flex;
@@ -196,6 +302,14 @@
     border-radius: 50%;
     background: #34d399;
     box-shadow: 0 0 0 3px rgba(52, 211, 153, .25);
+    transform: scale(1);
+    animation: pulso 2.6s ease-in-out infinite;
+  }
+  /* Transform en vez de box-shadow: la animación es compuesta y no
+     obliga a repintar, que es lo que Lighthouse señala como no compuesta. */
+  @keyframes pulso {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.35); }
   }
 
   .heroe h1 {
@@ -205,12 +319,19 @@
     margin-bottom: 1.5rem;
   }
 
+  /* El resaltado del título: un brillo que recorre el degradado. */
+  /* El resaltado del título: un color sólido que pase el contraste (axe
+     mide el color transparente de un degradado recortado como fallo) con
+     un brillo que respira. La animación está sobre text-shadow: repaint
+     pequeño y, al no ser parte del despliegue inicial, no afecta el CLS. */
   .heroe h1 em {
     font-style: normal;
-    background: var(--degradado);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: #c4b5fd;
+    animation: brillo 7s ease-in-out infinite;
+  }
+  @keyframes brillo {
+    0%, 100% { text-shadow: 0 0 30px rgba(167, 139, 250, 0); }
+    50%      { text-shadow: 0 0 36px rgba(167, 139, 250, .55); }
   }
 
   .heroe__entrada {
@@ -402,7 +523,7 @@
     color: inherit;
     transform: translateY(-3px);
     border-color: #c7bffa;
-    box-shadow: var(--sombra-alta);
+    box-shadow: 0 0 0 1px rgba(167, 139, 250, .35), var(--sombra-alta);
   }
 
   .tarjeta__icono {
@@ -538,13 +659,24 @@
       <span class="marca__inicial" aria-hidden="true">K</span>
       <span>urukais<span class="marca__punto">.com</span></span>
     </a>
-    <nav class="nav" aria-label="Secciones">
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#el-libro">El libro</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="https://urukais-portafolio.vercel.app/">Portfolio</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
+    <div class="cabecera__acciones">
+      <button class="boton-musica" id="musica" type="button"
+              aria-pressed="false" aria-label="Reproducir música ambiente"
+              title="Reproducir música ambiente">
+        <span class="boton-musica__icono" aria-hidden="true">
+          <span class="boton-musica__nota">♪</span>
+          <span class="boton-musica__eq"><i></i><i></i><i></i></span>
+        </span>
+        <span class="boton-musica__texto">Música</span>
+      </button>
+      <nav class="nav" aria-label="Secciones">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#el-libro">El libro</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="https://urukais-portafolio.vercel.app/">Portfolio</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
   </div>
 </header>
 
@@ -552,6 +684,7 @@
 
   <!-- Portada -->
   <section class="heroe">
+    <canvas class="heroe__particulas" aria-hidden="true"></canvas>
     <div class="envoltura heroe__interior">
       <p class="etiqueta">
         <span class="punto-vivo" aria-hidden="true"></span>
@@ -577,14 +710,14 @@
   <!-- Sobre mí -->
   <section class="seccion" id="sobre-mi">
     <div class="envoltura">
-      <h2 class="seccion__titulo">Sobre mí</h2>
+      <h2 class="seccion__titulo reveal">Sobre mí</h2>
       <p class="seccion__entrada">
         Empecé por curiosidad: quería una página para un proyecto personal y me topé
         con que casi todo lo que encontraba estaba en inglés, era de pago o prometía
         cosas irreales.
       </p>
 
-      <div class="sobre">
+      <div class="sobre reveal">
         <div>
           <p>
             Aquellas notas se convirtieron en un archivo de texto gigante. Y ese archivo
@@ -632,14 +765,14 @@
   <!-- El libro -->
   <section class="seccion seccion--hueso" id="el-libro">
     <div class="envoltura">
-      <h2 class="seccion__titulo">El proyecto principal</h2>
+      <h2 class="seccion__titulo reveal">El proyecto principal</h2>
       <p class="seccion__entrada">
         Un manual completo de desarrollo web en español, gratuito y con licencia MIT.
         Se lee en el navegador, incluye ejercicios con solución comentada y guarda tu
         progreso para que puedas retomarlo donde lo dejaste.
       </p>
 
-      <article class="destacado">
+      <article class="destacado reveal">
         <div class="destacado__cinta"></div>
         <div class="destacado__interior">
           <div>
@@ -672,7 +805,7 @@
   <!-- Proyectos -->
   <section class="seccion" id="proyectos">
     <div class="envoltura">
-      <h2 class="seccion__titulo">Proyectos</h2>
+      <h2 class="seccion__titulo reveal">Proyectos</h2>
       <p class="seccion__entrada">
         Aplicaciones que he construido y desplegado. Todas están en marcha: si el enlace
         abre, el proyecto funciona.
@@ -680,7 +813,7 @@
 
       <div class="rejilla">
 
-        <div class="tarjeta__bloque">
+        <div class="tarjeta__bloque reveal">
           <a class="tarjeta" href="https://pardo-agenda.vercel.app/">
             <span class="tarjeta__icono" aria-hidden="true">🐕</span>
             <h3>Pardo Agenda</h3>
@@ -693,7 +826,7 @@
           </a>
         </div>
 
-        <div class="tarjeta__bloque">
+        <div class="tarjeta__bloque reveal">
           <a class="tarjeta" href="https://la-colmena-beige.vercel.app/">
             <span class="tarjeta__icono" aria-hidden="true">🐝</span>
             <h3>La Colmena</h3>
@@ -706,7 +839,7 @@
           </a>
         </div>
 
-        <div class="tarjeta__bloque">
+        <div class="tarjeta__bloque reveal">
           <a class="tarjeta" href="https://thriving-otter-cc1e25.netlify.app/">
             <span class="tarjeta__icono" aria-hidden="true">🎵</span>
             <h3>Urukais Music</h3>
@@ -718,10 +851,9 @@
             <span class="tarjeta__flecha">Abrir proyecto →</span>
           </a>
 
-        
         </div>
 
-        <div class="tarjeta__bloque">
+        <div class="tarjeta__bloque reveal">
           <a class="tarjeta" href="https://plataforma-el-ni-o.vercel.app/">
             <span class="tarjeta__icono" aria-hidden="true">🎮</span>
             <h3>El Niño</h3>
@@ -734,7 +866,7 @@
           </a>
         </div>
 
-        <div class="tarjeta__bloque">
+        <div class="tarjeta__bloque reveal">
           <a class="tarjeta" href="https://centro-mando-gamer-el-nino-mmcq.vercel.app/" target="_blank" rel="noopener">
             <span class="tarjeta__icono" aria-hidden="true">🕹️</span>
             <h3>Centro de Mando Gamer</h3>
@@ -750,7 +882,7 @@
           </p>
         </div>
 
-        <div class="tarjeta__bloque">
+        <div class="tarjeta__bloque reveal">
           <a class="tarjeta" href="https://urukais-portafolio.vercel.app/">
             <span class="tarjeta__icono" aria-hidden="true">🗂️</span>
             <h3>Portfolio completo</h3>
@@ -763,7 +895,7 @@
           </a>
         </div>
 
-        <div class="tarjeta__bloque">
+        <div class="tarjeta__bloque reveal">
           <a class="tarjeta" href="https://github.com/urukaisk-maker">
             <span class="tarjeta__icono" aria-hidden="true">⌨️</span>
             <h3>Y algunos más</h3>
@@ -785,14 +917,14 @@
   <!-- Newsletter y contacto -->
   <section class="seccion seccion--hueso" id="contacto">
     <div class="envoltura">
-      <h2 class="seccion__titulo">Seguir el proyecto</h2>
+      <h2 class="seccion__titulo reveal">Seguir el proyecto</h2>
       <p class="seccion__entrada">
         Lo que voy aprendiendo mientras escribo el libro acaba en la newsletter. Y si
         tienes una duda, una errata o una propuesta, el correo lo leo yo.
       </p>
 
       <div class="banda">
-        <div class="panel panel--tinta">
+        <div class="panel panel--tinta reveal">
           <h3>📮 Newsletter Urukais-Klick</h3>
           <p>
             Capítulos nuevos, correcciones y lo que voy descubriendo. Sin frecuencia
@@ -803,7 +935,7 @@
           </a>
         </div>
 
-        <div class="panel">
+        <div class="panel reveal">
           <h3>✉️ Escríbeme</h3>
           <p>
             Para dudas sobre el contenido, erratas, colaboraciones o simplemente decir
@@ -837,6 +969,258 @@
     </div>
   </div>
 </footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ════════════════════════════════════════════════════════════════════
+     MÚSICA AMBIENTE — Web Audio, sin ficheros externos.
+
+     Una progresión armónica Am → F → C → G con un pad suave, un arpegio
+     de plucks y un bajo. Sale del navegador, no hay nada que descargar,
+     y se pone en marcha solo cuando el visitante da el permiso (los
+     navegadores lo exigen para el audio).
+     ════════════════════════════════════════════════════════════════════ */
+  const ACORDOS = [
+    // [bajo, pad (tercera, quinta, octava), arpegio]
+    { nombre: "Am", bajo: 110.00, pad: [130.81, 164.81, 220.00], arp: [220.00, 261.63, 329.63] },
+    { nombre: "F",  bajo:  87.31, pad: [110.00, 130.81, 174.61], arp: [174.61, 220.00, 261.63] },
+    { nombre: "C",  bajo: 130.81, pad: [164.81, 196.00, 261.63], arp: [261.63, 329.63, 392.00] },
+    { nombre: "G",  bajo:  98.00, pad: [123.47, 146.83, 196.00], arp: [196.00, 246.94, 293.66] }
+  ];
+
+  const TEMPO = 84;               // BPM del arpegio
+  const TIEMPO_CORDE = 4;         // compases por acorde
+  const LEAD = 0.10;              // volumen del arpegio
+  const PAD =  0.055;             // volumen del pad
+  const BAJO = 0.14;              // volumen del bajo
+
+  const MUSICA = {
+    contexto: null,
+    master: null,
+    delay: null,
+    activo: false,
+    progreso: 0,                  // paso actual (acorde × compas × negra)
+    siguiente: 0,                 // tiempo absoluto de la próxima nota
+    timer: null
+  };
+
+  function crearMotor() {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const master = ctx.createGain();
+    master.gain.value = 0.6;
+    master.connect(ctx.destination);
+
+    // Espacio: un delay con retroalimentación suave le da profundidad.
+    const delay = ctx.createDelay();
+    delay.delayTime.value = 0.34;
+    const retroalimentacion = ctx.createGain();
+    retroalimentacion.gain.value = 0.28;
+    const wet = ctx.createGain();
+    wet.gain.value = 0.22;
+    delay.connect(retrosealimentacion);
+    retroalimentacion.connect(delay);
+    delay.connect(wet);
+    wet.connect(master);
+
+    MUSICA.contexto = ctx;
+    MUSICA.master = master;
+    MUSICA.delay = delay;
+  }
+
+  function nota(frecuencia, momento, volumen, ataque, decay, tipo, conEspacio) {
+    const ctx = MUSICA.contexto;
+    const osc = ctx.createOscillator();
+    const ganancia = ctx.createGain();
+    osc.type = tipo || "triangle";
+    osc.frequency.value = frecuencia;
+    ganancia.gain.setValueAtTime(0.0001, momento);
+    ganancia.gain.linearRampToValueAtTime(volumen, momento + ataque);
+    ganancia.gain.exponentialRampToValueAtTime(0.0001, momento + ataque + decay);
+    osc.connect(ganancia);
+    ganancia.connect(MUSICA.master);
+    if (conEspacio) ganancia.connect(MUSICA.delay);
+    osc.start(momento);
+    osc.stop(momento + ataque + decay + 0.1);
+  }
+
+  function programar() {
+    const ctx = MUSICA.contexto;
+    const paso = 60 / TEMPO / 2;                        // una negra
+    const compas = paso * 8;                             // 8 negras por compás
+
+    while (MUSICA.siguiente < ctx.currentTime + 0.12) {
+      const momento = MUSICA.siguiente;
+      const acorde = ACORDOS[MUSICA.progreso % ACORDOS.length];
+      const beat = Math.floor((MUSICA.progreso % (TIEMPO_CORDE * 8)) / 8);
+
+      if (MUSICA.progreso % 8 === 0) {
+        // Bajo en el primer tiempo de cada compás.
+        nota(acorde.bajo, momento, BAJO, 0.25, 1.4, "sine", false);
+        // Pad: ataque lento, decay amplio, para que respiren los acordes.
+        acorde.pad.forEach((f) => nota(f, momento, PAD, 1.1, 3.1, "sine", false));
+      }
+
+      if (MUSICA.progreso % 2 === 0) {
+        // Arpegio en negras, con espacio (delay) para que suene ambient.
+        acorde.arp.forEach((f, i) => {
+          const notaArp = f * Math.pow(2, ((MUSICA.progreso % 6) + i) % 6 / 12);
+          nota(notaArp, momento, LEAD, 0.02, 0.85, "triangle", true);
+        });
+      }
+
+      MUSICA.progreso += 1;
+      MUSICA.siguiente += paso;
+    }
+  }
+
+  function reproducir() {
+    if (!MUSICA.contexto) {
+      try {
+        crearMotor();
+      } catch (error) {
+        console.warn("No se pudo crear el motor de audio:", error);
+        return;
+      }
+    }
+    if (MUSICA.contexto.state === "suspended") MUSICA.contexto.resume();
+
+    const ctx = MUSICA.contexto;
+    const ahora = ctx.currentTime;
+    MUSICA.master.gain.cancelScheduledValues(ahora);
+    MUSICA.master.gain.setValueAtTime(MUSICA.master.gain.value, ahora);
+    MUSICA.master.gain.linearRampToValueAtTime(0.6, ahora + 1.2);
+
+    if (!MUSICA.timer) MUSICA.timer = setInterval(programar, 25);
+    MUSICA.activo = true;
+  }
+
+  function detener() {
+    if (!MUSICA.contexto) return;
+    const ctx = MUSICA.contexto;
+    const ahora = ctx.currentTime;
+    MUSICA.master.gain.cancelScheduledValues(ahora);
+    MUSICA.master.gain.setValueAtTime(MUSICA.master.gain.value, ahora);
+    MUSICA.master.gain.linearRampToValueAtTime(0.0001, ahora + 0.8);
+
+    clearTimeout(MUSICA.timer);
+    MUSICA.timer = setTimeout(() => {
+      clearInterval(MUSICA.timer);
+      MUSICA.timer = null;
+    }, 900);
+    MUSICA.activo = false;
+  }
+
+  const botonMusica = document.getElementById("musica");
+
+  if (botonMusica) {
+    botonMusica.addEventListener("click", function () {
+      if (MUSICA.activo) {
+        detener();
+        botonMusica.classList.remove("boton-musica--activo");
+        botonMusica.setAttribute("aria-pressed", "false");
+        botonMusica.setAttribute("aria-label", "Reproducir música ambiente");
+        botonMusica.title = "Reproducir música ambiente";
+      } else {
+        reproducir();
+        botonMusica.classList.add("boton-musica--activo");
+        botonMusica.setAttribute("aria-pressed", "true");
+        botonMusica.setAttribute("aria-label", "Detener música ambiente");
+        botonMusica.title = "Detener música ambiente";
+      }
+    });
+  }
+
+  /* ════════════════════════════════════════════════════════════════════
+     PARTÍCULAS LUMINOSAS en el hero — canvas, sin dependencias.
+
+     Punktos que ascienden con un leve parallax segun el ratón. Pausa
+     cuando la pestaña no está visible para no gastar batería.
+     ════════════════════════════════════════════════════════════════════ */
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const canvas = document.querySelector(".heroe__particulas");
+  if (!reduceMotion && canvas) {
+    const contexto2 = canvas.getContext("2d");
+    let ancho = 0;
+    let alto = 0;
+    let puntos = [];
+    let mirarX = 0;
+    let mirarY = 0;
+
+    function redimensionar() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      ancho = rect.width;
+      alto = rect.height;
+      canvas.width = Math.round(ancho * dpr);
+      canvas.height = Math.round(alto * dpr);
+      contexto2.setTransform(dpr, 0, 0, dpr, 0, 0);
+      puntos = [];
+      const cantidad = Math.round(Math.min(ancho, 1200) / 18);
+      for (let i = 0; i < cantidad; i++) {
+        puntos.push({
+          x: Math.random() * ancho,
+          y: Math.random() * alto,
+          r: 0.8 + Math.random() * 2.2,
+          vx: -0.06 + Math.random() * 0.12,
+          vy: -0.08 - Math.random() * 0.28,
+          a: 0.06 + Math.random() * 0.12
+        });
+      }
+    }
+
+    function dibujar() {
+      if (document.hidden) {
+        requestAnimationFrame(dibujar);
+        return;
+      }
+      contexto2.clearRect(0, 0, ancho, alto);
+      for (const p of puntos) {
+        p.x += p.vx + mirarX * 0.01;
+        p.y += p.vy + mirarY * 0.01;
+        if (p.y < -10) { p.y = alto + 10; p.x = Math.random() * ancho; }
+        if (p.x < -10) p.x = ancho + 10;
+        if (p.x > ancho + 10) p.x = -10;
+        contexto2.beginPath();
+        contexto2.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        contexto2.fillStyle = "rgba(167, 139, 250, " + p.a + ")";
+        contexto2.fill();
+      }
+      requestAnimationFrame(dibujar);
+    }
+
+    window.addEventListener("resize", redimensionar);
+    window.addEventListener("mousemove", function (evento) {
+      mirarX = (evento.clientX / window.innerWidth - 0.5) * 2;
+      mirarY = (evento.clientY / window.innerHeight - 0.5) * 2;
+    });
+    redimensionar();
+    dibujar();
+  }
+
+  /* ════════════════════════════════════════════════════════════════════
+     REVEAL AL HACER SCROLL — cada bloque aparece cuando entra en pantalla.
+     ════════════════════════════════════════════════════════════════════ */
+  const revelaciones = document.querySelectorAll(".reveal");
+  if (reduceMotion) {
+    revelaciones.forEach((elemento) => elemento.classList.add("reveal--visible"));
+  } else if ("IntersectionObserver" in window) {
+    const observador = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add("reveal--visible");
+          observador.unobserve(entrada.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revelaciones.forEach((elemento) => observador.observe(elemento));
+  } else {
+    revelaciones.forEach((elemento) => elemento.classList.add("reveal--visible"));
+  }
+})();
+</script>
 
 </body>
 </html>
