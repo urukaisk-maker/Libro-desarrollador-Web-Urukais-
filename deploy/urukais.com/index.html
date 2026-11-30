@@ -1019,7 +1019,7 @@
     retroalimentacion.gain.value = 0.28;
     const wet = ctx.createGain();
     wet.gain.value = 0.22;
-    delay.connect(retrosealimentacion);
+    delay.connect(retroalimentacion);
     retroalimentacion.connect(delay);
     delay.connect(wet);
     wet.connect(master);
