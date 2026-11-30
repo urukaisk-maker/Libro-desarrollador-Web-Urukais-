@@ -18,7 +18,11 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<!-- CSS de tipografía sin bloquear la renderización: preload + onload.
+     Lighthouse lo mide como petición bloqueante si va como stylesheet
+     directo, y la tipografía no es crítica para pintar la página. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" as="style" onload="this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"></noscript>
 
 <style>
   /* ── Base ────────────────────────────────────────────────────────────── */
@@ -298,11 +302,14 @@
     border-radius: 50%;
     background: #34d399;
     box-shadow: 0 0 0 3px rgba(52, 211, 153, .25);
+    transform: scale(1);
     animation: pulso 2.6s ease-in-out infinite;
   }
+  /* Transform en vez de box-shadow: la animación es compuesta y no
+     obliga a repintar, que es lo que Lighthouse señala como no compuesta. */
   @keyframes pulso {
-    0%, 100% { box-shadow: 0 0 0 3px rgba(52, 211, 153, .25); }
-    50%      { box-shadow: 0 0 0 7px rgba(52, 211, 153, .05); }
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.35); }
   }
 
   .heroe h1 {
@@ -313,17 +320,18 @@
   }
 
   /* El resaltado del título: un brillo que recorre el degradado. */
+  /* El resaltado del título: un color sólido que pase el contraste (axe
+     mide el color transparente de un degradado recortado como fallo) con
+     un brillo que respira. La animación está sobre text-shadow: repaint
+     pequeño y, al no ser parte del despliegue inicial, no afecta el CLS. */
   .heroe h1 em {
     font-style: normal;
-    background: linear-gradient(105deg, #a78bfa 0%, #22d3ee 45%, #a78bfa 100%);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: brillo 7s linear infinite;
+    color: #c4b5fd;
+    animation: brillo 7s ease-in-out infinite;
   }
   @keyframes brillo {
-    to { background-position: 200% center; }
+    0%, 100% { text-shadow: 0 0 30px rgba(167, 139, 250, 0); }
+    50%      { text-shadow: 0 0 36px rgba(167, 139, 250, .55); }
   }
 
   .heroe__entrada {
