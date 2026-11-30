@@ -20,7 +20,6 @@
 <link href="../assets/css/efectos.css" rel="stylesheet"/>
 <link href="../assets/css/certificado.css" rel="stylesheet"/>
 <script>__md_scope=new URL("/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-61PDYH5BZN"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-61PDYH5BZN",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-61PDYH5BZN",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
 <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js"></script>
 <script>
@@ -32,6 +31,7 @@
 <link href="../assets/css/footer.css" rel="stylesheet"/>
 <link href="../manifest.json" rel="manifest"/>
 <meta content="#6a5acd" name="theme-color"/>
+<meta content="G-61PDYH5BZN" name="ga4-id"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="preload"/>
@@ -6778,6 +6778,14 @@
 <ul>
 <li><strong>Comprobaciones de navegador (<code>npm run verifica</code>)</strong>: suite en Node con jsdom que carga el <code>site/</code> construido, ejecuta los scripts del sitio y <strong>pulsa los botones</strong>. Los tests de Python leen el HTML y no ven nada de esto: 82 botones de «Copiar enlace» sin un solo listener y la respuesta del quiz escrita en el HTML pasaron por ahí sin que nadie chistara. Comprueba cuatro cosas: que copiar copia y lo confirma, que el quiz arranca al primer clic y no revela la respuesta, que la galería filtra, y que ningún <code>data-*</code> del proyecto se queda sin quien lo lea (registro cerrado: un gancho nuevo sin declarar hace fallar la suite). Corre en CI después de construir.</li>
 <li><strong>Estilos de la galería de proyectos de lectores</strong>: <code>proyectos-lectores.md</code> se escribió entera en HTML dentro de un <code>.md</code> y nunca tuvo CSS. Las seis tarjetas salían como bloques de texto pegados y el formulario de envío como campos sueltos a ancho completo. Ahora hay rejilla, tarjetas con borde y sombra, etiquetas de tecnología y formulario en una columna decente.</li>
+</ul>
+<h3 id="changelog-seguridad">🔒 Seguridad<a class="headerlink" href="#changelog-seguridad" title="Permanent link">¶</a></h3>
+<ul>
+<li>
+<p><strong>Google Analytics ya pide permiso</strong>: <code>mkdocs.yml</code> declaraba <code>analytics.provider: google</code>, y Material incrustaba el snippet de gtag.js en las 126 páginas. Las cookies <code>_ga</code> se instalaban al abrir cualquier página, antes de que el aviso se leyera. El aviso, además, tenía un solo botón —«Entendido»—: pedía permiso para algo ya hecho y no permitía decir que no.</p>
+<p>Ahora el proveedor es <code>custom</code>, con una plantilla propia vacía a propósito para que Material no emita nada, y <code>analitica-consentida.js</code> carga Google <strong>solo tras pulsar «Aceptar»</strong>. «Rechazar» pesa lo mismo, está al lado, y deja el sitio sin una sola cookie de terceros. El identificador sigue viviendo únicamente en <code>mkdocs.yml</code> y viaja al script en un <code>&lt;meta&gt;</code>. La elección se guarda y se puede cambiar desde el botón «Cookies» del pie.</p>
+<p>Once pruebas nuevas: cinco ejecutan el script con jsdom (sin elección, rechazando, aceptando y en las dos visitas siguientes) y una las seis comprobaciones del arnés de navegador. Comprobado por sabotaje: devolver el proveedor a <code>google</code> vuelve a meter GA en 40 páginas y los tests se ponen rojos.</p>
+</li>
 </ul>
 <h3 id="changelog-anadido_1">🆕 Añadido<a class="headerlink" href="#changelog-anadido_1" title="Permanent link">¶</a></h3>
 <ul>
@@ -34396,7 +34404,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <h2 id="licencia-texto-completo-de-la-licencia-mit">📄 Texto completo de la licencia MIT<a class="headerlink" href="#licencia-texto-completo-de-la-licencia-mit" title="Permanent link">¶</a></h2>
 <hr/>
 <h2 id="licencia-privacidad">🔐 Privacidad<a class="headerlink" href="#licencia-privacidad" title="Permanent link">¶</a></h2>
-<p>Resumen: <strong>el sitio no te rastrea y no recoge datos en servidores propios.</strong> No hay cuentas, ni formularios que guarden nada, ni analítica.</p>
+<p>Resumen: <strong>el sitio no te rastrea y no recoge datos en servidores propios.</strong> No hay cuentas ni formularios que guarden nada. La analítica es opcional y solo se carga si la aceptas.</p>
 <table>
 <thead>
 <tr>
@@ -34407,7 +34415,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>Páginas que visitas</strong></td>
-<td style="text-align: left;">Google Analytics (GA4), configurado en <code>mkdocs.yml</code>. Solo cuenta visitas; no se usa para publicidad ni para perfilar.</td>
+<td style="text-align: left;">Google Analytics (GA4) <strong>solo si pulsas «Aceptar»</strong> en el aviso. Si rechazas, no se carga nada y no se instala ninguna cookie. Solo cuenta visitas; no se usa para publicidad ni para perfilar.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Comentarios (giscus)</strong></td>
@@ -34429,7 +34437,8 @@ document.addEventListener("DOMContentLoaded", function () {
 </table>
 <div class="admonition info">
 <p class="admonition-title">Cookies y analítica</p>
-<p><strong>Google Analytics instala sus propias cookies</strong> (<code>_ga</code>, <code>_ga_*</code>) para distinguir visitas. Se ejecuta en todas las páginas, así que este sitio <strong>no es libre de cookies</strong>.</p>
+<p><strong>Google Analytics instala cookies</strong> (<code>_ga</code>, <code>_ga_*</code>) para distinguir visitas, pero solo cuando lo aceptas. Se puede rechazar sin ninguna consecuencia: el libro, los quizzes, el progreso y el certificado funcionan igual. La elección se guarda en tu navegador (<code>localStorage</code>) y <strong>puedes cambiarla cuando quieras</strong> con el botón «Cookies» del pie de página.</p>
+<p>Si no aceptas, esta web <strong>no instala ninguna cookie de terceros</strong>.</p>
 <p>giscus y GitHub pueden usar <code>localStorage</code>, pero no cookies de seguimiento, y solo cuando interactúas con los comentarios.</p>
 </div></div></body></html></section><section class="print-page" heading-number="6.17" id="autor"><html><head>
 <script type="text/javascript">
@@ -35197,15 +35206,17 @@ document.addEventListener("DOMContentLoaded", function () {
 <a class="newsletter-modal__skip" href="#print-page-toc" id="skipModal">No, gracias</a>
 </div>
 </div>
-<div aria-label="Aviso de privacidad" class="cookie-banner" id="cookieBanner" role="region">
+<div aria-hidden="true" aria-label="Consentimiento de analítica" class="cookie-banner" id="cookieBanner" role="region">
 <p>
-    🍪 Este sitio usa <strong>Google Analytics</strong> (cookies de medición) y
-    comentarios con giscus. El formulario abre tu propio correo: nada más se
-    guarda aquí.
+    🍪 ¿Te parece bien que mida las visitas con <strong>Google Analytics</strong>?
+    Instala cookies de medición y sirve para saber qué capítulos se leen.
+    Nada de publicidad ni de perfilarte. Si dices que no, el sitio funciona
+    exactamente igual.
     <a href="../licencia/#privacidad">Cómo se tratan tus datos</a>.
   </p>
 <div class="cookie-banner__actions">
-<button class="cookie-banner__btn" id="acceptCookies">Entendido</button>
+<button class="cookie-banner__btn cookie-banner__btn--secondary" id="rejectCookies">Rechazar</button>
+<button class="cookie-banner__btn" id="acceptCookies">Aceptar</button>
 </div>
 </div>
 <div aria-hidden="true" aria-label="Menú del proyecto" aria-modal="true" class="uru-pm" id="uruProjectMenu" role="dialog">
@@ -35357,6 +35368,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <li><a href="../contacto/">Contacto</a></li>
 <li><a href="../prensa/">Prensa</a></li>
 <li><a href="https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-" rel="noopener" target="_blank">GitHub</a></li>
+<li><button class="uru-cookies" hidden="" type="button">Cookies</button></li>
 </ul>
 </div>
 </div>
@@ -35387,7 +35399,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <script src="../assets/js/copiar-enlace.js"></script>
 <script src="../assets/js/filtros-proyectos.js"></script>
 <script src="../assets/js/errata.js"></script>
-<script src="../assets/js/aviso-privacidad.js"></script>
+<script src="../assets/js/analitica-consentida.js"></script>
 <script defer="" src="//assets/js/custom.js"></script>
 <script defer="" src="//assets/js/dropdown.js"></script>
 <script>
