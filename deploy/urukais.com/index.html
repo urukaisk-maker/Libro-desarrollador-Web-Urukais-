@@ -435,6 +435,25 @@
     color: var(--morado-oscuro);
   }
 
+  /* Enlace secundario dentro de una tarjeta: el repo del proyecto.
+     Va debajo de la flecha, más discreto, para que la tarjeta siga llevando
+     a la demo y el código quede a un clic sin competir con ella. */
+  .tarjeta__fuente {
+    font-size: .78rem;
+    font-weight: 600;
+    margin: -.35rem 0 0;
+  }
+
+  .tarjeta__fuente a {
+    color: var(--tinta-suave);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .tarjeta__fuente a:hover {
+    color: var(--morado-oscuro);
+  }
+
   /* ── Newsletter y contacto ───────────────────────────────────────────── */
   .banda {
     display: grid;
@@ -681,6 +700,8 @@
           <span class="tarjeta__flecha">Abrir proyecto →</span>
         </a>
 
+        
+
         <a class="tarjeta" href="https://plataforma-el-ni-o.vercel.app/">
           <span class="tarjeta__icono" aria-hidden="true">🎮</span>
           <h3>El Niño</h3>
@@ -692,16 +713,19 @@
           <span class="tarjeta__flecha">Abrir proyecto →</span>
         </a>
 
-        <a class="tarjeta" href="https://centro-mando-gamer-el-nino.vercel.app/">
+        <a class="tarjeta" href="https://centro-mando-gamer-el-nino-mmcq.vercel.app/" target="_blank" rel="noopener">
           <span class="tarjeta__icono" aria-hidden="true">🕹️</span>
           <h3>Centro de Mando Gamer</h3>
           <p>
-            Launcher portátil que reúne emuladores, 24 juegos libres y utilidades en un
-            solo escritorio.
+            Panel de control de la estación gamer: estado del equipo, ajustes y
+            despliegue. Micro-frontend con Vite y Module Federation.
           </p>
-          <div class="etiquetas"><span>Herramientas</span><span>Emulación</span></div>
+          <div class="etiquetas"><span>Micro-frontend</span><span>Vite</span></div>
           <span class="tarjeta__flecha">Abrir proyecto →</span>
         </a>
+        <p class="tarjeta__fuente">
+          <a href="https://github.com/urukaisk-maker/centro-mando-gamer-el-nino" target="_blank" rel="noopener">Código en GitHub ↗</a>
+        </p>
 
         <a class="tarjeta" href="https://urukais-portafolio.vercel.app/">
           <span class="tarjeta__icono" aria-hidden="true">🗂️</span>

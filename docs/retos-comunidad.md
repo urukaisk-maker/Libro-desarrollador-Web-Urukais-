@@ -101,7 +101,7 @@ Cada reto incluye el nombre del autor (o alias) y una descripción. Si quieres p
     <input type="text" id="reto-titulo" name="titulo" required placeholder="Ej: Generador de contraseñas seguras">
   </div>
 
-  <div class="reto-field">
+  <div class="reto-field reto-field--desc">
     <label for="reto-desc">Descripción <span class="required">*</span></label>
     <textarea id="reto-desc" name="descripcion" rows="4" required placeholder="¿Qué hay que construir? ¿Qué requisitos debe cumplir?"></textarea>
   </div>

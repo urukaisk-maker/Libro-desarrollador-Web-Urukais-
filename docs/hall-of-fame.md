@@ -119,7 +119,7 @@ Si has completado el libro y quieres aparecer en el Hall of Fame, rellena este f
     <input type="url" id="hall-web" name="web" placeholder="https://tu-web.com">
   </div>
 
-  <div class="hall-field">
+  <div class="hall-field reto-field--ancho">
     <label for="hall-mensaje">¿Qué te ha parecido el libro? (opcional)</label>
     <textarea id="hall-mensaje" name="mensaje" rows="3" placeholder="Tu testimonio ayuda a otros a decidirse…"></textarea>
   </div>
