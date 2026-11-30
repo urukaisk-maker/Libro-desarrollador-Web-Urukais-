@@ -114,6 +114,7 @@
     Once pruebas nuevas: cinco ejecutan el script con jsdom (sin elección, rechazando, aceptando y en las dos visitas siguientes) y una las seis comprobaciones del arnés de navegador. Comprobado por sabotaje: devolver el proveedor a `google` vuelve a meter GA en 40 páginas y los tests se ponen rojos.
 
 ### 🔧 Cambiado
+- **La portada de `urukais.com` se publica en GitHub Pages**, desde el sitio de usuario `urukaisk-maker.github.io` (`CNAME urukais.com`), y ya no por FTP al alojamiento gratuito de OVH: OVH no ofrece ese alojamiento cuando el dominio ya tiene correo (MX Plan), y el plan de pago más barato son unos 87 €/año con IVA por un fichero de 24 KB. El DNS pasa a cuatro registros A en la raíz y un CNAME `www` → `urukaisk-maker.github.io` (instrucciones en `deploy/README.md`). `scripts/estado-dominio.py` vigila ahora esa configuración y comprueba la portada por HTTPS, con un test por cada caso; `deploy/publicar.py` se retira.
 - **Navegación de capítulos**: 10 capítulos (01, 02, 05, 09, 10, 13, 30, 31, 32, 33) terminaban en los botones de compartir, sin enlace al siguiente. Ahora todos cierran con «Siguiente paso».
 - **Roadmap**: la primera línea pendiente (rutas guiadas) pasa a completada.
 - **Roadmap** con el estado real medido por los agentes: 8 capítulos sin ejercicio, 38 sin resumen, 29 sin diagrama.

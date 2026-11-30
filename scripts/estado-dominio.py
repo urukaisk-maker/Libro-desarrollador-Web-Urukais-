@@ -15,7 +15,9 @@ Qué comprueba
   2. Correo: SPF, DKIM y DMARC. La gracia no es tener las tres, es saber cuál
      falta.
   3. El libro: que libro.urukais.com apunte a GitHub Pages.
-  4. urukais.com: si ya sirve la portada o sigue la página de OVH.
+  4. La portada de urukais.com: que la raíz apunte a GitHub Pages (cuatro
+     registros A), que www sea un CNAME a urukaisk-maker.github.io, y que la
+     portada responda, no la página de cortesía de OVH.
 
 Sin dependencias: DNS por la API JSON de dns.google y RDAP en JSON. Nada que
 instalar, y se puede lanzar desde cualquier máquina.
@@ -87,6 +89,18 @@ def pide(url: str) -> dict:
 #: Códigos DNS que dicen algo del dominio. El resto (SERVFAIL, REFUSED, el -1
 #: de una respuesta rara) sólo dicen que no se pudo preguntar.
 NOERROR, NXDOMAIN = 0, 3
+
+#: GitHub Pages. La portada de urukais.com se sirve desde urukaisk-maker.github.io.
+#: La raíz de un dominio no puede ser CNAME, así que apunta con cuatro registros A;
+#: www sí es un CNAME al sitio. Ver deploy/README.md.
+IPS_GITHUB_PAGES = {
+    "185.199.108.153",
+    "185.199.109.153",
+    "185.199.110.153",
+    "185.199.111.153",
+}
+SITIO_PORTADA = "urukaisk-maker.github.io"
+IP_OVH = "213.186.33.5"  # el hosting compartido de OVH: la «Site en construction»
 
 
 def dns(nombre: str, tipo: str) -> tuple[int | None, list[str]]:
@@ -221,32 +235,63 @@ def web() -> None:
     else:
         mal("libro.urukais.com no apunta a GitHub Pages", str(cname))
 
+    # La portada de urukais.com vive en urukaisk-maker.github.io (GitHub Pages).
+    # La raíz de un dominio no admite CNAME: son cuatro registros A.
     estado_a, a = dns("urukais.com", "A")
-    _, www = dns("www.urukais.com", "A")
     if estado_a is None:
         ojo("No se ha podido preguntar por la IP de urukais.com")
-    elif a and www and a == www:
-        bien(f"urukais.com y www → {', '.join(a)}")
-    elif not a:
-        mal("urukais.com no tiene dirección IP")
     else:
-        ojo(f"urukais.com y www no coinciden: {a} / {www}")
+        ips = set(a)
+        esperadas = ", ".join(sorted(IPS_GITHUB_PAGES))
+        if ips and ips <= IPS_GITHUB_PAGES:
+            bien(f"urukais.com → GitHub Pages ({', '.join(sorted(ips))})")
+            if len(ips) < len(IPS_GITHUB_PAGES):
+                ojo(f"Sólo {len(ips)} de {len(IPS_GITHUB_PAGES)} IP de GitHub Pages",
+                    f"añade las que faltan en OVH (Zona DNS → A, subdominio vacío): {esperadas}")
+        elif not ips:
+            mal("urukais.com no tiene registro A",
+                f"en OVH: Zona DNS → añadir entrada A (subdominio vacío) por cada IP: {esperadas}")
+        else:
+            mal(
+                "urukais.com no apunta a GitHub Pages: " + ", ".join(sorted(ips))
+                + (" (la IP del hosting de OVH)" if IP_OVH in ips else ""),
+                f"en OVH: Zona DNS → sustituir los A de la raíz por: {esperadas}",
+            )
 
-    # Qué sirve hoy urukais.com. Lo de OVH se reconoce por su página de cortesía.
+    estado_w, www_cname = dns("www.urukais.com", "CNAME")
+    if estado_w is None:
+        ojo("No se ha podido preguntar por www.urukais.com")
+    elif any(SITIO_PORTADA in c for c in www_cname):
+        bien(f"www.urukais.com → {www_cname[0]}")
+    else:
+        _, www_a = dns("www.urukais.com", "A")
+        mal(
+            "www.urukais.com no es un CNAME a " + SITIO_PORTADA,
+            "en OVH: Zona DNS → borrar el A de www y añadir CNAME (subdominio www) → "
+            f"{SITIO_PORTADA}. (con el punto final)"
+            + (f". Hoy: {', '.join(www_a)}" if www_a else ""),
+        )
+
+    # Qué sirve hoy. GitHub Pages redirige www a la raíz, así que ambos deben
+    # acabar enseñando la portada. Lo de OVH se reconoce por su página de cortesía.
     for host in ("urukais.com", "www.urukais.com"):
         try:
             peticion = urllib.request.Request(f"https://{host}/", headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(peticion, timeout=15) as respuesta:
                 html = respuesta.read(4000).decode("utf-8", "replace")
-            if "Site en construction" in html or "__ovh" in html:
-                ojo(f"{host} sirve la página de cortesía de OVH",
-                    "el alojamiento está activo y vacío: falta subir la portada por FTP")
-            elif "Manuel Casimiro" in html or "Urukais" in html:
-                bien(f"{host} ya sirve la portada")
-            else:
-                ojo(f"{host} sirve algo, pero no parece la portada")
         except (urllib.error.URLError, OSError) as error:
-            ojo(f"{host} no responde desde aquí", str(error))
+            ojo(
+                f"{host} no responde a HTTPS desde aquí",
+                f"{error}. Si la zona ya apunta a GitHub: Pages tarda unos minutos en emitir el certificado.",
+            )
+            continue
+        if "Site en construction" in html or "__ovh" in html:
+            ojo(f"{host} sigue sirviendo la página de cortesía de OVH",
+                f"la zona DNS aún apunta a {IP_OVH} o no ha propagado (TTL 1 h)")
+        elif "Manuel Casimiro" in html or "Urukais" in html:
+            bien(f"{host} ya sirve la portada")
+        else:
+            ojo(f"{host} sirve algo, pero no parece la portada")
 
 
 def main() -> int:
