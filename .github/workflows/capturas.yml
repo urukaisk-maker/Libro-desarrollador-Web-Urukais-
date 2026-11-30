@@ -80,10 +80,22 @@ jobs:
           python-version: '3.12'
           cache: 'pip'
 
+      # Si algo falla aquí, el log no se puede leer desde fuera (va por un host
+      # bloqueado). El error se escribe también en el resumen del run, que sí.
       - name: Construir el sitio
         run: |
-          pip install --quiet -r requirements.txt
-          mkdocs build --strict
+          set -o pipefail
+          pip install -r requirements.txt 2>&1 | tail -5
+          mkdocs build --strict 2>&1 | tee /tmp/build.log | tail -30
+          estado=${PIPESTATUS[0]:-0}
+          if [ ! -f site/index.html ]; then estado=1; fi
+          {
+            echo "### Construcción del sitio"
+            echo '```'
+            tail -40 /tmp/build.log 2>/dev/null || echo "sin log"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$estado"
 
       - name: Servir libro y portada
         run: |
