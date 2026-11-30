@@ -31,3 +31,5 @@ Libro-desarrollador-Web-Urukais-/
 # Editor
 .vscode/settings.json
 .idea/
+# Capturas del sitio renderizado (se publican en la rama `capturas`)
+.capturas/

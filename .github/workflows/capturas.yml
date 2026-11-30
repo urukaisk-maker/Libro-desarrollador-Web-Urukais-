@@ -1,0 +1,95 @@
+name: Capturas · Sitio renderizado
+
+# Para qué existe esto: aquí no hay navegador. Las comprobaciones de CI pulsan
+# botones con jsdom, que no pinta nada, así que todo lo visual —la rejilla de
+# un formulario, el hueco de un select, la alineación de dos botones— no lo
+# mira nadie hasta que alguien abre la página y lo ve torcido. Un runner de
+# ubuntu-latest sí tiene Chrome: aquí se hacen capturas de verdad y se suben a
+# una rama aparte, `capturas`, desde donde se pueden mirar sin descargar nada.
+
+on:
+  workflow_dispatch:
+    inputs:
+      origen:
+        description: 'URL base del sitio a capturar'
+        required: false
+        default: 'https://libro.urukais.com/'
+        type: string
+      rutas:
+        description: 'Rutas separadas por espacio'
+        required: false
+        default: '/ /retos-comunidad/ /hall-of-fame/ /proyectos-lectores/ /capitulos/33-edge-computing/'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: capturas
+  cancel-in-progress: true
+
+jobs:
+  capturar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # Chrome ya viene en el runner; puppeteer-core sólo lo maneja y así no
+      # se descargan 150 MB de navegador propio.
+      - name: Instalar puppeteer-core
+        run: npm install --no-audit --no-fund puppeteer-core@23
+
+      - name: Localizar Chrome
+        id: chrome
+        run: |
+          for ruta in \
+            /usr/bin/google-chrome-stable \
+            /usr/bin/google-chrome \
+            /opt/google/chrome/chrome \
+            /usr/bin/chromium-browser \
+            /usr/bin/chromium; do
+            if [ -x "$ruta" ]; then
+              echo "ruta=$ruta" >> "$GITHUB_OUTPUT"
+              echo "Chrome: $ruta"
+              exit 0
+            fi
+          done
+          echo "No se encontró Chrome en el runner" >&2
+          exit 1
+
+      - name: Capturar
+        env:
+          ORIGEN: ${{ inputs.origen }}
+          RUTAS: ${{ inputs.rutas }}
+          CHROME: ${{ steps.chrome.outputs.ruta }}
+        run: node scripts/capturar.mjs
+
+      - name: Publicar en la rama capturas
+        run: |
+          set -e
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git stash --include-untracked --quiet || true
+          git checkout --orphan capturas-nuevo --quiet
+          git rm -rf --quiet . >/dev/null 2>&1 || true
+          cp -r "$GITHUB_WORKSPACE/.capturas/." . 2>/dev/null || true
+          ls -la
+          git add -A
+          git commit --quiet -m "Capturas de $ORIGEN ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git push --force origin "HEAD:capturas"
+
+      - name: Guardar como artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: .capturas/
+          retention-days: 7
+          if-no-files-found: warn
