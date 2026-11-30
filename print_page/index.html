@@ -6779,6 +6779,10 @@
 <li><strong>Comprobaciones de navegador (<code>npm run verifica</code>)</strong>: suite en Node con jsdom que carga el <code>site/</code> construido, ejecuta los scripts del sitio y <strong>pulsa los botones</strong>. Los tests de Python leen el HTML y no ven nada de esto: 82 botones de «Copiar enlace» sin un solo listener y la respuesta del quiz escrita en el HTML pasaron por ahí sin que nadie chistara. Comprueba cuatro cosas: que copiar copia y lo confirma, que el quiz arranca al primer clic y no revela la respuesta, que la galería filtra, y que ningún <code>data-*</code> del proyecto se queda sin quien lo lea (registro cerrado: un gancho nuevo sin declarar hace fallar la suite). Corre en CI después de construir.</li>
 <li><strong>Estilos de la galería de proyectos de lectores</strong>: <code>proyectos-lectores.md</code> se escribió entera en HTML dentro de un <code>.md</code> y nunca tuvo CSS. Las seis tarjetas salían como bloques de texto pegados y el formulario de envío como campos sueltos a ancho completo. Ahora hay rejilla, tarjetas con borde y sombra, etiquetas de tecnología y formulario en una columna decente.</li>
 </ul>
+<h3 id="changelog-anadido_1">🆕 Añadido<a class="headerlink" href="#changelog-anadido_1" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong><code>scripts/estado-dominio.py</code></strong>: cuenta en un vistazo si el dominio caduca, si el correo tiene SPF, DKIM y DMARC, si <code>libro.</code> apunta a GitHub Pages y si <code>urukais.com</code> ya sirve la portada o sigue la página de cortesía de OVH. Sin dependencias. Enseñó un caso que a mano parecía una mentira: OVH ya tiene el dominio pagado hasta 2027 (<code>registrar expiration</code>) mientras el registro raíz aún dice 2026. Las dos cosas son ciertas. Distingue «el registro no existe» de «no se pudo preguntar»: sin conexión no acusa a nadie.</li>
+</ul>
 <h3 id="changelog-corregido">🐛 Corregido<a class="headerlink" href="#changelog-corregido" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Los filtros de la galería de proyectos no hacían nada</strong>: siete botones «Filtrar por nivel» sin script ni CSS que los atendiera. Se pulsaban y la página se quedaba igual. Ahora <code>filtros-proyectos.js</code> lee el nivel del texto de cada tarjeta (no hay dato duplicado que mantener), esconde el resto, marca el botón activo con <code>aria-pressed</code> y anuncia cuántos proyectos quedan.</li>
@@ -6794,7 +6798,7 @@
 <li><strong>Capítulo 32</strong>: dos secciones de «Errores comunes» que repetían 4 de 5 errores. El ejemplo TypeScript (lo único propio del segundo bloque) se conserva dentro del bloque que queda.</li>
 <li>Nueva regla del <code>qa</code>: <code>capitulo/quizzes</code> comprueba orden, títulos y que el quiz vaya antes del resumen. Validada rompiendo un capítulo a propósito.</li>
 </ul>
-<h3 id="changelog-anadido_1">🆕 Añadido<a class="headerlink" href="#changelog-anadido_1" title="Permanent link">¶</a></h3>
+<h3 id="changelog-anadido_2">🆕 Añadido<a class="headerlink" href="#changelog-anadido_2" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Datos estructurados schema.org</strong>: <code>WebSite</code>, <code>Person</code> y <code>Book</code> en todas las páginas, más <code>BreadcrumbList</code> en las que tienen navegación. Valores tomados de <code>mkdocs.yml</code>, no escritos a mano. Antes el sitio no decía en ninguna parte «esto es un libro»: Google lo trataba como una web cualquiera. Dos tests nuevos: que el JSON-LD sea parseable en las 125 páginas y que la portada declare el libro.</li>
 <li><strong>Quince diagramas nuevos</strong> en los capítulos que explican un concepto de flujo o arquitectura: el viaje de una petición (08), el event loop (12), la pirámide de tests (16), feature-first frente a layer-first (18), una petición full-stack (19), del commit a producción (20), el ciclo de vida de un web component (21), PWA sin red (22), WebSocket frente a polling (23), dónde se corta cada ataque (26), las etapas de Docker (34), GraphQL sin N+1 (35), host y remoto (36), RAG (37) y capas de defensa (38). De 29 capítulos sin diagrama se pasa a 14: los 15 que lo necesitaban ya lo tienen. Los 32 del sitio validados con <code>mermaid.parse</code> —el parser real—, no solo compilados: <code>mkdocs build</code> no detecta un diagrama roto.</li>
@@ -6816,7 +6820,7 @@
 <li><strong>Hook <code>glightbox_defer.py</code></strong> existía pero no estaba registrado en <code>mkdocs.yml</code>: el script de GLightbox se cargaba bloqueando el parseo. Registrado (defer en 114 páginas).</li>
 <li><code>mkdocs-static-i18n</code> figuraba en <code>requirements.txt</code> pero no se usaba (0 referencias en la configuración). Eliminada.</li>
 </ul>
-<h3 id="changelog-anadido_2">🆕 Añadido<a class="headerlink" href="#changelog-anadido_2" title="Permanent link">¶</a></h3>
+<h3 id="changelog-anadido_3">🆕 Añadido<a class="headerlink" href="#changelog-anadido_3" title="Permanent link">¶</a></h3>
 <ul>
 <li>Tests nuevos: anclas rotas, etiquetas corruptas en la página imprimible y código Python pegado en las páginas.</li>
 <li><code>beautifulsoup4</code> declarado explícitamente en <code>requirements.txt</code> (antes era dependencia transitiva).</li>
@@ -6852,21 +6856,21 @@
 <li><strong>Iconos PWA</strong>: el manifest solo declaraba un SVG, así que la app no era instalable en Android/Chrome. Añadidos <code>icon-192.png</code>, <code>icon-512.png</code> (+ variante <code>maskable</code>), generados con <code>scripts/generar-iconos-pwa.py</code>.</li>
 <li><strong>Duplicados eliminados</strong>: scripts de <code>javascripts/</code> en la raíz del repo que eran copias divergentes y sin uso de los de <code>docs/javascripts/</code>.</li>
 </ul>
-<h3 id="changelog-anadido_3">🆕 Añadido<a class="headerlink" href="#changelog-anadido_3" title="Permanent link">¶</a></h3>
+<h3 id="changelog-anadido_4">🆕 Añadido<a class="headerlink" href="#changelog-anadido_4" title="Permanent link">¶</a></h3>
 <ul>
 <li>Test <code>tests/test_links.py</code>: falla si queda cualquier enlace interno roto o escapado sin reparar en el sitio generado.</li>
 <li>CI: comprobación de escapado, tests de humo y artefacto con el sitio construido.</li>
 </ul>
 <hr/>
 <h2 id="changelog-110-2026-11-27">[1.1.0] - 2026-11-27<a class="headerlink" href="#changelog-110-2026-11-27" title="Permanent link">¶</a></h2>
-<h3 id="changelog-anadido_4">🆕 Añadido<a class="headerlink" href="#changelog-anadido_4" title="Permanent link">¶</a></h3>
+<h3 id="changelog-anadido_5">🆕 Añadido<a class="headerlink" href="#changelog-anadido_5" title="Permanent link">¶</a></h3>
 <ul>
 <li>Sistema de 5 agentes IA locales (<code>.claude/agents/</code>) junto con <code>CLAUDE.md</code> y <code>AGENTS.md</code> para mantenimiento a 0 €/mes.</li>
 <li>Workflow de CI estricta en <code>.github/workflows/qa-pr.yml</code> (<code>mkdocs build --strict</code> obligatorio en cada Pull Request).</li>
 <li>Hoja de estilos <code>docs/assets/css/efectos.css</code> con aparición suave y soporte <code>prefers-reduced-motion</code>.</li>
 <li>Refuerzo práctico completo: errores comunes, ejemplos modernos, variantes extra y checklists QA en los <strong>38 capítulos</strong>, <strong>30 ejercicios</strong>, <strong>5 retos</strong>, <strong>7 proyectos</strong> y <strong>apéndices</strong>.</li>
 </ul>
-<h3 id="changelog-anadido_5">🆕 Añadido<a class="headerlink" href="#changelog-anadido_5" title="Permanent link">¶</a></h3>
+<h3 id="changelog-anadido_6">🆕 Añadido<a class="headerlink" href="#changelog-anadido_6" title="Permanent link">¶</a></h3>
 <ul>
 <li>Página de Música para programar con playlists embebidas de YouTube.</li>
 <li>Página de <a href="#prensa">Prensa y medios</a> con kit de prensa completo.</li>
@@ -6911,7 +6915,7 @@
 <h2 id="changelog-100-2026-10-18">[1.0.0] — 2026-10-18<a class="headerlink" href="#changelog-100-2026-10-18" title="Permanent link">¶</a></h2>
 <h3 id="changelog-lanzamiento-inicial">🎉 Lanzamiento inicial<a class="headerlink" href="#changelog-lanzamiento-inicial" title="Permanent link">¶</a></h3>
 <p>Primera versión pública del libro, con todo el contenido fundamental.</p>
-<h3 id="changelog-anadido_6">🆕 Añadido<a class="headerlink" href="#changelog-anadido_6" title="Permanent link">¶</a></h3>
+<h3 id="changelog-anadido_7">🆕 Añadido<a class="headerlink" href="#changelog-anadido_7" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>38 capítulos</strong> organizados en <strong>7 niveles</strong>:</li>
 <li>🟢 Principiante (capítulos 01–06)</li>
@@ -6957,7 +6961,7 @@
 </ul>
 <hr/>
 <h2 id="changelog-090-2026-10-10">[0.9.0] — 2026-10-10<a class="headerlink" href="#changelog-090-2026-10-10" title="Permanent link">¶</a></h2>
-<h3 id="changelog-anadido_7">🆕 Añadido<a class="headerlink" href="#changelog-anadido_7" title="Permanent link">¶</a></h3>
+<h3 id="changelog-anadido_8">🆕 Añadido<a class="headerlink" href="#changelog-anadido_8" title="Permanent link">¶</a></h3>
 <ul>
 <li>Primeros 20 capítulos del libro.</li>
 <li>Sistema básico de navegación con tabs.</li>
@@ -6971,7 +6975,7 @@
 </ul>
 <hr/>
 <h2 id="changelog-050-2026-09-25">[0.5.0] — 2026-09-25<a class="headerlink" href="#changelog-050-2026-09-25" title="Permanent link">¶</a></h2>
-<h3 id="changelog-anadido_8">🆕 Añadido<a class="headerlink" href="#changelog-anadido_8" title="Permanent link">¶</a></h3>
+<h3 id="changelog-anadido_9">🆕 Añadido<a class="headerlink" href="#changelog-anadido_9" title="Permanent link">¶</a></h3>
 <ul>
 <li>Estructura inicial del proyecto.</li>
 <li>10 primeros capítulos del nivel principiante.</li>
