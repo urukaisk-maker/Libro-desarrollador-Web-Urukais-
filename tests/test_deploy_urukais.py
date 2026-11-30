@@ -79,7 +79,7 @@ class PortadaUrukaisTest(unittest.TestCase):
         enlace al repo está dentro del mismo bloque que la del centro de mando.
         """
         bloques = re.findall(
-            r'<div class="tarjeta__bloque">(.*?)\n\s*</div>', self.html, re.S
+            r'<div class="tarjeta__bloque[^"]*">(.*?)\n\s*</div>', self.html, re.S
         )
         self.assertEqual(len(bloques), 7, "deben ser 7 bloques, uno por proyecto")
         for numero, bloque in enumerate(bloques, 1):
