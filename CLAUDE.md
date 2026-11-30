@@ -3,6 +3,8 @@
 ## Qué es
 Libro educativo de desarrollo web en español. MkDocs Material + GitHub Pages.
 38 capítulos, 7 niveles, v1.1.0.
+La portada de `urukais.com` vive en `deploy/urukais.com/` y se sirve desde
+`urukaisk-maker.github.io` (GitHub Pages). No hay FTP. Ver `deploy/README.md`.
 
 ## Comandos
     source .venv/bin/activate.fish
