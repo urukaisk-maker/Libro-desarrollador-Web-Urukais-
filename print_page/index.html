@@ -6821,8 +6821,15 @@
 <ul>
 <li><strong><code>tests/test_quiz_calidad.py</code></strong>: los quizzes se veían revisados porque «hay 113», no porque ninguna fuera buena. Esta batería mira lo que se puede medir sin opinar: que toda pregunta tenga su respuesta marcada, que no haya opciones repetidas ni preguntas con una sola opción, que las opciones no sean perezosas («Todas las anteriores», «Ninguna»), y un límite a la pista de longitud —si la correcta casi triplica a la media de las demás, el lector acierta midiendo, no sabiendo—. En el primer pase no encontró nada roto (113 preguntas, todas con respuesta marcada, sin opciones repetidas ni perezosas) pero sí once donde la correcta casi triplica a las demás: ahí se acierta midiendo, no sabiendo.</li>
 </ul>
+<h3 id="changelog-anadido_2">🆕 Añadido<a class="headerlink" href="#changelog-anadido_2" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong><code>tests/test_avisos_renderizados.py</code></strong>: un <code>!!! note</code> dentro de un <code>&lt;div&gt;</code> no se convierte en aviso, se lee tal cual con sus tres exclamaciones. Pasó una vez y volverá, porque la rejilla de tarjetas invita a escribir dentro. El test recorre <code>docs/</code> contando <code>&lt;div&gt;</code> abiertos y cerrados, ignorando el código (vallado y en línea: una frase que menciona <code>&lt;div&gt;</code> no abre ninguno) y avisa del fichero y la línea.</li>
+</ul>
 <h3 id="changelog-corregido">🐛 Corregido<a class="headerlink" href="#changelog-corregido" title="Permanent link">¶</a></h3>
 <ul>
+<li><strong>El «Código en GitHub» del Centro de Mando flotaba lejos de su tarjeta</strong>: la rejilla de proyectos es un <em>grid</em>, y el <code>&lt;p&gt;</code> del enlace era un hijo suelto, así que ocupaba una celda propia al final de la fila. Ahora cada tarjeta vive en su bloque y el enlace va debajo, como se pretendía. Lo encontré en una captura del navegador real, no en los tests: el HTML era válido y el enlace estaba donde tocaba para jsdom, pero no para los ojos.</li>
+<li><strong>Un aviso de <code>proyectos-lectores.md</code> se veía como texto literal</strong> (<code>!!! note "Proyectos de ejemplo"</code>): estaba dentro del <code>&lt;div class="proyectos-grid"&gt;</code>, y Markdown no procesa nada dentro de un bloque HTML crudo. Movido fuera.</li>
+<li><strong>El campo «Título del reto» cortaba su marcador</strong> a mitad de frase («Ej: Generador de contraseñas se…») porque ocupaba media columna. Ahora ocupa la fila entera.</li>
 <li><strong>Ocho preguntas del quiz enseñaban basura en la respuesta correcta</strong>: la opción se leía <code>B) &gt;Un formato binario…</code>, con el cierre de la etiqueta pegado al texto. Era un resto de la migración de <code>data-answer</code> a <code>data-correct</code> (PR #57) que se comió el cierre de la etiqueta. Y caía <strong>siempre en la correcta</strong>, así que además delataba cuál era: ocho de 113 se acertaban mirando. Corregidas las ocho.</li>
 <li><strong>Una pregunta del 33 regalaba la respuesta</strong>: la opción falsa era «A) Ninguna», que se descarta sin saber nada. Sustituida por una falsa que parece buena («la CDN ejecuta código y la Edge Function solo cachea»).</li>
 <li><strong>Cinco preguntas donde la correcta se distinguía por tamaño</strong>: la buena era una frase larga y las falsas un sintagma de dos palabras, así que se acertaba midiendo en vez de sabiendo. Se han alargado las falsas; la respuesta correcta no se ha tocado.</li>
@@ -6892,14 +6899,14 @@
 </ul>
 <hr/>
 <h2 id="changelog-110-2026-11-27">[1.1.0] - 2026-11-27<a class="headerlink" href="#changelog-110-2026-11-27" title="Permanent link">¶</a></h2>
-<h3 id="changelog-anadido_2">🆕 Añadido<a class="headerlink" href="#changelog-anadido_2" title="Permanent link">¶</a></h3>
+<h3 id="changelog-anadido_3">🆕 Añadido<a class="headerlink" href="#changelog-anadido_3" title="Permanent link">¶</a></h3>
 <ul>
 <li>Sistema de 5 agentes IA locales (<code>.claude/agents/</code>) junto con <code>CLAUDE.md</code> y <code>AGENTS.md</code> para mantenimiento a 0 €/mes.</li>
 <li>Workflow de CI estricta en <code>.github/workflows/qa-pr.yml</code> (<code>mkdocs build --strict</code> obligatorio en cada Pull Request).</li>
 <li>Hoja de estilos <code>docs/assets/css/efectos.css</code> con aparición suave y soporte <code>prefers-reduced-motion</code>.</li>
 <li>Refuerzo práctico completo: errores comunes, ejemplos modernos, variantes extra y checklists QA en los <strong>38 capítulos</strong>, <strong>30 ejercicios</strong>, <strong>5 retos</strong>, <strong>7 proyectos</strong> y <strong>apéndices</strong>.</li>
 </ul>
-<h3 id="changelog-anadido_3">🆕 Añadido<a class="headerlink" href="#changelog-anadido_3" title="Permanent link">¶</a></h3>
+<h3 id="changelog-anadido_4">🆕 Añadido<a class="headerlink" href="#changelog-anadido_4" title="Permanent link">¶</a></h3>
 <ul>
 <li>Página de Música para programar con playlists embebidas de YouTube.</li>
 <li>Página de <a href="#prensa">Prensa y medios</a> con kit de prensa completo.</li>
@@ -6944,7 +6951,7 @@
 <h2 id="changelog-100-2026-10-18">[1.0.0] — 2026-10-18<a class="headerlink" href="#changelog-100-2026-10-18" title="Permanent link">¶</a></h2>
 <h3 id="changelog-lanzamiento-inicial">🎉 Lanzamiento inicial<a class="headerlink" href="#changelog-lanzamiento-inicial" title="Permanent link">¶</a></h3>
 <p>Primera versión pública del libro, con todo el contenido fundamental.</p>
-<h3 id="changelog-anadido_4">🆕 Añadido<a class="headerlink" href="#changelog-anadido_4" title="Permanent link">¶</a></h3>
+<h3 id="changelog-anadido_5">🆕 Añadido<a class="headerlink" href="#changelog-anadido_5" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>38 capítulos</strong> organizados en <strong>7 niveles</strong>:</li>
 <li>🟢 Principiante (capítulos 01–06)</li>
@@ -6990,7 +6997,7 @@
 </ul>
 <hr/>
 <h2 id="changelog-090-2026-10-10">[0.9.0] — 2026-10-10<a class="headerlink" href="#changelog-090-2026-10-10" title="Permanent link">¶</a></h2>
-<h3 id="changelog-anadido_5">🆕 Añadido<a class="headerlink" href="#changelog-anadido_5" title="Permanent link">¶</a></h3>
+<h3 id="changelog-anadido_6">🆕 Añadido<a class="headerlink" href="#changelog-anadido_6" title="Permanent link">¶</a></h3>
 <ul>
 <li>Primeros 20 capítulos del libro.</li>
 <li>Sistema básico de navegación con tabs.</li>
@@ -7004,7 +7011,7 @@
 </ul>
 <hr/>
 <h2 id="changelog-050-2026-09-25">[0.5.0] — 2026-09-25<a class="headerlink" href="#changelog-050-2026-09-25" title="Permanent link">¶</a></h2>
-<h3 id="changelog-anadido_6">🆕 Añadido<a class="headerlink" href="#changelog-anadido_6" title="Permanent link">¶</a></h3>
+<h3 id="changelog-anadido_7">🆕 Añadido<a class="headerlink" href="#changelog-anadido_7" title="Permanent link">¶</a></h3>
 <ul>
 <li>Estructura inicial del proyecto.</li>
 <li>10 primeros capítulos del nivel principiante.</li>
@@ -27018,10 +27025,10 @@ Más contenido.
 </div>
 <div class="proyecto-card__autor">por <a href="https://github.com/urukaisk-maker" rel="noopener" target="_blank">@urukaisk</a></div>
 </div>
-
-!!! note "Proyectos de ejemplo"
-    Los proyectos anteriores son **ejemplos** para que veas el formato. Cuando la comunidad empiece a enviar proyectos reales, se sustituirán por los de verdad.
-
+</div>
+<div class="admonition note">
+<p class="admonition-title">Proyectos de ejemplo</p>
+<p>Los proyectos anteriores son <strong>ejemplos</strong> para que veas el formato. Cuando la comunidad empiece a enviar proyectos reales, se sustituirán por los de verdad.</p>
 </div>
 <hr/>
 <h2 id="proyectos-lectores-filtrar-por-nivel">📊 Filtrar por nivel<a class="headerlink" href="#proyectos-lectores-filtrar-por-nivel" title="Permanent link">¶</a></h2>
@@ -28156,9 +28163,9 @@ button { padding: .75rem 1.5rem; background: #6a5acd; color: #fff; border: none;
 <h2 id="retos-comunidad-proponer-reto">📬 Proponer un reto<a class="headerlink" href="#retos-comunidad-proponer-reto" title="Permanent link">¶</a></h2>
 <p>¿Tienes una idea para un reto? Rellena este formulario o abre un issue en GitHub.</p>
 <form class="reto-form" novalidate="">
-<div class="reto-field">
+<div class="reto-field reto-field--ancho">
 <label for="retos-comunidad-reto-titulo">Título del reto <span class="required">*</span></label>
-<input id="retos-comunidad-reto-titulo" name="retos-comunidad-titulo" placeholder="Ej: Generador de contraseñas seguras" required="" type="text"/>
+<input id="retos-comunidad-reto-titulo" name="retos-comunidad-titulo" placeholder="Ej: Generador de contraseñas seguras, sin dependencias" required="" type="text"/>
 </div>
 <div class="reto-field reto-field--desc">
 <label for="retos-comunidad-reto-desc">Descripción <span class="required">*</span></label>
