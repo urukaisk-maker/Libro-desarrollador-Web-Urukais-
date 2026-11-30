@@ -132,23 +132,20 @@ jobs:
           PREFIJO: urukais-com
         run: node scripts/capturar.mjs
 
-      # Los PNG se devuelven como un commit en la propia rama de trabajo: es la
-      # única a la que esta sesión puede publicar. Son un medio para mirar el
-      # sitio, no un entregable, así que se borran en cuanto se han visto.
-      # No hace falta cambiar de rama: checkout ya dejó la correcta.
-      - name: Publicar los PNG en esta misma rama
+      # Un commit por pasada deja ~25 MB de PNG en el historial para siempre,
+      # y son fotos de un momento: no se pueden diferenciar ni reutilizar. El
+      # commit va a una rama de usar y tirar, que se reescribe en cada pasada
+      # (force-push) y no acumula nada. No es la rama `master`.
+      - name: Publicar los PNG en la rama de capturas
         run: |
           set -e
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          ls -la .capturas
+          git checkout --orphan capturas-nueva --quiet
+          git rm -rf --quiet --cached . >/dev/null 2>&1 || true
           git add -f .capturas
-          if git diff --cached --quiet; then
-            echo "sin cambios que publicar"
-          else
-            git commit --quiet -m "capturas: PNG del sitio renderizado ($(date -u +%Y-%m-%dT%H:%MZ))"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
+          git commit --quiet -m "Capturas de $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push --force origin "HEAD:capturas-momentaneas"
 
       - name: Guardar como artifact
         if: always()
