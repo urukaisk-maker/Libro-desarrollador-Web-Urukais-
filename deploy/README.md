@@ -1,8 +1,9 @@
 # Publicar `urukais.com`
 
-La portada de `urukais.com` es un solo fichero (`urukais.com/index.html`, ~40 KB, sin
-dependencias locales: tipografía, color, CSS y un pequeño motor Web Audio y canvas
-inline) y se sirve desde **GitHub Pages**, como el libro. Pero no desde este repositorio:
+La portada de `urukais.com` es un solo fichero (`urukais.com/index.html`, ~50 KB, sin
+dependencias locales: tipografía, color, CSS, un pequeño motor Web Audio y canvas
+inline, y la imagen de perfil incrustada como data URI) y se sirve desde **GitHub Pages**,
+como el libro. Pero no desde este repositorio:
 GitHub Pages sirve un sitio por repo y el de aquí es el libro (`libro.urukais.com`).
 La portada vive en un sitio aparte.
 
