@@ -6776,14 +6776,23 @@
 <h2 id="changelog-unreleased">[Unreleased]<a class="headerlink" href="#changelog-unreleased" title="Permanent link">¶</a></h2>
 <h3 id="changelog-estilo">🎨 Estilo<a class="headerlink" href="#changelog-estilo" title="Permanent link">¶</a></h3>
 <ul>
-<li><strong>Música ambiente y efectos visuales en la portada de <code>urukais.com</code></strong>: el <code>index.html</code>
+<li>
+<p><strong>Retrato de perfil en la portada de <code>urukais.com</code></strong>: la sección «Sobre mí»
+  gana una foto de Manuel Casimiro Carrasco en la ficha «En resumen». La imagen
+  va <strong>incrustada en el propio fichero</strong> como data URI (10 KB, recortado y
+  comprimido), para que la portada siga siendo un único fichero sin dependencias
+  locales, con <code>alt</code> descriptivo y <code>loading="lazy"</code>.</p>
+</li>
+<li>
+<p><strong>Música ambiente y efectos visuales en la portada de <code>urukais.com</code></strong>: el <code>index.html</code>
   gana un botón de reproducción en la cabecera que arranca una <strong>ambientación sonora
   con Web Audio</strong> (progresión Am → F → C → G con pad, arpegio y bajo), sin ficheros
   externos: nace del navegador. Visualmente, el hero gana una capa de partículas
   luminosas con parallax, el título un brillo que respira, bloques que aparecen al
   hacer scroll (<code>IntersectionObserver</code>) y un igualador animado en el botón de música.
   Todo respeta <code>prefers-reduced-motion</code> y la regla de la portada: un único fichero,
-  sin dependencias locales ni analítica.</li>
+  sin dependencias locales ni analítica.</p>
+</li>
 <li><strong>Arreglos de Lighthouse en la portada</strong>: el título dejaba de usar degradado
   transparente (axe lo mide como contraste fallido) y pasa a un color sólido
   <code>#c4b5fd</code> con brillo animado; el CSS de Google Fonts se carga con <code>preload</code> para
