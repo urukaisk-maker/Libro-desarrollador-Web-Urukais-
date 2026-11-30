@@ -11,6 +11,11 @@ Lo que ya se rompió y no debe repetirse:
    OJO: en el primer intento di por hecho que Google Analytics no existía, y me
    equivoqué: sí está configurado en mkdocs.yml (extra.analytics). Los tests de
    aquí abajo vigilan que la prosa no vuelva a decir lo contrario.
+
+   Segundo episodio: estaba, pero se cargaba antes de preguntar. El aviso tenía
+   un solo botón («Entendido») y gtag.js viajaba en el <head> de las 126
+   páginas. Ahora hay opt-in real y sus pruebas viven en
+   tests/test_analitica_consentida.py.
 2. La «política de privacidad» enlazaba a #licencia, que es la licencia MIT.
 3. errata.js puede quedarse sin registrar en extra_javascript y desaparecer
    del sitio en silencio (ya pasó con share.js).
@@ -25,7 +30,7 @@ MKDOCS = RAIZ / "mkdocs.yml"
 MAIN = RAIZ / "overrides" / "main.html"
 CUSTOM_CSS = RAIZ / "docs" / "assets" / "css" / "custom.css"
 ERRATA_JS = RAIZ / "docs" / "assets" / "js" / "errata.js"
-AVISO_JS = RAIZ / "docs" / "assets" / "js" / "aviso-privacidad.js"
+AVISO_JS = RAIZ / "docs" / "assets" / "js" / "analitica-consentida.js"
 CONTACTO = RAIZ / "docs" / "contacto.md"
 LICENCIA = RAIZ / "docs" / "licencia.md"
 
@@ -77,15 +82,20 @@ class AvisoDePrivacidad(unittest.TestCase):
         self.assertNotIn("No se mide", self.main)
 
     def test_no_anuncia_cookies_que_no_existen(self):
-        # El texto puede hablar de cookies, pero no para decir que las usa.
+        # El texto puede hablar de cookies, pero no para decir que las usa
+        # siempre: ahora se pregunta antes.
         self.assertNotIn("Este sitio usa cookies", self.main)
+        self.assertIn("Aceptar", self.main)
+        self.assertIn("Rechazar", self.main)
 
     def test_enlaza_a_la_seccion_de_privacidad(self):
         self.assertIn("licencia/#privacidad", self.main)
 
-    def test_el_boton_esta_conectado(self):
+    def test_los_botones_estan_conectados(self):
         # Antes el botón existía y ningún script lo escuchaba.
-        self.assertIn("acceptCookies", self.js)
+        for boton in ("acceptCookies", "rejectCookies"):
+            self.assertIn(boton, self.js)
+            self.assertIn(boton, self.main)
         self.assertIn("addEventListener", self.js)
 
     def test_opt_in_sin_parpadeo(self):
@@ -94,9 +104,11 @@ class AvisoDePrivacidad(unittest.TestCase):
         self.assertIn("cookie-banner--visible", self.js)
 
     def test_sobrevive_sin_localstorage(self):
-        # Modo privado: no debe romperse ni entrar en bucle.
-        self.assertIn("puedeGuardar", self.js)
-        self.assertIn("catch", self.js)
+        # Modo privado: no debe romperse ni entrar en bucle. leer() y guardar()
+        # van envueltos en try/catch y devuelven un valor usable.
+        self.assertIn("function leer()", self.js)
+        self.assertIn("function guardar(", self.js)
+        self.assertGreaterEqual(self.js.count("catch (e)"), 2)
 
 
 class PrivacidadCoherenteConLaConfiguracion(unittest.TestCase):

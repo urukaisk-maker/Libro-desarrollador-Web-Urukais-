@@ -26,18 +26,20 @@
 
 ## 🔐 Privacidad
 
-Resumen: **el sitio no te rastrea y no recoge datos en servidores propios.** No hay cuentas, ni formularios que guarden nada, ni analítica.
+Resumen: **el sitio no te rastrea y no recoge datos en servidores propios.** No hay cuentas ni formularios que guarden nada. La analítica es opcional y solo se carga si la aceptas.
 
 | Qué | Dónde va |
 | :--- | :--- |
-| **Páginas que visitas** | Google Analytics (GA4), configurado en `mkdocs.yml`. Solo cuenta visitas; no se usa para publicidad ni para perfilar. |
+| **Páginas que visitas** | Google Analytics (GA4) **solo si pulsas «Aceptar»** en el aviso. Si rechazas, no se carga nada y no se instala ninguna cookie. Solo cuenta visitas; no se usa para publicidad ni para perfilar. |
 | **Comentarios (giscus)** | Viven en las *Discussions* de [GitHub](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/discussions). Para escribir necesitas cuenta de GitHub y autorizar la app de giscus. giscus no recoge datos: su [política](https://github.com/giscus/giscus/blob/main/PRIVACY-POLICY.md) dice literalmente que no recopila ninguno. |
 | **Formulario de contacto** | No guarda nada. Abre tu propio gestor de correo o prepara un issue en GitHub: el mensaje sale desde ahí, no desde el sitio. |
 | **Newsletter** | Es un enlace a Substack. Ahí manda su política, no la mía. |
 | **Preferencias de tema** | Se guardan en el `localStorage` de tu navegador. No salen de tu equipo. |
 
 !!! info "Cookies y analítica"
-    **Google Analytics instala sus propias cookies** (`_ga`, `_ga_*`) para distinguir visitas. Se ejecuta en todas las páginas, así que este sitio **no es libre de cookies**.
+    **Google Analytics instala cookies** (`_ga`, `_ga_*`) para distinguir visitas, pero solo cuando lo aceptas. Se puede rechazar sin ninguna consecuencia: el libro, los quizzes, el progreso y el certificado funcionan igual. La elección se guarda en tu navegador (`localStorage`) y **puedes cambiarla cuando quieras** con el botón «Cookies» del pie de página.
+
+    Si no aceptas, esta web **no instala ninguna cookie de terceros**.
 
     giscus y GitHub pueden usar `localStorage`, pero no cookies de seguimiento, y solo cuando interactúas con los comentarios.
 
