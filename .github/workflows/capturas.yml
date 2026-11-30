@@ -8,6 +8,12 @@ name: Capturas · Sitio renderizado
 # una rama aparte, `capturas`, desde donde se pueden mirar sin descargar nada.
 
 on:
+  push:
+    paths:
+      # Marcador: tocar este fichero lanza las capturas. Un workflow nuevo no
+      # aparece en `gh workflow list` hasta estar en la rama por defecto, así
+      # que `workflow_dispatch` no sirve desde una rama de trabajo.
+      - '.capturas-disparo'
   workflow_dispatch:
     inputs:
       origen:
@@ -71,19 +77,23 @@ jobs:
           CHROME: ${{ steps.chrome.outputs.ruta }}
         run: node scripts/capturar.mjs
 
-      - name: Publicar en la rama capturas
+      # Los PNG se devuelven como un commit en la propia rama de trabajo: es la
+      # única a la que esta sesión puede publicar. Son un medio para mirar el
+      # sitio, no un entregable, así que se borran en cuanto se han visto.
+      # No hace falta cambiar de rama: checkout ya dejó la correcta.
+      - name: Publicar los PNG en esta misma rama
         run: |
           set -e
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git stash --include-untracked --quiet || true
-          git checkout --orphan capturas-nuevo --quiet
-          git rm -rf --quiet . >/dev/null 2>&1 || true
-          cp -r "$GITHUB_WORKSPACE/.capturas/." . 2>/dev/null || true
-          ls -la
-          git add -A
-          git commit --quiet -m "Capturas de $ORIGEN ($(date -u +%Y-%m-%dT%H:%MZ))"
-          git push --force origin "HEAD:capturas"
+          ls -la .capturas
+          git add -f .capturas
+          if git diff --cached --quiet; then
+            echo "sin cambios que publicar"
+          else
+            git commit --quiet -m "capturas: PNG del sitio renderizado ($(date -u +%Y-%m-%dT%H:%MZ))"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
 
       - name: Guardar como artifact
         if: always()
