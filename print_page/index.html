@@ -6774,6 +6774,24 @@
 </table>
 <hr/>
 <h2 id="changelog-unreleased">[Unreleased]<a class="headerlink" href="#changelog-unreleased" title="Permanent link">¶</a></h2>
+<h3 id="changelog-estilo">🎨 Estilo<a class="headerlink" href="#changelog-estilo" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Música ambiente y efectos visuales en la portada de <code>urukais.com</code></strong>: el <code>index.html</code>
+  gana un botón de reproducción en la cabecera que arranca una <strong>ambientación sonora
+  con Web Audio</strong> (progresión Am → F → C → G con pad, arpegio y bajo), sin ficheros
+  externos: nace del navegador. Visualmente, el hero gana una capa de partículas
+  luminosas con parallax, el título un brillo que respira, bloques que aparecen al
+  hacer scroll (<code>IntersectionObserver</code>) y un igualador animado en el botón de música.
+  Todo respeta <code>prefers-reduced-motion</code> y la regla de la portada: un único fichero,
+  sin dependencias locales ni analítica.</li>
+<li><strong>Arreglos de Lighthouse en la portada</strong>: el título dejaba de usar degradado
+  transparente (axe lo mide como contraste fallido) y pasa a un color sólido
+  <code>#c4b5fd</code> con brillo animado; el CSS de Google Fonts se carga con <code>preload</code> para
+  no bloquear la renderización; y el pulso del punto verde se mueve de <code>box-shadow</code>
+  a <code>transform</code> (animación compuesta). El informe HTTPS («insecure request») se resuelve
+  al fusionar este PR: el workflow commitea el fichero nuevo, Pages reconstruye y
+  GitHub emite el certificado.</li>
+</ul>
 <h3 id="changelog-anadido">🆕 Añadido<a class="headerlink" href="#changelog-anadido" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Comprobaciones de navegador (<code>npm run verifica</code>)</strong>: suite en Node con jsdom que carga el <code>site/</code> construido, ejecuta los scripts del sitio y <strong>pulsa los botones</strong>. Los tests de Python leen el HTML y no ven nada de esto: 82 botones de «Copiar enlace» sin un solo listener y la respuesta del quiz escrita en el HTML pasaron por ahí sin que nadie chistara. Comprueba cuatro cosas: que copiar copia y lo confirma, que el quiz arranca al primer clic y no revela la respuesta, que la galería filtra, y que ningún <code>data-*</code> del proyecto se queda sin quien lo lea (registro cerrado: un gancho nuevo sin declarar hace fallar la suite). Corre en CI después de construir.</li>
@@ -6935,7 +6953,7 @@
 <li>Orden del footer en el DOM.</li>
 <li>Enlaces rotos en varios capítulos.</li>
 </ul>
-<h3 id="changelog-estilo">🎨 Estilo<a class="headerlink" href="#changelog-estilo" title="Permanent link">¶</a></h3>
+<h3 id="changelog-estilo_1">🎨 Estilo<a class="headerlink" href="#changelog-estilo_1" title="Permanent link">¶</a></h3>
 <ul>
 <li>Paleta de colores unificada (morado <code>#6a5acd</code> + cyan <code>#00bcd4</code>).</li>
 <li>Tipografía Inter + JetBrains Mono.</li>
@@ -6979,7 +6997,7 @@
 <li><strong>Newsletter</strong> con modal de suscripción.</li>
 <li><strong>Cookie banner</strong> conforme a RGPD.</li>
 </ul>
-<h3 id="changelog-estilo_1">🎨 Estilo<a class="headerlink" href="#changelog-estilo_1" title="Permanent link">¶</a></h3>
+<h3 id="changelog-estilo_2">🎨 Estilo<a class="headerlink" href="#changelog-estilo_2" title="Permanent link">¶</a></h3>
 <ul>
 <li>Diseño premium con glassmorphism y gradientes.</li>
 <li>Tipografía Inter + JetBrains Mono.</li>
@@ -7019,7 +7037,7 @@
 <li>Configuración de MkDocs.</li>
 <li>Repositorio en GitHub.</li>
 </ul>
-<h3 id="changelog-estilo_2">🎨 Estilo<a class="headerlink" href="#changelog-estilo_2" title="Permanent link">¶</a></h3>
+<h3 id="changelog-estilo_3">🎨 Estilo<a class="headerlink" href="#changelog-estilo_3" title="Permanent link">¶</a></h3>
 <ul>
 <li>Tema Material con colores por defecto.</li>
 <li>Navegación lateral básica.</li>
