@@ -62,6 +62,7 @@
 ### 🆕 Añadido
 - **`tests/test_avisos_renderizados.py`**: un `!!! note` dentro de un `<div>` no se convierte en aviso, se lee tal cual con sus tres exclamaciones. Pasó una vez y volverá, porque la rejilla de tarjetas invita a escribir dentro. El test recorre `docs/` contando `<div>` abiertos y cerrados, ignorando el código (vallado y en línea: una frase que menciona `<div>` no abre ninguno) y avisa del fichero y la línea.
 ### 🐛 Corregido
+- ** acusaba sin pruebas**: cuando no podía preguntar por el DKIM, decía «sin DKIM» igual que cuando el registro no existe. Ahora distingue las dos cosas, como ya hacía con DMARC. La distinción importa: hoy el DKIM sí está ( y , con CNAME a OVH), y una respuesta perdida lo habría dado por roto.
 - **El «Código en GitHub» del Centro de Mando flotaba lejos de su tarjeta**: la rejilla de proyectos es un *grid*, y el `<p>` del enlace era un hijo suelto, así que ocupaba una celda propia al final de la fila. Ahora cada tarjeta vive en su bloque y el enlace va debajo, como se pretendía. Lo encontré en una captura del navegador real, no en los tests: el HTML era válido y el enlace estaba donde tocaba para jsdom, pero no para los ojos.
 - **Un aviso de `proyectos-lectores.md` se veía como texto literal** (`!!! note "Proyectos de ejemplo"`): estaba dentro del `<div class="proyectos-grid">`, y Markdown no procesa nada dentro de un bloque HTML crudo. Movido fuera.
 - **El campo «Título del reto» cortaba su marcador** a mitad de frase («Ej: Generador de contraseñas se…») porque ocupaba media columna. Ahora ocupa la fila entera.

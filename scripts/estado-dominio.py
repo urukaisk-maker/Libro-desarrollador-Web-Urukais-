@@ -180,16 +180,27 @@ def correo() -> None:
     else:
         mal("Sin SPF: cualquiera puede falsificar el remitente con tu dominio")
 
-    dkims = []
+    dkims, sin_preguntar = [], False
     for selector in ("ovhmo-selector-1", "ovhmo-selector-2", "default", "mail"):
-        _, cname = dns(f"{selector}._domainkey.urukais.com", "CNAME")
-        _, t = dns(f"{selector}._domainkey.urukais.com", "TXT")
-        if cname or any("DKIM1" in x for x in t):
+        nombre = f"{selector}._domainkey.urukais.com"
+        estado_c, cname = dns(nombre, "CNAME")
+        estado_t, t = dns(nombre, "TXT")
+        if estado_c is None or estado_t is None:
+            sin_preguntar = True
+        if cname or any("DKIM" in x for x in t):
             dkims.append(selector)
     if dkims:
         bien(f"DKIM activo ({', '.join(dkims)})")
+    elif sin_preguntar:
+        # No se acusa a nadie sin haber podido preguntar: es la misma regla
+        # que con DMARC, y cuesta la misma línea.
+        ojo("No se ha podido preguntar por DKIM: no se afirma nada")
     else:
-        mal("Sin DKIM: el correo saldrá sin firmar y acabará en spam")
+        mal(
+            "Sin DKIM: el correo sale sin firmar y acabará en spam",
+            "en OVH: Correo → urukais.com → Correos → DKIM. OVH genera el "
+            "registro ya calculado; hay que copiarlo tal cual en la zona DNS.",
+        )
 
     estado, txt = dns("_dmarc.urukais.com", "TXT")
     dmarc = [t for t in txt if "v=DMARC1" in t]
