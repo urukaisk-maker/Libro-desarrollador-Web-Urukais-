@@ -319,6 +319,154 @@
   }
 
   /* ── Reveal al hacer scroll ──────────────────────────────────────────── */
+  /* ── Ventana emergente de música ─────────────────────────────────────── */
+  .museura {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility .25s ease;
+  }
+  .museura--visible {
+    opacity: 1;
+    visibility: visible;
+  }
+  .museura__fondo {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 11, 22, 0.72);
+    backdrop-filter: blur(3px);
+  }
+  .museura__panel {
+    position: relative;
+    width: min(560px, 100%);
+    max-height: calc(100vh - 2.5rem);
+    overflow: auto;
+    background: linear-gradient(160deg, #161c2e, #0e1424);
+    border: 1px solid rgba(167, 139, 250, 0.28);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    color: #e8edf7;
+    transform: translateY(14px) scale(.98);
+    transition: transform .28s cubic-bezier(.2, .8, .3, 1);
+  }
+  .museura--visible .museura__panel {
+    transform: none;
+  }
+  .museura__cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .museura__titulo {
+    margin: 0;
+    font-size: 1.35rem;
+  }
+  .museura__cerrar {
+    flex: 0 0 auto;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: #e8edf7;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .2s ease;
+  }
+  .museura__cerrar:hover {
+    background: rgba(167, 139, 250, 0.45);
+  }
+  .museura__desc {
+    margin: 0.6rem 0 1rem;
+    color: var(--tinta-suave);
+    font-size: 0.95rem;
+  }
+  .museura__activa {
+    margin: 0 0 1rem;
+    font-size: 0.95rem;
+    color: var(--tinta-suave);
+  }
+  .museura__activa strong {
+    color: #c4b5fd;
+  }
+  .museura__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .museura__opcion {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    width: 100%;
+    text-align: left;
+    padding: 0.85rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(167, 139, 250, 0.22);
+    background: rgba(255, 255, 255, 0.03);
+    color: #e8edf7;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, transform .15s ease;
+  }
+  .museura__opcion:hover {
+    background: rgba(167, 139, 250, 0.14);
+    transform: translateY(-1px);
+  }
+  .museura__opcion--activa {
+    border-color: #c4b5fd;
+    background: rgba(167, 139, 250, 0.2);
+  }
+  .museura__opcion-nombre {
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .museura__opcion-desc {
+    font-size: 0.85rem;
+    color: var(--tinta-suave);
+  }
+  .museura__pie {
+    margin: 1rem 0 0;
+    font-size: 0.8rem;
+    color: var(--tinta-suave);
+  }
+  .museura__acciones {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .museura__acciones .boton--fantasma {
+    color: var(--tinta-suave);
+    border-color: rgba(167, 139, 250, 0.4);
+    background: rgba(167, 139, 250, 0.06);
+  }
+  .museura__acciones .boton--fantasma:hover {
+    color: #e8edf7;
+    border-color: #c4b5fd;
+    background: rgba(167, 139, 250, 0.18);
+  }
+  @media (max-width: 720px) {
+    .museura {
+      padding: 0;
+      align-items: flex-end;
+    }
+    .museura__panel {
+      width: 100%;
+      max-height: 85vh;
+      border-radius: 1rem 1rem 0 0;
+      padding: 1.25rem;
+    }
+  }
+
   .reveal {
     opacity: 0;
     transform: translateY(26px);
@@ -828,6 +976,32 @@
   </div>
 </header>
 
+<!-- Ventana emergente de música: el visitante elige el estilo. -->
+<div class="museura" id="museura" role="dialog" aria-modal="true"
+     aria-labelledby="museura-titulo" aria-describedby="museura-desc"
+     aria-hidden="true">
+  <div class="museura__panel">
+    <div class="museura__cabecera">
+      <h2 class="museura__titulo" id="museura-titulo">Música</h2>
+      <button class="museura__cerrar" id="museura-cerrar" type="button"
+              aria-label="Cerrar ventana de música">×</button>
+    </div>
+    <p class="museura__desc" id="museura-desc">
+      Elige un estilo. Cada uno es una pieza creada al instante por el navegador;
+      cambia cuando quieras y suena por todo el proyecto.
+    </p>
+    <p class="museura__activa">Ahora: <strong>Detenida</strong></p>
+    <div class="museura__lista" id="museura-lista">
+      <!-- Los estilos se generan con JavaScript. -->
+    </div>
+    <div class="museura__acciones">
+      <button class="boton boton--fantasma" id="museura-detener" type="button">Detener</button>
+    </div>
+    <p class="museura__pie">Toca un estilo para escucharlo. Pulsa Esc o el «×» para cerrar.</p>
+  </div>
+  <div class="museura__fondo" id="museura-fondo"></div>
+</div>
+
 <main id="contenido">
 
   <!-- Portada -->
@@ -1157,28 +1331,94 @@
      pone en marcha solo cuando el visitante da el permiso (los navegadores
      lo exigen para el audio).
      ════════════════════════════════════════════════════════════════════ */
-  const ACORDOS = [
-    // [bajo, pad (tercera, quinta, octava), arpegio, melodía piano]
-    { nombre: "C",  bajo: 130.81, pad: [164.81, 196.00, 261.63], arp: [261.63, 329.63, 392.00], melodia: [523.25, 587.33, 659.25] },
-    { nombre: "G",  bajo:  98.00, pad: [146.83, 196.00, 246.94], arp: [196.00, 246.94, 293.66], melodia: [392.00, 440.00, 523.25] },
-    { nombre: "Am", bajo: 110.00, pad: [130.81, 164.81, 220.00], arp: [220.00, 261.63, 329.63], melodia: [440.00, 523.25, 587.33] },
-    { nombre: "F",  bajo:  87.31, pad: [110.00, 130.81, 174.61], arp: [174.61, 220.00, 261.63], melodia: [349.23, 440.00, 523.25] }
+  /* Cada estilo define su progresión, tempo, volúmenes, timbres y capas.
+     Un acorde: [bajo, pad[3], arp[3], melodia[]]. */
+  const ESTILOS = [
+    {
+      nombre: "Clásica moderna",
+      descripcion: "Piano, cuerda y bajo, en C mayor.",
+      acordes: [
+        { nombre: "C",  bajo: 130.81, pad: [164.81, 196.00, 261.63], arp: [261.63, 329.63, 392.00], melodia: [523.25, 587.33, 659.25] },
+        { nombre: "G",  bajo:  98.00, pad: [146.83, 196.00, 246.94], arp: [196.00, 246.94, 293.66], melodia: [392.00, 440.00, 523.25] },
+        { nombre: "Am", bajo: 110.00, pad: [130.81, 164.81, 220.00], arp: [220.00, 261.63, 329.63], melodia: [440.00, 523.25, 587.33] },
+        { nombre: "F",  bajo:  87.31, pad: [110.00, 130.81, 174.61], arp: [174.61, 220.00, 261.63], melodia: [349.23, 440.00, 523.25] }
+      ],
+      tempo: 72, compasesPorAcorde: 4,
+      lead: 0.09, pad: 0.05, bajo: 0.13, melodia: 0.10,
+      tipoLead: "triangle", tipoPad: "sine", tipoBajo: "sine", tipoMelodia: "triangle",
+      conBajo: true, conPad: true, conArp: true, conMelodia: true,
+      melodiaCada: 16, arpConEspacio: true
+    },
+    {
+      nombre: "Ambiente",
+      descripcion: "Lento, con cuerda y eco, sin melodía.",
+      acordes: [
+        { nombre: "C",  bajo: 130.81, pad: [164.81, 196.00, 261.63], arp: [261.63, 329.63, 392.00], melodia: [523.25, 587.33, 659.25] },
+        { nombre: "Am", bajo: 110.00, pad: [130.81, 164.81, 220.00], arp: [220.00, 261.63, 329.63], melodia: [440.00, 523.25, 587.33] },
+        { nombre: "F",  bajo:  87.31, pad: [110.00, 130.81, 174.61], arp: [174.61, 220.00, 261.63], melodia: [349.23, 440.00, 523.25] },
+        { nombre: "G",  bajo:  98.00, pad: [146.83, 196.00, 246.94], arp: [196.00, 246.94, 293.66], melodia: [392.00, 440.00, 523.25] }
+      ],
+      tempo: 58, compasesPorAcorde: 4,
+      lead: 0.07, pad: 0.09, bajo: 0.10, melodia: 0.00,
+      tipoLead: "triangle", tipoPad: "sine", tipoBajo: "sine", tipoMelodia: "triangle",
+      conBajo: true, conPad: true, conArp: true, conMelodia: false,
+      melodiaCada: 16, arpConEspacio: true
+    },
+    {
+      nombre: "Electrónica suave",
+      descripcion: "Pulso marcado de arpegio y bajo.",
+      acordes: [
+        { nombre: "Am", bajo: 110.00, pad: [130.81, 164.81, 220.00], arp: [220.00, 261.63, 329.63], melodia: [440.00, 523.25, 587.33] },
+        { nombre: "F",  bajo:  87.31, pad: [110.00, 130.81, 174.61], arp: [174.61, 220.00, 261.63], melodia: [349.23, 440.00, 523.25] },
+        { nombre: "C",  bajo: 130.81, pad: [164.81, 196.00, 261.63], arp: [261.63, 329.63, 392.00], melodia: [523.25, 587.33, 659.25] },
+        { nombre: "G",  bajo:  98.00, pad: [146.83, 196.00, 246.94], arp: [196.00, 246.94, 293.66], melodia: [392.00, 440.00, 523.25] }
+      ],
+      tempo: 96, compasesPorAcorde: 2,
+      lead: 0.10, pad: 0.04, bajo: 0.15, melodia: 0.00,
+      tipoLead: "sawtooth", tipoPad: "sine", tipoBajo: "square", tipoMelodia: "triangle",
+      conBajo: true, conPad: true, conArp: true, conMelodia: false,
+      melodiaCada: 16, arpConEspacio: false
+    },
+    {
+      nombre: "Piano íntimo",
+      descripcion: "Solo piano y melodía, muy suave.",
+      acordes: [
+        { nombre: "C",  bajo: 130.81, pad: [164.81, 196.00, 261.63], arp: [261.63, 329.63, 392.00], melodia: [523.25, 587.33, 659.25] },
+        { nombre: "F",  bajo:  87.31, pad: [110.00, 130.81, 174.61], arp: [174.61, 220.00, 261.63], melodia: [349.23, 440.00, 523.25] },
+        { nombre: "G",  bajo:  98.00, pad: [146.83, 196.00, 246.94], arp: [196.00, 246.94, 293.66], melodia: [392.00, 440.00, 523.25] },
+        { nombre: "Am", bajo: 110.00, pad: [130.81, 164.81, 220.00], arp: [220.00, 261.63, 329.63], melodia: [440.00, 523.25, 587.33] }
+      ],
+      tempo: 60, compasesPorAcorde: 4,
+      lead: 0.08, pad: 0.03, bajo: 0.00, melodia: 0.11,
+      tipoLead: "triangle", tipoPad: "sine", tipoBajo: "sine", tipoMelodia: "triangle",
+      conBajo: false, conPad: true, conArp: true, conMelodia: true,
+      melodiaCada: 8, arpConEspacio: true
+    },
+    {
+      nombre: "Banda sonora",
+      descripcion: "Arreglo completo y movido.",
+      acordes: [
+        { nombre: "G",  bajo: 98.00,  pad: [146.83, 196.00, 246.94], arp: [196.00, 246.94, 293.66], melodia: [392.00, 440.00, 523.25] },
+        { nombre: "Em", bajo: 82.41,  pad: [164.81, 196.00, 246.94], arp: [246.94, 293.66, 329.63], melodia: [329.63, 392.00, 440.00] },
+        { nombre: "C",  bajo: 130.81, pad: [164.81, 196.00, 261.63], arp: [261.63, 329.63, 392.00], melodia: [523.25, 587.33, 659.25] },
+        { nombre: "D",  bajo: 146.83, pad: [185.00, 220.00, 293.66], arp: [293.66, 349.23, 440.00], melodia: [440.00, 493.88, 523.25] }
+      ],
+      tempo: 84, compasesPorAcorde: 4,
+      lead: 0.09, pad: 0.06, bajo: 0.14, melodia: 0.12,
+      tipoLead: "triangle", tipoPad: "sine", tipoBajo: "sine", tipoMelodia: "triangle",
+      conBajo: true, conPad: true, conArp: true, conMelodia: true,
+      melodiaCada: 16, arpConEspacio: true
+    }
   ];
-
-  const TEMPO = 72;               // BPM pausado, de pieza clásica
-  const TIEMPO_CORDE = 4;         // compases por acorde
-  const LEAD = 0.09;              // volumen del arpegio
-  const PAD =  0.05;              // volumen del pad
-  const BAJO = 0.13;              // volumen del bajo
-  const MELODIA = 0.10;           // volumen de la melodía de piano
 
   const MUSICA = {
     contexto: null,
     master: null,
     delay: null,
     activo: false,
-    progreso: 0,                  // paso actual (acorde × compas × negra)
-    siguiente: 0,                 // tiempo absoluto de la próxima nota
+    estilo: 0,                   // índice del estilo activo en ESTILOS
+    progreso: 0,                 // paso actual (acorde × compas × negra)
+    siguiente: 0,                // tiempo absoluto de la próxima nota
     timer: null
   };
 
@@ -1223,6 +1463,14 @@
 
   function programar() {
     const ctx = MUSICA.contexto;
+    const estilo = ESTILOS[MUSICA.estilo];
+    const ACORDOS = estilo.acordes;
+    const TEMPO = estilo.tempo;
+    const TIEMPO_CORDE = estilo.compasesPorAcorde;
+    const LEAD = estilo.lead;
+    const PAD = estilo.pad;
+    const BAJO = estilo.bajo;
+    const MELODIA = estilo.melodia;
     const paso = 60 / TEMPO / 2;                        // una negra
     const compas = paso * 8;                             // 8 negras por compás
 
@@ -1231,26 +1479,28 @@
       const acorde = ACORDOS[MUSICA.progreso % ACORDOS.length];
       const beat = Math.floor((MUSICA.progreso % (TIEMPO_CORDE * 8)) / 8);
 
-      if (MUSICA.progreso % 8 === 0) {
+      if (estilo.conBajo && MUSICA.progreso % 8 === 0) {
         // Bajo en el primer tiempo de cada compás.
-        nota(acorde.bajo, momento, BAJO, 0.25, 1.5, "sine", false);
+        nota(acorde.bajo, momento, BAJO, 0.25, 1.5, estilo.tipoBajo, false);
+      }
+      if (estilo.conPad && MUSICA.progreso % 8 === 0) {
         // Pad: ataque lento, decay amplio, para que respiren los acordes.
-        acorde.pad.forEach((f) => nota(f, momento, PAD, 1.1, 3.1, "sine", false));
+        acorde.pad.forEach((f) => nota(f, momento, PAD, 1.1, 3.1, estilo.tipoPad, false));
       }
 
-      if (MUSICA.progreso % 2 === 0) {
+      if (estilo.conArp && MUSICA.progreso % 2 === 0) {
         // Arpegio en negras, con espacio (delay) para que suene ambient.
         acorde.arp.forEach((f, i) => {
           const notaArp = f * Math.pow(2, ((MUSICA.progreso % 6) + i) % 6 / 12);
-          nota(notaArp, momento, LEAD, 0.02, 0.85, "triangle", true);
+          nota(notaArp, momento, LEAD, 0.02, 0.85, estilo.tipoLead, estilo.arpConEspacio);
         });
       }
 
-      // Melodía de piano: una nota cada dos compases, para que sobre
+      // Melodía de piano: una nota cada melodiaCada pasos, para que sobre
       // por encima del pad y el arpegio sin agobiar.
-      if (MUSICA.progreso % 16 === 0) {
+      if (estilo.conMelodia && MUSICA.progreso % estilo.melodiaCada === 0) {
         const notaMel = acorde.melodia[beat % acorde.melodia.length];
-        nota(notaMel, momento, MELODIA, 0.01, 1.4, "triangle", false);
+        nota(notaMel, momento, MELODIA, 0.01, 1.4, estilo.tipoMelodia, false);
       }
 
       MUSICA.progreso += 1;
@@ -1275,7 +1525,11 @@
     MUSICA.master.gain.setValueAtTime(MUSICA.master.gain.value, ahora);
     MUSICA.master.gain.linearRampToValueAtTime(0.6, ahora + 1.2);
 
-    if (!MUSICA.timer) MUSICA.timer = setInterval(programar, 25);
+    if (!MUSICA.timer) {
+      MUSICA.progreso = 0;
+      MUSICA.siguiente = ctx.currentTime + 0.05;
+      MUSICA.timer = setInterval(programar, 25);
+    }
     MUSICA.activo = true;
   }
 
@@ -1295,24 +1549,112 @@
     MUSICA.activo = false;
   }
 
+  /* Cambia al estilo indicado: reinicia el ciclo si ya suena. */
+  function usarEstilo(indice) {
+    MUSICA.estilo = indice;
+    MUSICA.progreso = 0;
+    if (MUSICA.contexto) {
+      MUSICA.siguiente = MUSICA.contexto.currentTime + 0.05;
+    }
+    if (MUSICA.activo && MUSICA.timer) {
+      clearInterval(MUSICA.timer);
+      MUSICA.timer = setInterval(programar, 25);
+    }
+    actualizarEstiloActivo();
+  }
+
+  /* Marca en la ventana y en el botón qué estilo suena ahora. */
+  function actualizarEstiloActivo() {
+    const estilo = ESTILOS[MUSICA.estilo];
+    document.querySelectorAll(".museura__opcion").forEach((opcion) => {
+      opcion.classList.toggle("museura__opcion--activa",
+        Number(opcion.dataset.indice) === MUSICA.estilo);
+      opcion.setAttribute("aria-pressed",
+        Number(opcion.dataset.indice) === MUSICA.estilo ? "true" : "false");
+    });
+    const puntero = document.querySelector(".museura__activa");
+    if (puntero) {
+      puntero.textContent = MUSICA.activo ? estilo.nombre : "Detenida";
+    }
+    if (botonMusica) {
+      botonMusica.title = MUSICA.activo
+        ? "Música: " + estilo.nombre + " (pulsa para la ventana)"
+        : "Música detenida (pulsa para elegir estilo)";
+      botonMusica.setAttribute("aria-label", botonMusica.title);
+    }
+  }
+
+  /* Abre la ventana emergente con el selector de estilos. */
+  function abrirMuseura() {
+    const modal = document.getElementById("museura");
+    if (!modal) return;
+    modal.classList.add("museura--visible");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    const primera = modal.querySelector(".museura__opcion");
+    if (primera) primera.focus();
+  }
+
+  function cerrarMuseura() {
+    const modal = document.getElementById("museura");
+    if (!modal) return;
+    modal.classList.remove("museura--visible");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
   const botonMusica = document.getElementById("musica");
 
   if (botonMusica) {
+    // El botón siempre abre la ventana de selección de estilos.
     botonMusica.addEventListener("click", function () {
-      if (MUSICA.activo) {
+      abrirMuseura();
+    });
+
+    /* Construye la lista de estilos dentro de la ventana. */
+    const listaEstilos = document.getElementById("museura-lista");
+    if (listaEstilos) {
+      ESTILOS.forEach((estilo, indice) => {
+        const opcion = document.createElement("button");
+        opcion.type = "button";
+        opcion.className = "museura__opcion";
+        opcion.dataset.indice = indice;
+        opcion.setAttribute("aria-pressed", indice === MUSICA.estilo ? "true" : "false");
+        opcion.innerHTML =
+          '<span class="museura__opcion-nombre">' + estilo.nombre + "</span>" +
+          '<span class="museura__opcion-desc">' + estilo.descripcion + "</span>";
+        opcion.addEventListener("click", function () {
+          // Si ya suena con otro estilo, lo cambia sin detener; si no suena, lo arranca.
+          if (!MUSICA.activo) {
+            reproducir();
+            botonMusica.classList.add("boton-musica--activo");
+            botonMusica.setAttribute("aria-pressed", "true");
+          }
+          usarEstilo(indice);
+          cerrarMuseura();
+        });
+        listaEstilos.appendChild(opcion);
+      });
+    }
+
+    const cerrarBtn = document.getElementById("museura-cerrar");
+    if (cerrarBtn) cerrarBtn.addEventListener("click", cerrarMuseura);
+    const fondo = document.getElementById("museura-fondo");
+    if (fondo) fondo.addEventListener("click", cerrarMuseura);
+    const detenerBtn = document.getElementById("museura-detener");
+    if (detenerBtn) {
+      detenerBtn.addEventListener("click", function () {
         detener();
         botonMusica.classList.remove("boton-musica--activo");
         botonMusica.setAttribute("aria-pressed", "false");
-        botonMusica.setAttribute("aria-label", "Reproducir música ambiente");
-        botonMusica.title = "Reproducir música ambiente";
-      } else {
-        reproducir();
-        botonMusica.classList.add("boton-musica--activo");
-        botonMusica.setAttribute("aria-pressed", "true");
-        botonMusica.setAttribute("aria-label", "Detener música ambiente");
-        botonMusica.title = "Detener música ambiente";
-      }
+        actualizarEstiloActivo();
+      });
+    }
+    document.addEventListener("keydown", function (evento) {
+      if (evento.key === "Escape") cerrarMuseura();
     });
+
+    actualizarEstiloActivo();
   }
 
   /* ════════════════════════════════════════════════════════════════════
