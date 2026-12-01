@@ -39,6 +39,12 @@
   correcciones del autor: «un manual abierto que está al servicio de lectores de
   medio mundo» y la ficha «En resumen» pasa a decir «Idiomas: Español y
   catalán».
+- **Aportación «Invítame un café» funcional**: la portada y la página «Apoya el
+  Proyecto» del libro enlazan a la pasarela real de Buy Me a Coffee
+  (`buymeacoffee.com/urukaisky`), que funciona. El enlace anterior
+  (`buymeacoffee.com/urukais`) era un 404 y se ha eliminado. La prueba de
+  donaciones pasa a verificar que la pasarela sea la real y que no quede ninguna
+  otra muerta.
 
 - **Música ambiente y efectos visuales en la portada de `urukais.com`**: el `index.html`
   gana un botón de reproducción en la cabecera que arranca una **ambientación sonora

@@ -25,13 +25,16 @@ Mantenerlo requiere:
 
 ### ☕ Invítame a un café
 
-No hay pasarela de pago. Y es a propósito: aceptar dinero exige resolver antes la
-parte aburrida —facturas, datos fiscales, quién responde de qué— y todavía no
-está resuelta. Antes de pedirte un euro prefiero tener eso en orden.
+El libro es gratis para siempre, pero mantenerlo lleva tiempo y esfuerzo. Si te ha
+sido útil, puedes invitarme un café a través de **Buy Me a Coffee**: ayuda a
+cubrir el dominio, el hosting y las horas que dedico al proyecto. Es una forma
+voluntaria y opcional de apoyar, sin cuotas ni compromisos.
 
-Así que hoy el café se invita de otra forma: **si el libro te ha ahorrado más de
-una hora de buscar tutoriales, escríbeme y cuéntame qué estabas intentando
-construir**. Eso vale más que 3 €, y me ayuda a saber qué capítulo falta.
+[☕ Invítame un café](https://buymeacoffee.com/urukaisky){ .md-button .md-button--primary }
+
+Y si prefieres apoyar sin gastar nada: **escríbeme y cuéntame qué estabas
+intentando construir**. Eso me ayuda a saber qué capítulo falta y a mejorar el
+libro para todos.
 
 <div class="apoya-cards">
 
