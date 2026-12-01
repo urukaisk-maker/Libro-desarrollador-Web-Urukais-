@@ -317,28 +317,57 @@
   }
 
   /* ── Reveal al hacer scroll ──────────────────────────────────────────── */
-  /* ── Ventana emergente de música ─────────────────────────────────────── */
+  /* ── Ventana emergente de música (dialog nativo, top layer) ─────────── */
   .museura {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 1.25rem;
+    max-width: min(560px, 100%);
+    width: 100%;
+    margin: auto;
+    color: #e8eaf2;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    background: linear-gradient(160deg, #141a2e 0%, #1b2240 100%);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     opacity: 0;
-    visibility: hidden;
-    transition: opacity .25s ease, visibility .25s ease;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: .25s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
   }
-  .museura--visible {
+  .museura[open] {
     opacity: 1;
-    visibility: visible;
+    @starting-style { opacity: 0; }
   }
-  .museura__fondo {
-    position: absolute;
-    inset: 0;
+  @media (prefers-reduced-motion: no-preference) {
+    .museura { transform: scale(.96); }
+    .museura[open] {
+      transform: scale(1);
+      @starting-style { transform: scale(.96); }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .museura { transition-duration: .1s; }
+  }
+  /* El fondo se pinta con el ::backdrop nativo del dialog. */
+  .museura::backdrop {
     background: rgba(8, 11, 22, 0.72);
     backdrop-filter: blur(3px);
+    transition-property: background-color, display, overlay;
+    transition-duration: .25s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  .museura[open]::backdrop {
+    @starting-style { background-color: rgba(8, 11, 22, 0); }
+  }
+  /* Evita que el scroll del fondo o del panel encadene al de la página. */
+  .museura { overscroll-behavior: contain; }
+  .museura::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
   }
 </head>
 <body>
@@ -372,25 +401,22 @@
   </div>
 </header>
 
-<!-- Ventana emergente de música: el visitante elige el estilo. -->
-<div class="museura" id="museura" role="dialog" aria-modal="true"
-     aria-labelledby="museura-titulo" aria-describedby="museura-desc"
-     aria-hidden="true">
-  <div class="museura__fondo" id="museura-fondo"></div>
-  <div class="museura__panel">
-    <div class="museura__cabecera">
-      <h2 class="museura__titulo" id="museura-titulo">Música</h2>
-      <button class="museura__cerrar" id="museura-cerrar" type="button"
-              aria-label="Cerrar ventana de música">×</button>
-    </div>
+<!-- Ventana emergente de música: buscador con el <dialog> nativo. -->
+<dialog class="museura" id="museura" closedby="any"
+        aria-labelledby="museura-titulo" aria-describedby="museura-desc">
+  <div class="museura__cabecera">
+    <h2 class="museura__titulo" id="museura-titulo">Música</h2>
+    <button class="museura__cerrar" id="museura-cerrar" type="button"
+            command="close" aria-label="Cerrar ventana de música">×</button>
+  </div>
 
-    <form class="museura__buscador" id="museura-busqueda-form" role="search">
-      <div class="museura__buscador-campo">
-        <input type="search" id="museura-busqueda"
-               placeholder="Busca una canción o un artista" autocomplete="off">
-        <button type="submit" class="museura__buscar" aria-label="Buscar">🔍</button>
-      </div>
-    </form>
+  <form class="museura__buscador" id="museura-busqueda-form" role="search">
+    <div class="museura__buscador-campo">
+      <input type="search" id="museura-busqueda" autofocus
+             placeholder="Busca una canción o un artista" autocomplete="off">
+      <button type="submit" class="museura__buscar" aria-label="Buscar">🔍</button>
+    </div>
+  </form>
     <p class="museura__nota" id="museura-desc">
       Previews de 30 segundos. Se busca primero en iTunes, luego en Deezer y,
       si fallan, en música libre de Openverse.
@@ -431,7 +457,7 @@
       <p class="museura__resultados-vacio">Escribe algo y toca 🔍 para encontrar música.</p>
     </div>
   </div>
-</div>
+</dialog>
 
 <main id="contenido">
 
@@ -753,13 +779,11 @@
 (function () {
   "use strict";
 
-  /* Abre la ventana emergente de búsqueda de música. */
+  /* Abre la ventana emergente de búsqueda de música (dialog nativo). */
   function abrirMuseura() {
     const modal = document.getElementById("museura");
     if (!modal) return;
-    modal.classList.add("museura--visible");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+    if (!modal.open) modal.showModal();
     const campo = document.getElementById("museura-busqueda");
     if (campo) campo.focus();
   }
@@ -767,9 +791,7 @@
   function cerrarMuseura() {
     const modal = document.getElementById("museura");
     if (!modal) return;
-    modal.classList.remove("museura--visible");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
+    if (modal.open) modal.close();
     // La música NO se detiene: sigue reproduciéndose al cerrar la ventana.
   }
 
@@ -986,7 +1008,7 @@
         "No se encontró nada. Prueba con otra canción o artista.</p>";
       return;
     }
-    contenedor.innerHTML = "";
+    contenedor.replaceChildren();
     RESULTADOS_ACTUALES = lista;
     REPRO.lista = lista;
     lista.forEach(function (item, indice) {
@@ -1061,7 +1083,7 @@
         '<p class="museura__recientes-vacio">Aún no hay búsquedas recientes.</p>';
       return;
     }
-    contenedor.innerHTML = "";
+    contenedor.replaceChildren();
     lista.forEach(function (q) {
       const boton = document.createElement("button");
       boton.type = "button";
@@ -1155,14 +1177,8 @@
       });
     }
 
-    const cerrarBtn = document.getElementById("museura-cerrar");
-    if (cerrarBtn) cerrarBtn.addEventListener("click", cerrarMuseura);
-    const fondo = document.getElementById("museura-fondo");
-    if (fondo) fondo.addEventListener("click", cerrarMuseura);
-
-    document.addEventListener("keydown", function (evento) {
-      if (evento.key === "Escape") cerrarMuseura();
-    });
+    // El botón cerrar usa command="close"; el backdrop y Esc los gestiona
+    // el dialog nativo (closedby="any"), así que no hay listeners manuales.
 
     // Estado inicial.
     renderizarRecientes();
