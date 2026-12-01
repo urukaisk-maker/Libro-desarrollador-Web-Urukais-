@@ -405,13 +405,43 @@
 
   .sobre p { color: var(--tinta-suave); }
   .sobre p strong { color: var(--tinta); }
+  .sobre p + p { margin-top: .9rem; }
 
+  /* Primera letra de la primera frase, grande y con el degradado de la
+     portada, para dar presencia visual sin recargar el texto. */
+  .sobre p:first-of-type::first-letter {
+    font-size: 2.8em;
+    font-weight: 800;
+    line-height: .85;
+    float: left;
+    padding: .08em .14em 0 0;
+    color: var(--morado);
+  }
+
+  /* Ficha de datos: franja degradada en la parte superior y elevación al
+     pasar el cursor, con sombra más profunda. */
   .ficha {
+    position: relative;
     background: var(--papel);
     border: 1px solid var(--borde);
     border-radius: var(--radio);
     padding: 1.5rem;
     box-shadow: var(--sombra);
+    overflow: hidden;
+    transition: transform var(--transicion), box-shadow var(--transicion);
+  }
+  .ficha::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--degradado);
+  }
+  .ficha:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-alta);
   }
 
   .ficha h3 {
@@ -425,8 +455,8 @@
 
   /* Retrato de perfil: la imagen va incrustada en el propio fichero (data
      URI), para que la portada siga siendo un único fichero sin dependencias
-     locales. Cuadrada, con borde suave y sombra, y no se deforma en ningún
-     tamaño de pantalla. */
+     locales. Cuadrada, con aro degradado y brillo al pasar el cursor, y no
+     se deforma en ningún tamaño de pantalla. */
   .ficha__retrato {
     display: block;
     width: 100%;
@@ -434,14 +464,29 @@
     aspect-ratio: 1 / 1;
     margin: 0 auto 1.5rem;
     border-radius: 16px;
-    border: 1px solid var(--borde);
-    box-shadow: var(--sombra);
+    border: 3px solid transparent;
+    background:
+      linear-gradient(var(--papel), var(--papel)) padding-box,
+      var(--degradado) border-box;
+    box-shadow: 0 0 0 4px rgba(106, 90, 205, .12), var(--sombra);
     object-fit: cover;
+    transition: transform var(--transicion), box-shadow var(--transicion);
+  }
+  .ficha__retrato:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 6px rgba(106, 90, 205, .2), var(--sombra-alta);
   }
 
   .ficha dl { margin: 0; display: grid; gap: .875rem; }
   .ficha dt { font-size: .8125rem; color: var(--tinta-suave); }
   .ficha dd { margin: .1rem 0 0; font-weight: 600; }
+
+  /* Filas de «En resumen»: resaltado suave al pasar el cursor. */
+  .ficha dl > div {
+    border-radius: 10px;
+    transition: background var(--transicion);
+  }
+  .ficha dl > div:hover { background: rgba(106, 90, 205, .07); }
 
   @media (max-width: 860px) {
     .sobre { grid-template-columns: 1fr; }
@@ -738,7 +783,7 @@
           <p>
             Aquellas notas se convirtieron en un archivo de texto gigante. Y ese archivo
             se convirtió en el <strong>Libro del Desarrollador Web</strong>, un manual
-            abierto que hoy usan lectores de medio mundo.
+            abierto que está al servicio de lectores de medio mundo.
           </p>
           <p>
             Trabajo como desarrollador web y mantengo el libro en mi tiempo libre: cada
@@ -771,7 +816,7 @@
             </div>
             <div>
               <dt>Idiomas</dt>
-              <dd>Español y catalán nativos · inglés avanzado</dd>
+              <dd>Español y catalán</dd>
             </div>
           </dl>
         </aside>

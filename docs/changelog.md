@@ -28,6 +28,17 @@
   va **incrustada en el propio fichero** como data URI (10 KB, recortado y
   comprimido), para que la portada siga siendo un único fichero sin dependencias
   locales, con `alt` descriptivo y `loading="lazy"`.
+- **Diseño revisado y efectos visuales en «Sobre mí»**: la ficha «En resumen»
+  estrena franja degradada en la parte superior y se eleva al pasar el cursor,
+  el retrato lleva un aro degradado que brilla al hacer hover, la primera letra
+  de la primera frase se agranda con el degradado de la portada y las filas de
+  la ficha se resaltan al pasar el cursor. Todo respeta `prefers-reduced-motion`.
+
+### 📝 Texto
+- **«Sobre mí» reajustado**: el texto de la portada se reescribió con las
+  correcciones del autor: «un manual abierto que está al servicio de lectores de
+  medio mundo» y la ficha «En resumen» pasa a decir «Idiomas: Español y
+  catalán».
 
 - **Música ambiente y efectos visuales en la portada de `urukais.com`**: el `index.html`
   gana un botón de reproducción en la cabecera que arranca una **ambientación sonora
