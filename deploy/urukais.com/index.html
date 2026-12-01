@@ -163,6 +163,93 @@
 
   @media (max-width: 720px) {
     .nav { display: none; }
+    /* En móvil el botón de música se centra sobre la cabecera, en vez de
+       pegárrselo a la derecha, para que cuadre con el contenido. */
+    .cabecera__interior { position: relative; }
+    .cabecera__acciones {
+      position: absolute;
+      inset: 0;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .boton-musica { pointer-events: auto; }
+  }
+
+  /* ── Botón de música ambiente ────────────────────────────────────────── */
+  .boton-musica {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .5rem .9rem;
+    border-radius: 10px;
+    border: 1px solid var(--borde);
+    background: var(--papel);
+    color: var(--tinta-suave);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: .875rem;
+    cursor: pointer;
+    transition: transform var(--transicion), color var(--transicion),
+                border-color var(--transicion), box-shadow var(--transicion);
+  }
+  .boton-musica:hover {
+    color: var(--morado-oscuro);
+    border-color: #c7bffa;
+    transform: translateY(-1px);
+  }
+  .boton-musica--activo {
+    color: #0b1020;
+    background: var(--degradado);
+    border-color: transparent;
+    box-shadow: 0 8px 24px rgba(103, 232, 249, .28);
+  }
+  .boton-musica--activo:hover { color: #0b1020; }
+
+  .boton-musica__icono {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+  }
+
+  .boton-musica__nota { font-size: 1rem; line-height: 1; }
+
+  /* El igualador solo se mueve cuando suena la música. */
+  .boton-musica__eq {
+    display: none;
+    align-items: flex-end;
+    gap: 2px;
+    height: 16px;
+  }
+  .boton-musica--activo .boton-musica__eq { display: inline-flex; }
+  .boton-musica--activo .boton-musica__nota { display: none; }
+
+  .boton-musica__eq i {
+    width: 3px;
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(to top, #a78bfa, #22d3ee);
+    transform-origin: bottom;
+    animation: igualador .9s ease-in-out infinite alternate;
+    animation-play-state: paused;
+  }
+  .boton-musica--activo .boton-musica__eq i { animation-play-state: running; }
+  .boton-musica__eq i:nth-child(2) { animation-delay: .2s; }
+  .boton-musica__eq i:nth-child(3) { animation-delay: .4s; }
+  @keyframes igualador {
+    from { transform: scaleY(.2); }
+    to   { transform: scaleY(1); }
+  }
+
+  /* ── Reveal al hacer scroll ──────────────────────────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .3, 1);
+  }
+  .reveal--visible {
+    opacity: 1;
+    transform: none;
   }
 
   /* ── Botón de música ambiente ────────────────────────────────────────── */
@@ -1049,26 +1136,28 @@
   "use strict";
 
   /* ════════════════════════════════════════════════════════════════════
-     MÚSICA AMBIENTE — Web Audio, sin ficheros externos.
+     MÚSICA CLÁSICA MODERNA — Web Audio, sin ficheros externos.
 
-     Una progresión armónica Am → F → C → G con un pad suave, un arpegio
-     de plucks y un bajo. Sale del navegador, no hay nada que descargar,
-     y se pone en marcha solo cuando el visitante da el permiso (los
-     navegadores lo exigen para el audio).
+     Una pieza neoclásica en C mayor: progresión C → G → Am → F con una
+     melodía de piano, un pad de cuerda suave, un bajo redondo y un
+     arpegio agudo. Sale del navegador, no hay nada que descargar, y se
+     pone en marcha solo cuando el visitante da el permiso (los navegadores
+     lo exigen para el audio).
      ════════════════════════════════════════════════════════════════════ */
   const ACORDOS = [
-    // [bajo, pad (tercera, quinta, octava), arpegio]
-    { nombre: "Am", bajo: 110.00, pad: [130.81, 164.81, 220.00], arp: [220.00, 261.63, 329.63] },
-    { nombre: "F",  bajo:  87.31, pad: [110.00, 130.81, 174.61], arp: [174.61, 220.00, 261.63] },
-    { nombre: "C",  bajo: 130.81, pad: [164.81, 196.00, 261.63], arp: [261.63, 329.63, 392.00] },
-    { nombre: "G",  bajo:  98.00, pad: [123.47, 146.83, 196.00], arp: [196.00, 246.94, 293.66] }
+    // [bajo, pad (tercera, quinta, octava), arpegio, melodía piano]
+    { nombre: "C",  bajo: 130.81, pad: [164.81, 196.00, 261.63], arp: [261.63, 329.63, 392.00], melodia: [523.25, 587.33, 659.25] },
+    { nombre: "G",  bajo:  98.00, pad: [146.83, 196.00, 246.94], arp: [196.00, 246.94, 293.66], melodia: [392.00, 440.00, 523.25] },
+    { nombre: "Am", bajo: 110.00, pad: [130.81, 164.81, 220.00], arp: [220.00, 261.63, 329.63], melodia: [440.00, 523.25, 587.33] },
+    { nombre: "F",  bajo:  87.31, pad: [110.00, 130.81, 174.61], arp: [174.61, 220.00, 261.63], melodia: [349.23, 440.00, 523.25] }
   ];
 
-  const TEMPO = 84;               // BPM del arpegio
+  const TEMPO = 72;               // BPM pausado, de pieza clásica
   const TIEMPO_CORDE = 4;         // compases por acorde
-  const LEAD = 0.10;              // volumen del arpegio
-  const PAD =  0.055;             // volumen del pad
-  const BAJO = 0.14;              // volumen del bajo
+  const LEAD = 0.09;              // volumen del arpegio
+  const PAD =  0.05;              // volumen del pad
+  const BAJO = 0.13;              // volumen del bajo
+  const MELODIA = 0.10;           // volumen de la melodía de piano
 
   const MUSICA = {
     contexto: null,
@@ -1131,7 +1220,7 @@
 
       if (MUSICA.progreso % 8 === 0) {
         // Bajo en el primer tiempo de cada compás.
-        nota(acorde.bajo, momento, BAJO, 0.25, 1.4, "sine", false);
+        nota(acorde.bajo, momento, BAJO, 0.25, 1.5, "sine", false);
         // Pad: ataque lento, decay amplio, para que respiren los acordes.
         acorde.pad.forEach((f) => nota(f, momento, PAD, 1.1, 3.1, "sine", false));
       }
@@ -1142,6 +1231,13 @@
           const notaArp = f * Math.pow(2, ((MUSICA.progreso % 6) + i) % 6 / 12);
           nota(notaArp, momento, LEAD, 0.02, 0.85, "triangle", true);
         });
+      }
+
+      // Melodía de piano: una nota cada dos compases, para que sobre
+      // por encima del pad y el arpegio sin agobiar.
+      if (MUSICA.progreso % 16 === 0) {
+        const notaMel = acorde.melodia[beat % acorde.melodia.length];
+        nota(notaMel, momento, MELODIA, 0.01, 1.4, "triangle", false);
       }
 
       MUSICA.progreso += 1;
