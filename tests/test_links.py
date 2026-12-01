@@ -93,11 +93,15 @@ class InternalLinksTests(unittest.TestCase):
 
 
 class DonacionesTests(unittest.TestCase):
-    """La página de apoyo no puede volver a ofrecer un pago que no existe.
+    """La página de apoyo solo puede ofrecer un pago que existe y funciona.
 
     Durante meses enlazó a buymeacoffee.com/urukais, que devuelve 404, y además
     prometía cuotas mensuales en Substack que no existen. Una página que pide
     dinero y no lo puede cobrar es peor que una que no pide nada.
+
+    Ahora sí hay pasarela real: Buy Me a Coffee con el usuario `urukaisky`.
+    La prueba comprueba que el enlace correcto esté presente y que no quede
+    ningún otro enlace de pago muerto.
     """
 
     def setUp(self):
@@ -105,8 +109,15 @@ class DonacionesTests(unittest.TestCase):
             encoding="utf-8"
         )
 
-    def test_no_hay_pasarela_muerta(self):
-        self.assertNotIn("buymeacoffee.com", self.apoya.lower())
+    def test_la_pasarela_es_la_real(self):
+        self.assertIn("buymeacoffee.com/urukaisky", self.apoya)
+
+    def test_no_hay_otra_pasarela_muerta(self):
+        # `buymeacoffee.com/urukaisky` contiene `buymeacoffee.com/urukais` como
+        # subcadena: hay que asegurar que no quede el enlace viejo (404).
+        self.assertNotRegex(self.apoya, r"buymeacoffee\.com/urukais(?!ky)")
+        self.assertNotIn("paypal.me", self.apoya.lower())
+        self.assertNotIn("ko-fi", self.apoya.lower())
 
     def test_no_promete_precios_ni_cuotas(self):
         for promesa in ("3 € —", "5 € —", "15 € —", "3 €/mes", "10 €/mes", "25 €/mes"):
