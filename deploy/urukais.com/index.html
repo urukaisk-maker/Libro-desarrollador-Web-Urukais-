@@ -344,6 +344,7 @@
   }
   .museura__panel {
     position: relative;
+    z-index: 1;
     width: min(560px, 100%);
     max-height: calc(100vh - 2.5rem);
     overflow: auto;
@@ -980,6 +981,7 @@
 <div class="museura" id="museura" role="dialog" aria-modal="true"
      aria-labelledby="museura-titulo" aria-describedby="museura-desc"
      aria-hidden="true">
+  <div class="museura__fondo" id="museura-fondo"></div>
   <div class="museura__panel">
     <div class="museura__cabecera">
       <h2 class="museura__titulo" id="museura-titulo">Música</h2>
@@ -999,7 +1001,6 @@
     </div>
     <p class="museura__pie">Toca un estilo para escucharlo. Pulsa Esc o el «×» para cerrar.</p>
   </div>
-  <div class="museura__fondo" id="museura-fondo"></div>
 </div>
 
 <main id="contenido">
