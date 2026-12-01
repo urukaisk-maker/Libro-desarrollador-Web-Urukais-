@@ -455,6 +455,279 @@
     border-color: #c4b5fd;
     background: rgba(167, 139, 250, 0.18);
   }
+  /* ── Pestañas ───────────────────────────────────────────────────────── */
+  .museura__tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 1rem;
+    padding: 0.3rem;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 0.75rem;
+  }
+  .museura__tab {
+    flex: 1;
+    padding: 0.55rem 0.75rem;
+    border: none;
+    border-radius: 0.55rem;
+    background: transparent;
+    color: var(--tinta-suave);
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+  }
+  .museura__tab--activo {
+    background: rgba(167, 139, 250, 0.22);
+    color: #e8edf7;
+  }
+  .museura__pane--activo {
+    display: block;
+  }
+  .museura__pane[hidden] {
+    display: none;
+  }
+
+  /* ── Buscador ───────────────────────────────────────────────────────── */
+  .museura__buscador {
+    margin-top: 1rem;
+  }
+  .museura__buscador-campo {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .museura__buscador input {
+    flex: 1;
+    padding: 0.7rem 0.9rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    background: rgba(0, 0, 0, 0.3);
+    color: #e8edf7;
+    font-size: 0.98rem;
+  }
+  .museura__buscador input::placeholder {
+    color: var(--tinta-suave);
+  }
+  .museura__buscador input:focus {
+    outline: none;
+    border-color: #c4b5fd;
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.25);
+  }
+  .museura__buscar {
+    flex: 0 0 auto;
+    width: 2.6rem;
+    border: none;
+    border-radius: 0.75rem;
+    background: var(--degradado, #67e8f9);
+    color: #0b1020;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform .15s ease;
+  }
+  .museura__buscar:hover {
+    transform: translateY(-1px);
+  }
+  .museura__nota {
+    margin: 0.7rem 0 0.2rem;
+    font-size: 0.8rem;
+    color: var(--tinta-suave);
+  }
+
+  /* ── Reproductor ─────────────────────────────────────────────────────── */
+  .museura__reproductor {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.8rem 0 1rem;
+    padding: 0.75rem;
+    background: rgba(0, 0, 0, 0.28);
+    border-radius: 0.75rem;
+    border: 1px solid rgba(167, 139, 250, 0.2);
+  }
+  .museura__control {
+    flex: 0 0 auto;
+    width: 2rem;
+    height: 2rem;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: #e8edf7;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background .2s ease, transform .15s ease;
+  }
+  .museura__control:hover {
+    background: rgba(167, 139, 250, 0.4);
+    transform: translateY(-1px);
+  }
+  .museura__play {
+    flex: 0 0 auto;
+    width: 2.6rem;
+    height: 2.6rem;
+    border: none;
+    border-radius: 50%;
+    background: var(--degradado, #67e8f9);
+    color: #0b1020;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform .15s ease;
+  }
+  .museura__play:hover {
+    transform: scale(1.05);
+  }
+  .museura__repro-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .museura__repro-titulo {
+    font-weight: 700;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .museura__repro-artista {
+    font-size: 0.82rem;
+    color: var(--tinta-suave);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .museura__seek {
+    flex: 1 1 auto;
+    max-width: 140px;
+    accent-color: #c4b5fd;
+  }
+  .museura__repro-tiempo {
+    flex: 0 0 auto;
+    font-size: 0.78rem;
+    color: var(--tinta-suave);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* ── Recientes ──────────────────────────────────────────────────────── */
+  .museura__recientes {
+    margin-bottom: 1rem;
+  }
+  .museura__recientes-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--tinta-suave);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .museura__limpiar {
+    border: none;
+    background: none;
+    color: var(--tinta-suave);
+    font-size: 0.78rem;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  .museura__limpiar:hover {
+    color: #c4b5fd;
+  }
+  .museura__recientes-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .museura__reciente {
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    background: rgba(167, 139, 250, 0.08);
+    color: #e8edf7;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: background .2s ease;
+  }
+  .museura__reciente:hover {
+    background: rgba(167, 139, 250, 0.22);
+  }
+  .museura__recientes-vacio {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--tinta-suave);
+  }
+
+  /* ── Resultados ──────────────────────────────────────────────────────── */
+  .museura__resultados {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 320px;
+    overflow: auto;
+  }
+  .museura__resultado {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    text-align: left;
+    padding: 0.55rem 0.65rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    background: rgba(255, 255, 255, 0.03);
+    color: #e8edf7;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
+  }
+  .museura__resultado:hover {
+    background: rgba(167, 139, 250, 0.14);
+    border-color: rgba(167, 139, 250, 0.4);
+  }
+  .museura__resultado--activa {
+    background: rgba(167, 139, 250, 0.22);
+    border-color: #c4b5fd;
+  }
+  .museura__resultado-img {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    border-radius: 0.5rem;
+    object-fit: cover;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .museura__resultado-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .museura__resultado-titulo {
+    font-weight: 600;
+    font-size: 0.92rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .museura__resultado-artista {
+    font-size: 0.82rem;
+    color: var(--tinta-suave);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .museura__resultado-meta {
+    flex: 0 0 auto;
+    font-size: 0.72rem;
+    color: var(--tinta-suave);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .museura__resultados-vacio,
+  .museura__resultados-espera {
+    margin: 0;
+    padding: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--tinta-suave);
+    text-align: center;
+  }
+  .museura__resultados-espera::before {
+    content: "⏳ ";
+  }
   @media (max-width: 720px) {
     .museura {
       padding: 0;
@@ -988,18 +1261,82 @@
       <button class="museura__cerrar" id="museura-cerrar" type="button"
               aria-label="Cerrar ventana de música">×</button>
     </div>
-    <p class="museura__desc" id="museura-desc">
-      Elige un estilo. Cada uno es una pieza creada al instante por el navegador;
-      cambia cuando quieras y suena por todo el proyecto.
-    </p>
-    <p class="museura__activa">Ahora: <strong>Detenida</strong></p>
-    <div class="museura__lista" id="museura-lista">
-      <!-- Los estilos se generan con JavaScript. -->
+
+    <div class="museura__tabs" role="tablist">
+      <button class="museura__tab museura__tab--activo" type="button" role="tab"
+              id="tab-buscar" data-tab="buscar" aria-selected="true"
+              aria-controls="pane-buscar">Buscar</button>
+      <button class="museura__tab" type="button" role="tab"
+              id="tab-estilos" data-tab="estilos" aria-selected="false"
+              aria-controls="pane-estilos">Estilos</button>
     </div>
-    <div class="museura__acciones">
-      <button class="boton boton--fantasma" id="museura-detener" type="button">Detener</button>
-    </div>
-    <p class="museura__pie">Toca un estilo para escucharlo. Pulsa Esc o el «×» para cerrar.</p>
+
+    <!-- ═══ Pestaña: BUSCAR ═══════════════════════════════════════════════ -->
+    <section class="museura__pane museura__pane--activo" id="pane-buscar"
+             role="tabpanel" aria-labelledby="tab-buscar">
+      <form class="museura__buscador" id="museura-busqueda-form" role="search">
+        <div class="museura__buscador-campo">
+          <input type="search" id="museura-busqueda"
+                 placeholder="Busca una canción o un artista" autocomplete="off">
+          <button type="submit" class="museura__buscar" aria-label="Buscar">🔍</button>
+        </div>
+      </form>
+      <p class="museura__nota" id="museura-desc">
+        Previews de 30 segundos. Se busca primero en iTunes, luego en Deezer y,
+        si fallan, en música libre de Openverse.
+      </p>
+
+      <div class="museura__reproductor" id="museura-reproductor">
+        <button class="museura__control" id="museura-prev" type="button"
+                aria-label="Canción anterior">⏮</button>
+        <button class="museura__play" id="museura-play" type="button"
+                aria-label="Reproducir o detener">▶</button>
+        <button class="museura__control" id="museura-next" type="button"
+                aria-label="Canción siguiente">⏭</button>
+        <div class="museura__repro-info">
+          <div class="museura__repro-titulo" id="museura-repro-titulo">Sin reproducción</div>
+          <div class="museura__repro-artista" id="museura-repro-artista">
+            Busca una canción para empezar
+          </div>
+        </div>
+        <input type="range" class="museura__seek" id="museura-seek"
+               min="0" max="30" step="0.1" value="0" aria-label="Búsqueda en la reproducción">
+        <div class="museura__repro-tiempo">
+          <span id="museura-tiempo">0:00</span><span> / </span><span id="museura-duracion">0:30</span>
+        </div>
+      </div>
+      <audio id="museura-audio" preload="none"></audio>
+
+      <div class="museura__recientes">
+        <div class="museura__recientes-cabecera">
+          <span>Recientes</span>
+          <button class="museura__limpiar" id="museura-limpiar" type="button">Limpiar</button>
+        </div>
+        <div class="museura__recientes-lista" id="museura-recientes">
+          <p class="museura__recientes-vacio">Aún no hay búsquedas recientes.</p>
+        </div>
+      </div>
+
+      <div class="museura__resultados" id="museura-resultados" aria-live="polite">
+        <p class="museura__resultados-vacio">Escribe algo y toca 🔍 para encontrar música.</p>
+      </div>
+    </section>
+
+    <!-- ═══ Pestaña: ESTILOS (generados) ═════════════════════════════════════ -->
+    <section class="museura__pane" id="pane-estilos" role="tabpanel"
+             aria-labelledby="tab-estilos" hidden>
+      <p class="museura__desc">
+        Elige un estilo. Cada uno es una pieza creada al instante por el
+        navegador; cambia cuando quieras y suena por todo el proyecto.
+      </p>
+      <p class="museura__activa">Ahora: <strong>Detenida</strong></p>
+      <div class="museura__lista" id="museura-lista">
+        <!-- Los estilos se generan con JavaScript. -->
+      </div>
+      <div class="museura__acciones">
+        <button class="boton boton--fantasma" id="museura-detener" type="button">Detener</button>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -1592,8 +1929,8 @@
     modal.classList.add("museura--visible");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
-    const primera = modal.querySelector(".museura__opcion");
-    if (primera) primera.focus();
+    const campo = document.getElementById("museura-busqueda");
+    if (campo) campo.focus();
   }
 
   function cerrarMuseura() {
@@ -1602,17 +1939,332 @@
     modal.classList.remove("museura--visible");
     modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    detenerAudio();
+  }
+
+  /* ════════════════════════════════════════════════════════════════════
+     BÚSQUEDA DE MÚSICA + REPRODUCTOR DE PREVIEWS.
+
+     Previews de 30 segundos. Se busca primero en iTunes, luego en Deezer
+     y, si fallan, en música libre de Openverse. Todas las APIs son públicas,
+     gratuitas y no necesitan clave; no se usa analítica ni cookies de
+     terceros. El audio se reproduce con un <audio> del navegador.
+     ════════════════════════════════════════════════════════════════════ */
+
+  const audioPreview = document.getElementById("museura-audio");
+
+  // Estado del reproductor de previews.
+  let RESULTADOS_ACTUALES = [];
+  const REPRO = {
+    actual: null,            // { titulo, artista, src } que suena ahora
+    lista: [],               // lista de resultados de la búsqueda actual
+    indice: -1               // índice del resultado que suena
+  };
+  const RECENTES_KEY = "urukais.musica.recientes";
+
+  function formatearTiempo(segundos) {
+    const s = Math.max(0, Math.floor(segundos || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return m + ":" + (r < 10 ? "0" + r : r);
+  }
+
+  /* ── Proveedores ────────────────────────────────────────────────────── */
+  function buscarItunes(termino) {
+    const url = "https://itunes.apple.com/search?term=" +
+      encodeURIComponent(termino) + "&media=music&limit=25";
+    return fetch(url)
+      .then(function (respuesta) { return respuesta.json(); })
+      .then(function (datos) {
+        return (datos.results || []).map(function (t) {
+          return {
+            titulo: t.trackName || t.collectionName || "Sin título",
+            artista: t.artistName || "Artista desconocido",
+            src: t.previewUrl,
+            imagen: t.artworkUrl100 || t.artworkUrl60 || "",
+            meta: "iTunes"
+          };
+        });
+      });
+  }
+
+  function buscarDeezer(termino) {
+    const url = "https://api.deezer.com/search?q=" +
+      encodeURIComponent(termino) + "&limit=25";
+    return fetch(url)
+      .then(function (respuesta) { return respuesta.json(); })
+      .then(function (datos) {
+        return (datos.data || []).map(function (t) {
+          return {
+            titulo: t.title,
+            artista: (t.artist && t.artist.name) || "Artista desconocido",
+            src: t.preview,
+            imagen: (t.album && t.album.cover_big) ||
+              (t.artist && t.artist.picture_big) || "",
+            meta: "Deezer"
+          };
+        });
+      });
+  }
+
+  function buscarOpenverse(termino) {
+    const url = "https://api.openverse.org/v1/audio/?q=" +
+      encodeURIComponent(termino) + "&page_size=25";
+    return fetch(url)
+      .then(function (respuesta) { return respuesta.json(); })
+      .then(function (datos) {
+        return (datos.results || []).map(function (t) {
+          return {
+            titulo: t.title,
+            artista: t.creator || "Artista desconocido",
+            src: t.url,
+            imagen: t.thumbnail || "",
+            meta: "Openverse · " + (t.license || "libre")
+          };
+        });
+      });
+  }
+
+  const PROVEEDORES = [
+    { busqueda: buscarItunes },
+    { busqueda: buscarDeezer },
+    { busqueda: buscarOpenverse }
+  ];
+
+  /* Intenta cada proveedor en orden; devuelve la primera lista con resultados. */
+  function buscar(termino) {
+    const q = termino.trim();
+    if (!q) return Promise.resolve([]);
+    let index = 0;
+    const intento = function () {
+      if (index >= PROVEEDORES.length) return Promise.resolve([]);
+      const prov = PROVEEDORES[index];
+      index += 1;
+      return prov.busqueda(q)
+        .then(function (lista) {
+          if (lista && lista.length) return lista;
+          return intento();
+        })
+        .catch(function () {
+          return intento();
+        });
+    };
+    return intento();
+  }
+
+  /* ── Reproductor ────────────────────────────────────────────────────── */
+  function actualizarReproductor(reproduciendo) {
+    const play = document.getElementById("museura-play");
+    if (reproduciendo) {
+      play.textContent = "⏸";
+      play.setAttribute("aria-label", "Detener la reproducción");
+    } else {
+      play.textContent = "▶";
+      play.setAttribute("aria-label", "Reproducir");
+    }
+  }
+
+  function reproducirResultado(item, indice) {
+    detenerMusicaGenerada();
+    REPRO.actual = item;
+    REPRO.lista = RESULTADOS_ACTUALES;
+    REPRO.indice = typeof indice === "number" ? indice : -1;
+    if (!audioPreview) return;
+    audioPreview.src = item.src;
+    audioPreview.currentTime = 0;
+    const promesa = audioPreview.play();
+    if (promesa && promesa.then) {
+      promesa.then(function () { actualizarReproductor(true); })
+        .catch(function () { actualizarReproductor(false); });
+    } else {
+      actualizarReproductor(true);
+    }
+    document.getElementById("museura-repro-titulo").textContent = item.titulo;
+    document.getElementById("museura-repro-artista").textContent = item.artista;
+    document.getElementById("museura-seek").value = 0;
+    document.getElementById("museura-tiempo").textContent = "0:00";
+    document.getElementById("museura-duracion").textContent = "0:30";
+    actualizarActivoEnLista();
+  }
+
+  /* Canción anterior o siguiente dentro de la búsqueda actual. */
+  function reproducirDesplazamiento(direccion) {
+    if (!REPRO.lista || !REPRO.lista.length || !REPRO.actual) return;
+    let nuevo = REPRO.indice + direccion;
+    if (nuevo < 0) nuevo = REPRO.lista.length - 1;
+    if (nuevo >= REPRO.lista.length) nuevo = 0;
+    reproducirResultado(REPRO.lista[nuevo], nuevo);
+  }
+
+  /* Resalta en la lista el resultado que suena ahora. */
+  function actualizarActivoEnLista() {
+    document.querySelectorAll(".museura__resultado")
+      .forEach(function (b, i) {
+        b.classList.toggle("museura__resultado--activa", i === REPRO.indice);
+      });
+  }
+
+  function toggleRepro() {
+    if (!REPRO.actual || !audioPreview) return;
+    if (audioPreview.paused) {
+      audioPreview.play()
+        .then(function () { actualizarReproductor(true); })
+        .catch(function () {});
+    } else {
+      audioPreview.pause();
+      actualizarReproductor(false);
+    }
+  }
+
+  function detenerAudio() {
+    if (audioPreview) {
+      audioPreview.pause();
+      audioPreview.removeAttribute("src");
+      audioPreview.load();
+    }
+    REPRO.actual = null;
+    REPRO.indice = -1;
+    document.getElementById("museura-repro-titulo").textContent = "Sin reproducción";
+    document.getElementById("museura-repro-artista").textContent =
+      "Busca una canción para empezar";
+    document.getElementById("museura-seek").value = 0;
+    document.getElementById("museura-tiempo").textContent = "0:00";
+    document.getElementById("museura-duracion").textContent = "0:30";
+    actualizarReproductor(false);
+    actualizarActivoEnLista();
+  }
+
+  /* Detiene la música generada cuando se reproduce un preview. */
+  function detenerMusicaGenerada() {
+    if (MUSICA.activo) {
+      detener();
+      if (botonMusica) {
+        botonMusica.classList.remove("boton-musica--activo");
+        botonMusica.setAttribute("aria-pressed", "false");
+      }
+      actualizarEstiloActivo();
+    }
+  }
+
+  /* ── Resultados ─────────────────────────────────────────────────────── */
+  function renderizarResultados(lista) {
+    const contenedor = document.getElementById("museura-resultados");
+    if (!contenedor) return;
+    if (!lista.length) {
+      contenedor.innerHTML =
+        '<p class="museura__resultados-vacio">' +
+        "No se encontró nada. Prueba con otra canción o artista.</p>";
+      return;
+    }
+    contenedor.innerHTML = "";
+    RESULTADOS_ACTUALES = lista;
+    REPRO.lista = lista;
+    lista.forEach(function (item, indice) {
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.className = "museura__resultado";
+      if (item.imagen) {
+        const img = document.createElement("img");
+        img.className = "museura__resultado-img";
+        img.alt = "";
+        img.src = item.imagen;
+        img.addEventListener("error", function () { img.style.display = "none"; });
+        boton.appendChild(img);
+      }
+      const info = document.createElement("span");
+      info.className = "museura__resultado-info";
+      const tit = document.createElement("div");
+      tit.className = "museura__resultado-titulo";
+      tit.textContent = item.titulo;
+      const art = document.createElement("div");
+      art.className = "museura__resultado-artista";
+      art.textContent = item.artista;
+      info.appendChild(tit);
+      info.appendChild(art);
+      const meta = document.createElement("span");
+      meta.className = "museura__resultado-meta";
+      meta.textContent = item.meta + " · 0:30";
+      boton.appendChild(info);
+      boton.appendChild(meta);
+      boton.addEventListener("click", function () {
+        reproducirResultado(item, indice);
+      });
+      contenedor.appendChild(boton);
+    });
+  }
+
+  /* ── Recientes (localStorage de primera parte) ─────────────────────── */
+  function leerRecientes() {
+    try {
+      const datos = JSON.parse(localStorage.getItem(RECENTES_KEY));
+      return Array.isArray(datos) ? datos : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function guardarReciente(termino) {
+    const q = termino.trim();
+    if (!q) return;
+    let lista = leerRecientes().filter(function (x) { return x !== q; });
+    lista.unshift(q);
+    lista = lista.slice(0, 8);
+    try {
+      localStorage.setItem(RECENTES_KEY, JSON.stringify(lista));
+    } catch (error) {}
+    renderizarRecientes();
+  }
+
+  function limpiarRecientes() {
+    try {
+      localStorage.removeItem(RECENTES_KEY);
+    } catch (error) {}
+    renderizarRecientes();
+  }
+
+  function renderizarRecientes() {
+    const contenedor = document.getElementById("museura-recientes");
+    if (!contenedor) return;
+    const lista = leerRecientes();
+    if (!lista.length) {
+      contenedor.innerHTML =
+        '<p class="museura__recientes-vacio">Aún no hay búsquedas recientes.</p>';
+      return;
+    }
+    contenedor.innerHTML = "";
+    lista.forEach(function (q) {
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.className = "museura__reciente";
+      boton.textContent = q;
+      boton.addEventListener("click", function () {
+        const campo = document.getElementById("museura-busqueda");
+        if (campo) campo.value = q;
+        hacerBusqueda(q);
+      });
+      contenedor.appendChild(boton);
+    });
+  }
+
+  function hacerBusqueda(termino) {
+    const contenedor = document.getElementById("museura-resultados");
+    if (contenedor) {
+      contenedor.innerHTML = '<p class="museura__resultados-espera">Buscando…</p>';
+    }
+    buscar(termino).then(function (lista) {
+      renderizarResultados(lista);
+    });
   }
 
   const botonMusica = document.getElementById("musica");
 
   if (botonMusica) {
-    // El botón siempre abre la ventana de selección de estilos.
+    // El botón siempre abre la ventana emergente.
     botonMusica.addEventListener("click", function () {
       abrirMuseura();
     });
 
-    /* Construye la lista de estilos dentro de la ventana. */
+    /* Construye la lista de estilos dentro de la ventana (pestaña Estilos). */
     const listaEstilos = document.getElementById("museura-lista");
     if (listaEstilos) {
       ESTILOS.forEach((estilo, indice) => {
@@ -1625,16 +2277,99 @@
           '<span class="museura__opcion-nombre">' + estilo.nombre + "</span>" +
           '<span class="museura__opcion-desc">' + estilo.descripcion + "</span>";
         opcion.addEventListener("click", function () {
-          // Si ya suena con otro estilo, lo cambia sin detener; si no suena, lo arranca.
+          // Al elegir un estilo, detenemos el preview si suena y arranca
+          // la música generada (o cambia de estilo si ya suena).
+          detenerAudio();
           if (!MUSICA.activo) {
             reproducir();
             botonMusica.classList.add("boton-musica--activo");
             botonMusica.setAttribute("aria-pressed", "true");
           }
           usarEstilo(indice);
-          cerrarMuseura();
         });
         listaEstilos.appendChild(opcion);
+      });
+    }
+
+    /* Selector de pestañas: Buscar / Estilos. */
+    document.querySelectorAll(".museura__tab").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        const destino = tab.dataset.tab;
+        document.querySelectorAll(".museura__tab").forEach(function (t) {
+          const activo = t === tab;
+          t.classList.toggle("museura__tab--activo", activo);
+          t.setAttribute("aria-selected", activo ? "true" : "false");
+        });
+        document.querySelectorAll(".museura__pane").forEach(function (p) {
+          p.hidden = true;
+          p.classList.remove("museura__pane--activo");
+        });
+        const pane = document.getElementById("pane-" + destino);
+        if (pane) {
+          pane.hidden = false;
+          pane.classList.add("museura__pane--activo");
+        }
+      });
+    });
+
+    /* Buscador: al enviar, guarda en recientes y busca. */
+    const formBusqueda = document.getElementById("museura-busqueda-form");
+    const campoBusqueda = document.getElementById("museura-busqueda");
+    if (formBusqueda && campoBusqueda) {
+      formBusqueda.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        const q = campoBusqueda.value.trim();
+        if (q) {
+          guardarReciente(q);
+          hacerBusqueda(q);
+        }
+      });
+    }
+    const btnLimpiar = document.getElementById("museura-limpiar");
+    if (btnLimpiar) btnLimpiar.addEventListener("click", limpiarRecientes);
+
+    /* Reproductor: control de reproducción y navegación. */
+    const btnPlay = document.getElementById("museura-play");
+    if (btnPlay) btnPlay.addEventListener("click", toggleRepro);
+    const btnPrev = document.getElementById("museura-prev");
+    if (btnPrev) btnPrev.addEventListener("click", function () { reproducirDesplazamiento(-1); });
+    const btnNext = document.getElementById("museura-next");
+    if (btnNext) btnNext.addEventListener("click", function () { reproducirDesplazamiento(1); });
+
+    /* Barra de búsqueda y tiempos. */
+    const seek = document.getElementById("museura-seek");
+    if (seek) {
+      seek.addEventListener("input", function () {
+        if (audioPreview && REPRO.actual) {
+          audioPreview.currentTime = Number(seek.value);
+        }
+      });
+    }
+
+    /* Eventos del audio: estado, tiempo y fin del preview. */
+    if (audioPreview) {
+      audioPreview.addEventListener("play", function () {
+        actualizarReproductor(true);
+      });
+      audioPreview.addEventListener("pause", function () {
+        actualizarReproductor(false);
+      });
+      audioPreview.addEventListener("ended", function () {
+        actualizarReproductor(false);
+        if (seek) seek.value = 0;
+        document.getElementById("museura-tiempo").textContent = "0:00";
+      });
+      audioPreview.addEventListener("timeupdate", function () {
+        const t = audioPreview.currentTime || 0;
+        if (seek) seek.value = Math.min(t, 30);
+        document.getElementById("museura-tiempo").textContent = formatearTiempo(t);
+      });
+      audioPreview.addEventListener("loadedmetadata", function () {
+        const d = audioPreview.duration;
+        if (d && isFinite(d)) {
+          document.getElementById("museura-duracion").textContent =
+            formatearTiempo(Math.min(d, 30));
+        }
       });
     }
 
@@ -1642,19 +2377,25 @@
     if (cerrarBtn) cerrarBtn.addEventListener("click", cerrarMuseura);
     const fondo = document.getElementById("museura-fondo");
     if (fondo) fondo.addEventListener("click", cerrarMuseura);
+
+    /* Botón Detener (pestaña Estilos): detiene la música generada y el preview. */
     const detenerBtn = document.getElementById("museura-detener");
     if (detenerBtn) {
       detenerBtn.addEventListener("click", function () {
+        detenerAudio();
         detener();
         botonMusica.classList.remove("boton-musica--activo");
         botonMusica.setAttribute("aria-pressed", "false");
         actualizarEstiloActivo();
       });
     }
+
     document.addEventListener("keydown", function (evento) {
       if (evento.key === "Escape") cerrarMuseura();
     });
 
+    // Estado inicial.
+    renderizarRecientes();
     actualizarEstiloActivo();
   }
 
