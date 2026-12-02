@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
 from bs4 import BeautifulSoup
 
@@ -158,6 +159,16 @@ def _arreglar_enlaces_a_paginas(soup: BeautifulSoup) -> int:
         href = a["href"]
         m = ENLACE_ANCLA.match(href)
         if not m:
+            # El plugin print-site genera algunos enlaces a páginas `.html` del
+            # nav ya como ruta relativa incorrecta (p. ej.
+            # `../contribuir/presentacion.html`) en vez de ancla. Si el último
+            # segmento del camino apunta a una de PAGINAS_HTML, se redirige a
+            # la ruta real.
+            basename = unquote(urlparse(href).path).rsplit("/", 1)[-1]
+            if basename in {f"{clave}.html" for clave in PAGINAS_HTML}:
+                a["href"] = PAGINAS_HTML[basename[: -len(".html")]]
+                arreglados += 1
+                continue
             continue
         destino = m.group(1)
         if destino in ids:
