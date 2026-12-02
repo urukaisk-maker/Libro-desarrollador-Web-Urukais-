@@ -25,6 +25,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"></noscript>
 
 <style>
+
   /* ── Base ────────────────────────────────────────────────────────────── */
   :root {
     --tinta:        #0f172a;
@@ -52,9 +53,6 @@
       animation-duration: .01ms !important;
       transition-duration: .01ms !important;
     }
-    /* El reveal no puede dejar el contenido invisible para estos usuarios. */
-    .reveal { opacity: 1 !important; transform: none !important; }
-    .heroe__particulas { display: none !important; }
   }
 
   body {
@@ -119,12 +117,6 @@
     height: 68px;
   }
 
-  .cabecera__acciones {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-  }
-
   .marca {
     display: inline-flex;
     align-items: center;
@@ -163,17 +155,384 @@
 
   @media (max-width: 720px) {
     .nav { display: none; }
-    /* En móvil, el título queda a la izquierda y el botón de música a la
-       derecha, sin solaparse: se usa el layout flex del interior. */
-    .cabecera__acciones {
-      gap: 0;
-    }
-    .boton-musica { pointer-events: auto; }
-    /* En móvil solo se ve el icono del botón, para que no ocupe espacio. */
-    .boton-musica__texto { display: none; }
   }
 
-  /* ── Botón de música ambiente ────────────────────────────────────────── */
+  /* ── Portada ─────────────────────────────────────────────────────────── */
+  .heroe {
+    position: relative;
+    overflow: hidden;
+    background: #0b1020;
+    color: #e8edf7;
+    padding: clamp(3.5rem, 9vw, 6.5rem) 0 clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .heroe::before {
+    content: "";
+    position: absolute;
+    inset: -30% -10% auto -10%;
+    height: 130%;
+    background:
+      radial-gradient(closest-side at 22% 30%, rgba(167, 139, 250, .38), transparent 70%),
+      radial-gradient(closest-side at 80% 12%, rgba(34, 211, 238, .28), transparent 70%);
+    pointer-events: none;
+  }
+
+  .heroe__interior { position: relative; }
+
+  .etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .4rem .85rem;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .06);
+    font-size: .8125rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #c7d2fe;
+    margin-bottom: 1.5rem;
+  }
+
+  .punto-vivo {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, .25);
+  }
+
+  .heroe h1 {
+    font-size: clamp(2.25rem, 6.2vw, 4rem);
+    font-weight: 900;
+    max-width: 20ch;
+    margin-bottom: 1.5rem;
+  }
+
+  .heroe h1 em {
+    font-style: normal;
+    background: var(--degradado);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .heroe__entrada {
+    font-size: clamp(1.0625rem, 2.2vw, 1.25rem);
+    color: #b6c2d9;
+    max-width: 58ch;
+    margin-bottom: 2.25rem;
+  }
+
+  .acciones { display: flex; flex-wrap: wrap; gap: .875rem; }
+
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .875rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: .9688rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: transform var(--transicion), box-shadow var(--transicion), background var(--transicion);
+  }
+
+  .boton--principal {
+    background: var(--degradado);
+    color: #0b1020;
+    box-shadow: 0 10px 30px rgba(103, 232, 249, .25);
+  }
+  .boton--principal:hover {
+    color: #0b1020;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(103, 232, 249, .35);
+  }
+
+  .boton--fantasma {
+    border-color: rgba(255, 255, 255, .22);
+    color: #e8edf7;
+    background: rgba(255, 255, 255, .04);
+  }
+  .boton--fantasma:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, .1);
+    transform: translateY(-2px);
+  }
+
+  /* ── Secciones ───────────────────────────────────────────────────────── */
+  .seccion { padding: clamp(3.5rem, 8vw, 5.5rem) 0; }
+  .seccion--hueso { background: var(--papel-hueso); border-block: 1px solid var(--borde); }
+
+  .seccion__titulo {
+    font-size: clamp(1.5rem, 3.4vw, 2.125rem);
+    font-weight: 800;
+    margin-bottom: .625rem;
+  }
+
+  .seccion__entrada {
+    color: var(--tinta-suave);
+    max-width: 62ch;
+    margin-bottom: 2.5rem;
+    font-size: 1.0625rem;
+  }
+
+  /* ── Sobre mí ────────────────────────────────────────────────────────── */
+  .sobre {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .sobre p { color: var(--tinta-suave); }
+  .sobre p strong { color: var(--tinta); }
+
+  .ficha {
+    background: var(--papel);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 1.5rem;
+    box-shadow: var(--sombra);
+  }
+
+  .ficha h3 {
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--tinta-suave);
+    margin-bottom: 1rem;
+  }
+
+  .ficha dl { margin: 0; display: grid; gap: .875rem; }
+  .ficha dt { font-size: .8125rem; color: var(--tinta-suave); }
+  .ficha dd { margin: .1rem 0 0; font-weight: 600; }
+
+  @media (max-width: 860px) {
+    .sobre { grid-template-columns: 1fr; }
+  }
+
+  /* ── El libro (destacado) ────────────────────────────────────────────── */
+  .destacado {
+    border: 1px solid var(--borde);
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--papel);
+    box-shadow: var(--sombra);
+  }
+
+  .destacado__cinta {
+    height: 6px;
+    background: var(--degradado);
+  }
+
+  .destacado__interior {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    padding: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .destacado h3 {
+    font-size: clamp(1.375rem, 3vw, 1.75rem);
+    font-weight: 800;
+    margin-bottom: .75rem;
+  }
+
+  .destacado p { color: var(--tinta-suave); }
+
+  .cifras {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: .75rem;
+    align-content: start;
+  }
+
+  .cifra {
+    background: var(--papel-hueso);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: .875rem 1rem;
+  }
+  .cifra b {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -.03em;
+    line-height: 1.1;
+  }
+  .cifra span { font-size: .8125rem; color: var(--tinta-suave); }
+
+  .boton--oscuro {
+    background: var(--tinta);
+    color: #fff;
+    margin-top: 1.25rem;
+  }
+  .boton--oscuro:hover {
+    color: #fff;
+    background: #1e293b;
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-alta);
+  }
+
+  @media (max-width: 860px) {
+    .destacado__interior { grid-template-columns: 1fr; }
+  }
+
+  /* ── Proyectos ───────────────────────────────────────────────────────── */
+  .rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    padding: 1.5rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--papel);
+    text-decoration: none;
+    color: inherit;
+    transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion);
+  }
+
+  .tarjeta:hover,
+  .tarjeta:focus-visible {
+    color: inherit;
+    transform: translateY(-3px);
+    border-color: #c7bffa;
+    box-shadow: var(--sombra-alta);
+  }
+
+  .tarjeta__icono {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(140deg, #efeaff, #e0f7fd);
+    font-size: 1.25rem;
+  }
+
+  .tarjeta h3 { font-size: 1.125rem; font-weight: 800; }
+  .tarjeta p { margin: 0; color: var(--tinta-suave); font-size: .9375rem; }
+
+  .etiquetas { display: flex; flex-wrap: wrap; gap: .375rem; margin-top: auto; padding-top: .5rem; }
+  .etiquetas span {
+    font-size: .75rem;
+    font-weight: 600;
+    padding: .2rem .55rem;
+    border-radius: 999px;
+    background: var(--papel-hueso);
+    border: 1px solid var(--borde);
+    color: var(--tinta-suave);
+  }
+
+  .tarjeta__flecha {
+    font-weight: 700;
+    font-size: .875rem;
+    color: var(--morado-oscuro);
+  }
+
+  /* Enlace secundario dentro de una tarjeta: el repo del proyecto.
+     Va debajo de la flecha, más discreto, para que la tarjeta siga llevando
+     a la demo y el código quede a un clic sin competir con ella. */
+  /* Cada tarjeta vive en su bloque para que el enlace al código no sea una
+     celda aparte: como hijo suelto de la rejilla, caía en la celda siguiente
+     y el «Código en GitHub» aparecía flotando lejos de su proyecto. */
+  .tarjeta__bloque {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .tarjeta__bloque > .tarjeta {
+    flex: 1;
+  }
+
+  .tarjeta__fuente {
+    font-size: .78rem;
+    font-weight: 600;
+    margin: .55rem 0 0 .25rem;
+  }
+
+  .tarjeta__fuente a {
+    color: var(--tinta-suave);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .tarjeta__fuente a:hover {
+    color: var(--morado-oscuro);
+  }
+
+  /* ── Newsletter y contacto ───────────────────────────────────────────── */
+  .banda {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .panel {
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    border-radius: 20px;
+    border: 1px solid var(--borde);
+    background: var(--papel);
+  }
+
+  .panel--tinta {
+    background: #0b1020;
+    border-color: #0b1020;
+    color: #e8edf7;
+  }
+  .panel--tinta p { color: #b6c2d9; }
+  .panel--tinta a.boton--principal:hover { color: #0b1020; }
+
+  .panel h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: .5rem;
+  }
+
+  .enlace-correo {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    word-break: break-all;
+  }
+
+  /* ── Pie ─────────────────────────────────────────────────────────────── */
+  .pie {
+    border-top: 1px solid var(--borde);
+    padding: 2.5rem 0;
+    background: var(--papel-hueso);
+    font-size: .875rem;
+    color: var(--tinta-suave);
+  }
+
+  .pie__interior {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pie__enlaces { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+  .pie__enlaces a { color: var(--tinta-suave); text-decoration: none; font-weight: 600; }
+  .pie__enlaces a:hover { color: var(--morado-oscuro); text-decoration: underline; }
+
+  .pie p { margin: 0; }
+
+/* ── Botón de música ambiente ────────────────────────────────────────── */
   .boton-musica {
     display: inline-flex;
     align-items: center;
@@ -239,7 +598,7 @@
     to   { transform: scaleY(1); }
   }
 
-  /* ── Reveal al hacer scroll ──────────────────────────────────────────── */
+/* ── Reveal al hacer scroll ──────────────────────────────────────────── */
   .reveal {
     opacity: 0;
     transform: translateY(26px);
@@ -250,74 +609,7 @@
     transform: none;
   }
 
-  /* ── Botón de música ambiente ────────────────────────────────────────── */
-  .boton-musica {
-    display: inline-flex;
-    align-items: center;
-    gap: .55rem;
-    padding: .5rem .9rem;
-    border-radius: 10px;
-    border: 1px solid var(--borde);
-    background: var(--papel);
-    color: var(--tinta-suave);
-    font-family: inherit;
-    font-weight: 700;
-    font-size: .875rem;
-    cursor: pointer;
-    transition: transform var(--transicion), color var(--transicion),
-                border-color var(--transicion), box-shadow var(--transicion);
-  }
-  .boton-musica:hover {
-    color: var(--morado-oscuro);
-    border-color: #c7bffa;
-    transform: translateY(-1px);
-  }
-  .boton-musica--activo {
-    color: #0b1020;
-    background: var(--degradado);
-    border-color: transparent;
-    box-shadow: 0 8px 24px rgba(103, 232, 249, .28);
-  }
-  .boton-musica--activo:hover { color: #0b1020; }
-
-  .boton-musica__icono {
-    display: grid;
-    place-items: center;
-    width: 22px;
-    height: 22px;
-  }
-
-  .boton-musica__nota { font-size: 1rem; line-height: 1; }
-
-  /* El igualador solo se mueve cuando suena la música. */
-  .boton-musica__eq {
-    display: none;
-    align-items: flex-end;
-    gap: 2px;
-    height: 16px;
-  }
-  .boton-musica--activo .boton-musica__eq { display: inline-flex; }
-  .boton-musica--activo .boton-musica__nota { display: none; }
-
-  .boton-musica__eq i {
-    width: 3px;
-    height: 100%;
-    border-radius: 2px;
-    background: linear-gradient(to top, #a78bfa, #22d3ee);
-    transform-origin: bottom;
-    animation: igualador .9s ease-in-out infinite alternate;
-    animation-play-state: paused;
-  }
-  .boton-musica--activo .boton-musica__eq i { animation-play-state: running; }
-  .boton-musica__eq i:nth-child(2) { animation-delay: .2s; }
-  .boton-musica__eq i:nth-child(3) { animation-delay: .4s; }
-  @keyframes igualador {
-    from { transform: scaleY(.2); }
-    to   { transform: scaleY(1); }
-  }
-
-  /* ── Reveal al hacer scroll ──────────────────────────────────────────── */
-  /* ── Ventana emergente de música (dialog nativo, top layer) ─────────── */
+/* ── Ventana emergente de música (dialog nativo, top layer) ─────────── */
   .museura {
     display: flex;
     align-items: center;
@@ -337,6 +629,8 @@
     transition-timing-function: ease-out;
     transition-behavior: allow-discrete;
   }
+  /* Un <dialog> cerrado no se muestra: display none para el estado cerrado. */
+  .museura:not([open]) { display: none; }
   .museura[open] {
     opacity: 1;
     @starting-style { opacity: 0; }
@@ -369,6 +663,26 @@
     overflow: hidden;
     overscroll-behavior: contain;
   }
+
+
+  /* ── Partículas del hero (canvas, sin dependencias) ───────────────────── */
+  .heroe__particulas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .heroe__interior { z-index: 1; }
+
+  /* El reveal no puede dejar el contenido invisible con motion reducido. */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1 !important; transform: none !important; }
+    .heroe__particulas { display: none !important; }
+  }
+
+</style>
 </head>
 <body>
 
