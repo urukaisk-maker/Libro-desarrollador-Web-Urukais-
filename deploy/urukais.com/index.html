@@ -163,16 +163,14 @@
 
   @media (max-width: 720px) {
     .nav { display: none; }
-    /* En móvil el botón de música se centra sobre la cabecera, en vez de
-       pegárrselo a la derecha, para que cuadre con el contenido. */
-    .cabecera__interior { position: relative; }
+    /* En móvil, el título queda a la izquierda y el botón de música a la
+       derecha, sin solaparse: se usa el layout flex del interior. */
     .cabecera__acciones {
-      position: absolute;
-      inset: 0;
-      justify-content: center;
-      pointer-events: none;
+      gap: 0;
     }
     .boton-musica { pointer-events: auto; }
+    /* En móvil solo se ve el icono del botón, para que no ocupe espacio. */
+    .boton-musica__texto { display: none; }
   }
 
   /* ── Botón de música ambiente ────────────────────────────────────────── */
@@ -319,905 +317,58 @@
   }
 
   /* ── Reveal al hacer scroll ──────────────────────────────────────────── */
-  /* ── Ventana emergente de música ─────────────────────────────────────── */
+  /* ── Ventana emergente de música (dialog nativo, top layer) ─────────── */
   .museura {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 1.25rem;
+    max-width: min(560px, 100%);
+    width: 100%;
+    margin: auto;
+    color: #e8eaf2;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    background: linear-gradient(160deg, #141a2e 0%, #1b2240 100%);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     opacity: 0;
-    visibility: hidden;
-    transition: opacity .25s ease, visibility .25s ease;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: .25s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
   }
-  .museura--visible {
+  .museura[open] {
     opacity: 1;
-    visibility: visible;
+    @starting-style { opacity: 0; }
   }
-  .museura__fondo {
-    position: absolute;
-    inset: 0;
+  @media (prefers-reduced-motion: no-preference) {
+    .museura { transform: scale(.96); }
+    .museura[open] {
+      transform: scale(1);
+      @starting-style { transform: scale(.96); }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .museura { transition-duration: .1s; }
+  }
+  /* El fondo se pinta con el ::backdrop nativo del dialog. */
+  .museura::backdrop {
     background: rgba(8, 11, 22, 0.72);
     backdrop-filter: blur(3px);
+    transition-property: background-color, display, overlay;
+    transition-duration: .25s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
   }
-  .museura__panel {
-    position: relative;
-    z-index: 1;
-    width: min(560px, 100%);
-    max-height: calc(100vh - 2.5rem);
-    overflow: auto;
-    background: linear-gradient(160deg, #161c2e, #0e1424);
-    border: 1px solid rgba(167, 139, 250, 0.28);
-    border-radius: 1rem;
-    padding: 1.5rem;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    color: #e8edf7;
-    transform: translateY(14px) scale(.98);
-    transition: transform .28s cubic-bezier(.2, .8, .3, 1);
+  .museura[open]::backdrop {
+    @starting-style { background-color: rgba(8, 11, 22, 0); }
   }
-  .museura--visible .museura__panel {
-    transform: none;
-  }
-  .museura__cabecera {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-  .museura__titulo {
-    margin: 0;
-    font-size: 1.35rem;
-  }
-  .museura__cerrar {
-    flex: 0 0 auto;
-    width: 2.2rem;
-    height: 2.2rem;
-    border: none;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-    color: #e8edf7;
-    font-size: 1.4rem;
-    line-height: 1;
-    cursor: pointer;
-    transition: background .2s ease;
-  }
-  .museura__cerrar:hover {
-    background: rgba(167, 139, 250, 0.45);
-  }
-  .museura__desc {
-    margin: 0.6rem 0 1rem;
-    color: var(--tinta-suave);
-    font-size: 0.95rem;
-  }
-  .museura__activa {
-    margin: 0 0 1rem;
-    font-size: 0.95rem;
-    color: var(--tinta-suave);
-  }
-  .museura__activa strong {
-    color: #c4b5fd;
-  }
-  .museura__lista {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-  }
-  .museura__opcion {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.2rem;
-    width: 100%;
-    text-align: left;
-    padding: 0.85rem 1rem;
-    border-radius: 0.75rem;
-    border: 1px solid rgba(167, 139, 250, 0.22);
-    background: rgba(255, 255, 255, 0.03);
-    color: #e8edf7;
-    cursor: pointer;
-    transition: background .2s ease, border-color .2s ease, transform .15s ease;
-  }
-  .museura__opcion:hover {
-    background: rgba(167, 139, 250, 0.14);
-    transform: translateY(-1px);
-  }
-  .museura__opcion--activa {
-    border-color: #c4b5fd;
-    background: rgba(167, 139, 250, 0.2);
-  }
-  .museura__opcion-nombre {
-    font-weight: 700;
-    font-size: 1.05rem;
-  }
-  .museura__opcion-desc {
-    font-size: 0.85rem;
-    color: var(--tinta-suave);
-  }
-  .museura__pie {
-    margin: 1rem 0 0;
-    font-size: 0.8rem;
-    color: var(--tinta-suave);
-  }
-  .museura__acciones {
-    margin-top: 1rem;
-    display: flex;
-    justify-content: flex-end;
-  }
-  .museura__acciones .boton--fantasma {
-    color: var(--tinta-suave);
-    border-color: rgba(167, 139, 250, 0.4);
-    background: rgba(167, 139, 250, 0.06);
-  }
-  .museura__acciones .boton--fantasma:hover {
-    color: #e8edf7;
-    border-color: #c4b5fd;
-    background: rgba(167, 139, 250, 0.18);
-  }
-  /* ── Pestañas ───────────────────────────────────────────────────────── */
-  .museura__tabs {
-    display: flex;
-    gap: 0.4rem;
-    margin-top: 1rem;
-    padding: 0.3rem;
-    background: rgba(0, 0, 0, 0.25);
-    border-radius: 0.75rem;
-  }
-  .museura__tab {
-    flex: 1;
-    padding: 0.55rem 0.75rem;
-    border: none;
-    border-radius: 0.55rem;
-    background: transparent;
-    color: var(--tinta-suave);
-    font-weight: 700;
-    font-size: 0.92rem;
-    cursor: pointer;
-    transition: background .2s ease, color .2s ease;
-  }
-  .museura__tab--activo {
-    background: rgba(167, 139, 250, 0.22);
-    color: #e8edf7;
-  }
-  .museura__pane--activo {
-    display: block;
-  }
-  .museura__pane[hidden] {
-    display: none;
-  }
-
-  /* ── Buscador ───────────────────────────────────────────────────────── */
-  .museura__buscador {
-    margin-top: 1rem;
-  }
-  .museura__buscador-campo {
-    display: flex;
-    gap: 0.5rem;
-  }
-  .museura__buscador input {
-    flex: 1;
-    padding: 0.7rem 0.9rem;
-    border-radius: 0.75rem;
-    border: 1px solid rgba(167, 139, 250, 0.3);
-    background: rgba(0, 0, 0, 0.3);
-    color: #e8edf7;
-    font-size: 0.98rem;
-  }
-  .museura__buscador input::placeholder {
-    color: var(--tinta-suave);
-  }
-  .museura__buscador input:focus {
-    outline: none;
-    border-color: #c4b5fd;
-    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.25);
-  }
-  .museura__buscar {
-    flex: 0 0 auto;
-    width: 2.6rem;
-    border: none;
-    border-radius: 0.75rem;
-    background: var(--degradado, #67e8f9);
-    color: #0b1020;
-    font-size: 1.1rem;
-    cursor: pointer;
-    transition: transform .15s ease;
-  }
-  .museura__buscar:hover {
-    transform: translateY(-1px);
-  }
-  .museura__nota {
-    margin: 0.7rem 0 0.2rem;
-    font-size: 0.8rem;
-    color: var(--tinta-suave);
-  }
-
-  /* ── Reproductor ─────────────────────────────────────────────────────── */
-  .museura__reproductor {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin: 0.8rem 0 1rem;
-    padding: 0.75rem;
-    background: rgba(0, 0, 0, 0.28);
-    border-radius: 0.75rem;
-    border: 1px solid rgba(167, 139, 250, 0.2);
-  }
-  .museura__control {
-    flex: 0 0 auto;
-    width: 2rem;
-    height: 2rem;
-    border: none;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-    color: #e8edf7;
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition: background .2s ease, transform .15s ease;
-  }
-  .museura__control:hover {
-    background: rgba(167, 139, 250, 0.4);
-    transform: translateY(-1px);
-  }
-  .museura__play {
-    flex: 0 0 auto;
-    width: 2.6rem;
-    height: 2.6rem;
-    border: none;
-    border-radius: 50%;
-    background: var(--degradado, #67e8f9);
-    color: #0b1020;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: transform .15s ease;
-  }
-  .museura__play:hover {
-    transform: scale(1.05);
-  }
-  .museura__repro-info {
-    flex: 1;
-    min-width: 0;
-  }
-  .museura__repro-titulo {
-    font-weight: 700;
-    font-size: 0.95rem;
-    white-space: nowrap;
+  /* Evita que el scroll del fondo o del panel encadene al de la página. */
+  .museura { overscroll-behavior: contain; }
+  .museura::backdrop {
     overflow: hidden;
-    text-overflow: ellipsis;
+    overscroll-behavior: contain;
   }
-  .museura__repro-artista {
-    font-size: 0.82rem;
-    color: var(--tinta-suave);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .museura__seek {
-    flex: 1 1 auto;
-    max-width: 140px;
-    accent-color: #c4b5fd;
-  }
-  .museura__repro-tiempo {
-    flex: 0 0 auto;
-    font-size: 0.78rem;
-    color: var(--tinta-suave);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-
-  /* ── Recientes ──────────────────────────────────────────────────────── */
-  .museura__recientes {
-    margin-bottom: 1rem;
-  }
-  .museura__recientes-cabecera {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 0.5rem;
-    font-size: 0.8rem;
-    color: var(--tinta-suave);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-  .museura__limpiar {
-    border: none;
-    background: none;
-    color: var(--tinta-suave);
-    font-size: 0.78rem;
-    cursor: pointer;
-    text-decoration: underline;
-  }
-  .museura__limpiar:hover {
-    color: #c4b5fd;
-  }
-  .museura__recientes-lista {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-  .museura__reciente {
-    padding: 0.35rem 0.7rem;
-    border-radius: 999px;
-    border: 1px solid rgba(167, 139, 250, 0.3);
-    background: rgba(167, 139, 250, 0.08);
-    color: #e8edf7;
-    font-size: 0.82rem;
-    cursor: pointer;
-    transition: background .2s ease;
-  }
-  .museura__reciente:hover {
-    background: rgba(167, 139, 250, 0.22);
-  }
-  .museura__recientes-vacio {
-    margin: 0;
-    font-size: 0.8rem;
-    color: var(--tinta-suave);
-  }
-
-  /* ── Resultados ──────────────────────────────────────────────────────── */
-  .museura__resultados {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    max-height: 320px;
-    overflow: auto;
-  }
-  .museura__resultado {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    width: 100%;
-    text-align: left;
-    padding: 0.55rem 0.65rem;
-    border-radius: 0.75rem;
-    border: 1px solid rgba(167, 139, 250, 0.2);
-    background: rgba(255, 255, 255, 0.03);
-    color: #e8edf7;
-    cursor: pointer;
-    transition: background .2s ease, border-color .2s ease;
-  }
-  .museura__resultado:hover {
-    background: rgba(167, 139, 250, 0.14);
-    border-color: rgba(167, 139, 250, 0.4);
-  }
-  .museura__resultado--activa {
-    background: rgba(167, 139, 250, 0.22);
-    border-color: #c4b5fd;
-  }
-  .museura__resultado-img {
-    flex: 0 0 auto;
-    width: 44px;
-    height: 44px;
-    border-radius: 0.5rem;
-    object-fit: cover;
-    background: rgba(255, 255, 255, 0.08);
-  }
-  .museura__resultado-info {
-    flex: 1;
-    min-width: 0;
-  }
-  .museura__resultado-titulo {
-    font-weight: 600;
-    font-size: 0.92rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .museura__resultado-artista {
-    font-size: 0.82rem;
-    color: var(--tinta-suave);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .museura__resultado-meta {
-    flex: 0 0 auto;
-    font-size: 0.72rem;
-    color: var(--tinta-suave);
-    text-align: right;
-    white-space: nowrap;
-  }
-  .museura__resultados-vacio,
-  .museura__resultados-espera {
-    margin: 0;
-    padding: 0.75rem;
-    font-size: 0.85rem;
-    color: var(--tinta-suave);
-    text-align: center;
-  }
-  .museura__resultados-espera::before {
-    content: "⏳ ";
-  }
-  @media (max-width: 720px) {
-    .museura {
-      padding: 0;
-      align-items: flex-end;
-    }
-    .museura__panel {
-      width: 100%;
-      max-height: 85vh;
-      border-radius: 1rem 1rem 0 0;
-      padding: 1.25rem;
-    }
-  }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(26px);
-    transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .3, 1);
-  }
-  .reveal--visible {
-    opacity: 1;
-    transform: none;
-  }
-
-  /* ── Portada ─────────────────────────────────────────────────────────── */
-  .heroe {
-    position: relative;
-    overflow: hidden;
-    background: #0b1020;
-    color: #e8edf7;
-    padding: clamp(3.5rem, 9vw, 6.5rem) 0 clamp(3.5rem, 8vw, 6rem);
-  }
-
-  /* Partículas luminosas: la capa de behind del hero, sin capturar clics. */
-  .heroe__particulas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .heroe::before {
-    content: "";
-    position: absolute;
-    inset: -30% -10% auto -10%;
-    height: 130%;
-    background:
-      radial-gradient(closest-side at 22% 30%, rgba(167, 139, 250, .38), transparent 70%),
-      radial-gradient(closest-side at 80% 12%, rgba(34, 211, 238, .28), transparent 70%);
-    pointer-events: none;
-    animation: aura 14s ease-in-out infinite alternate;
-    z-index: 0;
-  }
-  @keyframes aura {
-    from { transform: translate3d(0, 0, 0) scale(1); }
-    to   { transform: translate3d(2%, -3%, 0) scale(1.08); }
-  }
-
-  .heroe__interior { position: relative; z-index: 1; }
-
-  .etiqueta {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    padding: .4rem .85rem;
-    border: 1px solid rgba(255, 255, 255, .18);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, .06);
-    font-size: .8125rem;
-    font-weight: 600;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-    color: #c7d2fe;
-    margin-bottom: 1.5rem;
-  }
-
-  .punto-vivo {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #34d399;
-    box-shadow: 0 0 0 3px rgba(52, 211, 153, .25);
-    transform: scale(1);
-    animation: pulso 2.6s ease-in-out infinite;
-  }
-  /* Transform en vez de box-shadow: la animación es compuesta y no
-     obliga a repintar, que es lo que Lighthouse señala como no compuesta. */
-  @keyframes pulso {
-    0%, 100% { transform: scale(1); }
-    50%      { transform: scale(1.35); }
-  }
-
-  .heroe h1 {
-    font-size: clamp(2.25rem, 6.2vw, 4rem);
-    font-weight: 900;
-    max-width: 20ch;
-    margin-bottom: 1.5rem;
-  }
-
-  /* El resaltado del título: un brillo que recorre el degradado. */
-  /* El resaltado del título: un color sólido que pase el contraste (axe
-     mide el color transparente de un degradado recortado como fallo) con
-     un brillo que respira. La animación está sobre text-shadow: repaint
-     pequeño y, al no ser parte del despliegue inicial, no afecta el CLS. */
-  .heroe h1 em {
-    font-style: normal;
-    color: #c4b5fd;
-    animation: brillo 7s ease-in-out infinite;
-  }
-  @keyframes brillo {
-    0%, 100% { text-shadow: 0 0 30px rgba(167, 139, 250, 0); }
-    50%      { text-shadow: 0 0 36px rgba(167, 139, 250, .55); }
-  }
-
-  .heroe__entrada {
-    font-size: clamp(1.0625rem, 2.2vw, 1.25rem);
-    color: #b6c2d9;
-    max-width: 58ch;
-    margin-bottom: 2.25rem;
-  }
-
-  .acciones { display: flex; flex-wrap: wrap; gap: .875rem; }
-
-  .boton {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    padding: .875rem 1.5rem;
-    border-radius: 12px;
-    font-weight: 700;
-    font-size: .9688rem;
-    text-decoration: none;
-    border: 1px solid transparent;
-    transition: transform var(--transicion), box-shadow var(--transicion), background var(--transicion);
-  }
-
-  .boton--principal {
-    background: var(--degradado);
-    color: #0b1020;
-    box-shadow: 0 10px 30px rgba(103, 232, 249, .25);
-  }
-  .boton--principal:hover {
-    color: #0b1020;
-    transform: translateY(-2px);
-    box-shadow: 0 16px 40px rgba(103, 232, 249, .35);
-  }
-
-  .boton--fantasma {
-    border-color: rgba(255, 255, 255, .22);
-    color: #e8edf7;
-    background: rgba(255, 255, 255, .04);
-  }
-  .boton--fantasma:hover {
-    color: #fff;
-    background: rgba(255, 255, 255, .1);
-    transform: translateY(-2px);
-  }
-
-  /* ── Secciones ───────────────────────────────────────────────────────── */
-  .seccion { padding: clamp(3.5rem, 8vw, 5.5rem) 0; }
-  .seccion--hueso { background: var(--papel-hueso); border-block: 1px solid var(--borde); }
-
-  .seccion__titulo {
-    font-size: clamp(1.5rem, 3.4vw, 2.125rem);
-    font-weight: 800;
-    margin-bottom: .625rem;
-  }
-
-  .seccion__entrada {
-    color: var(--tinta-suave);
-    max-width: 62ch;
-    margin-bottom: 2.5rem;
-    font-size: 1.0625rem;
-  }
-
-  /* ── Sobre mí ────────────────────────────────────────────────────────── */
-  .sobre {
-    display: grid;
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 4rem);
-    align-items: start;
-  }
-
-  .sobre p { color: var(--tinta-suave); }
-  .sobre p strong { color: var(--tinta); }
-  .sobre p + p { margin-top: .9rem; }
-
-  /* Primera letra de la primera frase, grande y con el degradado de la
-     portada, para dar presencia visual sin recargar el texto. */
-  .sobre p:first-of-type::first-letter {
-    font-size: 2.8em;
-    font-weight: 800;
-    line-height: .85;
-    float: left;
-    padding: .08em .14em 0 0;
-    color: var(--morado);
-  }
-
-  /* Ficha de datos: franja degradada en la parte superior y elevación al
-     pasar el cursor, con sombra más profunda. */
-  .ficha {
-    position: relative;
-    background: var(--papel);
-    border: 1px solid var(--borde);
-    border-radius: var(--radio);
-    padding: 1.5rem;
-    box-shadow: var(--sombra);
-    overflow: hidden;
-    transition: transform var(--transicion), box-shadow var(--transicion);
-  }
-  .ficha::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--degradado);
-  }
-  .ficha:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--sombra-alta);
-  }
-
-  .ficha h3 {
-    font-size: .75rem;
-    font-weight: 800;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--tinta-suave);
-    margin-bottom: 1rem;
-  }
-
-  /* Retrato de perfil: la imagen va incrustada en el propio fichero (data
-     URI), para que la portada siga siendo un único fichero sin dependencias
-     locales. Cuadrada, con aro degradado y brillo al pasar el cursor, y no
-     se deforma en ningún tamaño de pantalla. */
-  .ficha__retrato {
-    display: block;
-    width: 100%;
-    max-width: 220px;
-    aspect-ratio: 1 / 1;
-    margin: 0 auto 1.5rem;
-    border-radius: 16px;
-    border: 3px solid transparent;
-    background:
-      linear-gradient(var(--papel), var(--papel)) padding-box,
-      var(--degradado) border-box;
-    box-shadow: 0 0 0 4px rgba(106, 90, 205, .12), var(--sombra);
-    object-fit: cover;
-    transition: transform var(--transicion), box-shadow var(--transicion);
-  }
-  .ficha__retrato:hover {
-    transform: scale(1.04);
-    box-shadow: 0 0 0 6px rgba(106, 90, 205, .2), var(--sombra-alta);
-  }
-
-  .ficha dl { margin: 0; display: grid; gap: .875rem; }
-  .ficha dt { font-size: .8125rem; color: var(--tinta-suave); }
-  .ficha dd { margin: .1rem 0 0; font-weight: 600; }
-
-  /* Filas de «En resumen»: resaltado suave al pasar el cursor. */
-  .ficha dl > div {
-    border-radius: 10px;
-    transition: background var(--transicion);
-  }
-  .ficha dl > div:hover { background: rgba(106, 90, 205, .07); }
-
-  @media (max-width: 860px) {
-    .sobre { grid-template-columns: 1fr; }
-  }
-
-  /* ── El libro (destacado) ────────────────────────────────────────────── */
-  .destacado {
-    border: 1px solid var(--borde);
-    border-radius: 24px;
-    overflow: hidden;
-    background: var(--papel);
-    box-shadow: var(--sombra);
-  }
-
-  .destacado__cinta {
-    height: 6px;
-    background: var(--degradado);
-  }
-
-  .destacado__interior {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: clamp(1.5rem, 4vw, 3rem);
-    padding: clamp(1.75rem, 4vw, 3rem);
-  }
-
-  .destacado h3 {
-    font-size: clamp(1.375rem, 3vw, 1.75rem);
-    font-weight: 800;
-    margin-bottom: .75rem;
-  }
-
-  .destacado p { color: var(--tinta-suave); }
-
-  .cifras {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: .75rem;
-    align-content: start;
-  }
-
-  .cifra {
-    background: var(--papel-hueso);
-    border: 1px solid var(--borde);
-    border-radius: 12px;
-    padding: .875rem 1rem;
-  }
-  .cifra b {
-    display: block;
-    font-size: 1.5rem;
-    font-weight: 900;
-    letter-spacing: -.03em;
-    line-height: 1.1;
-  }
-  .cifra span { font-size: .8125rem; color: var(--tinta-suave); }
-
-  .boton--oscuro {
-    background: var(--tinta);
-    color: #fff;
-    margin-top: 1.25rem;
-  }
-  .boton--oscuro:hover {
-    color: #fff;
-    background: #1e293b;
-    transform: translateY(-2px);
-    box-shadow: var(--sombra-alta);
-  }
-
-  @media (max-width: 860px) {
-    .destacado__interior { grid-template-columns: 1fr; }
-  }
-
-  /* ── Proyectos ───────────────────────────────────────────────────────── */
-  .rejilla {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1.25rem;
-  }
-
-  .tarjeta {
-    display: flex;
-    flex-direction: column;
-    gap: .75rem;
-    padding: 1.5rem;
-    border: 1px solid var(--borde);
-    border-radius: var(--radio);
-    background: var(--papel);
-    text-decoration: none;
-    color: inherit;
-    transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion);
-  }
-
-  .tarjeta:hover,
-  .tarjeta:focus-visible {
-    color: inherit;
-    transform: translateY(-3px);
-    border-color: #c7bffa;
-    box-shadow: 0 0 0 1px rgba(167, 139, 250, .35), var(--sombra-alta);
-  }
-
-  .tarjeta__icono {
-    display: grid;
-    place-items: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    background: linear-gradient(140deg, #efeaff, #e0f7fd);
-    font-size: 1.25rem;
-  }
-
-  .tarjeta h3 { font-size: 1.125rem; font-weight: 800; }
-  .tarjeta p { margin: 0; color: var(--tinta-suave); font-size: .9375rem; }
-
-  .etiquetas { display: flex; flex-wrap: wrap; gap: .375rem; margin-top: auto; padding-top: .5rem; }
-  .etiquetas span {
-    font-size: .75rem;
-    font-weight: 600;
-    padding: .2rem .55rem;
-    border-radius: 999px;
-    background: var(--papel-hueso);
-    border: 1px solid var(--borde);
-    color: var(--tinta-suave);
-  }
-
-  .tarjeta__flecha {
-    font-weight: 700;
-    font-size: .875rem;
-    color: var(--morado-oscuro);
-  }
-
-  /* Enlace secundario dentro de una tarjeta: el repo del proyecto.
-     Va debajo de la flecha, más discreto, para que la tarjeta siga llevando
-     a la demo y el código quede a un clic sin competir con ella. */
-  /* Cada tarjeta vive en su bloque para que el enlace al código no sea una
-     celda aparte: como hijo suelto de la rejilla, caía en la celda siguiente
-     y el «Código en GitHub» aparecía flotando lejos de su proyecto. */
-  .tarjeta__bloque {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-
-  .tarjeta__bloque > .tarjeta {
-    flex: 1;
-  }
-
-  .tarjeta__fuente {
-    font-size: .78rem;
-    font-weight: 600;
-    margin: .55rem 0 0 .25rem;
-  }
-
-  .tarjeta__fuente a {
-    color: var(--tinta-suave);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-
-  .tarjeta__fuente a:hover {
-    color: var(--morado-oscuro);
-  }
-
-  /* ── Newsletter y contacto ───────────────────────────────────────────── */
-  .banda {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.25rem;
-  }
-
-  .panel {
-    padding: clamp(1.5rem, 4vw, 2.25rem);
-    border-radius: 20px;
-    border: 1px solid var(--borde);
-    background: var(--papel);
-  }
-
-  .panel--tinta {
-    background: #0b1020;
-    border-color: #0b1020;
-    color: #e8edf7;
-  }
-  .panel--tinta p { color: #b6c2d9; }
-  .panel--tinta a.boton--principal:hover { color: #0b1020; }
-
-  .panel h3 {
-    font-size: 1.25rem;
-    font-weight: 800;
-    margin-bottom: .5rem;
-  }
-
-  .enlace-correo {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    font-weight: 700;
-    font-size: 1.0625rem;
-    word-break: break-all;
-  }
-
-  /* ── Pie ─────────────────────────────────────────────────────────────── */
-  .pie {
-    border-top: 1px solid var(--borde);
-    padding: 2.5rem 0;
-    background: var(--papel-hueso);
-    font-size: .875rem;
-    color: var(--tinta-suave);
-  }
-
-  .pie__interior {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.25rem;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .pie__enlaces { display: flex; flex-wrap: wrap; gap: 1.25rem; }
-  .pie__enlaces a { color: var(--tinta-suave); text-decoration: none; font-weight: 600; }
-  .pie__enlaces a:hover { color: var(--morado-oscuro); text-decoration: underline; }
-
-  .pie p { margin: 0; }
-</style>
 </head>
 <body>
 
@@ -1250,95 +401,63 @@
   </div>
 </header>
 
-<!-- Ventana emergente de música: el visitante elige el estilo. -->
-<div class="museura" id="museura" role="dialog" aria-modal="true"
-     aria-labelledby="museura-titulo" aria-describedby="museura-desc"
-     aria-hidden="true">
-  <div class="museura__fondo" id="museura-fondo"></div>
-  <div class="museura__panel">
-    <div class="museura__cabecera">
-      <h2 class="museura__titulo" id="museura-titulo">Música</h2>
-      <button class="museura__cerrar" id="museura-cerrar" type="button"
-              aria-label="Cerrar ventana de música">×</button>
-    </div>
-
-    <div class="museura__tabs" role="tablist">
-      <button class="museura__tab museura__tab--activo" type="button" role="tab"
-              id="tab-buscar" data-tab="buscar" aria-selected="true"
-              aria-controls="pane-buscar">Buscar</button>
-      <button class="museura__tab" type="button" role="tab"
-              id="tab-estilos" data-tab="estilos" aria-selected="false"
-              aria-controls="pane-estilos">Estilos</button>
-    </div>
-
-    <!-- ═══ Pestaña: BUSCAR ═══════════════════════════════════════════════ -->
-    <section class="museura__pane museura__pane--activo" id="pane-buscar"
-             role="tabpanel" aria-labelledby="tab-buscar">
-      <form class="museura__buscador" id="museura-busqueda-form" role="search">
-        <div class="museura__buscador-campo">
-          <input type="search" id="museura-busqueda"
-                 placeholder="Busca una canción o un artista" autocomplete="off">
-          <button type="submit" class="museura__buscar" aria-label="Buscar">🔍</button>
-        </div>
-      </form>
-      <p class="museura__nota" id="museura-desc">
-        Previews de 30 segundos. Se busca primero en iTunes, luego en Deezer y,
-        si fallan, en música libre de Openverse.
-      </p>
-
-      <div class="museura__reproductor" id="museura-reproductor">
-        <button class="museura__control" id="museura-prev" type="button"
-                aria-label="Canción anterior">⏮</button>
-        <button class="museura__play" id="museura-play" type="button"
-                aria-label="Reproducir o detener">▶</button>
-        <button class="museura__control" id="museura-next" type="button"
-                aria-label="Canción siguiente">⏭</button>
-        <div class="museura__repro-info">
-          <div class="museura__repro-titulo" id="museura-repro-titulo">Sin reproducción</div>
-          <div class="museura__repro-artista" id="museura-repro-artista">
-            Busca una canción para empezar
-          </div>
-        </div>
-        <input type="range" class="museura__seek" id="museura-seek"
-               min="0" max="30" step="0.1" value="0" aria-label="Búsqueda en la reproducción">
-        <div class="museura__repro-tiempo">
-          <span id="museura-tiempo">0:00</span><span> / </span><span id="museura-duracion">0:30</span>
-        </div>
-      </div>
-      <audio id="museura-audio" preload="none"></audio>
-
-      <div class="museura__recientes">
-        <div class="museura__recientes-cabecera">
-          <span>Recientes</span>
-          <button class="museura__limpiar" id="museura-limpiar" type="button">Limpiar</button>
-        </div>
-        <div class="museura__recientes-lista" id="museura-recientes">
-          <p class="museura__recientes-vacio">Aún no hay búsquedas recientes.</p>
-        </div>
-      </div>
-
-      <div class="museura__resultados" id="museura-resultados" aria-live="polite">
-        <p class="museura__resultados-vacio">Escribe algo y toca 🔍 para encontrar música.</p>
-      </div>
-    </section>
-
-    <!-- ═══ Pestaña: ESTILOS (generados) ═════════════════════════════════════ -->
-    <section class="museura__pane" id="pane-estilos" role="tabpanel"
-             aria-labelledby="tab-estilos" hidden>
-      <p class="museura__desc">
-        Elige un estilo. Cada uno es una pieza creada al instante por el
-        navegador; cambia cuando quieras y suena por todo el proyecto.
-      </p>
-      <p class="museura__activa">Ahora: <strong>Detenida</strong></p>
-      <div class="museura__lista" id="museura-lista">
-        <!-- Los estilos se generan con JavaScript. -->
-      </div>
-      <div class="museura__acciones">
-        <button class="boton boton--fantasma" id="museura-detener" type="button">Detener</button>
-      </div>
-    </section>
+<!-- Ventana emergente de música: buscador con el <dialog> nativo. -->
+<dialog class="museura" id="museura" closedby="any"
+        aria-labelledby="museura-titulo" aria-describedby="museura-desc">
+  <div class="museura__cabecera">
+    <h2 class="museura__titulo" id="museura-titulo">Música</h2>
+    <button class="museura__cerrar" id="museura-cerrar" type="button"
+            command="close" aria-label="Cerrar ventana de música">×</button>
   </div>
-</div>
+
+  <form class="museura__buscador" id="museura-busqueda-form" role="search">
+    <div class="museura__buscador-campo">
+      <input type="search" id="museura-busqueda" autofocus
+             placeholder="Busca una canción o un artista" autocomplete="off">
+      <button type="submit" class="museura__buscar" aria-label="Buscar">🔍</button>
+    </div>
+  </form>
+    <p class="museura__nota" id="museura-desc">
+      Previews de 30 segundos. Se busca primero en iTunes, luego en Deezer y,
+      si fallan, en música libre de Openverse.
+    </p>
+
+    <div class="museura__reproductor" id="museura-reproductor">
+      <button class="museura__control" id="museura-prev" type="button"
+              aria-label="Canción anterior">⏮</button>
+      <button class="museura__play" id="museura-play" type="button"
+              aria-label="Reproducir o detener">▶</button>
+      <button class="museura__control" id="museura-next" type="button"
+              aria-label="Canción siguiente">⏭</button>
+      <div class="museura__repro-info">
+        <div class="museura__repro-titulo" id="museura-repro-titulo">Sin reproducción</div>
+        <div class="museura__repro-artista" id="museura-repro-artista">
+          Busca una canción para empezar
+        </div>
+      </div>
+      <input type="range" class="museura__seek" id="museura-seek"
+             min="0" max="30" step="0.1" value="0" aria-label="Búsqueda en la reproducción">
+      <div class="museura__repro-tiempo">
+        <span id="museura-tiempo">0:00</span><span> / </span><span id="museura-duracion">0:30</span>
+      </div>
+    </div>
+    <audio id="museura-audio" preload="none"></audio>
+
+    <div class="museura__recientes">
+      <div class="museura__recientes-cabecera">
+        <span>Recientes</span>
+        <button class="museura__limpiar" id="museura-limpiar" type="button">Limpiar</button>
+      </div>
+      <div class="museura__recientes-lista" id="museura-recientes">
+        <p class="museura__recientes-vacio">Aún no hay búsquedas recientes.</p>
+      </div>
+    </div>
+
+    <div class="museura__resultados" id="museura-resultados" aria-live="polite">
+      <p class="museura__resultados-vacio">Escribe algo y toca 🔍 para encontrar música.</p>
+    </div>
+  </div>
+</dialog>
 
 <main id="contenido">
 
@@ -1660,275 +779,11 @@
 (function () {
   "use strict";
 
-  /* ════════════════════════════════════════════════════════════════════
-     MÚSICA CLÁSICA MODERNA — Web Audio, sin ficheros externos.
-
-     Una pieza neoclásica en C mayor: progresión C → G → Am → F con una
-     melodía de piano, un pad de cuerda suave, un bajo redondo y un
-     arpegio agudo. Sale del navegador, no hay nada que descargar, y se
-     pone en marcha solo cuando el visitante da el permiso (los navegadores
-     lo exigen para el audio).
-     ════════════════════════════════════════════════════════════════════ */
-  /* Cada estilo define su progresión, tempo, volúmenes, timbres y capas.
-     Un acorde: [bajo, pad[3], arp[3], melodia[]]. */
-  const ESTILOS = [
-    {
-      nombre: "Clásica moderna",
-      descripcion: "Piano, cuerda y bajo, en C mayor.",
-      acordes: [
-        { nombre: "C",  bajo: 130.81, pad: [164.81, 196.00, 261.63], arp: [261.63, 329.63, 392.00], melodia: [523.25, 587.33, 659.25] },
-        { nombre: "G",  bajo:  98.00, pad: [146.83, 196.00, 246.94], arp: [196.00, 246.94, 293.66], melodia: [392.00, 440.00, 523.25] },
-        { nombre: "Am", bajo: 110.00, pad: [130.81, 164.81, 220.00], arp: [220.00, 261.63, 329.63], melodia: [440.00, 523.25, 587.33] },
-        { nombre: "F",  bajo:  87.31, pad: [110.00, 130.81, 174.61], arp: [174.61, 220.00, 261.63], melodia: [349.23, 440.00, 523.25] }
-      ],
-      tempo: 72, compasesPorAcorde: 4,
-      lead: 0.09, pad: 0.05, bajo: 0.13, melodia: 0.10,
-      tipoLead: "triangle", tipoPad: "sine", tipoBajo: "sine", tipoMelodia: "triangle",
-      conBajo: true, conPad: true, conArp: true, conMelodia: true,
-      melodiaCada: 16, arpConEspacio: true
-    },
-    {
-      nombre: "Ambiente",
-      descripcion: "Lento, con cuerda y eco, sin melodía.",
-      acordes: [
-        { nombre: "C",  bajo: 130.81, pad: [164.81, 196.00, 261.63], arp: [261.63, 329.63, 392.00], melodia: [523.25, 587.33, 659.25] },
-        { nombre: "Am", bajo: 110.00, pad: [130.81, 164.81, 220.00], arp: [220.00, 261.63, 329.63], melodia: [440.00, 523.25, 587.33] },
-        { nombre: "F",  bajo:  87.31, pad: [110.00, 130.81, 174.61], arp: [174.61, 220.00, 261.63], melodia: [349.23, 440.00, 523.25] },
-        { nombre: "G",  bajo:  98.00, pad: [146.83, 196.00, 246.94], arp: [196.00, 246.94, 293.66], melodia: [392.00, 440.00, 523.25] }
-      ],
-      tempo: 58, compasesPorAcorde: 4,
-      lead: 0.07, pad: 0.09, bajo: 0.10, melodia: 0.00,
-      tipoLead: "triangle", tipoPad: "sine", tipoBajo: "sine", tipoMelodia: "triangle",
-      conBajo: true, conPad: true, conArp: true, conMelodia: false,
-      melodiaCada: 16, arpConEspacio: true
-    },
-    {
-      nombre: "Electrónica suave",
-      descripcion: "Pulso marcado de arpegio y bajo.",
-      acordes: [
-        { nombre: "Am", bajo: 110.00, pad: [130.81, 164.81, 220.00], arp: [220.00, 261.63, 329.63], melodia: [440.00, 523.25, 587.33] },
-        { nombre: "F",  bajo:  87.31, pad: [110.00, 130.81, 174.61], arp: [174.61, 220.00, 261.63], melodia: [349.23, 440.00, 523.25] },
-        { nombre: "C",  bajo: 130.81, pad: [164.81, 196.00, 261.63], arp: [261.63, 329.63, 392.00], melodia: [523.25, 587.33, 659.25] },
-        { nombre: "G",  bajo:  98.00, pad: [146.83, 196.00, 246.94], arp: [196.00, 246.94, 293.66], melodia: [392.00, 440.00, 523.25] }
-      ],
-      tempo: 96, compasesPorAcorde: 2,
-      lead: 0.10, pad: 0.04, bajo: 0.15, melodia: 0.00,
-      tipoLead: "sawtooth", tipoPad: "sine", tipoBajo: "square", tipoMelodia: "triangle",
-      conBajo: true, conPad: true, conArp: true, conMelodia: false,
-      melodiaCada: 16, arpConEspacio: false
-    },
-    {
-      nombre: "Piano íntimo",
-      descripcion: "Solo piano y melodía, muy suave.",
-      acordes: [
-        { nombre: "C",  bajo: 130.81, pad: [164.81, 196.00, 261.63], arp: [261.63, 329.63, 392.00], melodia: [523.25, 587.33, 659.25] },
-        { nombre: "F",  bajo:  87.31, pad: [110.00, 130.81, 174.61], arp: [174.61, 220.00, 261.63], melodia: [349.23, 440.00, 523.25] },
-        { nombre: "G",  bajo:  98.00, pad: [146.83, 196.00, 246.94], arp: [196.00, 246.94, 293.66], melodia: [392.00, 440.00, 523.25] },
-        { nombre: "Am", bajo: 110.00, pad: [130.81, 164.81, 220.00], arp: [220.00, 261.63, 329.63], melodia: [440.00, 523.25, 587.33] }
-      ],
-      tempo: 60, compasesPorAcorde: 4,
-      lead: 0.08, pad: 0.03, bajo: 0.00, melodia: 0.11,
-      tipoLead: "triangle", tipoPad: "sine", tipoBajo: "sine", tipoMelodia: "triangle",
-      conBajo: false, conPad: true, conArp: true, conMelodia: true,
-      melodiaCada: 8, arpConEspacio: true
-    },
-    {
-      nombre: "Banda sonora",
-      descripcion: "Arreglo completo y movido.",
-      acordes: [
-        { nombre: "G",  bajo: 98.00,  pad: [146.83, 196.00, 246.94], arp: [196.00, 246.94, 293.66], melodia: [392.00, 440.00, 523.25] },
-        { nombre: "Em", bajo: 82.41,  pad: [164.81, 196.00, 246.94], arp: [246.94, 293.66, 329.63], melodia: [329.63, 392.00, 440.00] },
-        { nombre: "C",  bajo: 130.81, pad: [164.81, 196.00, 261.63], arp: [261.63, 329.63, 392.00], melodia: [523.25, 587.33, 659.25] },
-        { nombre: "D",  bajo: 146.83, pad: [185.00, 220.00, 293.66], arp: [293.66, 349.23, 440.00], melodia: [440.00, 493.88, 523.25] }
-      ],
-      tempo: 84, compasesPorAcorde: 4,
-      lead: 0.09, pad: 0.06, bajo: 0.14, melodia: 0.12,
-      tipoLead: "triangle", tipoPad: "sine", tipoBajo: "sine", tipoMelodia: "triangle",
-      conBajo: true, conPad: true, conArp: true, conMelodia: true,
-      melodiaCada: 16, arpConEspacio: true
-    }
-  ];
-
-  const MUSICA = {
-    contexto: null,
-    master: null,
-    delay: null,
-    activo: false,
-    estilo: 0,                   // índice del estilo activo en ESTILOS
-    progreso: 0,                 // paso actual (acorde × compas × negra)
-    siguiente: 0,                // tiempo absoluto de la próxima nota
-    timer: null
-  };
-
-  function crearMotor() {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const master = ctx.createGain();
-    master.gain.value = 0.6;
-    master.connect(ctx.destination);
-
-    // Espacio: un delay con retroalimentación suave le da profundidad.
-    const delay = ctx.createDelay();
-    delay.delayTime.value = 0.34;
-    const retroalimentacion = ctx.createGain();
-    retroalimentacion.gain.value = 0.28;
-    const wet = ctx.createGain();
-    wet.gain.value = 0.22;
-    delay.connect(retroalimentacion);
-    retroalimentacion.connect(delay);
-    delay.connect(wet);
-    wet.connect(master);
-
-    MUSICA.contexto = ctx;
-    MUSICA.master = master;
-    MUSICA.delay = delay;
-  }
-
-  function nota(frecuencia, momento, volumen, ataque, decay, tipo, conEspacio) {
-    const ctx = MUSICA.contexto;
-    const osc = ctx.createOscillator();
-    const ganancia = ctx.createGain();
-    osc.type = tipo || "triangle";
-    osc.frequency.value = frecuencia;
-    ganancia.gain.setValueAtTime(0.0001, momento);
-    ganancia.gain.linearRampToValueAtTime(volumen, momento + ataque);
-    ganancia.gain.exponentialRampToValueAtTime(0.0001, momento + ataque + decay);
-    osc.connect(ganancia);
-    ganancia.connect(MUSICA.master);
-    if (conEspacio) ganancia.connect(MUSICA.delay);
-    osc.start(momento);
-    osc.stop(momento + ataque + decay + 0.1);
-  }
-
-  function programar() {
-    const ctx = MUSICA.contexto;
-    const estilo = ESTILOS[MUSICA.estilo];
-    const ACORDOS = estilo.acordes;
-    const TEMPO = estilo.tempo;
-    const TIEMPO_CORDE = estilo.compasesPorAcorde;
-    const LEAD = estilo.lead;
-    const PAD = estilo.pad;
-    const BAJO = estilo.bajo;
-    const MELODIA = estilo.melodia;
-    const paso = 60 / TEMPO / 2;                        // una negra
-    const compas = paso * 8;                             // 8 negras por compás
-
-    while (MUSICA.siguiente < ctx.currentTime + 0.12) {
-      const momento = MUSICA.siguiente;
-      const acorde = ACORDOS[MUSICA.progreso % ACORDOS.length];
-      const beat = Math.floor((MUSICA.progreso % (TIEMPO_CORDE * 8)) / 8);
-
-      if (estilo.conBajo && MUSICA.progreso % 8 === 0) {
-        // Bajo en el primer tiempo de cada compás.
-        nota(acorde.bajo, momento, BAJO, 0.25, 1.5, estilo.tipoBajo, false);
-      }
-      if (estilo.conPad && MUSICA.progreso % 8 === 0) {
-        // Pad: ataque lento, decay amplio, para que respiren los acordes.
-        acorde.pad.forEach((f) => nota(f, momento, PAD, 1.1, 3.1, estilo.tipoPad, false));
-      }
-
-      if (estilo.conArp && MUSICA.progreso % 2 === 0) {
-        // Arpegio en negras, con espacio (delay) para que suene ambient.
-        acorde.arp.forEach((f, i) => {
-          const notaArp = f * Math.pow(2, ((MUSICA.progreso % 6) + i) % 6 / 12);
-          nota(notaArp, momento, LEAD, 0.02, 0.85, estilo.tipoLead, estilo.arpConEspacio);
-        });
-      }
-
-      // Melodía de piano: una nota cada melodiaCada pasos, para que sobre
-      // por encima del pad y el arpegio sin agobiar.
-      if (estilo.conMelodia && MUSICA.progreso % estilo.melodiaCada === 0) {
-        const notaMel = acorde.melodia[beat % acorde.melodia.length];
-        nota(notaMel, momento, MELODIA, 0.01, 1.4, estilo.tipoMelodia, false);
-      }
-
-      MUSICA.progreso += 1;
-      MUSICA.siguiente += paso;
-    }
-  }
-
-  function reproducir() {
-    if (!MUSICA.contexto) {
-      try {
-        crearMotor();
-      } catch (error) {
-        console.warn("No se pudo crear el motor de audio:", error);
-        return;
-      }
-    }
-    if (MUSICA.contexto.state === "suspended") MUSICA.contexto.resume();
-
-    const ctx = MUSICA.contexto;
-    const ahora = ctx.currentTime;
-    MUSICA.master.gain.cancelScheduledValues(ahora);
-    MUSICA.master.gain.setValueAtTime(MUSICA.master.gain.value, ahora);
-    MUSICA.master.gain.linearRampToValueAtTime(0.6, ahora + 1.2);
-
-    if (!MUSICA.timer) {
-      MUSICA.progreso = 0;
-      MUSICA.siguiente = ctx.currentTime + 0.05;
-      MUSICA.timer = setInterval(programar, 25);
-    }
-    MUSICA.activo = true;
-  }
-
-  function detener() {
-    if (!MUSICA.contexto) return;
-    const ctx = MUSICA.contexto;
-    const ahora = ctx.currentTime;
-    MUSICA.master.gain.cancelScheduledValues(ahora);
-    MUSICA.master.gain.setValueAtTime(MUSICA.master.gain.value, ahora);
-    MUSICA.master.gain.linearRampToValueAtTime(0.0001, ahora + 0.8);
-
-    clearTimeout(MUSICA.timer);
-    MUSICA.timer = setTimeout(() => {
-      clearInterval(MUSICA.timer);
-      MUSICA.timer = null;
-    }, 900);
-    MUSICA.activo = false;
-  }
-
-  /* Cambia al estilo indicado: reinicia el ciclo si ya suena. */
-  function usarEstilo(indice) {
-    MUSICA.estilo = indice;
-    MUSICA.progreso = 0;
-    if (MUSICA.contexto) {
-      MUSICA.siguiente = MUSICA.contexto.currentTime + 0.05;
-    }
-    if (MUSICA.activo && MUSICA.timer) {
-      clearInterval(MUSICA.timer);
-      MUSICA.timer = setInterval(programar, 25);
-    }
-    actualizarEstiloActivo();
-  }
-
-  /* Marca en la ventana y en el botón qué estilo suena ahora. */
-  function actualizarEstiloActivo() {
-    const estilo = ESTILOS[MUSICA.estilo];
-    document.querySelectorAll(".museura__opcion").forEach((opcion) => {
-      opcion.classList.toggle("museura__opcion--activa",
-        Number(opcion.dataset.indice) === MUSICA.estilo);
-      opcion.setAttribute("aria-pressed",
-        Number(opcion.dataset.indice) === MUSICA.estilo ? "true" : "false");
-    });
-    const puntero = document.querySelector(".museura__activa");
-    if (puntero) {
-      puntero.textContent = MUSICA.activo ? estilo.nombre : "Detenida";
-    }
-    if (botonMusica) {
-      botonMusica.title = MUSICA.activo
-        ? "Música: " + estilo.nombre + " (pulsa para la ventana)"
-        : "Música detenida (pulsa para elegir estilo)";
-      botonMusica.setAttribute("aria-label", botonMusica.title);
-    }
-  }
-
-  /* Abre la ventana emergente con el selector de estilos. */
+  /* Abre la ventana emergente de búsqueda de música (dialog nativo). */
   function abrirMuseura() {
     const modal = document.getElementById("museura");
     if (!modal) return;
-    modal.classList.add("museura--visible");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+    if (!modal.open) modal.showModal();
     const campo = document.getElementById("museura-busqueda");
     if (campo) campo.focus();
   }
@@ -1936,10 +791,8 @@
   function cerrarMuseura() {
     const modal = document.getElementById("museura");
     if (!modal) return;
-    modal.classList.remove("museura--visible");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    detenerAudio();
+    if (modal.open) modal.close();
+    // La música NO se detiene: sigue reproduciéndose al cerrar la ventana.
   }
 
   /* ════════════════════════════════════════════════════════════════════
@@ -2065,7 +918,12 @@
   }
 
   function reproducirResultado(item, indice) {
-    detenerMusicaGenerada();
+    // Señala en el botón que hay música en marcha.
+    const btn = document.getElementById("musica");
+    if (btn) {
+      btn.classList.add("boton-musica--activo");
+      btn.setAttribute("aria-pressed", "true");
+    }
     REPRO.actual = item;
     REPRO.lista = RESULTADOS_ACTUALES;
     REPRO.indice = typeof indice === "number" ? indice : -1;
@@ -2132,17 +990,11 @@
     document.getElementById("museura-duracion").textContent = "0:30";
     actualizarReproductor(false);
     actualizarActivoEnLista();
-  }
-
-  /* Detiene la música generada cuando se reproduce un preview. */
-  function detenerMusicaGenerada() {
-    if (MUSICA.activo) {
-      detener();
-      if (botonMusica) {
-        botonMusica.classList.remove("boton-musica--activo");
-        botonMusica.setAttribute("aria-pressed", "false");
-      }
-      actualizarEstiloActivo();
+    // Señala en el botón que no hay música en marcha.
+    const btn = document.getElementById("musica");
+    if (btn) {
+      btn.classList.remove("boton-musica--activo");
+      btn.setAttribute("aria-pressed", "false");
     }
   }
 
@@ -2156,7 +1008,7 @@
         "No se encontró nada. Prueba con otra canción o artista.</p>";
       return;
     }
-    contenedor.innerHTML = "";
+    contenedor.replaceChildren();
     RESULTADOS_ACTUALES = lista;
     REPRO.lista = lista;
     lista.forEach(function (item, indice) {
@@ -2231,7 +1083,7 @@
         '<p class="museura__recientes-vacio">Aún no hay búsquedas recientes.</p>';
       return;
     }
-    contenedor.innerHTML = "";
+    contenedor.replaceChildren();
     lista.forEach(function (q) {
       const boton = document.createElement("button");
       boton.type = "button";
@@ -2259,57 +1111,9 @@
   const botonMusica = document.getElementById("musica");
 
   if (botonMusica) {
-    // El botón siempre abre la ventana emergente.
+    // El botón siempre abre la ventana emergente de búsqueda.
     botonMusica.addEventListener("click", function () {
       abrirMuseura();
-    });
-
-    /* Construye la lista de estilos dentro de la ventana (pestaña Estilos). */
-    const listaEstilos = document.getElementById("museura-lista");
-    if (listaEstilos) {
-      ESTILOS.forEach((estilo, indice) => {
-        const opcion = document.createElement("button");
-        opcion.type = "button";
-        opcion.className = "museura__opcion";
-        opcion.dataset.indice = indice;
-        opcion.setAttribute("aria-pressed", indice === MUSICA.estilo ? "true" : "false");
-        opcion.innerHTML =
-          '<span class="museura__opcion-nombre">' + estilo.nombre + "</span>" +
-          '<span class="museura__opcion-desc">' + estilo.descripcion + "</span>";
-        opcion.addEventListener("click", function () {
-          // Al elegir un estilo, detenemos el preview si suena y arranca
-          // la música generada (o cambia de estilo si ya suena).
-          detenerAudio();
-          if (!MUSICA.activo) {
-            reproducir();
-            botonMusica.classList.add("boton-musica--activo");
-            botonMusica.setAttribute("aria-pressed", "true");
-          }
-          usarEstilo(indice);
-        });
-        listaEstilos.appendChild(opcion);
-      });
-    }
-
-    /* Selector de pestañas: Buscar / Estilos. */
-    document.querySelectorAll(".museura__tab").forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        const destino = tab.dataset.tab;
-        document.querySelectorAll(".museura__tab").forEach(function (t) {
-          const activo = t === tab;
-          t.classList.toggle("museura__tab--activo", activo);
-          t.setAttribute("aria-selected", activo ? "true" : "false");
-        });
-        document.querySelectorAll(".museura__pane").forEach(function (p) {
-          p.hidden = true;
-          p.classList.remove("museura__pane--activo");
-        });
-        const pane = document.getElementById("pane-" + destino);
-        if (pane) {
-          pane.hidden = false;
-          pane.classList.add("museura__pane--activo");
-        }
-      });
     });
 
     /* Buscador: al enviar, guarda en recientes y busca. */
@@ -2373,30 +1177,11 @@
       });
     }
 
-    const cerrarBtn = document.getElementById("museura-cerrar");
-    if (cerrarBtn) cerrarBtn.addEventListener("click", cerrarMuseura);
-    const fondo = document.getElementById("museura-fondo");
-    if (fondo) fondo.addEventListener("click", cerrarMuseura);
-
-    /* Botón Detener (pestaña Estilos): detiene la música generada y el preview. */
-    const detenerBtn = document.getElementById("museura-detener");
-    if (detenerBtn) {
-      detenerBtn.addEventListener("click", function () {
-        detenerAudio();
-        detener();
-        botonMusica.classList.remove("boton-musica--activo");
-        botonMusica.setAttribute("aria-pressed", "false");
-        actualizarEstiloActivo();
-      });
-    }
-
-    document.addEventListener("keydown", function (evento) {
-      if (evento.key === "Escape") cerrarMuseura();
-    });
+    // El botón cerrar usa command="close"; el backdrop y Esc los gestiona
+    // el dialog nativo (closedby="any"), así que no hay listeners manuales.
 
     // Estado inicial.
     renderizarRecientes();
-    actualizarEstiloActivo();
   }
 
   /* ════════════════════════════════════════════════════════════════════
