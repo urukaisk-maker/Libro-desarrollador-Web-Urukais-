@@ -174,6 +174,42 @@ class PortadaUrukaisTest(unittest.TestCase):
         )
         self.assertEqual(sin_estilo, [], f"clases sin ninguna regla CSS: {sin_estilo}")
 
+    def test_dialogo_movil_cabe_y_centra_las_tarjetas(self):
+        """La ventana y la lista de resultados deben caber en un viewport móvil."""
+        bloque = re.search(
+            r"@media \(max-width: 720px\) \{\s*/\* En móvil queda como una tarjeta.*?^  \}",
+            self.html,
+            re.S | re.M,
+        )
+        self.assertIsNotNone(bloque, "falta el diseño móvil del diálogo de música")
+        css = bloque.group(0)
+        self.assertIn("width: min(440px, calc(100vw - 1.25rem));", css)
+        self.assertIn("max-height: calc(100dvh - 1rem);", css)
+        self.assertIn("margin: auto;", css, "el diálogo debe quedar centrado, no pegado abajo")
+        self.assertIn(".museura__resultados", css)
+        self.assertIn("max-height: min(190px, 28dvh);", css)
+        self.assertIn("margin-inline: auto;", css, "la lista y sus tarjetas deben centrarse")
+
+    def test_playlist_avanza_al_terminar_un_preview(self):
+        """Tras una canción sigue con la siguiente y se detiene al acabar la lista."""
+        evento = re.search(
+            r'audioPreview\.addEventListener\("ended", function \(\) \{(.*?)\n      \}\);',
+            self.html,
+            re.S,
+        )
+        self.assertIsNotNone(evento, "falta el evento de fin del audio")
+        self.assertIn("reproducirSiguienteAutomatico();", evento.group(1))
+        siguiente = re.search(
+            r"function reproducirSiguienteAutomatico\(\) \{(.*?)\n  \}", self.html, re.S
+        )
+        self.assertIsNotNone(siguiente, "falta la lógica de avance automático")
+        self.assertIn("REPRO.indice + 1", siguiente.group(1))
+        self.assertIn(
+            "reproducirResultado(REPRO.lista[siguiente], siguiente, REPRO.lista)", siguiente.group(1)
+        )
+        self.assertIn("siguiente >= REPRO.lista.length", siguiente.group(1))
+        self.assertIn('typeof item.src === "string" && item.src.trim()', self.html)
+
 
 if __name__ == "__main__":
     unittest.main()
