@@ -38,12 +38,11 @@ No es un curso con certificación oficial ni promete encontrar trabajo. Es mater
 | Contenido | Cantidad |
 | :--- | ---: |
 | Capítulos | 38, en 7 niveles |
-| Ejercicios resueltos | 30 |
+| Ejercicios con solución | 38 (uno por capítulo) |
 | Proyectos guiados | 7 |
 | Retos semanales | 5 |
-| Vídeos y clips | 11 |
-| Diagramas Mermaid | 33 bloques |
-| Coste de mantenimiento | 0 €/mes |
+| Diagramas Mermaid | 32 bloques |
+| Publicación del libro | GitHub Pages · [libro.urukais.com](https://libro.urukais.com) |
 
 | Nivel | Capítulos | Tema |
 | :--- | :--- | :--- |
@@ -59,51 +58,75 @@ No es un curso con certificación oficial ni promete encontrar trabajo. Es mater
 
 ```text
 Libro-desarrollador-Web-Urukais-/
-├── docs/                    # Contenido en Markdown
+├── docs/                    # Libro y material de aprendizaje en Markdown
 │   ├── capitulos/           # 38 capítulos
-│   ├── ejercicios/          # 38 ejercicios resueltos
-│   ├── proyectos/ retos/    # Proyectos guiados y retos
-│   ├── apendices/           # Glosario, chuletas, recursos
-│   └── javascripts/ stylesheets/ assets/
+│   ├── ejercicios/          # 38 ejercicios con solución
+│   ├── ejemplos/            # Código de ejemplo
+│   ├── proyectos/           # 7 proyectos guiados
+│   ├── retos/               # 5 retos prácticos
+│   ├── apendices/           # Glosario, chuletas y recursos
+│   ├── assets/              # Recursos gráficos y multimedia
+│   ├── img/                 # Imágenes del libro
+│   ├── javascripts/         # Scripts del libro
+│   └── stylesheets/         # Estilos del libro
+├── deploy/
+│   ├── urukais.com/         # Fuente de la portada independiente
+│   ├── sitio/sync.yml       # Workflow de sincronización de referencia
+│   └── README.md            # Cómo publicar la portada
 ├── overrides/               # Personalización del tema Material
 ├── hooks/                   # Hooks de MkDocs (PWA, anclas, GLightbox)
 ├── scripts/
-│   ├── orquestador.py       # Lanza los 5 agentes en paralelo
-│   └── agentes/             # qa, seo, seguridad, practica, analista
-├── tests/                   # Tests del sitio generado
-├── .claude/agents/          # Prompts de los roles de IA
+│   ├── agentes/                # Auditorías deterministas
+│   ├── orquestador.py          # Ejecuta cinco auditorías en paralelo
+│   └── verifica-navegador.mjs  # Comprueba interacciones del sitio
+├── tests/                   # Pruebas de regresión del proyecto
+├── .github/workflows/       # CI, auditoría y publicación
+├── .claude/agents/          # Perfiles opcionales de asistencia con IA
 ├── mkdocs.yml               # Configuración del sitio
-└── requirements.txt
+├── requirements.txt         # Dependencias de Python
+└── package.json             # Herramientas de comprobación con Node.js
 ```
+
+La portada de [`urukais.com`](https://urukais.com/) es independiente del libro: su fuente está en `deploy/urukais.com/index.html` y se publica desde otro repositorio de GitHub Pages. La guía y el workflow de sincronización de referencia están en [`deploy/README.md`](deploy/README.md).
 
 ## Contribuir
 
 Hay tareas para 15 minutos y para un fin de semana. Empieza por [**Tu primera contribución en 15 minutos**](https://libro.urukais.com/contribuir-primera-vez/) o por las issues con etiqueta [`good first issue`](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/labels/good%20first%20issue).
 
-Antes de abrir un PR, lee [CONTRIBUTING.md](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md). Ninguna contribución se fusiona sin pasar `mkdocs build --strict` y los tests.
+Antes de abrir un PR, lee [CONTRIBUTING.md](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md). La CI valida la compilación estricta de MkDocs, las pruebas de regresión y las interacciones principales del sitio; consulta los comandos locales más abajo.
 
 ## Desarrollo local
+
+Requisitos: **Python 3.12** para coincidir con la CI. Para las comprobaciones de interacción del navegador, instala también **Node.js 22.22 o posterior**.
 
 ```bash
 git clone https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-.git
 cd Libro-desarrollador-Web-Urukais-
 python -m venv .venv
 source .venv/bin/activate      # En Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 mkdocs serve                   # http://127.0.0.1:8000
 ```
 
-Antes de enviar cambios, reproduce lo que hace la CI:
+Antes de enviar cambios, puedes ejecutar las mismas comprobaciones principales que la CI:
 
 ```bash
+python scripts/corregir-escapado.py --check
 mkdocs build --strict
-python -m unittest discover -s tests
-python scripts/orquestador.py qa
+npm install --no-audit --no-fund
+python -m unittest discover -s tests -v
+npm run verifica
 ```
 
-## Agentes de IA y revisión humana
+`mkdocs build --strict` genera `site/`, que necesitan algunas pruebas de regresión. `npm run verifica` comprueba en Node.js las interacciones que no se detectan leyendo solo el HTML.
 
-El proyecto usa cinco roles de IA para auditar contenido (`analista`, `actualizador`, `practica`, `qa`, `ui`) y un orquestador que ejecuta las comprobaciones automáticas. **La IA no decide qué se publica.** Ningún cambio generado se fusiona sin revisión humana y sin pasar las mismas pruebas que un cambio escrito a mano.
+## Auditoría automática, IA y revisión humana
+
+El repositorio separa las comprobaciones deterministas de la asistencia con IA:
+
+- `scripts/orquestador.py` ejecuta cinco auditorías en paralelo (`qa`, `seo`, `seguridad`, `practica` y `analista`). No necesita claves ni servicios externos; `qa` es el único rol que puede bloquear un PR. Para ejecutarlas localmente: `python scripts/orquestador.py`.
+- `.claude/agents/` contiene perfiles opcionales de asistencia con IA para redactar o revisar propuestas. Sus resultados no se publican por sí solos.
+- La decisión editorial y la fusión siempre requieren revisión humana. La CI valida el build, las pruebas y las interacciones del sitio.
 
 Las reglas, los límites de cada rol y qué decisiones requieren revisión están en [CLAUDE.md](CLAUDE.md) y en la página [Gobernanza del contenido](https://libro.urukais.com/gobernanza/).
 
