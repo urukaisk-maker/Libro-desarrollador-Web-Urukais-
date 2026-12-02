@@ -11,7 +11,7 @@ La portada vive en un sitio aparte.
 | :-- | :-- |
 | Fuente (lo que se edita y se revisa) | `deploy/urukais.com/index.html` en este repo |
 | Sitio publicado | [`urukaisk-maker/urukaisk-maker.github.io`](https://github.com/urukaisk-maker/urukaisk-maker.github.io) (sitio de usuario, `CNAME urukais.com`) |
-| Quién la lleva allí | `sync.yml` en el sitio: cada 15 minutos (o a mano) descarga este fichero de `master`, comprueba que está entero, lo commitea si ha cambiado y pide a Pages que lo publique. Copia de referencia: [`sitio/sync.yml`](sitio/sync.yml) (si cambias uno, cambia el otro) |
+| Quién la lleva allí | `sync.yml` en el sitio: a mano (*Run workflow*; el cron de cada 15 minutos casi no corre) descarga este fichero de `master`, comprueba que está entero, lo commitea si ha cambiado y pide a Pages que lo publique. Copia de referencia: [`sitio/sync.yml`](sitio/sync.yml) (si cambias uno, cambia el otro) |
 | Quién vigila que todo apunte bien | `python3 scripts/estado-dominio.py` |
 
 ## Por qué no el hosting de OVH
@@ -40,8 +40,10 @@ apuntar (minutos, a lo sumo unas horas); `www` redirige a la raíz solo.
 
 1. Edita `deploy/urukais.com/index.html` en una rama y abre PR, como siempre. Los tests
    de `tests/test_deploy_urukais.py` la miran en la CI.
-2. Al fusionar en `master`, en unos 15 minutos el sitio la recoge y Pages la reconstruye.
-   Si no puedes esperar: en el sitio, *Actions → Sincronizar portada → Run workflow*.
+2. Al fusionar en `master`, **lanza tú la sincronización**: en el sitio, *Actions →
+   Sincronizar portada → Run workflow*. Tiene un cron cada 15 minutos, pero el cron de
+   GitHub va «según disponibilidad» y en este repo apenas corre (2 veces en dos días,
+   comprobado el 2 de diciembre de 2026): no esperes a que la recoja solo.
 3. Compruébalo con `python3 scripts/estado-dominio.py` (DNS y qué sirve `https://urukais.com/`).
    Y ábrela en un navegador: `curl` y un `200` no bastan (ver abajo, «sale en blanco»).
 
