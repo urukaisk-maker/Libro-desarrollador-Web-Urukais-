@@ -46,6 +46,27 @@ class PortadaUrukaisTest(unittest.TestCase):
         # El canonical importa: urukais.com y urukaisk-maker.github.io no deben competir.
         self.assertIn('rel="canonical" href="https://urukais.com/"', self.html)
 
+    def test_portada_destaca_tres_proyectos_y_archiva_el_resto(self):
+        destacados = re.findall(
+            r'<div class="tarjeta__bloque tarjeta__bloque--destacada">\s*'
+            r'<a class="tarjeta"[^>]*>(.*?)</a>',
+            self.html,
+            re.S,
+        )
+        self.assertEqual(len(destacados), 3, "la portada debe destacar solo tres proyectos")
+        for proyecto in ("Pardo Agenda", "La Colmena", "Urukais Music"):
+            self.assertTrue(
+                any(proyecto in bloque for bloque in destacados),
+                f"falta {proyecto} entre los proyectos destacados",
+            )
+        archivados = re.findall(
+            r'<div class="tarjeta__bloque tarjeta__bloque--archivo">', self.html
+        )
+        self.assertEqual(len(archivados), 4, "los otros proyectos deben quedar en el archivo secundario")
+        self.assertLess(self.html.index('id="el-libro"'), self.html.index('id="proyectos"'))
+        self.assertIn('id="titulo-portada"', self.html)
+        self.assertIn("La web se", self.html)
+
     def test_cada_proyecto_enlaza_su_demo_y_su_codigo(self):
         """La tarjeta del centro de mando existía con una URL de despliegue vieja.
 
