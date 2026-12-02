@@ -6,13 +6,16 @@ Por eso nadie la mira al hacer un PR, y por eso acaba teniendo cosas que se
 acordaron no tener.
 
 Lo acordado para urukais.com: español, un único fichero sin dependencias
-locales, sin cookies de terceros y sin analítica.
+locales, sin cookies de terceros y sin analítica. Y que el navegador pueda
+leerla entera: el 2 de diciembre de 2026 salió en blanco en todos los
+dispositivos mientras `curl` devolvía 200 y el HTML completo.
 """
 
 from __future__ import annotations
 
 import re
 import unittest
+from html.parser import HTMLParser
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -97,6 +100,79 @@ class PortadaUrukaisTest(unittest.TestCase):
             a for a in sueltos if "noopener" not in a and "noreferrer" not in a
         ]
         self.assertEqual(sin_rel, [], f"{len(sin_rel)} enlaces sin rel=noopener")
+
+    def test_el_navegador_llega_al_contenido(self):
+        """Regresión del 2 de diciembre de 2026: la portada salía en blanco.
+
+        Al `<style>` le faltaba su `</style>`. El navegador lee el interior de
+        `<style>` como texto crudo hasta el cierre, así que se tragó `</head>`,
+        `<body>`, todo el contenido y el `<script>` como si fueran CSS, y no
+        pintó nada. `curl` devolvía 200 y el HTML entero (no interpreta nada),
+        por eso desde la terminal parecía que todo iba bien.
+
+        `html.parser` trata `<style>` y `<script>` igual que el navegador: si
+        falta un cierre, aquí tampoco aparece ninguna etiqueta del cuerpo.
+        """
+
+        class Etiquetas(HTMLParser):
+            def __init__(self) -> None:
+                super().__init__(convert_charrefs=True)
+                self.vistas: set[str] = set()
+
+            def handle_starttag(self, tag, attrs):
+                self.vistas.add(tag)
+
+        lector = Etiquetas()
+        lector.feed(self.html)
+        lector.close()
+        for etiqueta in ("body", "header", "main", "h1", "section", "footer", "script"):
+            self.assertIn(
+                etiqueta,
+                lector.vistas,
+                f"el navegador no llegaría a <{etiqueta}>: ¿falta un </style> o un </script>?",
+            )
+        self.assertEqual(self.html.count("<style"), 1, "debe haber un solo bloque <style>")
+        self.assertEqual(self.html.count("</style>"), 1, "el <style> debe cerrarse una vez")
+        self.assertLess(
+            self.html.index("</style>"), self.html.index("</head>"), "</style> va antes de </head>"
+        )
+        self.assertEqual(
+            self.html.count("<script"), self.html.count("</script>"), "cada <script> debe cerrarse"
+        )
+
+    def test_cada_clase_tiene_su_estilo(self):
+        """Regresión del mismo día: al rehacer el CSS se perdieron reglas.
+
+        La falta de `</style>` saltaba a la vista. Lo que no se veía es que, al
+        editar a mano un CSS de mil líneas, se habían ido también los estilos del
+        buscador de música, del retrato y de «Sobre mí»: la página se pintaba,
+        pero esas partes salían sin formato. Se comprueba que cada clase del HTML,
+        y cada clase que el JS pone al vuelo, tiene al menos una regla CSS.
+        Si una clase es solo un gancho para el JS, usa un id o un atributo data-*.
+        """
+        bloque = re.search(r"<style[^>]*>(.*?)</style>", self.html, re.S)
+        self.assertIsNotNone(bloque, "no hay ningún bloque <style> cerrado")
+        css = re.sub(r"/\*.*?\*/", "", bloque.group(1), flags=re.S)
+        js = "\n".join(re.findall(r"<script[^>]*>(.*?)</script>", self.html, re.S))
+        cuerpo = re.sub(r"<script.*?</script>", "", self.html.split("<body", 1)[-1], flags=re.S)
+
+        clases: set[str] = set()
+        for valor in re.findall(r'class="([^"]+)"', cuerpo):
+            clases.update(valor.split())
+        # Las que pone el JS: className = "…", classList.add/toggle("…") y
+        # class="…" dentro de las plantillas que genera (resultados, recientes).
+        for valor in re.findall(
+            r"""(?:className\s*=\s*|classList\.(?:add|toggle)\(\s*)['"`]([\w\- ]+)['"`]""", js
+        ):
+            clases.update(valor.split())
+        for valor in re.findall(r"""class=\\?["']([\w\- ]+)\\?["']""", js):
+            clases.update(valor.split())
+
+        self.assertGreater(len(clases), 50, "no se han encontrado las clases de la portada")
+        sin_estilo = sorted(
+            c for c in clases if not re.search(r"\." + re.escape(c) + r"(?![\w-])", css)
+        )
+        self.assertEqual(sin_estilo, [], f"clases sin ninguna regla CSS: {sin_estilo}")
 
 
 if __name__ == "__main__":

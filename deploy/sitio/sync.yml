@@ -1,0 +1,83 @@
+name: Sincronizar portada
+
+# COPIA DE REFERENCIA. El workflow de verdad vive en el sitio:
+#   urukaisk-maker/urukaisk-maker.github.io → .github/workflows/sync.yml
+# Si cambias uno, cambia el otro (ver deploy/README.md).
+#
+# La portada de urukais.com se edita en Libro-desarrollador-Web-Urukais-/deploy/urukais.com/
+# (ahí tiene sus tests y su revisión en PR). GitHub Pages solo sirve un sitio por repositorio
+# y el de allí es el libro, así que aquí se publica una copia: este workflow descarga el
+# fichero de la rama master del libro, comprueba que está entero, lo commitea si ha cambiado
+# y pide a Pages que lo publique. Sin secretos: basta el GITHUB_TOKEN del propio workflow.
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commitear la portada
+  pages: write      # pedir el build de Pages
+  actions: write    # plan B: lanzar «Deploy Pages»
+
+concurrency:
+  group: sincronizar-portada
+  cancel-in-progress: true
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Descargar la portada del libro
+        run: |
+          set -e
+          # Por la API y no por raw.githubusercontent.com: raw tiene una caché de
+          # hasta 5 minutos y, justo después de fusionar, puede servir la versión vieja.
+          for intento in 1 2 3; do
+            if gh api -H "Accept: application/vnd.github.raw" \
+                 "repos/urukaisk-maker/Libro-desarrollador-Web-Urukais-/contents/deploy/urukais.com/index.html?ref=master" \
+                 > index.html.nuevo; then
+              break
+            fi
+            sleep 10
+          done
+          mv index.html.nuevo index.html
+          # Que esté entera antes de publicarla. Sin </style> el navegador lee el
+          # resto de la página como CSS y la deja en blanco (2 de diciembre de 2026).
+          grep -q '<html lang="es"' index.html
+          grep -q 'rel="canonical" href="https://urukais.com/"' index.html
+          grep -q '</style>' index.html
+          grep -q '</html>' index.html
+          [ -f CNAME ] || echo "urukais.com" > CNAME
+          [ -f .nojekyll ] || touch .nojekyll
+
+      - name: Publicar si ha cambiado
+        id: publicar
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "La portada publicada ya está al día."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "portada: sincronizada desde Libro-desarrollador-Web-Urukais- ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git push
+          echo "publicado=si" >> "$GITHUB_OUTPUT"
+
+      # Un push hecho con el GITHUB_TOKEN no siempre dispara la publicación de Pages:
+      # el 2 de diciembre de 2026 la portada corregida se quedó en el repo sin publicarse.
+      - name: Pedir a Pages que publique
+        if: steps.publicar.outputs.publicado == 'si'
+        run: |
+          if gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent; then
+            echo "Build de Pages pedido: la portada estará en https://urukais.com/ en ~1 min."
+          else
+            echo "::warning::No se pudo pedir el build de Pages; se lanza Deploy Pages."
+            gh workflow run deploy.yml --ref master
+          fi

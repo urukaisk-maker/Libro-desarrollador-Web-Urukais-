@@ -1,6 +1,6 @@
 # Publicar `urukais.com`
 
-La portada de `urukais.com` es un solo fichero (`urukais.com/index.html`, ~50 KB, sin
+La portada de `urukais.com` es un solo fichero (`urukais.com/index.html`, ~75 KB, sin
 dependencias locales: tipografía, color, CSS, un pequeño motor Web Audio y canvas
 inline, y la imagen de perfil incrustada como data URI) y se sirve desde **GitHub Pages**,
 como el libro. Pero no desde este repositorio:
@@ -11,7 +11,7 @@ La portada vive en un sitio aparte.
 | :-- | :-- |
 | Fuente (lo que se edita y se revisa) | `deploy/urukais.com/index.html` en este repo |
 | Sitio publicado | [`urukaisk-maker/urukaisk-maker.github.io`](https://github.com/urukaisk-maker/urukaisk-maker.github.io) (sitio de usuario, `CNAME urukais.com`) |
-| Quién la lleva allí | `sync.yml` en el sitio: cada 15 minutos (o a mano) descarga este fichero de `master` y lo commitea si ha cambiado |
+| Quién la lleva allí | `sync.yml` en el sitio: cada 15 minutos (o a mano) descarga este fichero de `master`, comprueba que está entero, lo commitea si ha cambiado y pide a Pages que lo publique. Copia de referencia: [`sitio/sync.yml`](sitio/sync.yml) (si cambias uno, cambia el otro) |
 | Quién vigila que todo apunte bien | `python3 scripts/estado-dominio.py` |
 
 ## Por qué no el hosting de OVH
@@ -43,6 +43,7 @@ apuntar (minutos, a lo sumo unas horas); `www` redirige a la raíz solo.
 2. Al fusionar en `master`, en unos 15 minutos el sitio la recoge y Pages la reconstruye.
    Si no puedes esperar: en el sitio, *Actions → Sincronizar portada → Run workflow*.
 3. Compruébalo con `python3 scripts/estado-dominio.py` (DNS y qué sirve `https://urukais.com/`).
+   Y ábrela en un navegador: `curl` y un `200` no bastan (ver abajo, «sale en blanco»).
 
 ## Si algo no funciona
 
@@ -52,6 +53,8 @@ apuntar (minutos, a lo sumo unas horas); `www` redirige a la raíz solo.
 | El navegador avisa de certificado | Pages aún no ha emitido el certificado: en el sitio, *Settings → Pages → Custom domain* debe decir `urukais.com` sin errores. |
 | Cambias la portada y la web no cambia | Mira la última ejecución de *Sincronizar portada* en el sitio, y luego su pestaña *Deployments* (Pages tarda ~1 min tras el commit). |
 | `urukaisk-maker.github.io` enseña la portada vieja | El workflow descarga de `master`: ¿se ha fusionado el PR? |
+| La portada sale **en blanco** en el navegador, pero `curl` da 200 y el HTML entero | Falta un cierre (`</style>` o `</script>`): el navegador lee el resto del documento como CSS o JS y no pinta nada; `curl` no interpreta, por eso no lo ve. Pasó el 2 de diciembre de 2026. `tests/test_deploy_urukais.py` lo detecta en la CI y `sync.yml` no publica una portada sin `</style>`. Para ver lo que se sirve: `curl -s https://urukais.com/ \| grep -c '</style>'` (debe dar `1`). |
+| El repo del sitio tiene la portada nueva, pero la web sigue con la vieja | Pages no reconstruyó: un push hecho por un workflow con `GITHUB_TOKEN` no siempre dispara la publicación (por eso `sync.yml` la pide de forma explícita). En *Settings → Pages* mira la hora del último despliegue. Arreglo inmediato: un commit cualquiera desde la web en el sitio (p. ej. editar `rebuild.txt`). **No** uses *Re-run* en una ejecución vieja de *pages build and deployment*: vuelve a publicar aquel commit. |
 
 ## Lo que esta página no hace
 
