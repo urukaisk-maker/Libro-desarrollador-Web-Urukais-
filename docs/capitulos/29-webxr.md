@@ -499,7 +499,7 @@ cubo.addEventListener('select', () => {
 
 ## 📚 Recursos
 
-- [MDN — WebXR](https://developer.mozilla.org/es/docs/Web/API/WebXR_Device_API)
+- [MDN — WebXR](https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API)
 - [Three.js — Docs](https://threejs.org/docs/)
 - [Three.js — WebXR examples](https://threejs.org/examples/?q=webxr)
 - [web.dev — WebXR](https://web.dev/explore/webxr)

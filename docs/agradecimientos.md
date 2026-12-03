@@ -107,7 +107,7 @@ Cualquier persona que haya abierto un issue, propuesto un PR, señalado una erra
 
 A todas las personas que están construyendo contenido de calidad en español:
 
-- A los **canales de YouTube** que enseñan sin vender humo: [MiduDev](https://www.youtube.com/@midudev), [Fazt](https://www.youtube.com/@FaztTech), [HolaMundo](https://www.youtube.com/@HolaMundo), [MoureDev](https://www.youtube.com/@mouredev).
+- A los **canales de YouTube** que enseñan sin vender humo: [MiduDev](https://www.youtube.com/@midudev), [Fazt](https://www.youtube.com/@FaztTech), [HolaMundo](https://www.youtube.com/@holamundo), [MoureDev](https://www.youtube.com/@mouredev).
 - A las **comunidades de Discord y Telegram** que responden dudas desinteresadamente.
 - A los **blogs personales** que resisten la moda de los vídeos cortos y siguen publicando artículos profundos.
 - A los **traductores** que hacen accesible la documentación técnica en español.
