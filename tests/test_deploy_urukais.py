@@ -279,6 +279,43 @@ class PortadaUrukaisTest(unittest.TestCase):
         self.assertIn("siguiente >= REPRO.lista.length", siguiente.group(1))
         self.assertIn('typeof item.src === "string" && item.src.trim()', self.html)
 
+    def test_el_anio_del_pie_se_calcula_solo(self):
+        """Nadie se acuerda de cambiar el © a mano cada enero.
+
+        El año va en un `<span data-anio>` y lo rellena un `getFullYear()` al
+        cargar. Si alguien vuelve a escribir «© 2026» a pelo, esta prueba lo
+        caza antes de que la portada se quede congelada en el pasado.
+        """
+        self.assertIn("Hecho en Reus a mano y sin plantilla", self.html)
+        self.assertRegex(self.html, r'©\s*<span data-anio>')
+        self.assertIn('querySelectorAll("[data-anio]")', self.html)
+        self.assertIn("new Date().getFullYear()", self.html)
+
+    def test_la_seccion_sobre_mi_lleva_ilustracion_incrustada(self):
+        """La ilustración debe viajar dentro del fichero, no como recurso aparte."""
+        figura = re.search(
+            r'<figure class="sobre__figura">\s*<img src="data:image/webp;base64,([^" ]+)"'
+            r'\s*\n?\s*alt="([^"]+)"[^>]*width="(\d+)" height="(\d+)"',
+            self.html,
+        )
+        self.assertIsNotNone(figura, "falta la ilustración incrustada de «Sobre mí»")
+        imagen = base64.b64decode(figura.group(1))
+        self.assertEqual(imagen[:4], b"RIFF")
+        self.assertEqual(imagen[8:12], b"WEBP")  # VP8 (con pérdida) o VP8X
+        self.assertGreater(len(figura.group(2)), 20, "la ilustración necesita un alt descriptivo")
+        self.assertGreaterEqual(int(figura.group(3)), 900)
+        self.assertGreaterEqual(int(figura.group(4)), 400)
+        # La figura va después del titular y antes del texto: es el orden que
+        # hace que en móvil la imagen rompa el muro de párrafos.
+        self.assertLess(
+            self.html.index('id="titulo-sobre"'),
+            self.html.index('class="sobre__figura"'),
+        )
+        self.assertLess(
+            self.html.index('class="sobre__figura"'),
+            self.html.index('class="sobre__texto"'),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
