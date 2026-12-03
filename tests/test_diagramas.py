@@ -47,7 +47,7 @@ class VersionClavada(unittest.TestCase):
         import hashlib
 
         codigo = re.sub(r"\{#.*?#\}", "", self.main, flags=re.S)
-        etiqueta = re.search(r"<script[^>]*mermaid@11\.12\.0[^>]*>", codigo, re.S)
+        etiqueta = re.search(r"<script[^>]*mermaid@11\.17\.2[^>]*>", codigo, re.S)
         self.assertIsNotNone(etiqueta, "no se encuentra la etiqueta de Mermaid fijada")
         sri = re.search(r"integrity=\"(sha384-[A-Za-z0-9+/]{64})\"", etiqueta.group(0))
         self.assertIsNotNone(sri, "falta la integridad SRI de Mermaid")

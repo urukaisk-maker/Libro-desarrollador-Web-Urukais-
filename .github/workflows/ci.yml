@@ -54,6 +54,9 @@ jobs:
       - name: Instalar dependencias de navegador
         run: npm ci --no-audit --no-fund
 
+      - name: Revisar vulnerabilidades de dependencias Node
+        run: npm audit --audit-level=high
+
       - name: Validar diagramas Mermaid
         run: npm run valida:diagramas
 
