@@ -132,6 +132,7 @@ hide:
 
 ## 📰 Últimas del Diario
 
+- **[Aprender desarrollo web desde cero, en español](diario.md#aprender-desarrollo-web-desde-cero)** — 30 nov 2026
 - **[El día que el libro cobró vida](diario.md)** — 18 oct 2026
 - **[Cuando decidí añadir quizzes](diario.md)** — 15 oct 2026
 - **[El problema de los playgrounds](diario.md)** — 10 oct 2026
