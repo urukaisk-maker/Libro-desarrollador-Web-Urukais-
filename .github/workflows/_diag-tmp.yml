@@ -1,0 +1,51 @@
+name: Diagnóstico · Enlaces (temporal)
+
+# TEMPORAL: el resumen del job y los logs exigen iniciar sesión, así que
+# convertimos la lista de fallos en anotaciones (::error::), que sí se leen
+# por API. Se borra en cuanto tengamos la lista.
+
+on:
+  push:
+    branches:
+      - arena/f1e119ef-libro-desarrollador-web-urukai
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostico:
+    name: Informe de enlaces
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          fail: false
+          output: informe-enlaces.md
+          args: >-
+            --verbose --no-progress
+            --accept 200,206,429
+            --exclude "127.0.0.1"
+            --exclude "localhost"
+            --exclude "api.example.com"
+            --exclude "silly-boba-dc057e.netlify.app"
+            --exclude "urukaisklick.substack.com"
+            --exclude "https://www.reddit.com/"
+            --exclude "https://stackoverflow.com/"
+            --exclude "https://leetcode.com/"
+            --exclude "https://www.cloudflare.com/"
+            --exclude "https://coolors.co/"
+            --exclude "https://sepolia.etherscan.io/"
+            --exclude "https://x.com/"
+            --exclude "https://www.linkedin.com/"
+            --exclude "^file://"
+            "docs/**/*.md" "README.md"
+      - name: Publicar la lista como anotaciones
+        if: always()
+        run: |
+          echo "== RESUMEN =="
+          sed -n '1,12p' informe-enlaces.md
+          grep -E '^\* \[' informe-enlaces.md | while IFS= read -r linea; do
+            echo "::error::${linea}"
+          done

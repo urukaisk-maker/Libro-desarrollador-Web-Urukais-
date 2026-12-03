@@ -81,7 +81,7 @@ Estos son los libros que más han influido en mi forma de programar y enseñar:
 | :--- | :--- | :--- |
 | [MiduDev](https://www.youtube.com/@midudev) | JavaScript, React, noticias | 🟡 Intermedio |
 | [Fazt](https://www.youtube.com/@FaztTech) | Full-stack, tutoriales | 🟢 Principiante |
-| [HolaMundo](https://www.youtube.com/@HolaMundo) | Programación general | 🟢 Principiante |
+| [HolaMundo](https://www.youtube.com/@HolaMundoDev) | Programación general | 🟢 Principiante |
 | [MoureDev](https://www.youtube.com/@mouredev) | Python, JS, comunidad | 🟡 Intermedio |
 | [Fernando Herrera](https://www.youtube.com/@devtalles) | Angular, React, Node | 🟠 Avanzado |
 | [Carlos Azaustre](https://www.youtube.com/@CarlosAzaustre) | JavaScript, frontend | 🟡 Intermedio |

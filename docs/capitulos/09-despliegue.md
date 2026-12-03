@@ -384,7 +384,7 @@ graph LR
 - [Cloudflare Pages — Docs](https://developers.cloudflare.com/pages/)
 - [GitHub Actions — Docs](https://docs.github.com/en/actions)
 - [Let's Encrypt — Docs](https://letsencrypt.org/docs/)
-- [web.dev — Deploy](https://web.dev/learn/pwa/deployment)
+- [web.dev — Curso de PWA](https://web.dev/learn/pwa/)
 
 ## ⚠️ Errores comunes
 
