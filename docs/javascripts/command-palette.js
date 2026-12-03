@@ -27,20 +27,33 @@
 
   function render() {
     if (!list) return;
+    list.replaceChildren();
     if (!filtered.length) {
-      list.innerHTML = '<li class="command-empty">Sin resultados</li>';
+      const empty = document.createElement('li');
+      empty.className = 'command-empty';
+      empty.textContent = 'Sin resultados';
+      list.appendChild(empty);
       return;
     }
-    list.innerHTML = filtered
-      .map(
-        (p, i) => `
-      <li class="command-item ${i === selectedIndex ? 'selected' : ''}"
-          data-href="${p.href}" role="option" aria-selected="${i === selectedIndex}">
-        <span class="icon" aria-hidden="true">📄</span>
-        <span class="label">${p.label}</span>
-      </li>`
-      )
-      .join('');
+
+    filtered.forEach((page, index) => {
+      const item = document.createElement('li');
+      item.className = `command-item ${index === selectedIndex ? 'selected' : ''}`;
+      item.dataset.index = String(index);
+      item.setAttribute('role', 'option');
+      item.setAttribute('aria-selected', String(index === selectedIndex));
+
+      const icon = document.createElement('span');
+      icon.className = 'icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = '📄';
+
+      const label = document.createElement('span');
+      label.className = 'label';
+      label.textContent = page.label;
+      item.append(icon, label);
+      list.appendChild(item);
+    });
   }
 
   function filter(query) {
@@ -66,7 +79,17 @@
   }
 
   function go(href) {
-    if (href) window.location.href = href;
+    if (!href) return;
+    try {
+      const destination = new URL(href, document.baseURI);
+      // El selector solo navega por el libro: no aceptes esquemas ni orígenes
+      // externos aunque un enlace del menú se haya manipulado.
+      if (destination.origin === window.location.origin) {
+        window.location.assign(destination.href);
+      }
+    } catch {
+      // Un destino mal formado no debe interrumpir el buscador.
+    }
   }
 
   function buildOverlay() {
@@ -114,7 +137,10 @@
 
     list.addEventListener('click', (e) => {
       const item = e.target.closest('.command-item');
-      if (item) go(item.dataset.href);
+      const index = item ? Number(item.dataset.index) : -1;
+      if (Number.isInteger(index) && index >= 0 && filtered[index]) {
+        go(filtered[index].href);
+      }
     });
 
     overlay.addEventListener('click', (e) => {

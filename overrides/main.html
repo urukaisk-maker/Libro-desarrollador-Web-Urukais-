@@ -9,14 +9,17 @@
          : nada
 
    Es decir: pide la última 11.x que haya en ese momento, sin fijar. Una
-   publicación nueva de Mermaid puede romper un diagrama sin que nadie toque
-   el repositorio. Ya pasó: "Syntax error in text — mermaid version 11.17.2".
+   publicación nueva de Mermaid puede cambiar el renderizado sin tocar el
+   repositorio. Ya hubo errores de sintaxis tras cambios de versión; por eso
+   esta versión se fija y los 32 diagramas se validan antes de actualizarla.
 
    Definiendo window.mermaid aquí, en <head> y ANTES del bundle, el guard de
    Material se cumple y no descarga la suya.
 
    Para actualizar: cambiar la versión y pasar `node scripts/valida-diagramas.mjs`. #}
-<script src="https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js"
+        integrity="sha384-EOXBFmc3gx5mb+vn0vPvvGqACToJD24hhacX5Yx+8NUUQrHIle/Qi5Bg9o3zKwW2"
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
   if (window.mermaid && window.mermaid.initialize) {
     window.mermaid.initialize({ startOnLoad: false });

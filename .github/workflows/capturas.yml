@@ -79,13 +79,14 @@ jobs:
         with:
           python-version: '3.12'
           cache: 'pip'
+          cache-dependency-path: requirements.lock
 
       # Si algo falla aquí, el log no se puede leer desde fuera (va por un host
       # bloqueado). El error se escribe también en el resumen del run, que sí.
       - name: Construir el sitio
         run: |
           set -o pipefail
-          pip install -r requirements.txt 2>&1 | tail -5
+          pip install --require-hashes -r requirements.lock 2>&1 | tail -5
           mkdocs build --strict > /tmp/build.log 2>&1 || {
             # Las anotaciones del check run sí se leen desde fuera.
             tail -6 /tmp/build.log | sed 's/^/error::/'

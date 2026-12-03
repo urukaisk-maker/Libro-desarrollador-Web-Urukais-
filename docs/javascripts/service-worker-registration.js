@@ -6,6 +6,13 @@
 
   if (!('serviceWorker' in navigator)) return;
 
+  // Hay que capturar currentScript durante su evaluación; dentro del evento
+  // `load` el navegador ya lo ha puesto a null.
+  const currentScript = document.currentScript;
+  const scriptUrl = currentScript && currentScript.src
+    ? currentScript.src
+    : new URL('javascripts/service-worker-registration.js', document.baseURI).href;
+
   // En la primera visita no hay controlador: no hay que recargar.
   const hadController = Boolean(navigator.serviceWorker.controller);
   let refreshing = false;
@@ -19,7 +26,11 @@
   });
 
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/sw.js')
+    // Resolver desde el propio script funciona tanto en el dominio raíz como
+    // al publicar el sitio bajo una ruta (por ejemplo, GitHub Pages).
+    const workerUrl = new URL('../sw.js', scriptUrl);
+
+    navigator.serviceWorker.register(workerUrl.href)
       .then(function (registration) {
         console.log('[SW] Registrado con éxito:', registration.scope);
 

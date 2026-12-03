@@ -83,7 +83,8 @@ Libro-desarrollador-Web-Urukais-/
 ├── .github/workflows/       # CI, auditoría y publicación
 ├── .claude/agents/          # Perfiles opcionales de asistencia con IA
 ├── mkdocs.yml               # Configuración del sitio
-├── requirements.txt         # Dependencias de Python
+├── requirements.txt         # Rangos de dependencias Python fuente
+├── requirements.lock        # Versiones y hashes usados en CI y deploy
 └── package.json             # Herramientas de comprobación con Node.js
 ```
 
@@ -104,7 +105,7 @@ git clone https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-.git
 cd Libro-desarrollador-Web-Urukais-
 python -m venv .venv
 source .venv/bin/activate      # En Windows: .venv\Scripts\activate
-python -m pip install -r requirements.txt
+python -m pip install --require-hashes -r requirements.lock
 mkdocs serve                   # http://127.0.0.1:8000
 ```
 
@@ -113,12 +114,12 @@ Antes de enviar cambios, puedes ejecutar las mismas comprobaciones principales q
 ```bash
 python scripts/corregir-escapado.py --check
 mkdocs build --strict
-npm install --no-audit --no-fund
+npm ci --no-audit --no-fund
 python -m unittest discover -s tests -v
 npm run verifica
 ```
 
-`mkdocs build --strict` genera `site/`, que necesitan algunas pruebas de regresión. `npm run verifica` comprueba en Node.js las interacciones que no se detectan leyendo solo el HTML.
+`mkdocs build --strict` genera `site/`, que necesitan algunas pruebas de regresión. `npm run verifica` comprueba en Node.js las interacciones que no se detectan leyendo solo el HTML. `requirements.txt` declara los rangos fuente; CI y deploy instalan `requirements.lock` con hashes. Si cambian las dependencias Python, instala la herramienta con `python -m pip install pip-tools`, regenera el lock con `pip-compile --generate-hashes --output-file=requirements.lock requirements.txt` y revisa el diff antes de fusionar.
 
 ## Auditoría automática, IA y revisión humana
 

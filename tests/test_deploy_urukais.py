@@ -98,7 +98,13 @@ class PortadaUrukaisTest(unittest.TestCase):
         self.assertGreater(superior, inferior, "el retrato necesita más aire por encima de la cabeza")
 
     def test_retrato_centra_el_rostro_y_no_el_lienzo_transparente(self):
-        """El rostro está a la izquierda del lienzo; el encuadre debe compensarlo."""
+        """El rostro no está en el centro del lienzo: el recorte debe compensarlo.
+
+        Con las 403 px de ancho del WebP y el marco 4/4.8 solo se ven 302 px,
+        así que quedan 100 px de desbordamiento. El centro de la cara cae en
+        x≈163 y no en 201: con `center` la cara se escora a la izquierda y con
+        25 % se sale por el hombro derecho. 12 % la deja centrada.
+        """
         foto = re.search(r"\.hero__foto\s*\{([^}]+)\}", self.html, re.S)
         self.assertIsNotNone(foto, "falta el estilo del retrato")
         posicion = re.search(
@@ -107,7 +113,7 @@ class PortadaUrukaisTest(unittest.TestCase):
         )
         self.assertIsNotNone(posicion, "falta el encuadre horizontal del retrato")
         horizontal, _ = map(float, posicion.groups())
-        self.assertEqual(horizontal, 25.0, "el rostro debe quedar centrado en el marco")
+        self.assertEqual(horizontal, 12.0, "el rostro debe quedar centrado en el marco")
 
     def test_cada_proyecto_enlaza_su_demo_y_su_codigo(self):
         """La tarjeta del centro de mando existía con una URL de despliegue vieja.
