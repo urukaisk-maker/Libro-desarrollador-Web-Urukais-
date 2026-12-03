@@ -17422,6 +17422,23 @@ cargo<span class="w"> </span>build<span class="w"> </span>--target<span class="w
 <summary>5. ¿Qué caso de uso real usa WebAssembly en producción?</summary>
 <p>Figma (renderizado vectorial), Photoshop web, Google Earth, AutoCAD web, Unity/Unreal, Cloudflare Workers, 1Password, Zoom web. Todos usan Wasm para rendimiento o reutilización de código.</p>
 </details>
+<h2 aria-level="4" id="capitulos-27-webassembly-errores-comunes">💡 Errores comunes<a class="headerlink" href="#capitulos-27-webassembly-errores-comunes" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>No medir antes de optimizar</strong>: muchas veces JS es tan rápido como Wasm y el puente añade latencia.</li>
+<li><strong>Pasar muchos parámetros</strong>: cada llamada transita el puente y puede saturar el stack. Agrupa datos o usa estructuras en memoria compartida.</li>
+<li><strong>Olvidar la memoria lineal</strong>: si allocas y no liberas, el navegador se queda sin memoria. Usa <code>wasm-bindgen</code> o herramientas de gestión de memoria.</li>
+<li><strong>Mala gestión de tipos</strong>: enviar <code>i32</code> cuando necesitas <code>f64</code> provoca conversiones costosas.</li>
+<li><strong>Depuración sin <code>wasm-bindgen</code></strong>: los mensajes de error suelen ser crípticos; habilita <code>console.log</code> en Rust con <code>wasm-bindgen</code> y <code>console_error_panic_hook</code>.</li>
+</ul>
+<div class="highlight" id="capitulos-27-webassembly-__highlight_28"><pre><span></span><code><span class="c1">// Ejemplo TypeScript tipado para Wasm</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">init</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">sum</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./pkg/mi_wasm.js"</span><span class="p">;</span>
+
+<span class="k">await</span><span class="w"> </span><span class="nx">init</span><span class="p">();</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">numbers</span><span class="o">:</span><span class="w"> </span><span class="kt">Uint32Array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Uint32Array</span><span class="p">([</span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">2</span><span class="p">,</span><span class="w"> </span><span class="mf">3</span><span class="p">,</span><span class="w"> </span><span class="mf">4</span><span class="p">,</span><span class="w"> </span><span class="mf">5</span><span class="p">]);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">sum</span><span class="p">(</span><span class="nx">numbers</span><span class="p">));</span><span class="w"> </span><span class="c1">// 15</span>
+</code></pre></div>
+<div class="highlight" id="capitulos-27-webassembly-__highlight_29"><pre><span></span><code>Figma (renderizado vectorial), Photoshop web, Google Earth, AutoCAD web, Unity/Unreal, Cloudflare Workers, 1Password, Zoom web. Todos usan Wasm para rendimiento o reutilización de código.
+</code></pre></div>
 <hr/>
 <h2 aria-level="4" id="capitulos-27-webassembly-recursos">📚 Recursos<a class="headerlink" href="#capitulos-27-webassembly-recursos" title="Permanent link">¶</a></h2>
 <ul>
