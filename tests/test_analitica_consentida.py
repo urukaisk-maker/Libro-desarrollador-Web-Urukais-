@@ -12,8 +12,9 @@ Lo que se comprueba aquí
 1. **En el HTML construido**: que no haya ni una etiqueta de Google inyectada
    por Material, que el identificador siga viniendo de mkdocs.yml (un solo
    sitio donde vive) y que el aviso tenga los dos botones.
-2. **Ejecutando el script con jsdom**: que sin elección no se cargue nada, que
-   «Rechazar» no cargue nada, y que «Aceptar» cargue exactamente una vez.
+2. **Ejecutando el script con jsdom**: que sin elección ni al rechazar no se
+   cargue nada, que «Aceptar» cargue una sola vez y que se pueda revocar el
+   consentimiento, bloquear GA y borrar las cookies accesibles.
 3. Que la prosa de privacidad no contradiga al código.
 
 La capa 2 se salta sola si no hay `site/` construido, para no atar los tests de
@@ -108,6 +109,7 @@ const fs = require('fs');
 const html = fs.readFileSync(process.argv[1], 'utf8');
 const js = fs.readFileSync(process.argv[2], 'utf8');
 const eleccion = process.argv[3] === 'ninguna' ? null : process.argv[3];
+const accion = process.argv[4] || '';
 
 const dom = new JSDOM(html, { runScripts: 'outside-only', url: 'https://libro.urukais.com/' });
 const w = dom.window;
@@ -120,6 +122,7 @@ Object.defineProperty(w, 'localStorage', { value: {
   clear: () => m.clear(),
 }, configurable: true });
 
+w.document.cookie = '_ga=prueba; path=/';
 w.eval(js);
 const banner = w.document.getElementById('cookieBanner');
 const visibles = () => banner.classList.contains('cookie-banner--visible');
@@ -127,12 +130,18 @@ const google = () => [...w.document.querySelectorAll('script[src]')]
   .filter((s) => (s.getAttribute('src') || '').includes('googletagmanager')).length;
 
 const salida = { antes: google(), visibleAntes: visibles() };
-if (process.argv[4] === 'rechazar') w.document.getElementById('rejectCookies').click();
-if (process.argv[4] === 'aceptar') w.document.getElementById('acceptCookies').click();
+if (accion === 'rechazar') w.document.getElementById('rejectCookies').click();
+if (accion === 'aceptar') w.document.getElementById('acceptCookies').click();
+if (accion === 'revocar') {
+  w.document.querySelector('.uru-cookies').click();
+  w.document.getElementById('rejectCookies').click();
+}
 salida.despues = google();
 salida.visibleDespues = visibles();
 salida.guardado = m.get('uru-analitica') || null;
-salida.dataLayer = Array.isArray(w.dataLayer) ? w.dataLayer.length : 0;
+salida.dataLayer = Array.isArray(w.dataLayer) ? w.dataLayer.map((args) => Array.from(args)) : [];
+salida.bloqueado = w['ga-disable-G-61PDYH5BZN'] === true;
+salida.cookies = w.document.cookie;
 console.log(JSON.stringify(salida));
 """
         import json
@@ -175,13 +184,28 @@ console.log(JSON.stringify(salida));
         datos = self.ejecuta(None)
         self.assertEqual(datos["despues"], 1, "ni cero ni dos: un script de Google")
         self.assertEqual(datos["guardado"], "si")
-        self.assertGreaterEqual(datos["dataLayer"], 1, "gtag no llegó a configurarse")
+        self.assertGreaterEqual(len(datos["dataLayer"]), 1, "gtag no llegó a configurarse")
 
     def test_si_ya_rechazo_no_se_le_pregunta_ni_carga(self):
         self.accion = ""
         datos = self.ejecuta("no")
         self.assertFalse(datos["visibleAntes"])
         self.assertEqual(datos["despues"], 0)
+
+    def test_puede_retirar_el_consentimiento_y_borrar_cookies(self):
+        self.accion = "revocar"
+        datos = self.ejecuta("si")
+        self.assertEqual(datos["guardado"], "no")
+        self.assertTrue(datos["bloqueado"], "GA debe quedar deshabilitado tras revocar")
+        self.assertNotIn("_ga", datos["cookies"], "la cookie analítica no se eliminó")
+        self.assertTrue(
+            any(
+                len(comando) > 2 and comando[:2] == ["consent", "update"]
+                and comando[2].get("analytics_storage") == "denied"
+                for comando in datos["dataLayer"]
+            ),
+            "no se envió a gtag la actualización de consentimiento denegado",
+        )
 
     def test_si_ya_acepto_carga_sin_preguntar(self):
         self.accion = ""

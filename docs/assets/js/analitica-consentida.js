@@ -17,10 +17,9 @@
  *   - «Rechazar» es un botón igual de visible y deja el sitio sin analítica.
  *   - La elección se guarda; se puede cambiar desde el pie («Cookies»).
  *
- * Lo que NO hace
- * --------------
- * No borra cookies: no puede, y quien aceptó no tiene por qué perder lo elegido.
- * Al rechazar no se carga nada, así que tampoco se crea nada.
+ * Al retirar el consentimiento se bloquean nuevos envíos de GA, se actualiza
+ * Consent Mode a «denied» y se eliminan las cookies `_ga` accesibles desde el
+ * dominio. No es posible retirar datos que ya se enviaron antes de revocarlo.
  */
 (function () {
   'use strict';
@@ -47,9 +46,35 @@
     }
   }
 
+  function gtag() {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(arguments);
+  }
+
+  function borrarCookiesAnalitica() {
+    var nombres = document.cookie
+      .split(';')
+      .map(function (cookie) { return cookie.trim().split('=')[0]; })
+      .filter(function (nombre) { return nombre === '_ga' || nombre.indexOf('_ga_') === 0; });
+    var host = window.location.hostname;
+    var partes = host.split('.');
+    var dominios = ['', host];
+    if (partes.length > 2) dominios.push('.' + partes.slice(-2).join('.'));
+
+    nombres.forEach(function (nombre) {
+      dominios.forEach(function (dominio) {
+        var atributoDominio = dominio ? '; domain=' + dominio : '';
+        document.cookie = nombre + '=; Max-Age=0; path=/; SameSite=Lax' + atributoDominio;
+      });
+    });
+  }
+
   /** Carga gtag.js una sola vez. Idempotente: dos «Aceptar» no duplican nada. */
   function cargar() {
-    if (cargado || !ID) return;
+    if (!ID) return;
+    window['ga-disable-' + ID] = false;
+    gtag('consent', cargado ? 'update' : 'default', { analytics_storage: 'granted' });
+    if (cargado) return;
     cargado = true;
 
     var s = document.createElement('script');
@@ -57,13 +82,18 @@
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ID);
     document.head.appendChild(s);
 
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {
-      window.dataLayer.push(arguments);
-    }
     gtag('js', new Date());
     // Sin publicidad ni perfilado: solo medir visitas.
     gtag('config', ID, { anonymize_ip: true });
+  }
+
+  /** Detiene la medición futura si el lector retira el consentimiento. */
+  function revocar() {
+    if (ID) {
+      window['ga-disable-' + ID] = true;
+      if (cargado) gtag('consent', 'update', { analytics_storage: 'denied' });
+    }
+    borrarCookiesAnalitica();
   }
 
   /* ── El aviso ─────────────────────────────────────────────────────────── */
@@ -77,6 +107,8 @@
       banner.setAttribute('aria-hidden', 'true');
     }
 
+    if (aceptar.hasAttribute('data-consentimiento-listeners')) return;
+    aceptar.setAttribute('data-consentimiento-listeners', 'true');
     aceptar.addEventListener('click', function () {
       guardar('si');
       cargar();
@@ -85,6 +117,7 @@
 
     rechazar.addEventListener('click', function () {
       guardar('no');
+      revocar();
       cierra();
     });
   }

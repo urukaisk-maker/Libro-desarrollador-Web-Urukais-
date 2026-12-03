@@ -43,6 +43,22 @@ class BuiltSiteSmokeTests(unittest.TestCase):
         self.assertIn("playground.js", self.playground)
         self.assertIn("playground.js", self.exercises)
 
+    def test_playground_iframes_keep_an_opaque_origin(self):
+        """El código del lector no debe compartir origen ni almacenamiento con el libro."""
+        for pagina, elementos in (
+            ("playground", self.playground_elements.elements),
+            ("ejercicios-playground", self.exercise_elements.elements),
+        ):
+            marcos = [attrs for tag, attrs in elementos if tag == "iframe"]
+            self.assertTrue(marcos, f"{pagina}: no se encontró el iframe de ejecución")
+            for atributos in marcos:
+                sandbox = set((atributos.get("sandbox") or "").split())
+                with self.subTest(pagina=pagina, sandbox=sandbox):
+                    self.assertIn("allow-scripts", sandbox)
+                    self.assertNotIn("allow-same-origin", sandbox)
+                    self.assertNotIn("allow-top-navigation", sandbox)
+                    self.assertNotIn("allow-top-navigation-by-user-activation", sandbox)
+
     def test_exercise_page_has_no_accidentally_appended_source(self):
         self.assertNotIn("open('docs/ejercicios-playground.md'", self.exercises)
         self.assertNotIn("contenido = '''", self.exercises)
@@ -60,6 +76,8 @@ class BuiltSiteSmokeTests(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn("navigator.serviceWorker.register", registration)
+        self.assertIn("new URL('../sw.js', scriptUrl)", registration)
+        self.assertNotIn("register('/sw.js')", registration)
         self.assertIn("service-worker-registration.js", self.home)
 
     def test_service_worker_uses_relative_urls(self):

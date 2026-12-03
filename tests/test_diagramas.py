@@ -4,15 +4,10 @@ Blinda la carga de Mermaid y la sintaxis de los diagramas.
 
 Dos cosas que ya fallaron y no deben repetirse:
 
-1. Material carga Mermaid con la versión mayor sin fijar
-   (`unpkg.com/mermaid@11/dist/mermaid.min.js`), así que cada publicación
-   nueva de Mermaid puede romper un diagrama sin que nadie toque el repo.
-   Ya pasó: «Syntax error in text — mermaid version 11.17.2».
-   Ahora se clavado una versión en overrides/main.html.
-
-2. `mkdocs build` no mira dentro de los diagramas. Están en el HTML como
-   `<pre class="mermaid">` y punto. Por eso este test valida la sintaxis por
-   su cuenta, con el mismo parser que usa el navegador.
+1. La versión de Mermaid del navegador debe estar clavada y protegida con
+   SRI para que una sustitución inesperada del artefacto del CDN no se ejecute.
+2. `mkdocs build` no mira dentro de los diagramas. La CI los valida con el
+   mismo parser versionado que usa el sitio (`npm run valida:diagramas`).
 """
 
 import re
@@ -46,6 +41,23 @@ class VersionClavada(unittest.TestCase):
                 version, r"^\d+\.\d+\.\d+$",
                 f"mermaid@{version} no fija las tres partes de la versión",
             )
+
+    def test_script_del_cdn_lleva_integridad_sri(self):
+        import base64
+        import hashlib
+
+        codigo = re.sub(r"\{#.*?#\}", "", self.main, flags=re.S)
+        etiqueta = re.search(r"<script[^>]*mermaid@11\.12\.0[^>]*>", codigo, re.S)
+        self.assertIsNotNone(etiqueta, "no se encuentra la etiqueta de Mermaid fijada")
+        sri = re.search(r"integrity=\"(sha384-[A-Za-z0-9+/]{64})\"", etiqueta.group(0))
+        self.assertIsNotNone(sri, "falta la integridad SRI de Mermaid")
+        self.assertIn('crossorigin="anonymous"', etiqueta.group(0))
+
+        paquete = RAIZ / "node_modules" / "mermaid" / "dist" / "mermaid.min.js"
+        if not paquete.is_file():
+            self.skipTest("npm ci no ejecutado: no se puede comparar el SRI con el paquete")
+        digest = base64.b64encode(hashlib.sha384(paquete.read_bytes()).digest()).decode("ascii")
+        self.assertEqual(sri.group(1), "sha384-" + digest, "el SRI no corresponde al paquete bloqueado")
 
     def test_va_en_la_cabeza_y_antes_del_bundle(self):
         # El guard de Material es `typeof mermaid == "undefined"`, así que el

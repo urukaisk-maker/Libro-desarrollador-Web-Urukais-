@@ -7,6 +7,9 @@ on:
     branches: [master, main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,10 +26,11 @@ jobs:
         with:
           python-version: '3.12'
           cache: 'pip'
+          cache-dependency-path: requirements.lock
 
       - name: Install dependencies
         run: |
-          pip install -r requirements.txt
+          pip install --require-hashes -r requirements.lock
 
       - name: Comprobar escapado en docs/
         run: |
@@ -48,7 +52,10 @@ jobs:
           cache: 'npm'
 
       - name: Instalar dependencias de navegador
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
+
+      - name: Validar diagramas Mermaid
+        run: npm run valida:diagramas
 
       - name: Tests de humo del sitio
         run: |

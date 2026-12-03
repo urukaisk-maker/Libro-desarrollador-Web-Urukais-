@@ -6,10 +6,12 @@
   "type": "module",
   "scripts": {
     "verifica": "node scripts/verifica-navegador.mjs",
-    "verifica:verboso": "node scripts/verifica-navegador.mjs --verboso"
+    "verifica:verboso": "node scripts/verifica-navegador.mjs --verboso",
+    "valida:diagramas": "node scripts/valida-diagramas.mjs"
   },
   "devDependencies": {
-    "jsdom": ">=26"
+    "jsdom": "31.0.1",
+    "mermaid": "11.12.0"
   },
   "engines": {
     "node": ">=22.22"

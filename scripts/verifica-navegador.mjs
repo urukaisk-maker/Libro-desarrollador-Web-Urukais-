@@ -613,6 +613,39 @@ nuevaSeccion('6. Ganchos de datos sin nadie que los escuche');
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
+   Paleta de comandos: el texto de navegación se inserta como texto, no HTML
+   ══════════════════════════════════════════════════════════════════════════ */
+nuevaSeccion('Paleta de comandos');
+
+{
+  const dom = new JSDOM('<!doctype html><body></body>', {
+    runScripts: 'outside-only',
+    url: 'https://libro.urukais.com/',
+  });
+  const { window } = dom;
+  const link = window.document.createElement('a');
+  link.className = 'md-nav__link';
+  link.href = '/capitulos/prueba/';
+  const etiquetaHostil = 'Capítulo <img src=x onerror="alert(1)">';
+  link.textContent = etiquetaHostil;
+  window.document.body.appendChild(link);
+  window.document$ = { subscribe: (callback) => callback(window.document) };
+
+  try {
+    window.eval(fs.readFileSync(path.join(RAIZ, 'docs', 'javascripts', 'command-palette.js'), 'utf8'));
+    const lista = window.document.querySelector('.command-list');
+    comprueba(
+      'La etiqueta de navegación se trata como texto',
+      Boolean(lista) && !lista.querySelector('img') && lista.textContent.includes(etiquetaHostil),
+      'el título de navegación se convirtió en markup activo'
+    );
+  } catch (error) {
+    comprueba('La paleta tolera etiquetas de navegación', false, error.message);
+  }
+  dom.window.close();
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
    Resumen
    ══════════════════════════════════════════════════════════════════════════ */
 
