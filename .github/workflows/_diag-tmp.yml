@@ -1,0 +1,45 @@
+name: Diagnóstico · Enlaces (temporal)
+
+# TEMPORAL: deja el informe de Lychee como artifact para poder leerlo por API.
+# Se borra en cuanto tengamos la lista.
+
+on:
+  push:
+    branches:
+      - arena/f1e119ef-libro-desarrollador-web-urukai
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostico:
+    name: Informe de enlaces
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          fail: false
+          output: lychee.md
+          args: >-
+            --verbose --no-progress
+            --accept 200,206,429
+            --exclude "127.0.0.1"
+            --exclude "localhost"
+            --exclude "api.example.com"
+            --exclude "silly-boba-dc057e.netlify.app"
+            --exclude "urukaisklick.substack.com"
+            --exclude "https://www.reddit.com/"
+            --exclude "https://stackoverflow.com/"
+            --exclude "https://leetcode.com/"
+            --exclude "https://www.cloudflare.com/"
+            --exclude "https://coolors.co/"
+            --exclude "https://sepolia.etherscan.io/"
+            --exclude "https://x.com/"
+            --exclude "https://www.linkedin.com/"
+            "docs/**/*.md" "README.md"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reporte
+          path: lychee.md
