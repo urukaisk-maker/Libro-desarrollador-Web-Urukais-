@@ -1,7 +1,7 @@
 # 📝 Changelog
 
 !!! quote "Historial de cambios"
-    Todas las modificaciones importantes del **Libro del Desarrollador Web** se documentan aquí. El formato sigue [Keep a Changelog](https://keepachangelog.com/es/1.0.0/) y el proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
+    Todas las modificaciones importantes del **Libro del Desarrollador Web** se documentan aquí. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/) y el proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 

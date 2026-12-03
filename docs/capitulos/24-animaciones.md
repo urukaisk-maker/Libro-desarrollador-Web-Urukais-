@@ -620,7 +620,7 @@ Permite animar elementos **según el scroll**, sin JavaScript. Hay dos tipos:
 
 - [MDN — `@keyframes`](https://developer.mozilla.org/es/docs/Web/CSS/@keyframes)
 - [MDN — `animation`](https://developer.mozilla.org/es/docs/Web/CSS/animation)
-- [MDN — `prefers-reduced-motion`](https://developer.mozilla.org/es/docs/Web/CSS/@media/prefers-reduced-motion)
+- [MDN — `prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)
 - [Chrome Developers — View Transitions API](https://developer.chrome.com/docs/web-platform/view-transitions)
 - [Chrome Developers — Scroll-driven animations](https://developer.chrome.com/docs/css-ui/scroll-driven-animations)
 - [web.dev — Animations performantes](https://web.dev/animations-guide/)
