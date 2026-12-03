@@ -413,7 +413,7 @@ Crea tantas columnas como quepan (mínimo 250px). **Cero media queries**.
 ## 📚 Recursos
 
 - [MDN — Diseño responsive](https://developer.mozilla.org/es/docs/Learn/CSS/CSS_layout/Responsive_Design)
-- [MDN — `clamp()`](https://developer.mozilla.org/es/docs/Web/CSS/clamp)
+- [MDN — `clamp()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp)
 - [MDN — Container queries](https://developer.mozilla.org/es/docs/Web/CSS/CSS_containment/Container_queries)
 - [web.dev — Learn Responsive Design](https://web.dev/learn/design/)
 - [Can I use — Container queries](https://caniuse.com/css-container-queries)

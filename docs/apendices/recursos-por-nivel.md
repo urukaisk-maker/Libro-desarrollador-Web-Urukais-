@@ -291,6 +291,6 @@ graph LR
 - [MDN Web Docs](https://developer.mozilla.org/es/) — documentación completa sobre HTML, CSS y JavaScript.
 - [FreeCodeCamp](https://www.freecodecamp.org/learn) — cursos gratuitos con proyectos prácticos.
 - [The Odin Project](https://www.theodinproject.com/) — ruta completa de desarrollo web full-stack.
-- [GitHub Learning Lab](https://lab.github.com/) — tutoriales interactivos para Git y GitHub.
+- [GitHub Learning Lab](https://github.com/skills) — tutoriales interactivos para Git y GitHub.
 - [Stack Overflow en Español](https://es.stackoverflow.com/) — comunidad para resolver dudas técnicas.
 

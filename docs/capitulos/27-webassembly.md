@@ -45,7 +45,7 @@ WebAssembly → velocidad casi nativa para cálculo intensivo
 
 ```bash
 # Instalar wasm-pack
-curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+curl https://rustwasm.github.io/docs/wasm-pack/installer/init.sh -sSf | sh
 
 # Crear proyecto
 cargo new --lib mi-wasm
@@ -246,7 +246,7 @@ Rust es el lenguaje más popular para escribir WebAssembly. Su sistema de tipos 
 
 ~~~bash
 # Instalar wasm-pack
-curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+curl https://rustwasm.github.io/docs/wasm-pack/installer/init.sh -sSf | sh
 
 # Crear proyecto
 cargo new --lib mi-wasm
@@ -555,8 +555,8 @@ Estos fallos son los que más suelen aparecer al inicio y suelen ser fáciles de
 ## 📚 Recursos
 
 - [MDN — WebAssembly](https://developer.mozilla.org/es/docs/WebAssembly)
-- [Rust — wasm-pack](https://rustwasm.github.io/wasm-pack/)
-- [Rust — wasm-bindgen](https://rustwasm.github.io/wasm-bindgen/)
+- [Rust — wasm-pack](https://rustwasm.github.io/docs/wasm-pack/)
+- [Rust — wasm-bindgen](https://rustwasm.github.io/docs/wasm-bindgen/)
 - [WASI — Docs](https://wasi.dev/)
 - [Wasmtime — Runtime](https://wasmtime.dev/)
 - [web.dev — WebAssembly](https://web.dev/explore/webassembly)

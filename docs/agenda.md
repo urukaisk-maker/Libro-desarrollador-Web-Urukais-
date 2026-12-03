@@ -392,6 +392,7 @@ Si quieres organizar un evento conmigo o proponer uno:
 
 
 <div markdown="0">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.css">
+<!-- El paquete de FullCalendar inyecta su CSS desde index.global.min.js: no
+     existe ningún index.global.min.css, y ese <link> devolvía 404 en cada carga. -->
 <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js"></script>
 </div>
