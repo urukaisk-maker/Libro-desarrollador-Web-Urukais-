@@ -502,7 +502,7 @@ cubo.addEventListener('select', () => {
 - [MDN — WebXR](https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API)
 - [Three.js — Docs](https://threejs.org/docs/)
 - [Three.js — WebXR examples](https://threejs.org/examples/?q=webxr)
-- [web.dev — WebXR](https://web.dev/explore/webxr)
+- [MDN — Fundamentos de WebXR](https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API/Fundamentals)
 - [Immersive Web — Spec](https://immersive-web.github.io/)
 - [AR.js — Docs](https://ar-js-org.github.io/AR.js-Docs/)
 

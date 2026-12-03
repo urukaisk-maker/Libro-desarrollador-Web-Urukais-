@@ -1,8 +1,8 @@
 name: Diagnóstico · Enlaces (temporal)
 
-# TEMPORAL: deja la lista de fallos en informe-enlaces.md dentro de la rama.
-# Lo único que se puede leer desde el agente es el contenido del repo.
-# Se borra en cuanto tengamos la lista.
+# TEMPORAL: el resumen del job y los logs exigen iniciar sesión, así que
+# convertimos la lista de fallos en anotaciones (::error::), que sí se leen
+# por API. Se borra en cuanto tengamos la lista.
 
 on:
   push:
@@ -10,7 +10,7 @@ on:
       - arena/f1e119ef-libro-desarrollador-web-urukai
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   diagnostico:
@@ -39,11 +39,13 @@ jobs:
             --exclude "https://sepolia.etherscan.io/"
             --exclude "https://x.com/"
             --exclude "https://www.linkedin.com/"
+            --exclude "^file://"
             "docs/**/*.md" "README.md"
-      - name: Publicar el informe en la rama
+      - name: Publicar la lista como anotaciones
+        if: always()
         run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add informe-enlaces.md
-          git commit -m "ci: informe temporal de enlaces [skip ci]" || exit 0
-          git push
+          echo "== RESUMEN =="
+          sed -n '1,12p' informe-enlaces.md
+          grep -E '^\* \[' informe-enlaces.md | while IFS= read -r linea; do
+            echo "::error::${linea}"
+          done

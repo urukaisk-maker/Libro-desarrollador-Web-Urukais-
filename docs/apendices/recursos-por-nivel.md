@@ -39,7 +39,7 @@ Has terminado los capítulos 01–06. Ya sabes HTML, CSS, JavaScript básico, di
 
 - [MiduDev](https://www.youtube.com/@midudev) — JavaScript, React y noticias del sector.
 - [Fazt](https://www.youtube.com/@FaztTech) — Full-stack, tutoriales paso a paso.
-- [HolaMundo](https://www.youtube.com/@holamundo) — Programación general.
+- [HolaMundo](https://www.youtube.com/@HolaMundoDev) — Programación general.
 
 ### 📖 Documentación
 

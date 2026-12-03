@@ -29,6 +29,10 @@ jobs:
           #    vivió meses en la página de apoyo sin que nadie se enterara.
           #  - Se excluyen solo los hosts que comprobamos que no responden a
           #    peticiones automatizadas (bot protection), no los que fallan.
+          #  - Los enlaces relativos entre páginas (`../retos/`, `retos/reto-1`)
+          #    Lychee los resuelve contra el sistema de ficheros y siempre dan
+          #    "File not found", porque en el sitio son rutas del MkDocs, no
+          #    ficheros del repo. Esos los valida `mkdocs build --strict`.
           #  - Cada exclusión de abajo se abrió en el navegador y responde 200
           #    a una persona; el 403/999 es solo el muro antibot. Si algún día
           #    alguno dejara de existir de verdad, la exclusión lo escondería:
@@ -49,5 +53,6 @@ jobs:
             --exclude "https://sepolia.etherscan.io/"
             --exclude "https://x.com/"
             --exclude "https://www.linkedin.com/"
+            --exclude "^file://"
             "docs/**/*.md" "README.md"
           fail: true
