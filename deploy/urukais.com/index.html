@@ -937,7 +937,8 @@
     aspect-ratio: 4 / 4.8;
     border-radius: 48% 48% 4px 4px;
     object-fit: cover;
-    object-position: center 32%;
+    /* El rostro queda a la izquierda del lienzo transparente: desplazamos el recorte para centrarlo. */
+    object-position: 10% 32%;
     filter: saturate(.82);
   }
 
