@@ -13,6 +13,7 @@ dispositivos mientras `curl` devolvía 200 y el HTML completo.
 
 from __future__ import annotations
 
+import base64
 import re
 import unittest
 from html.parser import HTMLParser
@@ -66,6 +67,23 @@ class PortadaUrukaisTest(unittest.TestCase):
         self.assertLess(self.html.index('id="el-libro"'), self.html.index('id="proyectos"'))
         self.assertIn('id="titulo-portada"', self.html)
         self.assertIn("La web se", self.html)
+
+    def test_retrato_usa_la_version_de_mas_resolucion(self):
+        """El retrato de la portada debe conservar detalle en el tamaño editorial."""
+        retrato = re.search(
+            r'<img class="hero__foto" src="data:image/webp;base64,([^" ]+)" '
+            r'alt="[^"]+" width="(\d+)" height="(\d+)"',
+            self.html,
+        )
+        self.assertIsNotNone(retrato, "falta el retrato WebP incrustado en la portada")
+        contenido = base64.b64decode(retrato.group(1))
+        self.assertEqual(contenido[:4], b"RIFF")
+        self.assertEqual(contenido[8:16], b"WEBPVP8X")
+        ancho = int.from_bytes(contenido[24:27], "little") + 1
+        alto = int.from_bytes(contenido[27:30], "little") + 1
+        self.assertEqual((ancho, alto), (403, 363))
+        self.assertGreaterEqual(int(retrato.group(2)), 400)
+        self.assertGreaterEqual(int(retrato.group(3)), 350)
 
     def test_cada_proyecto_enlaza_su_demo_y_su_codigo(self):
         """La tarjeta del centro de mando existía con una URL de despliegue vieja.
