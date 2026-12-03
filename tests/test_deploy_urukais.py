@@ -85,6 +85,18 @@ class PortadaUrukaisTest(unittest.TestCase):
         self.assertGreaterEqual(int(retrato.group(2)), 400)
         self.assertGreaterEqual(int(retrato.group(3)), 350)
 
+    def test_retrato_deja_aire_sobre_la_cabeza(self):
+        """El marco reserva margen arriba para no cortar el pelo al retrato."""
+        marco = re.search(r"\.hero__foto-contenedor\s*\{([^}]+)\}", self.html, re.S)
+        self.assertIsNotNone(marco, "falta el marco del retrato")
+        padding = re.search(
+            r"padding:\s*([\d.]+)rem\s+([\d.]+)rem\s+([\d.]+)rem",
+            marco.group(1),
+        )
+        self.assertIsNotNone(padding, "el marco debe declarar padding superior, lateral e inferior")
+        superior, _, inferior = map(float, padding.groups())
+        self.assertGreater(superior, inferior, "el retrato necesita más aire por encima de la cabeza")
+
     def test_cada_proyecto_enlaza_su_demo_y_su_codigo(self):
         """La tarjeta del centro de mando existía con una URL de despliegue vieja.
 
