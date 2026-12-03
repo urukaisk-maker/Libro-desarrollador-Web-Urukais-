@@ -1,6 +1,7 @@
 name: Diagnóstico · Enlaces (temporal)
 
-# TEMPORAL: deja el informe de Lychee como artifact para poder leerlo por API.
+# TEMPORAL: deja la lista de fallos en informe-enlaces.md dentro de la rama.
+# Lo único que se puede leer desde el agente es el contenido del repo.
 # Se borra en cuanto tengamos la lista.
 
 on:
@@ -9,7 +10,7 @@ on:
       - arena/f1e119ef-libro-desarrollador-web-urukai
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   diagnostico:
@@ -21,7 +22,7 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           fail: false
-          output: lychee.md
+          output: informe-enlaces.md
           args: >-
             --verbose --no-progress
             --accept 200,206,429
@@ -39,7 +40,10 @@ jobs:
             --exclude "https://x.com/"
             --exclude "https://www.linkedin.com/"
             "docs/**/*.md" "README.md"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: reporte
-          path: lychee.md
+      - name: Publicar el informe en la rama
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add informe-enlaces.md
+          git commit -m "ci: informe temporal de enlaces [skip ci]" || exit 0
+          git push
