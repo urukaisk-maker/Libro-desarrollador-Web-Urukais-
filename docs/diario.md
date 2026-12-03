@@ -8,6 +8,20 @@ description: "Diario de desarrollo del Libro del Desarrollador Web: decisiones t
 
 ---
 
+## 📘 30 de Noviembre, 2026 — Aprender desarrollo web desde cero, en español {#aprender-desarrollo-web-desde-cero}
+
+![Cartel del Libro del Desarrollador Web de Urukais: gratis, en español y con código que se ejecuta](assets/portada-libro-urukais-2026-11-30.png){ width="540" height="675" loading="lazy" }
+
+*Una invitación a aprender desarrollo web desde cero, en español y a tu ritmo.*
+
+Aprender desarrollo web no debería depender de tener experiencia previa ni de pagar un curso. El **Libro del Desarrollador Web** propone un recorrido en español que empieza por HTML, CSS y JavaScript y avanza paso a paso hacia temas más actuales.
+
+La idea es combinar explicaciones claras con ejemplos que puedas probar, para que la teoría no se quede en la página. Puedes leerlo a tu ritmo, desde el ordenador o el móvil, sin crear una cuenta.
+
+El material es gratuito y abierto. Puedes empezar en la [portada del libro](https://libro.urukais.com/), seguir la [ruta de aprendizaje de 30 días](rutas.md#ruta-de-30-dias) o consultar el [índice de capítulos](introduccion.md).
+
+---
+
 ## 🧪 29 de Noviembre, 2026 — El día que el libro aprendió a auditarse solo
 
 Hoy no he escrito un capítulo. Hoy he arreglado cosas que estaban publicadas y nadie veía: ni yo, ni los lectores, ni el build.
