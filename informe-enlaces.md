@@ -2,14 +2,14 @@
 
 | Status         | Count |
 |----------------|-------|
-| 🔍 Total       | 1217  |
-| 🔗 Unique      | 607   |
-| ✅ Successful  | 1104  |
+| 🔍 Total       | 1216  |
+| 🔗 Unique      | 606   |
+| ✅ Successful  | 1112  |
 | ⏳ Timeouts    | 0     |
-| 🔀 Redirected  | 117   |
+| 🔀 Redirected  | 119   |
 | 👻 Excluded    | 73    |
 | ❓ Unknown     | 0     |
-| 🚫 Errors      | 40    |
+| 🚫 Errors      | 31    |
 | ⛔ Unsupported | 0     |
 
 ## Errors per input
@@ -20,7 +20,6 @@
 * [ERROR] <file:///home/runner/work/Libro-desarrollador-Web-Urukais-/Libro-desarrollador-Web-Urukais-/retos> (at 229:10) | File not found. Check if file exists and path is correct
 * [ERROR] <file:///home/runner/work/Libro-desarrollador-Web-Urukais-/Libro-desarrollador-Web-Urukais-/retos> (at 34:10) | File not found. Check if file exists and path is correct
 * [ERROR] <file:///home/runner/work/Libro-desarrollador-Web-Urukais-/Libro-desarrollador-Web-Urukais-/retos> (at 389:1) | File not found. Check if file exists and path is correct
-* [404] <https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.css> (at 395:30) | Rejected status code: 404 Not Found
 
 ### Errors in docs/agradecimientos.md
 
@@ -32,17 +31,11 @@
 
 ### Errors in docs/apendices/recursos-por-nivel.md
 
-* [ERROR] <https://lab.github.com/> (at 294:3) | Connection failed. Check network connectivity and firewall settings
 * [404] <https://www.youtube.com/@HolaMundo> (at 42:3) | Rejected status code: 404 Not Found
 
 ### Errors in docs/autor.md
 
-* [999] <https://www.linkedin.com/in/urukais/> (at 187:18) | Rejected status code: 999 Unknown status code
 * [403] <https://x.com/urukaisk> (at 186:21) | Rejected status code: 403 Forbidden
-
-### Errors in docs/capitulos/05-responsive.md
-
-* [404] <https://developer.mozilla.org/es/docs/Web/CSS/clamp> (at 416:3) | Rejected status code: 404 Not Found
 
 ### Errors in docs/capitulos/09-despliegue.md
 
@@ -51,15 +44,6 @@
 ### Errors in docs/capitulos/14-accesibilidad.md
 
 * [403] <https://coolors.co/contrast-checker> (at 108:3) | Rejected status code: 403 Forbidden
-
-### Errors in docs/capitulos/24-animaciones.md
-
-* [404] <https://developer.mozilla.org/es/docs/Web/CSS/@media/prefers-reduced-motion> (at 623:3) | Rejected status code: 404 Not Found
-
-### Errors in docs/capitulos/27-webassembly.md
-
-* [404] <https://rustwasm.github.io/wasm-bindgen/> (at 559:3) | Rejected status code: 404 Not Found
-* [404] <https://rustwasm.github.io/wasm-pack/> (at 558:3) | Rejected status code: 404 Not Found
 
 ### Errors in docs/capitulos/29-webxr.md
 
@@ -74,14 +58,9 @@
 
 * [403] <https://www.cloudflare.com/learning/serverless/glossary/what-is-edge-computing/> (at 324:3) | Rejected status code: 403 Forbidden
 
-### Errors in docs/changelog.md
-
-* [404] <https://keepachangelog.com/es/1.0.0/> (at 4:115) | Rejected status code: 404 Not Found
-
 ### Errors in docs/contacto.md
 
 * [ERROR] <file:///home/runner/work/Libro-desarrollador-Web-Urukais-/Libro-desarrollador-Web-Urukais-/licencia#privacidad> (at 68:59) | File not found. Check if file exists and path is correct
-* [999] <https://www.linkedin.com/in/urukais/> (at 273:43) | Error (cached)
 * [403] <https://x.com/urukaisk> (at 272:66) | Error (cached)
 
 ### Errors in docs/contribuir.md
@@ -121,7 +100,7 @@
 
 ### Redirects in docs/agenda.md
 
-* https://calendar.google.com/calendar/render?action=TEMPLATE --[302]--> https://accounts.google.com/ServiceLogin?service=cl&passive=1209600&osid=1&continue=https://calendar.google.com/calendar/render?action%3DTEMPLATE&followup=https://calendar.google.com/calendar/render?action%3DTEMPLATE&emr=1 --[302]--> https://accounts.google.com/v3/signin/identifier?continue=https://calendar.google.com/calendar/render?action%3DTEMPLATE&emr=1&followup=https://calendar.google.com/calendar/render?action%3DTEMPLATE&osid=1&passive=1209600&service=cl&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S-366826045:1796321116959218
+* https://calendar.google.com/calendar/render?action=TEMPLATE --[302]--> https://accounts.google.com/ServiceLogin?service=cl&passive=1209600&osid=1&continue=https://calendar.google.com/calendar/render?action%3DTEMPLATE&followup=https://calendar.google.com/calendar/render?action%3DTEMPLATE&emr=1 --[302]--> https://accounts.google.com/v3/signin/identifier?continue=https://calendar.google.com/calendar/render?action%3DTEMPLATE&emr=1&followup=https://calendar.google.com/calendar/render?action%3DTEMPLATE&osid=1&passive=1209600&service=cl&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S1949043466:1796321500932378
 * https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new --[302]--> https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Furukaisk-maker%2FLibro-desarrollador-Web-Urukais-%2Fissues%2Fnew
 * https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new?title=Pregunta%20para%20un%20directo --[302]--> https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Furukaisk-maker%2FLibro-desarrollador-Web-Urukais-%2Fissues%2Fnew%3Ftitle%3DPregunta%2520para%2520un%2520directo
 * https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new?title=Quiero%20apuntarme%20a%20un%20evento --[302]--> https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Furukaisk-maker%2FLibro-desarrollador-Web-Urukais-%2Fissues%2Fnew%3Ftitle%3DQuiero%2520apuntarme%2520a%2520un%2520evento
@@ -145,10 +124,6 @@
 * https://wa.me/?text=El%20Libro%20del%20Desarrollador%20Web%20es%20gratis%2C%20open%20source%20y%20en%20espa%C3%B1ol%3A%20https%3A%2F%2Flibro.urukais.com --[302]--> https://api.whatsapp.com/send/?text=El+Libro+del+Desarrollador+Web+es+gratis%2C+open+source+y+en+espa%C3%B1ol%3A+https%3A%2F%2Flibro.urukais.com&type=custom_url&app_absent=0
 * https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flibro.urukais.com --[302]--> https://www.linkedin.com/uas/login?session_redirect=https%3A%2F%2Fwww.linkedin.com%2FshareArticle%2F%3Furl%3Dhttps%253A%252F%252Flibro.urukais.com
 
-### Redirects in docs/autor.md
-
-* https://www.linkedin.com/in/urukais/ --[301]--> https://www.linkedin.com/in/urukais
-
 ### Redirects in docs/capitulos/01-introduccion.md
 
 * https://developer.mozilla.org/es/docs/Learn --[301]--> https://developer.mozilla.org/es/docs/Learn_web_development
@@ -158,7 +133,7 @@
 ### Redirects in docs/capitulos/02-html-basico.md
 
 * https://developer.mozilla.org/es/docs/Web/HTML/Element --[301]--> https://developer.mozilla.org/es/docs/Web/HTML/Reference/Elements
-* https://picsum.photos/400/200 --[302]--> https://fastly.picsum.photos/id/242/400/200.jpg?hmac=2vx5pHOn9oOCdWhSI8jStIgjoQsyPYqSONIZKMZrbPA
+* https://picsum.photos/400/200 --[302]--> https://fastly.picsum.photos/id/1026/400/200.jpg?hmac=HAuXegf1JXD21IFkjxjPD7vdzD55W4HqEx_hgv7b1L4
 * https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flibro.urukais.com%2Fcapitulos%2F02-html-basico%2F --[302]--> https://www.linkedin.com/uas/login?session_redirect=https%3A%2F%2Fwww.linkedin.com%2FshareArticle%2F%3Furl%3Dhttps%253A%252F%252Flibro.urukais.com%252Fcapitulos%252F02-html-basico%252F
 
 ### Redirects in docs/capitulos/03-css-basico.md
@@ -353,6 +328,10 @@
 * https://wa.me/?text=He%20completado%20el%20Libro%20del%20Desarrollador%20Web%20%F0%9F%8E%93%20https%3A%2F%2Flibro.urukais.com%2Fcertificado%2F --[302]--> https://api.whatsapp.com/send/?text=He+completado+el+Libro+del+Desarrollador+Web+%EF%BF%BD+https%3A%2F%2Flibro.urukais.com%2Fcertificado%2F&type=custom_url&app_absent=0
 * https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flibro.urukais.com%2Fcertificado%2F --[302]--> https://www.linkedin.com/uas/login?session_redirect=https%3A%2F%2Fwww.linkedin.com%2FshareArticle%2F%3Furl%3Dhttps%253A%252F%252Flibro.urukais.com%252Fcertificado%252F
 
+### Redirects in docs/contacto.md
+
+* https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new --[302]--> https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Furukaisk-maker%2FLibro-desarrollador-Web-Urukais-%2Fissues%2Fnew
+
 ### Redirects in docs/prensa.md
 
 * https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flibro.urukais.com%2Fprensa%2F --[302]--> https://www.linkedin.com/uas/login?session_redirect=https%3A%2F%2Fwww.linkedin.com%2FshareArticle%2F%3Furl%3Dhttps%253A%252F%252Flibro.urukais.com%252Fprensa%252F
@@ -365,4 +344,8 @@
 * https://pages.cloudflare.com/ --[301]--> https://www.cloudflare.com/products/pages/
 * https://www.mozilla.org/firefox/developer/ --[301]--> https://www.firefox.com/channel/desktop/developer/?redirect_source=mozilla-org --[302]--> https://www.firefox.com/en-US/channel/desktop/developer/?redirect_source=mozilla-org
 
-[Full Github Actions output](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/actions/runs/47169755985?check_suite_focus=true)
+### Redirects in README.md
+
+* https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new/choose --[302]--> https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Furukaisk-maker%2FLibro-desarrollador-Web-Urukais-%2Fissues%2Fnew%2Fchoose
+
+[Full Github Actions output](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/actions/runs/47170966350?check_suite_focus=true)
