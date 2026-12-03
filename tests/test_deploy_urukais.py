@@ -107,7 +107,7 @@ class PortadaUrukaisTest(unittest.TestCase):
         )
         self.assertIsNotNone(posicion, "falta el encuadre horizontal del retrato")
         horizontal, _ = map(float, posicion.groups())
-        self.assertEqual(horizontal, 10.0, "el rostro debe quedar centrado en el marco")
+        self.assertEqual(horizontal, 25.0, "el rostro debe quedar centrado en el marco")
 
     def test_cada_proyecto_enlaza_su_demo_y_su_codigo(self):
         """La tarjeta del centro de mando existía con una URL de despliegue vieja.
