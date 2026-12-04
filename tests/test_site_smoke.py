@@ -274,6 +274,44 @@ class BuiltSiteSmokeTests(unittest.TestCase):
         self.assertIn("Página no encontrada", page)
         self.assertIn("Volver al inicio", page)
 
+    def test_la_portada_tiene_una_sola_portada(self):
+        """docs/index.md llevaba el README pegado: dos H1 y una sección repetida.
+
+        El visitante veía «¿Por qué este libro?» dos veces seguidas, y quien
+        navega con lector de pantalla oía dos encabezados de nivel 1 en la
+        misma página. Además partía el orden de encabezados (H1 → H2 → H1).
+        """
+        home = (SITE / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(len(re.findall(r"<h1[ >]", home)), 1, "la portada tiene más de un H1")
+        self.assertEqual(
+            len(re.findall(r"id=por-que-este-libro[ >]", home)),
+            1,
+            "«¿Por qué este libro?» aparece dos veces",
+        )
+        self.assertNotIn("por-que-este-libro_1", home, "secci\u00f3n duplicada en la portada")
+
+    def test_la_agenda_no_repite_la_pagina_entera(self):
+        """docs/agenda.md contenía el documento dos veces, con el mismo id.
+
+        Dos `#agenda-calendario` en la misma página: el navegador solo
+        inicializa el primero, así que el segundo quedaba como un hueco vacío.
+        """
+        fuente = (ROOT / "docs" / "agenda.md").read_text(encoding="utf-8")
+        self.assertEqual(fuente.count('id="agenda-calendario"'), 1)
+        self.assertEqual(fuente.count("# 📅 Agenda de Eventos"), 1)
+
+        pagina = (SITE / "agenda" / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(pagina.count("id=agenda-calendario"), 1)
+        self.assertIn("fullcalendar", pagina, "el calendario se quedó sin su script")
+
+    def test_el_aviso_de_privacidad_no_choca_con_la_casilla(self):
+        """El H2 «Privacidad» y la casilla del formulario compartían id."""
+        fuente = (ROOT / "docs" / "contacto.md").read_text(encoding="utf-8")
+        self.assertIn("{#aviso-privacidad}", fuente)
+        pagina = (SITE / "contacto" / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(len(re.findall(r"id=privacidad[ >]", pagina)), 1)
+        self.assertIn("id=aviso-privacidad", pagina)
+
 
 if __name__ == "__main__":
     unittest.main()

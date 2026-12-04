@@ -57,7 +57,7 @@ hide:
 
 <div class="grid cards tilt-cards" markdown>
 
--   ![Nivel 1](img/1.webp){ width="1280" height="720" }
+-   ![Nivel 1](img/1.webp){ width="1280" height="720" loading="lazy" }
 
     **Nivel 1: Principiante**
 
@@ -65,7 +65,7 @@ hide:
 
     [:octicons-arrow-right-24: Empezar el viaje](capitulos/01-introduccion.md)
 
--   ![Nivel 2](img/2.webp){ width="320" height="180" }
+-   ![Nivel 2](img/2.webp){ width="320" height="180" loading="lazy" }
 
     **Nivel 2: Intermedio**
 
@@ -73,7 +73,7 @@ hide:
 
     [:octicons-arrow-right-24: Subir de nivel](capitulos/07-git.md)
 
--   ![Nivel 3](img/3.webp){ width="480" height="270" }
+-   ![Nivel 3](img/3.webp){ width="480" height="270" loading="lazy" }
 
     **Nivel 3: Avanzado**
 
@@ -149,17 +149,13 @@ hide:
 
 ## 💡 ¿Por qué este libro?
 
-# 📘 Libro del Desarrollador Web — Urukais
-
 > *"Aprender a programar es como aprender a tocar un instrumento: hace falta practicar, equivocarse y volver a intentarlo."*
 
 El manual abierto para aprender desarrollo web en español, desde los fundamentos hasta las arquitecturas actuales. Combina teoría estructurada con práctica interactiva, ejercicios resueltos, retos semanales, laboratorios en el navegador y seguimiento de progreso con certificado en PDF.
 
 [🌐 Ver el libro](https://libro.urukais.com/) · [📖 Repositorio](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-) · [💬 Debates](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/discussions) · [🐛 Reportar error](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues)
 
----
-
-## 💡 ¿Por qué este libro?
+### ✨ Lo que encontrarás
 
 <div class="grid cards" markdown>
 

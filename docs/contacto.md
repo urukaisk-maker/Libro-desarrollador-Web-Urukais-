@@ -348,7 +348,7 @@ Soy de España 🇪🇸, pero colaboro con gente de todo el mundo. Tenlo en cuen
 
 ---
 
-## 🔐 Privacidad
+## 🔐 Privacidad {#aviso-privacidad}
 
 Tus datos **solo se usan para responderte**. No se venden, ni se comparten con terceros, ni se usan para spam. Si quieres que elimine tu mensaje después de responderte, solo tienes que pedírmelo.
 
