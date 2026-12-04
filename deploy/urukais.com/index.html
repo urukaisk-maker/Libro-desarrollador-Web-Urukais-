@@ -19,6 +19,12 @@
   <link rel="preload" as="image" href="assets/retrato.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Inter, subconjunto latino: es el único fichero de fuente que la página
+     descarga. Sin esto la cadena es HTML → CSS de Google → woff2, dos
+     round-trips; con el preload, el woff2 sale a la vez que el CSS.
+     Si Google sube la versión (v20 → v21) el preload se queda sin destino y
+     no pasa nada: el CSS sigue pidiendo el fichero correcto. -->
+<link rel="preload" href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2" as="font" type="font/woff2" crossorigin>
 <!-- CSS de tipografía sin bloquear la renderización: preload + onload.
      Lighthouse lo mide como petición bloqueante si va como stylesheet
      directo, y la tipografía no es crítica para pintar la página. -->
