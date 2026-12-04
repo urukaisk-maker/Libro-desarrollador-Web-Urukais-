@@ -359,6 +359,28 @@ class PortadaUrukaisTest(unittest.TestCase):
                     break
             self.assertTrue(cumple, f"{selector} sin zona táctil mínima de 24 px")
 
+    def test_la_fuente_llega_en_un_solo_archivo_variable(self):
+        """Seis pesos estáticos de Inter pesaban 238 KiB; el eje variable, uno."""
+        self.assertIn("family=Inter:wght@400..900", self.html)
+        self.assertNotIn("wght@400;500;600;700;800;900", self.html)
+        self.assertEqual(
+            len(re.findall(r"fonts\.googleapis\.com/css2\?family=Inter", self.html)),
+            2,
+            "debería haber una carga y su versión <noscript>, nada más",
+        )
+
+    def test_la_fuente_de_respaldo_casa_con_las_metricas_de_inter(self):
+        """Con font-display: swap, un respaldo con las mismas métricas evita el CLS."""
+        respaldo = re.search(r"@font-face\s*\{([^}]*Inter fallback[^}]*)\}", self.html, re.S)
+        self.assertIsNotNone(respaldo, "falta el @font-face de «Inter fallback»")
+        cuerpo = respaldo.group(1)
+        for metrica in ("ascent-override", "descent-override", "line-gap-override", "size-adjust"):
+            self.assertIn(metrica, cuerpo, f"al respaldo le falta {metrica}")
+        self.assertIn('"Inter fallback"', self.html.split("</style>")[0].split("@font-face")[0] + self.html)
+        self.assertRegex(
+            self.html, r"font-family:\s*Inter,\s*\"Inter fallback\"", "la pila no usa el respaldo"
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
