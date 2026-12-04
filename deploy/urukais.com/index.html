@@ -153,6 +153,10 @@
 
   .nav { display: flex; gap: 1.75rem; }
   .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding-block: .3rem;
     color: var(--tinta-suave);
     text-decoration: none;
     font-weight: 600;
@@ -667,6 +671,10 @@
   }
 
   .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding-block: .3rem;
     color: var(--tinta-suave);
     font-size: .78rem;
     font-weight: 700;
@@ -1284,7 +1292,7 @@
 
   .preview__dots { display: flex; gap: .22rem; margin-right: .35rem; }
   .preview__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .35; }
-  .preview__brand { margin-left: auto; opacity: .65; }
+  .preview__brand { margin-left: auto; opacity: .8; }
 
   .preview__pane {
     position: relative;
@@ -1306,7 +1314,7 @@
     font-size: .52rem;
     font-weight: 700;
     letter-spacing: .12em;
-    opacity: .58;
+    opacity: .8;
     text-transform: uppercase;
   }
 
@@ -1322,7 +1330,7 @@
   .preview__bullet { width: 7px; height: 7px; border-radius: 50%; background: #6b58c9; }
   .preview__row:nth-child(2) .preview__bullet { background: #9eaf59; }
   .preview__row:nth-child(3) .preview__bullet { background: #d9965e; }
-  .preview__tag { margin-left: auto; opacity: .54; font-size: .5rem; }
+  .preview__tag { margin-left: auto; opacity: .8; font-size: .5rem; }
 
   .preview--colmena::after {
     content: "117";
@@ -1356,7 +1364,7 @@
     font-weight: 700;
   }
 
-  .preview__honey span { display: block; margin-top: .35rem; font-size: .45rem; font-weight: 500; opacity: .6; }
+  .preview__honey span { display: block; margin-top: .35rem; font-size: .45rem; font-weight: 500; opacity: .8; }
 
   .preview__track {
     position: relative;
@@ -1547,6 +1555,7 @@
   }
 
   .sobre__dato dd { margin: 0; color: var(--tinta); font-size: .82rem; font-weight: 600; }
+  .sobre__dato dd + dd { margin-top: .3rem; font-weight: 500; }
   .sobre__detalle {
     max-width: 60ch;
     margin: 1.85rem 0 0;
@@ -1649,7 +1658,16 @@
   .pie__marca { display: flex; align-items: center; gap: .65rem; margin: 0; }
   .pie__monograma { color: var(--acento-verde); font-family: Georgia, serif; font-size: 1.2rem; font-weight: 700; }
   .pie__enlaces { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem 1rem; }
-  .pie__enlaces a { color: rgba(245, 243, 237, .72); font-size: .7rem; font-weight: 600; text-decoration: none; }
+  .pie__enlaces a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding-inline: .1rem;
+    color: rgba(245, 243, 237, .78);
+    font-size: .7rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
   .pie__enlaces a:hover { color: var(--acento-verde); text-decoration: none; }
 
   @media (max-width: 900px) {
@@ -2099,9 +2117,17 @@
         </p>
         <blockquote class="sobre__cita">Sin humo. Con ejemplos que funcionan y el código a la vista.</blockquote>
         <dl class="sobre__datos">
-          <div class="sobre__dato"><dt>Base</dt><dd>Reus, Tarragona</dd></div>
-          <div class="sobre__dato"><dt>Enfoque</dt><dd>Front-end, accesibilidad y sitios rápidos</dd></div>
-          <div class="sobre__dato"><dt>Herramientas</dt><dd>HTML, CSS, JavaScript, Python y Git</dd></div>
+          <div class="sobre__dato"><dt>Base</dt><dd>Reus, Tarragona (Catalunya)</dd></div>
+          <div class="sobre__dato">
+            <dt>Enfoque</dt>
+            <dd>Front-end, accesibilidad y sitios rápidos</dd>
+            <dd>Back-end, APIs y despliegues que no se rompen de madrugada</dd>
+          </div>
+          <div class="sobre__dato">
+            <dt>Herramientas</dt>
+            <dd>HTML, CSS, JavaScript, Python y Git</dd>
+            <dd>Node.js, Express, SQLite, PostgreSQL, Docker y Linux</dd>
+          </div>
           <div class="sobre__dato"><dt>Idiomas</dt><dd>Español y catalán</dd></div>
         </dl>
         <p class="sobre__detalle">Fuera del editor: heavy metal, paseos con Pardo y proyectos que probablemente no necesito.</p>
@@ -2145,7 +2171,6 @@
       <a href="https://github.com/urukaisk-maker" target="_blank" rel="noopener">GitHub</a>
       <a href="https://urukaisklick.substack.com/">Newsletter</a>
       <a href="https://www.youtube.com/channel/UCt8Wwz9KOwsq5VN-q2MnSWg" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://www.tiktok.com/@urukaisklick" target="_blank" rel="noopener">TikTok</a>
       <a href="mailto:urukaisk@gmail.com">Email</a>
     </nav>
   </div>

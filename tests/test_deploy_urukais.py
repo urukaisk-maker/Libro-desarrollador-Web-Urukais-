@@ -316,6 +316,30 @@ class PortadaUrukaisTest(unittest.TestCase):
             self.html.index('class="sobre__texto"'),
         )
 
+    def test_el_texto_diminuto_de_los_mockups_se_lee(self):
+        """Lighthouse dio 91 en accesibilidad por contraste en los mockups.
+
+        Los textos de las miniaturas (0,45-0,53 rem) iban con `opacity`
+        entre .54 y .65 sobre fondos claros: eso dejaba ratios de 3,5-4,1:1,
+        por debajo del 4,5:1 que exige el nivel AA. A .8 pasan de 6:1 sin
+        perder el aire de «interfaz de juguete».
+        """
+        for regla in (".preview__brand", ".preview__tag", ".preview__honey span"):
+            bloque = re.search(re.escape(regla) + r"\s*\{([^}]+)\}", self.html)
+            self.assertIsNotNone(bloque, f"falta la regla {regla}")
+            opacidad = re.search(r"opacity:\s*([\d.]+)", bloque.group(1))
+            self.assertIsNotNone(opacidad, f"{regla} debería declarar su opacidad")
+            self.assertGreaterEqual(
+                float(opacidad.group(1)), 0.8, f"{regla} vuelve a bajar del contraste AA"
+            )
+
+    def test_las_zonas_tactiles_llegan_a_24_px(self):
+        """Los enlaces del pie medían ~17 px de alto y el pulgar los falla."""
+        for selector in (".pie__enlaces a", ".nav a"):
+            regla = re.search(re.escape(selector) + r"\s*\{([^}]+)\}", self.html)
+            self.assertIsNotNone(regla, f"falta la regla {selector}")
+            self.assertIn("min-height: 24px", regla.group(1), f"{selector} sin zona táctil mínima")
+
 
 if __name__ == "__main__":
     unittest.main()
