@@ -5,15 +5,16 @@ se publica en urukaisk-maker.github.io (GitHub Pages, `CNAME urukais.com`).
 Por eso nadie la mira al hacer un PR, y por eso acaba teniendo cosas que se
 acordaron no tener.
 
-Lo acordado para urukais.com: español, un único fichero sin dependencias
-locales, sin cookies de terceros y sin analítica. Y que el navegador pueda
+Lo acordado para urukais.com: español, sin CSS ni JS locales, sin cookies de
+terceros y sin analítica. Las dos fotografías salieron del HTML el 4 de
+diciembre de 2026: en base64 eran 79,6 de los 99 KiB comprimidos que el
+navegador tenía que bajar antes de pintar nada. Y que el navegador pueda
 leerla entera: el 2 de diciembre de 2026 salió en blanco en todos los
 dispositivos mientras `curl` devolvía 200 y el HTML completo.
 """
 
 from __future__ import annotations
 
-import base64
 import re
 import unittest
 from html.parser import HTMLParser
@@ -28,14 +29,33 @@ class PortadaUrukaisTest(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.html = PORTADA.read_text(encoding="utf-8")
 
-    def test_es_un_unico_fichero_sin_dependencias_locales(self):
-        """Sin CSS ni JS locales: si los hubiera, «un fichero» sería mentira."""
+    def test_no_depende_de_css_ni_js_locales(self):
+        """Sin ficheros propios de CSS o JS: si los hubiera, un fichero sería mentira.
+
+        Las dos imágenes sí viven al lado (assets/), porque llevarlas en base64
+        costaba 80 KiB de los 99 que se descargan antes del primer píxel.
+        """
         self.assertTrue(PORTADA.exists(), "falta deploy/urukais.com/index.html")
         locales = re.findall(
             r'<(?:link[^>]+href|script[^>]+src)=["\'](?!https?:|//|data:)([^"\']+)["\']',
             self.html,
         )
+        locales = [ruta for ruta in locales if not ruta.endswith((".webp", ".png", ".jpg", ".svg"))]
         self.assertEqual(locales, [], f"la portada depende de ficheros locales: {locales}")
+
+    def test_las_imagenes_estan_al_lado_y_no_dentro_del_html(self):
+        """En base64 pesaban 101 KiB crudos y bloqueaban el primer pintado."""
+        self.assertNotIn("data:image/webp;base64,", self.html, "volvieron a incrustar una imagen")
+        self.assertLess(len(self.html.encode()), 100_000, "el HTML ha vuelto a engordar")
+        for nombre in ("retrato.webp", "ilustracion.webp"):
+            fichero = PORTADA.parent / "assets" / nombre
+            self.assertTrue(fichero.is_file(), f"falta {fichero}")
+            self.assertIn(f"assets/{nombre}", self.html, f"el HTML no usa {nombre}")
+            datos = fichero.read_bytes()
+            self.assertEqual(datos[:4], b"RIFF")
+            self.assertEqual(datos[8:12], b"WEBP")
+        # El retrato se precarga: es lo primero que se ve.
+        self.assertIn('rel="preload" as="image" href="assets/retrato.webp"', self.html)
 
     def test_no_carga_analitica_ni_cookies_de_terceros(self):
         prohibido = ["googletagmanager", "google-analytics", "gtag(", "fbq(", "hotjar", "clarity"]
@@ -71,19 +91,19 @@ class PortadaUrukaisTest(unittest.TestCase):
     def test_retrato_usa_la_version_de_mas_resolucion(self):
         """El retrato de la portada debe conservar detalle en el tamaño editorial."""
         retrato = re.search(
-            r'<img class="hero__foto" src="data:image/webp;base64,([^" ]+)" '
+            r'<img class="hero__foto" src="assets/retrato\.webp" '
             r'alt="[^"]+" width="(\d+)" height="(\d+)"',
             self.html,
         )
-        self.assertIsNotNone(retrato, "falta el retrato WebP incrustado en la portada")
-        contenido = base64.b64decode(retrato.group(1))
+        self.assertIsNotNone(retrato, "falta el retrato WebP en la portada")
+        contenido = (PORTADA.parent / "assets" / "retrato.webp").read_bytes()
         self.assertEqual(contenido[:4], b"RIFF")
         self.assertEqual(contenido[8:16], b"WEBPVP8X")
         ancho = int.from_bytes(contenido[24:27], "little") + 1
         alto = int.from_bytes(contenido[27:30], "little") + 1
         self.assertEqual((ancho, alto), (403, 363))
-        self.assertGreaterEqual(int(retrato.group(2)), 400)
-        self.assertGreaterEqual(int(retrato.group(3)), 350)
+        self.assertGreaterEqual(int(retrato.group(1)), 400)
+        self.assertGreaterEqual(int(retrato.group(2)), 350)
 
     def test_retrato_deja_aire_sobre_la_cabeza(self):
         """El marco reserva margen arriba para no cortar el pelo al retrato."""
@@ -291,20 +311,20 @@ class PortadaUrukaisTest(unittest.TestCase):
         self.assertIn('querySelectorAll("[data-anio]")', self.html)
         self.assertIn("new Date().getFullYear()", self.html)
 
-    def test_la_seccion_sobre_mi_lleva_ilustracion_incrustada(self):
-        """La ilustración debe viajar dentro del fichero, no como recurso aparte."""
+    def test_la_seccion_sobre_mi_lleva_ilustracion(self):
+        """La ilustración va al lado del HTML y se carga solo al acercarse."""
         figura = re.search(
-            r'<figure class="sobre__figura">\s*<img src="data:image/webp;base64,([^" ]+)"'
+            r'<figure class="sobre__figura">\s*<img src="assets/ilustracion\.webp"'
             r'\s*\n?\s*alt="([^"]+)"[^>]*width="(\d+)" height="(\d+)"',
             self.html,
         )
-        self.assertIsNotNone(figura, "falta la ilustración incrustada de «Sobre mí»")
-        imagen = base64.b64decode(figura.group(1))
+        self.assertIsNotNone(figura, "falta la ilustración de «Sobre mí»")
+        imagen = (PORTADA.parent / "assets" / "ilustracion.webp").read_bytes()
         self.assertEqual(imagen[:4], b"RIFF")
         self.assertEqual(imagen[8:12], b"WEBP")  # VP8 (con pérdida) o VP8X
-        self.assertGreater(len(figura.group(2)), 20, "la ilustración necesita un alt descriptivo")
-        self.assertGreaterEqual(int(figura.group(3)), 900)
-        self.assertGreaterEqual(int(figura.group(4)), 400)
+        self.assertGreater(len(figura.group(1)), 20, "la ilustración necesita un alt descriptivo")
+        self.assertGreaterEqual(int(figura.group(2)), 900)
+        self.assertGreaterEqual(int(figura.group(3)), 400)
         # La figura va después del titular y antes del texto: es el orden que
         # hace que en móvil la imagen rompa el muro de párrafos.
         self.assertLess(

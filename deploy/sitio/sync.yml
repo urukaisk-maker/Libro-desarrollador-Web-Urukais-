@@ -57,6 +57,23 @@ jobs:
           [ -f CNAME ] || echo "urukais.com" > CNAME
           [ -f .nojekyll ] || touch .nojekyll
 
+      - name: Descargar las dos imágenes
+        run: |
+          set -e
+          # Desde el 4 de diciembre de 2026 las fotos no viajan en base64 dentro
+          # del HTML (pesaban 80 de los 99 KiB críticos): son dos ficheros.
+          mkdir -p assets
+          for nombre in retrato.webp ilustracion.webp; do
+            gh api -H "Accept: application/vnd.github.raw" \
+              "repos/urukaisk-maker/Libro-desarrollador-Web-Urukais-/contents/deploy/urukais.com/assets/${nombre}?ref=master" \
+              > "assets/${nombre}.nuevo"
+            mv "assets/${nombre}.nuevo" "assets/${nombre}"
+            # Que sea un WebP de verdad y no una página de error.
+            [ "$(head -c 4 "assets/${nombre}")" = "RIFF" ] || { echo "::error::assets/${nombre} no es un WebP"; exit 1; }
+          done
+          grep -q 'assets/retrato.webp' index.html
+          grep -q 'assets/ilustracion.webp' index.html
+
       - name: Publicar si ha cambiado
         id: publicar
         run: |

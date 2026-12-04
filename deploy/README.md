@@ -1,9 +1,14 @@
 # Publicar `urukais.com`
 
-La portada de `urukais.com` es un solo fichero (`urukais.com/index.html`, ~75 KB, sin
-dependencias locales: tipografía, color, CSS, un pequeño motor Web Audio y canvas
-inline, y la imagen de perfil incrustada como data URI) y se sirve desde **GitHub Pages**,
-como el libro. Pero no desde este repositorio:
+La portada de `urukais.com` es `urukais.com/index.html` (~88 KB: tipografía, color, CSS,
+un pequeño motor Web Audio y canvas inline) más **dos imágenes** en
+`urukais.com/assets/`, y se sirve desde **GitHub Pages**, como el libro.
+
+Hasta el 4 de diciembre de 2026 las dos imágenes viajaban dentro del HTML en base64:
+eran 101 KiB crudos y **79,6 de los 99 KiB comprimidos** que el navegador tenía que
+descargar antes de pintar el primer píxel. Fuera, el HTML baja a 19,4 KiB comprimidos y
+la ilustración (que está bajo el pliegue) ni se descarga hasta que el lector baja. El
+retrato sí se precarga con `<link rel="preload">` porque es lo primero que se ve. Pero no desde este repositorio:
 GitHub Pages sirve un sitio por repo y el de aquí es el libro (`libro.urukais.com`).
 La portada vive en un sitio aparte.
 
@@ -11,7 +16,7 @@ La portada vive en un sitio aparte.
 | :-- | :-- |
 | Fuente (lo que se edita y se revisa) | `deploy/urukais.com/index.html` en este repo |
 | Sitio publicado | [`urukaisk-maker/urukaisk-maker.github.io`](https://github.com/urukaisk-maker/urukaisk-maker.github.io) (sitio de usuario, `CNAME urukais.com`) |
-| Quién la lleva allí | `sync.yml` en el sitio: a mano (*Run workflow*; el cron de cada 15 minutos casi no corre) descarga este fichero de `master`, comprueba que está entero, lo commitea si ha cambiado y pide a Pages que lo publique. Copia de referencia: [`sitio/sync.yml`](sitio/sync.yml) (si cambias uno, cambia el otro) |
+| Quién la lleva allí | `sync.yml` en el sitio: a mano (*Run workflow*; el cron de cada 15 minutos casi no corre) descarga `index.html` **y las dos imágenes** de `master`, comprueba que están enteras, lo commitea si ha cambiado y pide a Pages que lo publique. Copia de referencia: [`sitio/sync.yml`](sitio/sync.yml) (si cambias uno, cambia el otro) |
 | Quién vigila que todo apunte bien | `python3 scripts/estado-dominio.py` |
 
 ## Por qué no el hosting de OVH
@@ -62,5 +67,18 @@ apuntar (minutos, a lo sumo unas horas); `www` redirige a la raíz solo.
 
 - No tiene analítica. No hay cookies, ni GA, ni píxeles.
 - No tiene formulario propio: el correo es `mailto:` y el formulario real vive en el libro.
-- No se publica a mano: no hay FTP ni subidas desde un ordenador. Si `index.html` cambia
-  en `master`, cambia la web.
+- No se publica a mano: no hay FTP ni subidas desde un ordenador. Si `index.html` o las
+  imágenes de `assets/` cambian en `master`, cambia la web.
+
+## Si publicas a mano (sin el workflow)
+
+Los dos clones en el mismo ordenador lo dejan en un paso:
+
+```fish
+cp ~/Libro-desarrollador-Web-Urukais-/deploy/urukais.com/index.html ~/urukaisk-maker.github.io/
+mkdir -p ~/urukaisk-maker.github.io/assets
+cp ~/Libro-desarrollador-Web-Urukais-/deploy/urukais.com/assets/*.webp ~/urukaisk-maker.github.io/assets/
+cd ~/urukaisk-maker.github.io && git add -A && git commit -m "portada" && git push
+```
+
+Si solo copias `index.html`, la página sale sin las dos fotos.
