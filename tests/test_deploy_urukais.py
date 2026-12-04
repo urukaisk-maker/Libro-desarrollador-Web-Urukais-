@@ -334,11 +334,30 @@ class PortadaUrukaisTest(unittest.TestCase):
             )
 
     def test_las_zonas_tactiles_llegan_a_24_px(self):
-        """Los enlaces del pie medían ~17 px de alto y el pulgar los falla."""
-        for selector in (".pie__enlaces a", ".nav a"):
-            regla = re.search(re.escape(selector) + r"\s*\{([^}]+)\}", self.html)
-            self.assertIsNotNone(regla, f"falta la regla {selector}")
-            self.assertIn("min-height: 24px", regla.group(1), f"{selector} sin zona táctil mínima")
+        """Ningún control visible por debajo de 24x24 px (WCAG 2.2, 2.5.8).
+
+        Lighthouse seguía marcando «Touch targets» en móvil: los enlaces del
+        pie medían ~17 px, y los del contacto y las tarjetas ~19 px.
+        """
+        selectores = (
+            ".pie__enlaces a",
+            ".nav a",
+            ".contacto__link",
+            ".tarjeta__fuente a",
+            ".museura__limpiar",
+            ".museura__reciente",
+            ".museura__seek",
+        )
+        for selector in selectores:
+            cumple = False
+            for aparicion in re.finditer(re.escape(selector) + r"(?![\w-])", self.html):
+                ventana = self.html[aparicion.end() : aparicion.end() + 400]
+                llave = ventana.find("{")
+                cierre = ventana.find("}", llave + 1) if llave != -1 else -1
+                if llave != -1 and cierre != -1 and "min-height: 24px" in ventana[llave:cierre]:
+                    cumple = True
+                    break
+            self.assertTrue(cumple, f"{selector} sin zona táctil mínima de 24 px")
 
 
 if __name__ == "__main__":

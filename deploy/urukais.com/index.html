@@ -1640,6 +1640,20 @@
 
   .contacto__link:hover { color: var(--morado-oscuro); }
 
+  /* ── Zonas táctiles (WCAG 2.2 AA, 2.5.8) ──────────────────────────────── */
+  /* Ningún control por debajo de 24 × 24 px. Lighthouse seguía marcando los
+     enlaces en línea del contacto y de las tarjetas, de ~19 px de alto. */
+  .contacto__link,
+  .tarjeta__fuente a,
+  .museura__limpiar,
+  .museura__reciente {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+  }
+  .museura__limpiar { padding-inline: .4rem; }
+  .museura__seek { min-height: 24px; }
+
   .pie {
     padding: 1.7rem 0;
     border: 0;
