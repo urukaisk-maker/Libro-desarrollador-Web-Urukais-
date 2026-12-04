@@ -388,6 +388,12 @@ class PortadaUrukaisTest(unittest.TestCase):
             2,
             "debería haber una carga y su versión <noscript>, nada más",
         )
+        # El woff2 se precarga: si no, la fuente espera a que responda el CSS.
+        self.assertRegex(
+            self.html,
+            r'<link rel="preload" href="https://fonts\.gstatic\.com/s/inter/v\d+/[^"]+\.woff2" '
+            r'as="font" type="font/woff2" crossorigin>',
+        )
 
     def test_la_fuente_de_respaldo_casa_con_las_metricas_de_inter(self):
         """Con font-display: swap, un respaldo con las mismas métricas evita el CLS."""
