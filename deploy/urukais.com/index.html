@@ -21,11 +21,24 @@
 <!-- CSS de tipografía sin bloquear la renderización: preload + onload.
      Lighthouse lo mide como petición bloqueante si va como stylesheet
      directo, y la tipografía no es crítica para pintar la página. -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" as="style" onload="this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"></noscript>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap" as="style" onload="this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap"></noscript>
 
 <style>
   /* ── Base ────────────────────────────────────────────────────────────── */
+  /* Inter llega con font-display: swap, así que el texto se pinta antes con
+     una fuente del sistema y cambia al llegar. Ajustando las métricas de esa
+     fuente de respaldo a las de Inter, el intercambio no mueve nada (adiós
+     al CLS de 0,012). Valores estándar para Inter sobre Arial. */
+  @font-face {
+    font-family: "Inter fallback";
+    src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+    ascent-override: 90%;
+    descent-override: 22.43%;
+    line-gap-override: 0%;
+    size-adjust: 107.64%;
+  }
+
   :root {
     --tinta:        #1c1c25;
     --tinta-suave:  #5c5b63;
@@ -58,7 +71,7 @@
 
   body {
     margin: 0;
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: Inter, "Inter fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     font-size: 1.0625rem;
     line-height: 1.65;
     color: var(--tinta);
@@ -1639,6 +1652,20 @@
   }
 
   .contacto__link:hover { color: var(--morado-oscuro); }
+
+  /* ── Zonas táctiles (WCAG 2.2 AA, 2.5.8) ──────────────────────────────── */
+  /* Ningún control por debajo de 24 × 24 px. Lighthouse seguía marcando los
+     enlaces en línea del contacto y de las tarjetas, de ~19 px de alto. */
+  .contacto__link,
+  .tarjeta__fuente a,
+  .museura__limpiar,
+  .museura__reciente {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+  }
+  .museura__limpiar { padding-inline: .4rem; }
+  .museura__seek { min-height: 24px; }
 
   .pie {
     padding: 1.7rem 0;
