@@ -18,6 +18,11 @@
     'Prensa': '📢', 'Apéndices': '📎', 'Versión imprimible': '🖨️'
   };
 
+  // Handlers de `document` vivos (los gestiona buildAll): si el panel se
+  // reconstruye, los de la versión anterior se quitan antes de añadir los
+  // nuevos. Sin esta lista, cada reconstrucción deja dos handlers huérfanos.
+  var docHandlers = null;
+
   function norm(s) {
     return (s || '').replace(EMOJI_RE, '').replace(/[▾▸◂◃→←↑↓¶#]/g, '').replace(/\s+/g, ' ').trim();
   }
@@ -106,7 +111,11 @@
   function buildPanel(navData) {
     var panel = document.createElement('div');
     panel.className = 'dd-mega-panel';
-    panel.setAttribute('role', 'menu');
+    // No es un `role="menu"`: ese rol exige hijos `menuitem`, y aquí dentro
+    // hay un buscador y enlaces normales. Como además se cierra con Escape
+    // devolviendo el foco al botón, se declara lo que es: un diálogo.
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', 'Explorar secciones del libro');
 
     var header = document.createElement('div');
     header.className = 'dd-mega-header';
@@ -204,6 +213,8 @@
     var button = document.createElement('button');
     button.className = 'dd-menu-button';
     button.type = 'button';
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-expanded', 'false');
     button.innerHTML = '<span class="dd-menu-icon">🗂️</span> Explorar <span class="dd-menu-arrow">▾</span>';
 
     var searchBox = headerInner.querySelector('.md-search');
@@ -219,18 +230,19 @@
     document.body.appendChild(panel);
 
     var timer;
+    function poner(abierto) {
+      panel.classList.toggle('is-open', abierto);
+      button.classList.toggle('is-active', abierto);
+      button.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+    }
     function show() {
       clearTimeout(timer);
       position(button, panel);
-      panel.classList.add('is-open');
-      button.classList.add('is-active');
+      poner(true);
       setTimeout(function () { built.search.focus(); }, 100);
     }
     function hide() {
-      timer = setTimeout(function () {
-        panel.classList.remove('is-open');
-        button.classList.remove('is-active');
-      }, 150);
+      timer = setTimeout(function () { poner(false); }, 150);
     }
 
     button.addEventListener('mouseenter', show);
@@ -240,32 +252,37 @@
     button.addEventListener('click', function (e) {
       e.preventDefault();
       if (panel.classList.contains('is-open')) {
-        panel.classList.remove('is-open');
-        button.classList.remove('is-active');
+        poner(false);
       } else {
         show();
       }
     });
 
     built.closeBtn.addEventListener('click', function () {
-      panel.classList.remove('is-open');
-      button.classList.remove('is-active');
+      poner(false);
     });
 
-    document.addEventListener('keydown', function (e) {
+    // Estos dos viven en `document`, fuera del panel: si buildAll vuelve a
+    // construir el menú (navegación SPA), los de la versión anterior se
+    // quitan aquí antes de montar los nuevos, en vez de acumularse.
+    function alPulsarEscape(e) {
       if (e.key === 'Escape' && panel.classList.contains('is-open')) {
-        panel.classList.remove('is-open');
-        button.classList.remove('is-active');
+        poner(false);
         button.focus();
       }
-    });
-
-    document.addEventListener('click', function (e) {
+    }
+    function alClicFuera(e) {
       if (!panel.contains(e.target) && !button.contains(e.target)) {
-        panel.classList.remove('is-open');
-        button.classList.remove('is-active');
+        poner(false);
       }
-    });
+    }
+    if (docHandlers) {
+      document.removeEventListener('keydown', docHandlers.escape);
+      document.removeEventListener('click', docHandlers.fuera);
+    }
+    docHandlers = { escape: alPulsarEscape, fuera: alClicFuera };
+    document.addEventListener('keydown', docHandlers.escape);
+    document.addEventListener('click', docHandlers.fuera);
 
     console.log('[DD] Mega-menú v3 listo con', navData.length, 'secciones');
     return true;
