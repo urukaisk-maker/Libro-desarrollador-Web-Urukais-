@@ -15,14 +15,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           # El plugin de fechas lee el último commit de cada página:
           # sin historial completo pondría la fecha del build en todas.
           fetch-depth: 0
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           cache: 'pip'
@@ -46,7 +46,7 @@ jobs:
       # jsdom 31 pide Node >= 22.22: con el 20 LTS, `require('jsdom')` falla y
       # la suite sale con código 2 («falta jsdom») sin haber probado nada.
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '22'
           cache: 'npm'
@@ -72,7 +72,7 @@ jobs:
         run: npm run verifica
 
       - name: Guardar el sitio generado
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: sitio-mkdocs
           path: site/

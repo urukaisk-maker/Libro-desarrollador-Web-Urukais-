@@ -40,10 +40,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '22'
 
@@ -75,7 +75,7 @@ jobs:
       # versión vieja y uno creería que su arreglo no funciona. Se construye y
       # se sirve desde la propia rama.
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           cache: 'pip'
@@ -133,27 +133,51 @@ jobs:
           PREFIJO: urukais-com
         run: node scripts/capturar.mjs
 
-      # Los PNG se devuelven como un commit en la propia rama de trabajo: es la
-      # única a la que esta sesión puede publicar. Son un medio para mirar el
-      # sitio, no un entregable, así que se borran en cuanto se han visto.
-      # No hace falta cambiar de rama: checkout ya dejó la correcta.
-      - name: Publicar los PNG en esta misma rama
+      # Los PNG solo se publican en la rama `capturas`, nunca en la rama que
+      # dispara el workflow (podría ser master: aquí no se empuja nada directo
+      # a master, esa es la regla 1 del repo). El commit se construye con
+      # plumbing —índice temporal y commit-tree— así que el índice y el árbol
+      # de la rama de trabajo no se tocan: al terminar, la rama que ejecuta el
+      # workflow queda exactamente igual que al empezar. Si la rama `capturas`
+      # no existe, esta publicación la crea.
+      - name: Publicar los PNG en la rama `capturas`
         run: |
           set -e
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           ls -la .capturas
-          git add -f .capturas
-          if git diff --cached --quiet; then
-            echo "sin cambios que publicar"
+
+          # Punta actual de la rama de capturas (si existe): el nuevo commit
+          # cuelga de ella para que el push sea siempre fast-forward.
+          if git fetch --quiet origin capturas 2>/dev/null; then
+            PADRE="$(git rev-parse FETCH_HEAD)"
           else
-            git commit --quiet -m "capturas: PNG del sitio renderizado ($(date -u +%Y-%m-%dT%H:%MZ))"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+            PADRE=""
           fi
+
+          # Índice temporal con solo .capturas: el índice real no se mueve.
+          export GIT_INDEX_FILE="$(mktemp)"
+          git read-tree --empty
+          git add -f .capturas
+          ARBOL="$(git write-tree)"
+          unset GIT_INDEX_FILE
+
+          if [ -n "$PADRE" ] && [ "$ARBOL" = "$(git rev-parse "$PADRE^{tree}")" ]; then
+            echo "sin cambios que publicar"
+            exit 0
+          fi
+
+          MENSAJE="capturas: PNG del sitio renderizado ($(date -u +%Y-%m-%dT%H:%MZ))"
+          if [ -n "$PADRE" ]; then
+            COMMIT="$(git commit-tree "$ARBOL" -p "$PADRE" -m "$MENSAJE")"
+          else
+            COMMIT="$(git commit-tree "$ARBOL" -m "$MENSAJE")"
+          fi
+          git push origin "$COMMIT:refs/heads/capturas"
 
       - name: Guardar como artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: capturas
           path: .capturas/

@@ -300,6 +300,7 @@ extra_javascript:
   - javascripts/quiz.js
   - javascripts/landing.js
   - javascripts/music-search.js
+  - assets/js/agenda-eventos.js
   - assets/js/certificado.js
   - javascripts/logros.js
   - assets/js/progreso.js

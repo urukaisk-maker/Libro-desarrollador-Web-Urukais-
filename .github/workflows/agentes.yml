@@ -14,14 +14,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           # El orquestador ejecuta código del PR. No dejar el token de escritura
           # guardado como credencial de Git en un checkout no confiable.
           persist-credentials: false
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           cache: 'pip'
@@ -47,7 +47,7 @@ jobs:
       - name: Publicar el informe en el PR
         # En PRs desde forks el token es de solo lectura: sin permiso, se omite.
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         env:
           INFORME: ${{ steps.agentes.outputs.bloqueados }}
         with:

@@ -304,6 +304,25 @@ class BuiltSiteSmokeTests(unittest.TestCase):
         self.assertEqual(pagina.count("id=agenda-calendario"), 1)
         self.assertIn("fullcalendar", pagina, "el calendario se quedó sin su script")
 
+        # El HTML y el script tenían que hablar del mismo id: initCalendar
+        # buscaba #calendar (que no existe en ninguna página) y el calendario
+        # salía vacío con el script cargado. Además los eventos oficiales viven
+        # fuera de la lógica, en su fichero de datos, registrado en mkdocs.yml.
+        custom = (SITE / "assets" / "js" / "custom.js").read_text(encoding="utf-8")
+        self.assertIn("agenda-calendario", custom, "initCalendar no apunta al id real del HTML")
+        self.assertIn(
+            "URUKAIS_AGENDA_EVENTOS", custom,
+            "custom.js no lee los eventos del fichero de datos de la agenda",
+        )
+        self.assertIn("agenda-eventos", pagina, "la agenda no carga su fichero de datos")
+        datos = ROOT / "docs" / "assets" / "js" / "agenda-eventos.js"
+        self.assertTrue(datos.is_file(), "falta assets/js/agenda-eventos.js")
+        self.assertIn(
+            "assets/js/agenda-eventos.js",
+            (ROOT / "mkdocs.yml").read_text(encoding="utf-8"),
+            "agenda-eventos.js no está en extra_javascript",
+        )
+
     def test_el_aviso_de_privacidad_no_choca_con_la_casilla(self):
         """El H2 «Privacidad» y la casilla del formulario compartían id."""
         fuente = (ROOT / "docs" / "contacto.md").read_text(encoding="utf-8")
