@@ -1,5 +1,5 @@
 // custom.js — Scripts de página personalizados
-// Compatible con Material for MkDocs navigation.instant
+// Compatible con Material para MkDocs navigation.instant
 // (command palette eliminada: vive solo en command-palette.js)
 //
 // NOTA: la gamificación (marcar capítulo, dashboard, toast de insignia) salió
@@ -9,6 +9,10 @@
 // También se quitó initTaskList(): buscaba #form-tarea, que solo existe dentro
 // de un bloque de código de proyectos-guiados.md, así que no hacía nada en
 // ninguna página y se ejecutaba en las 128.
+// Y se quitaron initQuiz() (leía data-answer, que el sitio ya no pone en el
+// HTML: la respuesta vive en data-correct y la gestiona quiz.js) y
+// initAiExplain() (deshactivado el 29/11/2026 por un proxy muerto; el código
+// muerto solo invita a reactivarlo sin leer la historia).
 
 (function () {
   'use strict';
@@ -45,24 +49,23 @@
   }
 
   // ─────────────────────────────────────────────────────────
-  // 4. CALENDARIO (solo si existe #calendar y FullCalendar cargado)
+  // 4. CALENDARIO (solo si existe el contenedor de la agenda y FullCalendar)
   // ─────────────────────────────────────────────────────────
+  // Ojo con el id: docs/agenda.md pinta #agenda-calendario. Este init buscaba
+  // #calendar, que no existe en ninguna página, así que el calendario salía
+  // vacío sin que ningún test se quejara. Se comprueba el real y, por si se
+  // recupera el nombre antiguo, también el antiguo.
   function initCalendar() {
-    var calendarEl = document.getElementById('calendar');
+    var calendarEl =
+      document.getElementById('agenda-calendario') || document.getElementById('calendar');
     if (!calendarEl || calendarEl.dataset.init === 'true') return;
     if (typeof FullCalendar === 'undefined') return;
     calendarEl.dataset.init = 'true';
 
-    var eventosOficiales = [
-      { title: 'Taller: Tu primer portfolio', date: '2026-11-15', color: '#a78bfa' },
-      { title: 'Directo: Entrevistas técnicas', date: '2026-12-20', color: '#22d3ee' },
-      { title: 'Charla: Introducción', date: '2026-10-01', color: '#16a34a' },
-      { title: 'Reto Semanal #1', date: '2026-10-18', color: '#f59e0b' },
-      { title: 'Reto Semanal #2', date: '2026-10-25', color: '#f59e0b' },
-      { title: 'Reto Semanal #3', date: '2026-11-01', color: '#f59e0b' },
-      { title: 'Reto Semanal #4', date: '2026-11-08', color: '#f59e0b' },
-      { title: 'Reto Semanal #5', date: '2026-11-15', color: '#f59e0b' }
-    ];
+    // Los eventos oficiales son datos, no lógica: viven en
+    // assets/js/agenda-eventos.js (window.URUKAIS_AGENDA_EVENTOS).
+    // Sin ese global el calendario sale sin eventos oficiales.
+    var eventosOficiales = window.URUKAIS_AGENDA_EVENTOS || [];
 
     var eventosUsuario = JSON.parse(localStorage.getItem('mis_eventos_urukais') || '[]');
 
@@ -123,97 +126,11 @@
   }
 
   // ─────────────────────────────────────────────────────────
-  // 5. AI EXPLAIN en bloques de código (solo capítulos)
-  // ─────────────────────────────────────────────────────────
-  var AI_EXPLAIN_ACTIVO = false;
-  var AI_URL = 'https://urukais-ai-proxy.urukaisk.workers.dev';
-
-  function initAiExplain() {
-    if (window.location.pathname.indexOf('/capitulos/') === -1) return;
-
-    // ⛔ Desactivado el 29/11/2026: el proxy de IA
-    // (urukais-ai-proxy.urukaisk.workers.dev) no responde, así que el botón
-    // solo producía "Error: Failed to fetch" en cada bloque de código de los
-    // 38 capítulos. Se vuelve a activar cambiando AI_EXPLAIN_ACTIVO a true y
-    // apuntando AI_URL a un endpoint que funcione.
-    if (!AI_EXPLAIN_ACTIVO) return;
-
-    document.querySelectorAll('.highlight').forEach(function (block) {
-      if (block.querySelector('.ai-explain-btn')) return;
-
-      var btn = document.createElement('button');
-      btn.className = 'ai-explain-btn';
-      btn.textContent = '✨ Explícame';
-      btn.title = 'Explicar este código con IA (gratis)';
-      btn.style.cssText = 'position: absolute; top: 0.5rem; right: 0.5rem; background: linear-gradient(135deg, #a78bfa, #22d3ee); color: #0f172a; border: none; padding: 0.3rem 0.7rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; z-index: 10; opacity: 0.9;';
-      block.style.position = 'relative';
-      block.appendChild(btn);
-
-      btn.addEventListener('click', function () {
-        var codeEl = block.querySelector('code');
-        var codigo = codeEl ? codeEl.textContent : '';
-        if (!codigo.trim()) return;
-
-        btn.textContent = '⏳ Pensando...';
-        btn.disabled = true;
-
-        fetch(AI_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt: 'Explica este código de forma clara y breve en español:\n\n' + codigo })
-        })
-          .then(function (res) {
-            if (!res.ok) throw new Error('Error en el proxy de IA');
-            return res.json();
-          })
-          .then(function (data) {
-            alert('✨ Explicación:\n\n' + (data.respuesta || 'No se recibió respuesta de la IA.'));
-            btn.textContent = '✨ Explícame';
-            btn.disabled = false;
-          })
-          .catch(function (error) {
-            alert('❌ Error: ' + error.message);
-            btn.textContent = '✨ Explícame';
-            btn.disabled = false;
-          });
-      });
-    });
-  }
-
-  // ─────────────────────────────────────────────────────────
-  // 6. QUIZ
-  // ─────────────────────────────────────────────────────────
-  function initQuiz() {
-    document.querySelectorAll('.quiz').forEach(function (quiz) {
-      if (quiz.dataset.init === 'true') return;
-      quiz.dataset.init = 'true';
-
-      quiz.querySelectorAll('.quiz-question').forEach(function (q) {
-        var answer = q.dataset.answer;
-        if (!answer) return;
-        q.querySelectorAll('.quiz-option').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            if (q.dataset.done) return;
-            if (btn.dataset.opt === answer) {
-              btn.classList.add('is-correct');
-              q.dataset.done = '1';
-            } else {
-              btn.classList.add('is-wrong');
-            }
-          });
-        });
-      });
-    });
-  }
-
-  // ─────────────────────────────────────────────────────────
   // PUNTO DE ENTRADA ÚNICO
   // ─────────────────────────────────────────────────────────
   function runAll() {
     initFadeIn();
     initCalendar();
-    initAiExplain();
-    initQuiz();
   }
 
   if (typeof document$ !== 'undefined') {

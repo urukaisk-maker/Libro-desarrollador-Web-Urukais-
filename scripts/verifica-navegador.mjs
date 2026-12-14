@@ -515,7 +515,6 @@ const GANCHOS = {
   'data-slide': { inerte: 'el guion de presentacion.html navega por la clase .slide' },
   'data-estado': { inerte: 'logros.js busca .logro-card__estado por clase; el atributo documenta el estado' },
   'data-ejercicio': { inerte: 'marca el ejercicio para lectores y depuración; nadie lo lee por diseño' },
-  'data-progreso': { inerte: 'viene de una versión anterior; pendiente de limpiar' },
 };
 
 /** Atributos que inyecta una dependencia al construir el sitio, no este repo. */

@@ -85,7 +85,7 @@
 - README reescrito: qué es, para quién, cómo empezar y cómo contribuir en la primera pantalla.
 - **Página de música arreglada**: el buscador no se ejecutaba (faltaba en `extra_javascript`) y llamaba a un proxy de Cloudflare que ya no responde. Ahora usa tres APIs públicas sin clave (iTunes, Deezer y Openverse de música libre) con respaldo entre ellas, y dice qué fuente ha usado.
 - **Reproductor rediseñado**: no tenía **ningún** estilo propio (solo el ecualizador y el historial), así que el input, los resultados y los controles salían como HTML crudo. Ahora tiene buscador tipo píldora, tarjetas de resultado, portada, ecualizador y barra de progreso, con estados de carga y error, y adaptado a móvil.
-- **Botón «✨ Explícame» desactivado** en los 38 capítulos: usaba el mismo proxy muerto y solo producía «Error: Failed to fetch» en cada bloque de código. Queda desactivado con una nota de cómo reactivarlo.
+- **Botón «✨ Explícame» retirado** de los 38 capítulos: usaba el mismo proxy muerto y solo producía «Error: Failed to fetch» en cada bloque de código. Primero quedó desactivado con una nota de reactivación; ahora se ha borrado también el código, que era un no-op: nadie lo usaba y solo invitaba a reanimar un endpoint muerto sin leer la historia.
 - **Rutas de aprendizaje** ([`rutas.md`](rutas.md)): cuatro itinerarios con prerrequisitos, tiempo real, capítulos, entregable y criterios de «lo has conseguido». Portada y capítulo 01 apuntan ya a la ruta de 30 días en lugar de al capítulo suelto.
 - **Póster promocional** (`assets/poster-libro.png`): imagen de 1080 × 1350 con la portada, las cifras y un QR al sitio, pensada para enviar por WhatsApp o imprimir. Se regenera con `scripts/poster/generar_poster.py`.
 - **Página imprimible ampliada**: la presentación pasa a ser una página del sitio (`presentacion.html`) en vez de un fichero huérfano en la raíz.
@@ -116,7 +116,7 @@
     Ocho pruebas: una de ellas busca marcadores de posición (`TU_`, `XXXX`, `example.com`) en cualquier `action` del libro, para que no vuelva a colarse uno. Comprobado por sabotaje: devolver el `action` roto pone tres tests en rojo.
 
 - **Los filtros de la galería de proyectos no hacían nada**: siete botones «Filtrar por nivel» sin script ni CSS que los atendiera. Se pulsaban y la página se quedaba igual. Ahora `filtros-proyectos.js` lee el nivel del texto de cada tarjeta (no hay dato duplicado que mantener), esconde el resto, marca el botón activo con `aria-pressed` y anuncia cuántos proyectos quedan.
-- **Fecha de última revisión real en las 125 páginas**: `mkdocs-git-revision-date-localized-plugin` la saca del último commit de cada fichero y muestra «Última actualización» y «Creado» al pie. `ci.yml` y `qa-pr.yml` pasan a `fetch-depth: 0` para que el plugin vea el historial completo; sin eso pondría la fecha del build en todas.
+- **Fecha de última revisión real en las 125 páginas**: `mkdocs-git-revision-date-localized-plugin` la saca del último commit de cada fichero y muestra «Última actualización» y «Creado» al pie. `ci.yml` pasa a `fetch-depth: 0` para que el plugin vea el historial completo; sin eso pondría la fecha del build en todas. (El build estricto de los PR vivía también en `qa-pr.yml`, ya fusionado en `ci.yml`.)
 - `enable_git_follow`: si un fichero se movió de sitio, la fecha de creación sigue el renombrado. Por eso un capítulo puede decir «creado en octubre» y tener commits de hoy: se creó en octubre.
 - La antigua regla `capitulo/fecha` pedía un `## Última revisión` escrito a mano en cada capítulo. Ahora comprueba que el plugin esté configurado, y el `qa` avisa **una sola vez** si el clon es superficial (`fechas/historial`) en lugar de 38 veces.
 
@@ -146,6 +146,9 @@
 - **Iconos PWA**: el manifest solo declaraba un SVG, así que la app no era instalable en Android/Chrome. Añadidos `icon-192.png`, `icon-512.png` (+ variante `maskable`), generados con `scripts/generar-iconos-pwa.py`.
 - **Duplicados eliminados**: scripts de `javascripts/` en la raíz del repo que eran copias divergentes y sin uso de los de `docs/javascripts/`.
 
+### 🐛 Corregido
+- **El calendario de la agenda no se inicializaba en ninguna parte**: `docs/agenda.md` pinta `<div id="agenda-calendario">` y `initCalendar` de `custom.js` buscaba `#calendar`, un id que no existe en ninguna página: el script de FullCalendar se cargaba y el div salía vacío. Solo se comprobaba que el script estuviera en el HTML, no que nadie lo usara. Ahora el init apunta al id real (con test que exige que el id del HTML y el del script sean la misma cadena) y los eventos oficiales, antes incrustados en la lógica, se han sacado a `assets/js/agenda-eventos.js`.
+
 ### 🔒 Seguridad
 - **Google Analytics ya pide permiso**: `mkdocs.yml` declaraba `analytics.provider: google`, y Material incrustaba el snippet de gtag.js en las 126 páginas. Las cookies `_ga` se instalaban al abrir cualquier página, antes de que el aviso se leyera. El aviso, además, tenía un solo botón —«Entendido»—: pedía permiso para algo ya hecho y no permitía decir que no.
 
@@ -159,6 +162,15 @@
 - **Roadmap**: la primera línea pendiente (rutas guiadas) pasa a completada.
 - **Roadmap** con el estado real medido por los agentes: 8 capítulos sin ejercicio, 38 sin resumen, 29 sin diagrama.
 - **Presentación** (`docs/presentacion.html`): corregido el móvil (la diapositiva de los 7 niveles no cabía y el pie tapaba el último), datos actualizados a v1.1.0 y 33 diagramas, y el MP3 se carga de forma perezosa para no generar un 404 en cada visita.
+- **Un solo build estricto por PR**: `qa-pr.yml` repetía en cada pull request el `mkdocs build --strict` que `ci.yml` ya ejecutaba, con su instalación de dependencias y su caché aparte. El workflow se retira; la compilación estricta sigue obligatoria en `ci.yml`, que ya corría en los PR.
+- **Las capturas ya no se commitean en la rama que las genera**: `.github/workflows/capturas.yml` hacía `git add -f` de los PNG (el `.gitignore` dice que no) y los empujaba a la rama de trabajo —master incluida, si el workflow se lanzaba desde ahí—. Ahora el commit se construye con un índice temporal y solo se publica en la rama `capturas`; la rama que ejecuta el workflow queda intacta. Los 14 PNG que ya estaban trackeados dejan de versionarse (`git rm --cached`).
+- **Fallo de enlaces legible en el check**: cuando el chequeo de `links.yml` fallaba (p. ej. la ejecución semanal del 6 de diciembre), la anotación solo decía «exit code 2»: ni la URL rota ni el informe, que solo estaba en el job summary y en un log que además no se pudo recuperar. Ahora un paso extra publica como anotaciones de error las URLs con error o timeout del informe de lychee.
+- **Actions actualizados al runtime Node 24**: `checkout@v5`, `setup-node@v5`, `setup-python@v6`, `upload-artifact@v6` y `github-script@v8`. Los `@v4`/`@v5`/`@v7` antiguos ejecutaban con Node 20, que GitHub marca como obsoleto en cada corrida.
+- **Mega-menú (`dropdown.js`)**: los dos listeners que viven en `document` (Escape y clic fuera) se añadían en cada reconstrucción del panel y nunca se quitaban: cada navegación que reconstruía el menú dejaba dos handlers huérfanos detrás. Ahora se sustituyen en lugar de acumularse. Y el panel dejaba de declararse `role="menu"` —un rol que exige hijos `menuitem`, y aquí dentro hay un buscador y enlaces— para pasar a `role="dialog"` con `aria-label`, con `aria-expanded` en el botón que lo abre.
+
+### 🗑️ Eliminado
+- **Código muerto de `custom.js`**: `initQuiz()` —leía `data-answer`, un atributo que el sitio ya no pone en el HTML: la respuesta vive en `data-correct` y la gestiona `quiz.js`— e `initAiExplain()` —el botón «✨ Explícame» apuntaba a un proxy de Cloudflare muerto y llevaba desactivado desde el 29/11—. Con esto la comprobación de endpoints muertos de `tests/test_links.py` no tiene ni la declaración que antes toleraba.
+- **Entrada obsoleta `data-progreso`** del registro de ganchos de `scripts/verifica-navegador.mjs`: el atributo ya no aparece en ningún HTML del sitio, y la comprobación inversa —que salta las entradas `inerte`— no lo delataba.
 
 ---
 

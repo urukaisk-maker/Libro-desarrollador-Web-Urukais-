@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Revisar enlaces con Lychee
         uses: lycheeverse/lychee-action@v2
@@ -56,3 +56,21 @@ jobs:
             --exclude "^file://"
             "docs/**/*.md" "README.md"
           fail: true
+
+      # El informe completo ya llega al job summary (jobSummary, por defecto),
+      # pero lo que se ve sin abrir la ejecución son las anotaciones del check:
+      # ahí solo aparecía «exit code 2» y ni la URL rota ni el log (que caduca).
+      # Este paso extrae del informe markdown de lychee las URLs con error o
+      # timeout y las publica como anotaciones de error.
+      - name: Anotar las URLs rotas en el check
+        if: failure()
+        run: |
+          if [ -f lychee/out.md ]; then
+            awk '
+              /^### (Errors|Timeouts) in / { dentro = 1; next }
+              /^##/ { dentro = 0 }
+              dentro && /^\* \[/ { print }
+            ' lychee/out.md | head -10 | sed 's/^/error::/'
+          else
+            echo "::error::No se encontró lychee/out.md para detallar el fallo"
+          fi
