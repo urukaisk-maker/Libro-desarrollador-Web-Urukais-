@@ -284,6 +284,17 @@ graph LR
 4. Revisas la preview.
 5. Merge a `main` → deploy a producción.
 
+### Comprueba la URL como un visitante nuevo
+
+Que el despliegue esté en verde no garantiza que la página se abra correctamente desde otro equipo. Antes de darlo por bueno:
+
+1. Copia la URL HTTPS de la preview o de producción. Comprueba que el título, las imágenes y los estilos se muestran y que al menos un enlace interno lleva a la página esperada.
+2. Abre esa misma URL en una ventana privada o en un perfil de navegador independiente. Comprueba el primer acceso sin depender de cookies ni datos guardados en tu perfil de desarrollo.
+3. Si necesitas comprobar el acceso desde otra máquina, pide a alguien que abra la URL o usa un navegador remoto temporal, como [Cloudbrowser Browser Sandbox](https://cloudbrowser.tv/browser-sandbox). Usa una página pública de prueba y finaliza la sesión al terminar. No introduzcas credenciales reales ni expongas una preview privada para hacer esta comprobación.
+
+!!! note "El localhost de cada máquina es diferente"
+    `localhost` en un navegador remoto apunta a la máquina remota, no a tu ordenador. El ejercicio de este capítulo ya proporciona una URL pública de GitHub Pages para esta prueba. No necesitas publicar tu servidor de desarrollo local. Anota la URL, el navegador, la hora y el resultado de cada comprobación. Este smoke test manual no sustituye los [tests E2E automatizados](31-testing-e2e.md) ni las pruebas en otros motores de navegador.
+
 ---
 
 ## 🧪 Ejercicio práctico
