@@ -114,7 +114,7 @@ function ficheroDelScript(rutaHtml, src) {
  * (CDN) se saltan: aquí no hay red y ninguno de los fallos que buscamos
  * dependía de ellos.
  */
-function monta(rutaHtml, { url } = {}) {
+function monta(rutaHtml, { url, preparar } = {}) {
   const html = fs.readFileSync(rutaHtml, 'utf8');
   const dom = new JSDOM(html, {
     runScripts: 'outside-only',
@@ -187,6 +187,8 @@ function monta(rutaHtml, { url } = {}) {
     log() {}, info() {}, warn() {}, debug() {},
     error: (...args) => erroresJs.push(args.map(String).join(' ')),
   };
+
+  if (preparar) preparar(window);
 
   for (const script of window.document.querySelectorAll('script[src]')) {
     const src = script.getAttribute('src');
@@ -642,6 +644,226 @@ nuevaSeccion('Paleta de comandos');
     comprueba('La paleta tolera etiquetas de navegación', false, error.message);
   }
   dom.window.close();
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Vídeos: reproducción bajo demanda y cierre de la ventana
+   ══════════════════════════════════════════════════════════════════════════ */
+nuevaSeccion('Agenda: listas y calendario');
+{
+  const { window, erroresJs } = monta(path.join(SITE, 'agenda', 'index.html'), {
+    preparar(w) {
+      const FechaReal = w.Date;
+      w.Date = class extends FechaReal {
+        constructor(...args) { super(...(args.length ? args : [2026, 11, 15, 12])); }
+        static now() { return new FechaReal(2026, 11, 15, 12).getTime(); }
+      };
+      w.localStorage.setItem('mis_eventos_urukais', JSON.stringify([{ id: 'user_1', title: 'Recordatorio personal', start: '2026-12-16' }]));
+      w.calendariosDePrueba = [];
+      w.FullCalendar = { Calendar: class {
+        constructor(elemento, config) { this.config = config; w.calendariosDePrueba.push(config); }
+        render() {}
+        getEvents() { return []; }
+        addEvent() {}
+      } };
+    },
+  });
+  const doc = window.document;
+  const proximos = doc.querySelector('#agenda-proximos');
+  const pasados = doc.querySelector('#agenda-pasados');
+  const calendario = doc.querySelector('#agenda-calendario');
+  comprueba('Las fechas heredadas no verificadas no se publican', proximos.textContent.includes('No hay eventos confirmados') && pasados.textContent.includes('No hay eventos anteriores confirmados'));
+  comprueba('Los recordatorios personales permanecen en el calendario', window.calendariosDePrueba[0].events.length === 1 && window.calendariosDePrueba[0].events[0].id === 'user_1');
+  window.URUKAIS_AGENDA_EVENTOS = [
+    { title: 'Futuro', date: '2026-12-20', confirmado: true },
+    { title: 'Hoy', date: '2026-12-15', confirmado: true },
+    { title: 'Pasado', date: '2026-12-14', confirmado: true },
+    { title: 'Sin verificar', date: '2026-12-18', confirmado: false },
+    { title: 'Fecha imposible', date: '2026-02-30', confirmado: true },
+    { title: '<img src=x onerror=alert(1)>', date: '2026-12-21', confirmado: true },
+  ];
+  delete calendario.dataset.init;
+  window.document$.next(doc);
+  const titulares = [...proximos.querySelectorAll('strong')].map((el) => el.textContent);
+  const titulosPasados = [...pasados.querySelectorAll('strong')].map((el) => el.textContent);
+  const config = window.calendariosDePrueba.at(-1);
+  comprueba('Hoy y los eventos futuros aparecen ordenados', titulares.join('|') === 'Hoy|Futuro|<img src=x onerror=alert(1)>');
+  comprueba('Los anteriores se separan de los próximos', titulosPasados.join('|') === 'Pasado');
+  comprueba('No se publican fechas inválidas ni eventos sin confirmar', !doc.querySelector('#agenda-proximos').textContent.includes('Sin verificar') && !config.events.some((e) => e.title === 'Fecha imposible'));
+  comprueba('El calendario y las listas usan los mismos eventos oficiales', config.events.filter((e) => e.confirmado === true).length === 4 && config.events.some((e) => e.id === 'user_1'));
+  comprueba('Los títulos se insertan como texto, no como HTML', !proximos.querySelector('img') && proximos.textContent.includes('<img src=x onerror=alert(1)>'));
+  window.document$.next(doc);
+  comprueba('Reinicializar no duplica las listas', proximos.querySelectorAll('li').length === 3 && pasados.querySelectorAll('li').length === 1);
+  comprueba('La agenda carga sin errores JS', erroresJs.length === 0, erroresJs.join('; '));
+  window.close();
+}
+
+nuevaSeccion('Acceso a vídeos desde el menú');
+{
+  const { window, erroresJs } = monta(path.join(SITE, 'index.html'));
+  const doc = window.document;
+  const trigger = doc.querySelector('.uru-menu-trigger');
+  const menu = doc.querySelector('#uruProjectMenu');
+  const enlace = [...menu.querySelectorAll('.uru-pm__link')].find((a) => a.href.endsWith('/videos/'));
+  comprueba('El menú ofrece un acceso a los vídeos', Boolean(trigger && enlace));
+  if (trigger && enlace) {
+    trigger.click();
+    comprueba('El menú se abre', menu.classList.contains('is-open') && menu.getAttribute('aria-hidden') === 'false');
+    enlace.addEventListener('click', (e) => e.preventDefault());
+    enlace.click();
+    comprueba('El menú se cierra al elegir vídeos', !menu.classList.contains('is-open') && menu.getAttribute('aria-hidden') === 'true' && trigger.getAttribute('aria-expanded') === 'false');
+  }
+  comprueba('El menú no produce errores JS', erroresJs.length === 0, erroresJs.join('; '));
+  window.close();
+}
+
+nuevaSeccion('Vídeos de YouTube');
+{
+  const { dom, window, erroresJs } = monta(path.join(SITE, 'videos', 'index.html'), {
+    preparar(w) {
+      // jsdom todavía no implementa el diálogo modal del navegador.
+      w.HTMLDialogElement.prototype.showModal = function () { this.setAttribute('open', ''); };
+      w.HTMLDialogElement.prototype.close = function () {
+        this.removeAttribute('open');
+        this.dispatchEvent(new w.Event('close'));
+      };
+    },
+  });
+  const doc = window.document;
+  const tarjeta = doc.querySelector('.video-tarjeta');
+  const dialogo = doc.querySelector('#videos-dialogo');
+  const entrada = doc.querySelector('#videos-url');
+  const formulario = doc.querySelector('#videos-formulario');
+  const reproductor = doc.querySelector('#videos-reproductor');
+  const error = doc.querySelector('#videos-error');
+  comprueba('La página no carga YouTube antes de pulsar', !reproductor.querySelector('iframe'));
+  comprueba('La sección permite pegar enlaces', !doc.querySelector('#videos-enlace').hidden);
+  window.document$.next(doc); // La navegación instantánea no duplica los listeners.
+  tarjeta.click();
+  let marco = reproductor.querySelector('iframe');
+  comprueba('La tarjeta abre el diálogo con el vídeo correcto', dialogo.hasAttribute('open') && marco?.src === 'https://www.youtube-nocookie.com/embed/kN1XP-Bef7w');
+  comprueba('El iframe tiene título accesible y opción de abrir el original', Boolean(marco?.title) && doc.querySelector('#videos-original').href === tarjeta.href);
+  doc.querySelector('#videos-cerrar').click();
+  comprueba('Cerrar detiene el vídeo y devuelve el foco', !dialogo.hasAttribute('open') && !reproductor.querySelector('iframe') && doc.activeElement === tarjeta);
+  entrada.value = 'https://youtube.com.ejemplo.com/watch?v=kN1XP-Bef7w';
+  formulario.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
+  comprueba('Un dominio ajeno se rechaza sin abrir el diálogo', !dialogo.hasAttribute('open') && Boolean(error.textContent) && entrada.getAttribute('aria-invalid') === 'true');
+  entrada.value = 'https://youtu.be/1glVfFxj8a4?t=20';
+  formulario.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
+  marco = reproductor.querySelector('iframe');
+  comprueba('Un enlace corto válido se reproduce en modo de privacidad', dialogo.hasAttribute('open') && marco?.src === 'https://www.youtube-nocookie.com/embed/1glVfFxj8a4' && !error.textContent);
+  dialogo.close();
+  comprueba('El formulario recupera el foco al cerrar', doc.activeElement === entrada);
+  comprueba('La página de vídeos no produce errores JS', erroresJs.length === 0, erroresJs.join('; '));
+  window.close();
+}
+
+nuevaSeccion('Vídeos relacionados en capítulos');
+for (const [capitulo, id] of [
+  ['02-html-basico', 'kN1XP-Bef7w'],
+  ['03-css-basico', 'kIkWatH_ZxU'],
+  ['04-javascript', '1glVfFxj8a4'],
+]) {
+  const { window, erroresJs } = monta(path.join(SITE, 'capitulos', capitulo, 'index.html'), {
+    preparar(w) {
+      w.HTMLDialogElement.prototype.showModal = function () { this.setAttribute('open', ''); };
+      w.HTMLDialogElement.prototype.close = function () {
+        this.removeAttribute('open');
+        this.dispatchEvent(new w.Event('close'));
+      };
+    },
+  });
+  const doc = window.document;
+  const enlace = doc.querySelector('a.video-capitulo');
+  const dialogo = doc.querySelector('#videos-dialogo');
+  comprueba(`${capitulo}: enlace directo y sin iframe previo`, Boolean(enlace && enlace.href.endsWith('v=' + id) && dialogo && !dialogo.querySelector('iframe')));
+  if (enlace && dialogo) {
+    window.document$.next(doc);
+    enlace.click();
+    const marco = dialogo.querySelector('iframe');
+    comprueba(`${capitulo}: abre el vídeo correspondiente`, dialogo.hasAttribute('open') && marco?.src === 'https://www.youtube-nocookie.com/embed/' + id);
+    doc.querySelector('#videos-cerrar').click();
+    comprueba(`${capitulo}: cierra, detiene y devuelve el foco`, !dialogo.querySelector('iframe') && doc.activeElement === enlace);
+  }
+  comprueba(`${capitulo}: sin errores JS`, erroresJs.length === 0, erroresJs.join('; '));
+  window.close();
+}
+
+nuevaSeccion('Retos: pistas y soluciones ejecutables');
+for (let numero = 1; numero <= 5; numero++) {
+  const pagina = new JSDOM(fs.readFileSync(path.join(SITE, 'retos', `reto-${numero}`, 'index.html'), 'utf8'));
+  const doc = pagina.window.document;
+  const detalles = [...doc.querySelectorAll('details')];
+  const pistas = detalles.filter((d) => d.querySelector('summary')?.textContent.includes('Pista'));
+  const solucion = detalles.find((d) => d.querySelector('summary')?.textContent.includes('Solución'));
+  const html = doc.querySelector('.playground-ejercicio textarea[data-lang="html"]')?.value;
+  const codigo = solucion?.querySelector('pre code')?.textContent;
+  comprueba(`Reto ${numero}: tres pistas cerradas antes de la solución`, Boolean(solucion) && pistas.length === 3 && pistas.every((p) => !p.open && (p.compareDocumentPosition(solucion) & pagina.window.Node.DOCUMENT_POSITION_FOLLOWING)) && !solucion.open);
+  comprueba(`Reto ${numero}: solución y editor disponibles`, Boolean(html && codigo));
+  if (!html || !codigo) { pagina.window.close(); continue; }
+  const ejecucion = new JSDOM(html, { url: 'https://prueba.example/', runScripts: 'outside-only', pretendToBeVisual: true });
+  const w = ejecucion.window;
+  const d = w.document;
+  let alerta = '';
+  w.alert = (mensaje) => { alerta = mensaje; };
+  w.HTMLDialogElement.prototype.showModal = function () { this.setAttribute('open', ''); };
+  w.HTMLDialogElement.prototype.close = function () { this.removeAttribute('open'); this.dispatchEvent(new w.Event('close')); };
+  try {
+    w.eval(codigo);
+    if (numero === 1) {
+      d.querySelector('#camaleon').click(); d.querySelector('#camaleon').click();
+      comprueba('Reto 1: cuenta las pulsaciones', d.querySelector('#contador').textContent.includes('2'));
+    } else if (numero === 2) {
+      d.querySelector('#tema').click();
+      comprueba('Reto 2: alterna tema y estado accesible', d.body.classList.contains('dark') && d.querySelector('#tema').getAttribute('aria-pressed') === 'true');
+    } else if (numero === 3) {
+      d.querySelector('#menos').click(); d.querySelector('#mas').click();
+      comprueba('Reto 3: respeta el mínimo y guarda el valor', d.querySelector('#numero').textContent === '1' && w.localStorage.getItem('reto-contador') === '1');
+      d.querySelector('#reset').click();
+      comprueba('Reto 3: reinicia y guarda cero', d.querySelector('#numero').textContent === '0' && w.localStorage.getItem('reto-contador') === '0');
+      const aislado = new JSDOM(html, { url: 'https://prueba.example/', runScripts: 'outside-only' });
+      Object.defineProperty(aislado.window, 'localStorage', { get() { throw new Error('Sin almacenamiento'); } });
+      aislado.window.eval(codigo);
+      aislado.window.document.querySelector('#mas').click();
+      comprueba('Reto 3: funciona sin almacenamiento en el iframe aislado', aislado.window.document.querySelector('#numero').textContent === '1' && aislado.window.document.querySelector('#estado-guardado').textContent.includes('Sin almacenamiento'));
+      aislado.window.close();
+    } else if (numero === 4) {
+      const miniaturas = [...d.querySelectorAll('.galeria img')];
+      // srcdoc hereda la URL base de la página que lo contiene, también bajo
+      // un subdirectorio de despliegue; su origen sigue siendo opaco.
+      const base = 'https://prueba.example/libro/retos/reto-4/';
+      const validas = miniaturas.length === 6 && miniaturas.every((img) => {
+        const url = new URL(img.getAttribute('src'), base);
+        const prefijo = '/libro/';
+        return url.origin === 'https://prueba.example' && url.pathname.startsWith(prefijo + 'img/') &&
+          fs.existsSync(path.join(SITE, url.pathname.slice(prefijo.length))) && img.alt.startsWith('Ilustración');
+      });
+      comprueba('Reto 4: ilustraciones locales y rutas válidas bajo un subdirectorio', validas);
+      const imagen = d.querySelector('.galeria img');
+      imagen.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+      const dialogo = d.querySelector('dialog');
+      comprueba('Reto 4: abre la imagen con teclado', dialogo?.hasAttribute('open') && dialogo.querySelector('img').src === imagen.src);
+      dialogo.querySelector('button').click();
+      comprueba('Reto 4: cierra y devuelve el foco', !dialogo.hasAttribute('open') && d.activeElement === imagen);
+    } else if (numero === 5) {
+      const form = d.querySelector('#registro');
+      const enviar = () => form.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+      enviar();
+      comprueba('Reto 5: muestra todos los errores al enviar vacío', ['email', 'password', 'confirmar'].every((id) => d.querySelector('#' + id).getAttribute('aria-invalid') === 'true') && !alerta);
+      d.querySelector('#email').value = 'hola@example.com';
+      d.querySelector('#password').value = '12345678';
+      d.querySelector('#confirmar').value = 'otra-clave';
+      enviar();
+      comprueba('Reto 5: rechaza contraseñas diferentes', d.querySelector('#confirmar-error').textContent.includes('no coinciden') && !alerta);
+      d.querySelector('#confirmar').value = '12345678';
+      enviar();
+      comprueba('Reto 5: acepta datos válidos sin enviarlos', alerta.includes('no se ha enviado') && d.querySelector('#confirmar').getAttribute('aria-invalid') === 'false');
+    }
+  } catch (error) {
+    comprueba(`Reto ${numero}: la solución se ejecuta`, false, error.message);
+  }
+  w.close();
+  pagina.window.close();
 }
 
 /* ══════════════════════════════════════════════════════════════════════════

@@ -387,6 +387,12 @@ h1 {
 
 ---
 
+## 🎬 Vídeo relacionado
+
+[▶ CSS: curso completo desde cero](https://www.youtube.com/watch?v=kIkWatH_ZxU){ .video-capitulo }
+
+Al abrirlo, el reproductor conecta con YouTube. Si el vídeo no permite su inserción, puedes abrirlo directamente allí. Es un recurso de otro creador, complementario al capítulo.
+
 ## 📚 Recursos
 
 - [MDN — CSS](https://developer.mozilla.org/es/docs/Web/CSS)

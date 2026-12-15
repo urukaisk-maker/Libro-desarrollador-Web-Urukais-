@@ -36,17 +36,17 @@ Crea un formulario de registro con:
 <textarea class="playground__textarea" data-lang="html" spellcheck="false"><form id="registro" novalidate>
   <div>
     <label for="email">Email</label>
-    <input type="email" id="email" name="email" required>
+    <input type="email" id="email" name="email" aria-describedby="email-error" required>
     <small class="error" id="email-error"></small>
   </div>
   <div>
     <label for="password">Contraseña</label>
-    <input type="password" id="password" name="password" required minlength="8">
+    <input type="password" id="password" name="password" aria-describedby="password-error" required minlength="8">
     <small class="error" id="password-error"></small>
   </div>
   <div>
     <label for="confirmar">Confirmar contraseña</label>
-    <input type="password" id="confirmar" name="confirmar" required>
+    <input type="password" id="confirmar" name="confirmar" aria-describedby="confirmar-error" required>
     <small class="error" id="confirmar-error"></small>
   </div>
   <button type="submit">Registrarse</button>
@@ -70,49 +70,6 @@ button { padding: .75rem 1.5rem; background: #6a5acd; color: #fff; border: none;
 </div>
 </div>
 
-??? success "Solución"
-    ```javascript
-    const form = document.getElementById('registro');
-    const email = document.getElementById('email');
-    const password = document.getElementById('password');
-    const confirmar = document.getElementById('confirmar');
-
-    function validar(input, extra) {
-      const error = document.getElementById(input.id + '-error');
-      if (!input.validity.valid) {
-        error.textContent = mensaje(input);
-        input.classList.add('invalido');
-        return false;
-      }
-      if (extra && extra()) {
-        error.textContent = 'Las contraseñas no coinciden';
-        input.classList.add('invalido');
-        return false;
-      }
-      error.textContent = '';
-      input.classList.remove('invalido');
-      return true;
-    }
-
-    function mensaje(input) {
-      if (input.validity.valueMissing) return 'Este campo es obligatorio';
-      if (input.validity.typeMismatch) return 'Introduce un email válido';
-      if (input.validity.tooShort) return 'Mínimo ' + input.minLength + ' caracteres';
-      return 'Valor inválido';
-    }
-
-    [email, password, confirmar].forEach(input => {
-      input.addEventListener('input', () => validar(input, input === confirmar ? () => password.value !== confirmar.value : null));
-      input.addEventListener('blur', () => validar(input));
-    });
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const ok = validar(email) && validar(password) && validar(confirmar, () => password.value !== confirmar.value);
-      if (ok) alert('¡Registro exitoso!');
-    });
-    ```
-
 ## 💡 Pistas progresivas
 
 
@@ -123,12 +80,62 @@ button { padding: .75rem 1.5rem; background: #6a5acd; color: #fff; border: none;
 
 ??? tip "Pista 2 — Valida coincidencia y sincroniza atributos ARIA"
 
-    Comprueba que `confirmar.value === password.value`, asocia cada campo con su error mediante `aria-describedby` y alterna `aria-invalid="true"` o `"false"` junto con la clase `invalido`.
+    Comprueba que `confirmar.value === password.value`. Los campos ya están asociados a sus errores mediante `aria-describedby`; alterna `aria-invalid="true"` o `"false"` junto con la clase `invalido`.
 
 
 ??? tip "Pista 3 — Revalida en `input`, `blur` y al editar `password`"
 
     Escucha `input` y `blur` en los tres campos, y si el usuario cambia `password` cuando `confirmar` ya tiene valor, revalida también `confirmar`.
+
+??? success "Solución de ejemplo"
+    Es una demostración local: no envía datos ni crea ninguna cuenta. No uses contraseñas reales.
+
+    ```javascript
+    const form = document.getElementById('registro');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const confirmar = document.getElementById('confirmar');
+    const campos = [email, password, confirmar];
+
+    function actualizarCoincidencia() {
+      confirmar.setCustomValidity(
+        confirmar.value && confirmar.value !== password.value
+          ? 'Las contraseñas no coinciden' : ''
+      );
+    }
+
+    function validar(input) {
+      const estado = input.validity;
+      let mensaje = '';
+      if (estado.valueMissing) mensaje = 'Este campo es obligatorio';
+      else if (estado.typeMismatch) mensaje = 'Introduce un email válido';
+      else if (estado.tooShort) mensaje = 'Mínimo ' + input.minLength + ' caracteres';
+      else if (estado.customError) mensaje = input.validationMessage;
+      else if (!estado.valid) mensaje = 'Valor inválido';
+      document.getElementById(input.id + '-error').textContent = mensaje;
+      input.classList.toggle('invalido', Boolean(mensaje));
+      input.setAttribute('aria-invalid', mensaje ? 'true' : 'false');
+      return !mensaje;
+    }
+
+    campos.forEach((input) => {
+      function revisar() {
+        actualizarCoincidencia();
+        validar(input);
+        if (input === password && confirmar.value) validar(confirmar);
+      }
+      input.addEventListener('input', revisar);
+      input.addEventListener('blur', revisar);
+    });
+    form.addEventListener('submit', (evento) => {
+      evento.preventDefault();
+      actualizarCoincidencia();
+      const resultados = campos.map(validar); // Revisar todos, no solo el primero.
+      const primerError = resultados.indexOf(false);
+      if (primerError !== -1) campos[primerError].focus();
+      else alert('Formulario válido (demostración; no se ha enviado).');
+    });
+    ```
 
 ## ✅ Checklist de comprobación
 

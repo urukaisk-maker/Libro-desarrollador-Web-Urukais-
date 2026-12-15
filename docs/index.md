@@ -12,7 +12,7 @@ hide:
   <picture>
     <source srcset="assets/portada.webp" type="image/webp">
     <img src="assets/portada.webp"
-         alt="Portada del Libro del Desarrollador Web"
+         alt="Portada ilustrada: un libro luminoso forma un portal futurista ante una figura"
          class="book-cover-img animate-in"
          width="768" height="1376"
          loading="eager" fetchpriority="high" decoding="async">
@@ -57,7 +57,7 @@ hide:
 
 <div class="grid cards tilt-cards" markdown>
 
--   ![Nivel 1](img/1.webp){ width="1280" height="720" loading="lazy" }
+-   ![Ilustración futurista del nivel 1](img/1.webp){ width="960" height="540" loading="lazy" }
 
     **Nivel 1: Principiante**
 
@@ -65,7 +65,7 @@ hide:
 
     [:octicons-arrow-right-24: Empezar el viaje](capitulos/01-introduccion.md)
 
--   ![Nivel 2](img/2.webp){ width="320" height="180" loading="lazy" }
+-   ![Ilustración futurista del nivel 2](img/2.webp){ width="960" height="540" loading="lazy" }
 
     **Nivel 2: Intermedio**
 
@@ -73,7 +73,7 @@ hide:
 
     [:octicons-arrow-right-24: Subir de nivel](capitulos/07-git.md)
 
--   ![Nivel 3](img/3.webp){ width="480" height="270" loading="lazy" }
+-   ![Ilustración futurista del nivel 3](img/3.webp){ width="960" height="540" loading="lazy" }
 
     **Nivel 3: Avanzado**
 
@@ -81,7 +81,7 @@ hide:
 
     [:octicons-arrow-right-24: Explorar la técnica](capitulos/11-css-moderno.md)
 
--   ![Nivel 4](img/4.webp){ width="1010" height="433" loading="lazy" }
+-   ![Ilustración futurista del nivel 4](img/4.webp){ width="960" height="540" loading="lazy" }
 
     **Nivel 4: Profesional**
 
@@ -89,7 +89,7 @@ hide:
 
     [:octicons-arrow-right-24: Pensar como pro](capitulos/19-fullstack-node.md)
 
--   ![Nivel 5](img/5.webp){ width="324" height="242" loading="lazy" }
+-   ![Ilustración futurista del nivel 5](img/5.webp){ width="960" height="540" loading="lazy" }
 
     **Nivel 5: Experto**
 
@@ -97,7 +97,7 @@ hide:
 
     [:octicons-arrow-right-24: Crear experiencias](capitulos/21-web-components.md)
 
--   ![Nivel 6](img/6.webp){ width="800" height="480" loading="lazy" }
+-   ![Ilustración futurista del nivel 6](img/6.webp){ width="960" height="540" loading="lazy" }
 
     **Nivel 6: Élite**
 
@@ -105,7 +105,7 @@ hide:
 
     [:octicons-arrow-right-24: Romper límites](capitulos/26-seguridad.md)
 
--   ![Nivel 7](img/7.webp){ width="750" height="500" loading="lazy" }
+-   ![Ilustración futurista del nivel 7](img/7.webp){ width="960" height="540" loading="lazy" }
 
     **Nivel 7: Vanguardia**
 
@@ -124,7 +124,7 @@ hide:
 - **[Ejercicios resueltos](ejercicios/index.md)** — Soluciones comentadas.
 - **[Biblioteca de recursos](recursos.md)** — Documentación, libros, canales y comunidades por nivel.
 - **[Resumen del proyecto](resumen-proyecto.md)** — Qué es, qué contiene y cómo está construido, en una página.
-- **[Agenda](agenda.md)** · **[Diario](diario.md)** · **[Retos](retos.md)** · **[Proyectos](proyectos-lectores.md)** · **[Retos de la comunidad](retos-comunidad.md)**
+- **[Agenda](agenda.md)** · **[Diario](diario.md)** · **[Vídeos](videos.md)** · **[Retos](retos.md)** · **[Proyectos](proyectos-lectores.md)** · **[Retos de la comunidad](retos-comunidad.md)**
 - **[Apéndices](apendices/index.md)** · **[Música](musica.md)** · **[Licencia](licencia.md)**
 - **[Preguntas de entrevista](entrevistas.md)** · **[Apoya el proyecto](apoya.md)** · **[Hall of Fame](hall-of-fame.md)**
 
@@ -132,10 +132,10 @@ hide:
 
 ## 📰 Últimas del Diario
 
+- **[Un check verde no es una web publicada](diario.md#check-verde-web-publicada)** — 15 dic 2026
+- **[Dos sitios, dos despliegues: el libro y la portada](diario.md#dos-sitios-dos-despliegues)** — 15 dic 2026
 - **[Aprender desarrollo web desde cero, en español](diario.md#aprender-desarrollo-web-desde-cero)** — 30 nov 2026
 - **[El día que el libro cobró vida](diario.md)** — 18 oct 2026
-- **[Cuando decidí añadir quizzes](diario.md)** — 15 oct 2026
-- **[El problema de los playgrounds](diario.md)** — 10 oct 2026
 
 ---
 
@@ -159,19 +159,19 @@ El manual abierto para aprender desarrollo web en español, desde los fundamento
 
 <div class="grid cards" markdown>
 
--   ![Interactivo](img/card-interactivo.webp){ width="1280" height="720" loading="lazy" }
+-   ![Ilustración futurista de aprendizaje interactivo](img/card-interactivo.webp){ width="960" height="540" loading="lazy" }
 
     **100% Interactivo**
 
     Quizzes por capítulo, editores en vivo, retos con validación automática y sistema de logros.
 
--   ![Progresivo](img/card-progresivo.webp){ width="320" height="180" loading="lazy" }
+-   ![Ilustración futurista de aprendizaje progresivo](img/card-progresivo.webp){ width="960" height="540" loading="lazy" }
 
     **Progresivo y Estructurado**
 
     7 niveles graduales para avanzar paso a paso desde las bases hasta arquitecturas avanzadas.
 
--   ![Open Source](img/card-opensource.webp){ width="480" height="270" loading="lazy" }
+-   ![Ilustración futurista de conocimiento abierto](img/card-opensource.webp){ width="960" height="540" loading="lazy" }
 
     **Open Source y Gratuito**
 

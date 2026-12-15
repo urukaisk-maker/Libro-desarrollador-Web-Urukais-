@@ -187,6 +187,7 @@ nav:
       - 🎓 Certificado: certificado.md
       - 📅 Agenda: agenda.md
       - 📝 Diario: diario.md
+      - 🎬 Vídeos: videos.md
       - 🎧 Música: musica.md
       - 🤝 Contribuir: contribuir.md
       - 🚀 Tu primera contribución (15 min): contribuir-primera-vez.md
@@ -288,6 +289,8 @@ extra_css:
   - assets/css/custom.css
   - assets/css/efectos.css
   - assets/css/certificado.css
+  - assets/css/videos.css
+  - assets/css/agenda.css
 
 extra_javascript:
   - javascripts/external-links.js
@@ -300,7 +303,9 @@ extra_javascript:
   - javascripts/quiz.js
   - javascripts/landing.js
   - javascripts/music-search.js
+  - javascripts/videos.js
   - assets/js/agenda-eventos.js
+  - javascripts/agenda.js
   - assets/js/certificado.js
   - javascripts/logros.js
   - assets/js/progreso.js

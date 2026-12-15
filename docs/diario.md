@@ -8,11 +8,83 @@ description: "Diario de desarrollo del Libro del Desarrollador Web: decisiones t
 
 ---
 
+## 🚀 15 de Diciembre, 2026 — Un check verde no es una web publicada {#check-verde-web-publicada}
+
+*Del commit al navegador: las etapas que compruebo antes de dar un despliegue por terminado.*
+
+Una compilación en verde da tranquilidad, pero no responde a todas las preguntas. ¿Se ha publicado el commit que quería? ¿Ha terminado GitHub Pages? ¿Puede abrirlo alguien que no esté en mi ordenador? Son pasos distintos, y confundirlos hace que un cambio parezca perdido aunque la CI haya funcionado.
+
+### Del cambio a la URL
+
+En este libro el recorrido habitual pasa por una rama y un pull request. Las comprobaciones revisan el cambio y una persona decide la fusión. Después, en `master`, la CI vuelve a construir y probar el proyecto. Cuando esa ejecución termina correctamente, el workflow de despliegue construye el commit validado y lo publica en la rama `gh-pages`; GitHub Pages sirve el resultado.
+
+| Paso | Qué me dice | Qué no garantiza por sí solo |
+| :--- | :--- | :--- |
+| CI en verde | La ejecución concreta ha superado sus comprobaciones | Que la versión pública ya se haya actualizado |
+| Workflow de despliegue en verde | El proceso de publicación ha terminado correctamente | Que todos los visitantes vean ya los recursos nuevos |
+| Build de Pages terminado | Pages ha procesado la versión publicada | Que cada interacción o enlace funcione en todos los navegadores |
+| Revisión de la URL | Un visitante puede comprobar el resultado visible | Que no existan otros fallos fuera de lo revisado |
+
+Por eso comparo el **commit de la ejecución** con el que quiero publicar y espero también a Pages. Si una etapa falla, reviso su log antes de repetirla: volver a ejecutar un despliegue antiguo puede publicar una versión anterior.
+
+### Mi lista corta después de publicar
+
+1. Abro la URL HTTPS pública en una ventana privada y compruebo el título, las imágenes y los estilos.
+2. Sigo un enlace interno y pruebo al menos una interacción importante de la página modificada.
+3. Si no veo el cambio, reviso el commit desplegado, la caché del navegador y el estado de Pages antes de tocar DNS o repetir el deploy.
+4. Si aparece un problema, conservo el enlace a la ejecución y anoto qué página, navegador y paso fallaron.
+
+Una ventana privada ayuda a empezar sin las cookies y el almacenamiento del perfil habitual; no sustituye las pruebas en otros navegadores ni las [pruebas E2E](capitulos/31-testing-e2e.md).
+
+### `localhost` no viaja con el enlace
+
+`localhost` siempre apunta a la máquina donde se abre el navegador. Si el servidor corre en un entorno remoto, escribir `localhost:8000` en mi ordenador busca el puerto **de mi ordenador**, no el del entorno remoto. Para compartir una vista previa necesito la URL que proporcione ese entorno o un despliegue de prueba; publicar un servidor local en internet no es un paso obligatorio.
+
+!!! warning "Una preview puede revelar contenido"
+    Comparte solo una URL que estés autorizado a exponer. No pongas secretos ni datos personales en páginas de prueba y comprueba quién puede acceder antes de enviar el enlace.
+
+Para practicar el recorrido completo, sigue el [capítulo de despliegue](capitulos/09-despliegue.md). La documentación de [GitHub Pages](https://docs.github.com/es/pages) explica los detalles de publicación y dominio.
+
+---
+
+## 🧭 15 de Diciembre, 2026 — Dos sitios, dos despliegues: el libro y la portada {#dos-sitios-dos-despliegues}
+
+*Compartir dominio no significa compartir repositorio, pipeline ni momento de publicación.*
+
+El libro se consulta en `libro.urukais.com`; la portada independiente vive en `urukais.com`. Están relacionados, pero no son el mismo sitio. El libro se construye con MkDocs y se publica desde este repositorio. La fuente de la portada está en `deploy/urukais.com/`, pero la web de la raíz se sirve desde otro repositorio de GitHub Pages.
+
+### Una fusión no sincroniza necesariamente la portada
+
+Cuando cambio la portada, primero reviso y fusiono su fuente en este repositorio. Después hay que sincronizarla en el repositorio del sitio independiente. El workflow **Sincronizar portada** copia la fuente y sus imágenes y solicita la publicación en Pages. Tiene una ejecución programada, pero no conviene depender de una hora exacta: también se puede lanzar manualmente. La [guía de publicación de la portada](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/blob/master/deploy/README.md) describe el proceso.
+
+La secuencia que reviso es esta:
+
+1. Compruebo que el cambio de la portada está fusionado en `master` del repositorio del libro.
+2. En el repositorio del sitio independiente, abro **Actions → Sincronizar portada → Run workflow**.
+3. Espero al resultado de la sincronización y al build de GitHub Pages; son dos estados diferentes.
+4. Abro `https://urukais.com/` y reviso el resultado en el navegador. Si todavía veo lo anterior, comparo la versión publicada y pruebo con una ventana privada antes de darlo por fallido.
+
+El amarillo de Actions significa que una ejecución está pendiente o en curso; no es todavía un resultado. Verde significa que ese paso terminó bien, pero sigue siendo útil abrir la página y comprobar lo que recibe un visitante.
+
+### Un ejemplo: la fuente de la portada
+
+Una de las decisiones recientes fue cambiar la carga de Inter de `display=swap` a `display=optional`. Con `optional`, el navegador puede mantener la fuente de respaldo durante esa visita si la fuente web no llega a tiempo. Eso puede evitar un cambio visual tardío, a cambio de que algunas personas vean la tipografía de respaldo.
+
+No doy por hecho que esa opción mejore el LCP en todos los dispositivos: para valorarlo hay que **medir antes y después** en condiciones comparables y revisar también el aspecto del texto. El [capítulo de rendimiento](capitulos/17-rendimiento.md) profundiza en las métricas y en la carga de fuentes.
+
+### Lo que me llevo
+
+- Una URL y un repositorio no identifican necesariamente al otro sitio, aunque compartan dominio.
+- Fusión, sincronización y publicación son pasos distintos: comprueba el estado de cada uno.
+- Un ajuste de rendimiento es una hipótesis hasta que se mide; el verde de CI no es una medición de experiencia real.
+
+---
+
 ## 📘 30 de Noviembre, 2026 — Aprender desarrollo web desde cero, en español {#aprender-desarrollo-web-desde-cero}
 
-![Cartel del Libro del Desarrollador Web de Urukais: gratis, en español y con código que se ejecuta](assets/portada-libro-urukais-2026-11-30.png){ width="540" height="675" loading="lazy" }
+![Cartel actual del Libro del Desarrollador Web con portada ilustrada y código QR](assets/poster-libro.png){ width="540" height="675" loading="lazy" }
 
-*Una invitación a aprender desarrollo web desde cero, en español y a tu ritmo.*
+*Cartel actual: una invitación a aprender desarrollo web desde cero, en español y a tu ritmo.*
 
 Aprender desarrollo web no debería depender de tener experiencia previa ni de pagar un curso. El **Libro del Desarrollador Web** propone un recorrido en español que empieza por HTML, CSS y JavaScript y avanza paso a paso hacia temas más actuales.
 
@@ -141,8 +213,8 @@ Ahora hay cuatro rutas con prerrequisitos, tiempo real, entregable y una checkli
 
 ## 🚀 18 de Octubre, 2026 — El día que el libro cobró vida
 
-![Mi espacio de trabajo](https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=1200&q=80)
-*Mi espacio de trabajo, después de semanas de café y código.*
+![Ilustración futurista de un escritorio con un libro luminoso y vistas al mar](assets/diario-estudio.webp){ width="1200" height="675" loading="lazy" }
+*Ilustración de un espacio de trabajo imaginario, inspirada en semanas de café y código.*
 
 Hoy es un día especial. Después de semanas de trabajo, el libro ya no es solo una idea. Tiene **36 capítulos**, diagramas interactivos, ejercicios resueltos y hasta un sistema de logros para que aprendas jugando.
 

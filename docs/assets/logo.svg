@@ -1,24 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 64" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 64" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Libro del Desarrollador Web</title>
   <defs>
-    <linearGradient id="bookGrad" x1="0" y1="0" x2="48" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#6366f1"/>
-      <stop offset="1" stop-color="#f59e0b"/>
-    </linearGradient>
-    <linearGradient id="spineGrad" x1="0" y1="0" x2="8" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#4f46e5"/>
-      <stop offset="1" stop-color="#4338ca"/>
-    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11102c"/><stop offset="1" stop-color="#292052"/></linearGradient>
+    <linearGradient id="light" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffbe80"/><stop offset=".55" stop-color="#77eafa"/><stop offset="1" stop-color="#b18cff"/></linearGradient>
   </defs>
-  <!-- Libro -->
-  <rect x="6" y="10" width="6" height="44" rx="2" fill="url(#spineGrad)"/>
-  <path d="M12 10 H46 C48.2 10 50 11.8 50 14 V50 C50 52.2 48.2 54 46 54 H12 Z" fill="url(#bookGrad)"/>
-  <path d="M12 10 H46 C48.2 10 50 11.8 50 14 V18 H12 Z" fill="#ffffff" opacity="0.25"/>
-  <rect x="18" y="24" width="26" height="2.5" rx="1.25" fill="#ffffff" opacity="0.9"/>
-  <rect x="18" y="30" width="20" height="2.5" rx="1.25" fill="#ffffff" opacity="0.75"/>
-  <rect x="18" y="36" width="24" height="2.5" rx="1.25" fill="#ffffff" opacity="0.6"/>
-  <rect x="18" y="42" width="16" height="2.5" rx="1.25" fill="#ffffff" opacity="0.45"/>
-  <path d="M42 10 V24 L45 21 L48 24 V10 Z" fill="#fbbf24"/>
-  <!-- Texto del logo -->
-  <text id="logo-title-top" x="62" y="30" font-family="Inter, -apple-system, sans-serif" font-size="15" font-weight="900" fill="#0f172a">Libro del</text>
-  <text x="62" y="48" font-family="Inter, -apple-system, sans-serif" font-size="15" font-weight="900" fill="#f59e0b">Desarrollador</text>
+  <rect x="2" y="6" width="52" height="52" rx="12" fill="url(#bg)"/>
+  <path d="M28 43c-3.6-3.2-7.9-4.4-13-4V20c5.1-.6 9.4.6 13 4.2 3.6-3.6 7.9-4.8 13-4.2v19c-5.1-.4-9.4.8-13 4Z" fill="#251c53" stroke="url(#light)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M28 25v16M19 24c3 0 4.9.7 6.4 1.9M37 24c-3 0-4.9.7-6.4 1.9M19 29c3 0 4.9.7 6.4 1.9M37 29c-3 0-4.9.7-6.4 1.9" stroke="#a6eaf8" stroke-width="1.3" stroke-linecap="round"/>
+  <circle cx="28" cy="16" r="1.7" fill="#ffcc94"/>
+  <text id="logo-title-top" x="62" y="29" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="800" fill="#16142e">Libro del</text>
+  <text x="62" y="47" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="800" fill="#7754c4">Desarrollador</text>
 </svg>

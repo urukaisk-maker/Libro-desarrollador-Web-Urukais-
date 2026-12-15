@@ -56,6 +56,23 @@ button {
 </div>
 </div>
 
+## 💡 Pistas progresivas
+
+
+??? tip "Pista 1 — Escucha el clic y lleva la cuenta"
+
+    Guarda el número de pulsaciones en una variable (por ejemplo `clicks`), escucha el evento `click` en `#camaleon` e incrementa el contador en cada pulsación.
+
+
+??? tip "Pista 2 — Calcula un color cíclico con `hsl`"
+
+    Usa el operador módulo `% 360` (por ejemplo `(clicks * 60) % 360`) para generar un tono `hsl(...)` distinto en cada clic y asígnalo a `boton.style.background`.
+
+
+??? tip "Pista 3 — Sincroniza el texto y respeta la transición CSS"
+
+    Actualiza `contador.textContent` con el total de clics y deja que `transition: background .3s` en CSS suavice el cambio de color sin romper el flujo.
+
 ??? success "Solución"
     ```javascript
     let clicks = 0;
@@ -69,23 +86,6 @@ button {
       contador.textContent = 'Pulsado ' + clicks + ' veces';
     });
     ```
-
-## 💡 Pistas progresivas
-
-
-??? tip "Pista 1 — Escucha el clic y lleva la cuenta"
-
-    Guarda el número de pulsaciones en una variable (por ejemplo `clicks`), escuche el evento `click` en `#camaleon` e incrementa el contador en cada pulsación.
-
-
-??? tip "Pista 2 — Calcula un color cíclico con `hsl`"
-
-    Usa el operador módulo `% 360` (por ejemplo `(clicks * 60) % 360`) para generar un tono `hsl(...)` distinto en cada clic y asígnalo a `boton.style.background`.
-
-
-??? tip "Pista 3 — Sincroniza el texto y respeta la transición CSS"
-
-    Actualiza `contador.textContent` con el total de clics y deja que `transition: background .3s` en CSS suavice el cambio de color sin romper el flujo.
 
 ## ✅ Checklist de comprobación
 

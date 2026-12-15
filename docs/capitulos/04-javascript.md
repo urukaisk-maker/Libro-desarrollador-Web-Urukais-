@@ -272,6 +272,12 @@ form.addEventListener('submit', (e) => {
 
 ---
 
+## 🎬 Vídeo relacionado
+
+[▶ JavaScript desde cero para principiantes](https://www.youtube.com/watch?v=1glVfFxj8a4){ .video-capitulo }
+
+Al abrirlo, el reproductor conecta con YouTube. Si el vídeo no permite su inserción, puedes abrirlo directamente allí. Es un recurso de otro creador, complementario al capítulo.
+
 ## 🧾 Resumen
 
 Lo que te llevas de este capítulo:

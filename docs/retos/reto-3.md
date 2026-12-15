@@ -25,6 +25,9 @@ Crea un contador con:
 
 ## 🖥️ Editor
 
+!!! note "Persistencia y seguridad del editor"
+    La vista previa se ejecuta en un iframe aislado, sin acceso a `localStorage`. Aquí puedes probar los botones y el límite de cero; para comprobar que el valor sobrevive a una recarga, ejecuta tu solución fuera de este iframe, en una página de prueba servida desde un origen propio y de confianza. No cambies el aislamiento del editor.
+
 <div class="playground-ejercicio" data-ejercicio="reto-3">
 <div class="playground__editor">
 <div class="playground__tabs">
@@ -33,6 +36,7 @@ Crea un contador con:
 <button class="playground__tab" data-lang="js">JS</button>
 </div>
 <textarea class="playground__textarea" data-lang="html" spellcheck="false"><h2 id="numero">0</h2>
+<p id="estado-guardado" role="status"></p>
 <button id="mas">+1</button>
 <button id="menos">−1</button>
 <button id="reset">Reset</button></textarea>
@@ -56,7 +60,7 @@ button { padding: .75rem 1.5rem; font-size: 1rem; margin: .25rem; border: none; 
 
 ??? tip "Pista 1 — Hidrata el estado desde `localStorage`"
 
-    Al cargar el script, lee la clave guardada en `localStorage` (convirtiéndola con `Number(...)` y con valor por defecto `0`) y muestra ese número en `#numero`.
+    En un entorno con almacenamiento disponible, lee la clave guardada en `localStorage`, conviértela a número y usa `0` si no hay un valor válido. En el iframe aislado, captura el error y conserva el valor en memoria durante esa ejecución.
 
 
 ??? tip "Pista 2 — Protege el límite inferior en `-1`"
@@ -68,18 +72,57 @@ button { padding: .75rem 1.5rem; font-size: 1rem; margin: .25rem; border: none; 
 
     Cada vez que cambie `count` (`+1`, `-1` o `reset`), actualiza `#numero.textContent` y guarda el nuevo valor en `localStorage.setItem(...)`.
 
+??? success "Solución de ejemplo"
+    ```javascript
+    const clave = 'reto-contador';
+    const numero = document.getElementById('numero');
+    const aviso = document.getElementById('estado-guardado');
+    let cuenta = 0;
+
+    try {
+      const guardado = Number(localStorage.getItem(clave));
+      if (Number.isInteger(guardado) && guardado >= 0) cuenta = guardado;
+    } catch (error) {
+      aviso.textContent = 'Sin almacenamiento: el valor solo dura esta ejecución.';
+    }
+
+    function mostrarYGuardar() {
+      numero.textContent = cuenta;
+      try {
+        localStorage.setItem(clave, String(cuenta));
+      } catch (error) {
+        aviso.textContent = 'Sin almacenamiento: el valor solo dura esta ejecución.';
+      }
+    }
+
+    document.getElementById('mas').addEventListener('click', () => {
+      cuenta++;
+      mostrarYGuardar();
+    });
+    document.getElementById('menos').addEventListener('click', () => {
+      cuenta = Math.max(0, cuenta - 1);
+      mostrarYGuardar();
+    });
+    document.getElementById('reset').addEventListener('click', () => {
+      cuenta = 0;
+      mostrarYGuardar();
+    });
+    mostrarYGuardar();
+    ```
+
 ## ✅ Checklist de comprobación
 
 
-- [ ] Los botones `+1`, `-1` y `Reset` actualizan `#numero` y persisten el valor en `localStorage` al recargar.
+- [ ] Los botones `+1`, `-1` y `Reset` actualizan `#numero`; fuera del iframe, en un origen con almacenamiento disponible, el valor persiste al recargar.
 
 - [ ] El contador nunca baja de `0` al pulsar `-1`.
 
 - [ ] No hay errores en consola y el estado inicial se carga de forma fiable.
 
-## Pistas y criterios de evaluación
+## 🚀 Reto extra
 
-- **Pistas**: Sigue las indicaciones de la sección *Pistas progresivas* sin copiar el código completo.
-- **Criterios**: La solución debe cumplir los requisitos de persistencia, no permitir valores negativos y funcionar correctamente al recargar la página.
-- **Revisión**: Se revisará el código, la interacción en el playground y el uso correcto de `localStorage`.
+- [ ] Muestra un aviso claro si el navegador bloquea el almacenamiento.
+
+[← Volver a retos](../retos.md){ .md-button }
+[🎯 Ir al Reto #4](reto-4.md){ .md-button .md-button--primary }
 

@@ -28,6 +28,42 @@ class BuiltSiteSmokeTests(unittest.TestCase):
         cls.exercise_elements = ElementParser()
         cls.exercise_elements.feed(cls.exercises)
 
+    def test_ultimas_entradas_enlazan_a_los_articulos_del_diario(self):
+        """Los enlaces de portada deben llegar a los dos artículos publicados."""
+        diario = ElementParser()
+        diario.feed((SITE / "diario" / "index.html").read_text(encoding="utf-8"))
+        portada = ElementParser()
+        portada.feed(self.home)
+        ids = {atributos.get("id") for _, atributos in diario.elements}
+        enlaces = {atributos.get("href") for etiqueta, atributos in portada.elements if etiqueta == "a"}
+        for ancla in ("check-verde-web-publicada", "dos-sitios-dos-despliegues"):
+            with self.subTest(ancla=ancla):
+                self.assertIn(ancla, ids)
+                self.assertIn(f"diario/#{ancla}", enlaces)
+
+    def test_videos_tienen_enlaces_y_no_precargan_youtube(self):
+        """Los enlaces sirven sin JS y el reproductor no se carga sin interacción."""
+        parser = ElementParser()
+        parser.feed((SITE / "videos" / "index.html").read_text(encoding="utf-8"))
+        tarjetas = [attrs for tag, attrs in parser.elements if tag == "a" and "video-tarjeta" in (attrs.get("class") or "").split()]
+        self.assertEqual(len(tarjetas), 3)
+        self.assertTrue(all(attrs.get("href", "").startswith("https://www.youtube.com/watch?v=") for attrs in tarjetas))
+        self.assertFalse(any(tag == "iframe" and "youtube" in attrs.get("src", "") for tag, attrs in parser.elements))
+        self.assertIn("videos.js", (SITE / "videos" / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("videos/", self.home)
+
+    def test_acceso_a_videos_en_menu_desde_portada_y_subpagina(self):
+        """El enlace rápido del menú debe resolver en todos los niveles."""
+        from urllib.parse import urljoin
+
+        for html, url in ((self.home, "https://ejemplo.test/"),
+                          ((SITE / "agenda" / "index.html").read_text(encoding="utf-8"), "https://ejemplo.test/agenda/")):
+            parser = ElementParser()
+            parser.feed(html)
+            enlaces = [attrs for tag, attrs in parser.elements
+                       if tag == "a" and "uru-pm__link" in (attrs.get("class") or "").split()]
+            self.assertEqual(sum(urljoin(url, a.get("href", "")) == "https://ejemplo.test/videos/" for a in enlaces), 1)
+
     def test_main_playground_has_valid_controls_and_preview(self):
         ids = {attrs.get("id") for _, attrs in self.playground_elements.elements}
         self.assertTrue({"pg-html", "pg-css", "pg-js", "pg-run", "pg-reset", "pg-output"}.issubset(ids))
@@ -310,10 +346,9 @@ class BuiltSiteSmokeTests(unittest.TestCase):
         # fuera de la lógica, en su fichero de datos, registrado en mkdocs.yml.
         custom = (SITE / "assets" / "js" / "custom.js").read_text(encoding="utf-8")
         self.assertIn("agenda-calendario", custom, "initCalendar no apunta al id real del HTML")
-        self.assertIn(
-            "URUKAIS_AGENDA_EVENTOS", custom,
-            "custom.js no lee los eventos del fichero de datos de la agenda",
-        )
+        self.assertIn("URUKAIS_AGENDA.confirmados()", custom, "el calendario no usa el filtro compartido")
+        agenda_js = (SITE / "javascripts" / "agenda.js").read_text(encoding="utf-8")
+        self.assertIn("URUKAIS_AGENDA_EVENTOS", agenda_js, "la agenda no lee el fichero de datos")
         self.assertIn("agenda-eventos", pagina, "la agenda no carga su fichero de datos")
         datos = ROOT / "docs" / "assets" / "js" / "agenda-eventos.js"
         self.assertTrue(datos.is_file(), "falta assets/js/agenda-eventos.js")

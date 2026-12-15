@@ -20,6 +20,8 @@ import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 
+from PIL import Image
+
 RAIZ = Path(__file__).resolve().parent.parent
 PORTADA = RAIZ / "deploy" / "urukais.com" / "index.html"
 
@@ -96,12 +98,11 @@ class PortadaUrukaisTest(unittest.TestCase):
             self.html,
         )
         self.assertIsNotNone(retrato, "falta el retrato WebP en la portada")
-        contenido = (PORTADA.parent / "assets" / "retrato.webp").read_bytes()
-        self.assertEqual(contenido[:4], b"RIFF")
-        self.assertEqual(contenido[8:16], b"WEBPVP8X")
-        ancho = int.from_bytes(contenido[24:27], "little") + 1
-        alto = int.from_bytes(contenido[27:30], "little") + 1
-        self.assertEqual((ancho, alto), (403, 363))
+        with Image.open(PORTADA.parent / "assets" / "retrato.webp") as imagen:
+            self.assertEqual(imagen.format, "WEBP")
+            self.assertEqual(imagen.size, (403, 363))
+        self.assertIn('alt="Ilustración futurista de Manuel', self.html)
+        self.assertIn('Ilustración · desarrollador y autor', self.html)
         self.assertGreaterEqual(int(retrato.group(1)), 400)
         self.assertGreaterEqual(int(retrato.group(2)), 350)
 
@@ -117,23 +118,11 @@ class PortadaUrukaisTest(unittest.TestCase):
         superior, _, inferior = map(float, padding.groups())
         self.assertGreater(superior, inferior, "el retrato necesita más aire por encima de la cabeza")
 
-    def test_retrato_centra_el_rostro_y_no_el_lienzo_transparente(self):
-        """El rostro no está en el centro del lienzo: el recorte debe compensarlo.
-
-        Con las 403 px de ancho del WebP y el marco 4/4.8 solo se ven 302 px,
-        así que quedan 100 px de desbordamiento. El centro de la cara cae en
-        x≈163 y no en 201: con `center` la cara se escora a la izquierda y con
-        25 % se sale por el hombro derecho. 12 % la deja centrada.
-        """
+    def test_retrato_ilustrado_mantiene_el_encuadre_centrado(self):
+        """La nueva ilustración sitúa el rostro en el centro del lienzo."""
         foto = re.search(r"\.hero__foto\s*\{([^}]+)\}", self.html, re.S)
         self.assertIsNotNone(foto, "falta el estilo del retrato")
-        posicion = re.search(
-            r"object-position:\s*([\d.]+)%\s+([\d.]+)%",
-            foto.group(1),
-        )
-        self.assertIsNotNone(posicion, "falta el encuadre horizontal del retrato")
-        horizontal, _ = map(float, posicion.groups())
-        self.assertEqual(horizontal, 12.0, "el rostro debe quedar centrado en el marco")
+        self.assertRegex(foto.group(1), r"object-position:\s*50%\s+32%")
 
     def test_cada_proyecto_enlaza_su_demo_y_su_codigo(self):
         """La tarjeta del centro de mando existía con una URL de despliegue vieja.
