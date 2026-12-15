@@ -22,7 +22,16 @@
 
 ## [Unreleased]
 
+### 🆕 Añadido
+- **Diagramas de aprendizaje**: esquemas comentados para la cascada de CSS, la validación de formularios y el flujo de Git con revisión de cambios.
+- **Vídeos relacionados**: los capítulos de HTML, CSS y JavaScript enlazan a vídeos que se abren bajo demanda en un diálogo; la sección de vídeos enlaza también a cada capítulo. Sin soporte de diálogo, los enlaces siguen disponibles en YouTube.
+- **Retos con pistas progresivas**: las cinco actividades ofrecen tres pistas antes de la solución. El contador explica las limitaciones de almacenamiento del editor aislado, la galería usa un diálogo accesible y el formulario de ejemplo valida sin enviar datos.
+
+### 🐛 Corregido
+- **Ejemplos de CSS, Git y formularios**: especificidad sin suma engañosa, flujo de trabajo con revisión, advertencias sobre cambios que pueden perderse y validación accesible que no afirma enviar datos. Las comprobaciones ejercitan los ejemplos de validación.
+
 ### 🎨 Estilo
+- **Identidad futurista**: portada, niveles, tarjetas, diario y recursos de proyectos renovados con ilustraciones; retrato ilustrado en la portada independiente, logotipo e iconos PWA actualizados, imagen social y póster con el QR verificado. Las ilustraciones se identifican como tales y no muestran interfaces ni lugares reales.
 - **Retrato de perfil en la portada de `urukais.com`**: la sección «Sobre mí»
   gana una foto de Manuel Casimiro Carrasco en la ficha «En resumen». La imagen
   va **incrustada en el propio fichero** como data URI (10 KB, recortado y
@@ -101,6 +110,7 @@
 ### 🆕 Añadido
 - **`tests/test_avisos_renderizados.py`**: un `!!! note` dentro de un `<div>` no se convierte en aviso, se lee tal cual con sus tres exclamaciones. Pasó una vez y volverá, porque la rejilla de tarjetas invita a escribir dentro. El test recorre `docs/` contando `<div>` abiertos y cerrados, ignorando el código (vallado y en línea: una frase que menciona `<div>` no abre ninguno) y avisa del fichero y la línea.
 ### 🐛 Corregido
+- **Agenda con fechas contradictorias**: las listas de próximos y anteriores y el calendario usan la misma fuente de datos confirmados, separan fechas según el día local y conservan los recordatorios personales en el navegador. Las fechas antiguas contradictorias se mantienen sin publicar hasta su revisión; una fecha pasada no garantiza que el evento se celebrara. También se ha retirado la promesa de una suscripción al calendario que aún no existe.
 - **El «Código en GitHub» del Centro de Mando flotaba lejos de su tarjeta**: la rejilla de proyectos es un *grid*, y el `<p>` del enlace era un hijo suelto, así que ocupaba una celda propia al final de la fila. Ahora cada tarjeta vive en su bloque y el enlace va debajo, como se pretendía. Lo encontré en una captura del navegador real, no en los tests: el HTML era válido y el enlace estaba donde tocaba para jsdom, pero no para los ojos.
 - **Un aviso de `proyectos-lectores.md` se veía como texto literal** (`!!! note "Proyectos de ejemplo"`): estaba dentro del `<div class="proyectos-grid">`, y Markdown no procesa nada dentro de un bloque HTML crudo. Movido fuera.
 - **El campo «Título del reto» cortaba su marcador** a mitad de frase («Ej: Generador de contraseñas se…») porque ocupaba media columna. Ahora ocupa la fila entera.

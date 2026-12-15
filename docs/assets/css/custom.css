@@ -4887,29 +4887,24 @@ html body {
   }
 }
 
-/* ── Página del autor: cabecera con iniciales ───────────────────────────────
-   Antes esta cabecera no tenía CSS y apuntaba a img/1.jpg, que no es una foto
-   del autor sino la miniatura de un curso. Resultado: una imagen de 1280×720 a
-   tamaño completo (y ampliable en lightbox) en plena página «Sobre el autor».
-   Ahora es un avatar con las iniciales, dibujado en SVG: sin fichero que se
-   pueda perder y sin hacerse pasar por un retrato. */
-
+/* ── Página del autor: retrato original y biografía ─────────────────────── */
 .autor-hero {
   display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
+  grid-template-columns: 144px minmax(0, 1fr);
   gap: 1.75rem;
   align-items: start;
   margin-block: 1.5rem 2rem;
 }
 
 .autor-hero__avatar {
-  width: 112px;
-  height: 112px;
+  display: block;
+  width: 144px;
+  height: 144px;
+  object-fit: cover;
+  object-position: 20% center;
   border-radius: 24px;
   box-shadow: var(--uru-shadow-sm);
-  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlVydWthaXMiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMjAwIiB5Mj0iMjAwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYTc4YmZhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjJkM2VlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIHJ4PSIyOCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjEwMCIgeT0iMTM4IiBmb250LWZhbWlseT0iSW50ZXIsLWFwcGxlLXN5c3RlbS1zYW5zLXNlcmlmIiBmb250LXNpemU9Ijk2IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMGIxMDIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5VPC90ZXh0Pjwvc3ZnPg==");
-  background-size: cover;
-  background-repeat: no-repeat;
+  background: linear-gradient(145deg, #dcd2f6, #b9e8ef);
 }
 
 .autor-hero__bio > :first-child {

@@ -62,12 +62,18 @@
     if (typeof FullCalendar === 'undefined') return;
     calendarEl.dataset.init = 'true';
 
-    // Los eventos oficiales son datos, no lógica: viven en
-    // assets/js/agenda-eventos.js (window.URUKAIS_AGENDA_EVENTOS).
-    // Sin ese global el calendario sale sin eventos oficiales.
-    var eventosOficiales = window.URUKAIS_AGENDA_EVENTOS || [];
+    // La agenda y el calendario comparten el mismo filtro: solo fechas válidas
+    // confirmadas. Los eventos personales del lector se conservan por separado.
+    var eventosOficiales = window.URUKAIS_AGENDA ? window.URUKAIS_AGENDA.confirmados() : [];
 
-    var eventosUsuario = JSON.parse(localStorage.getItem('mis_eventos_urukais') || '[]');
+    var eventosUsuario = [];
+    try {
+      var guardados = JSON.parse(localStorage.getItem('mis_eventos_urukais') || '[]');
+      if (Array.isArray(guardados)) eventosUsuario = guardados;
+    } catch (_) {
+      // Un almacenamiento corrupto no debe impedir mostrar el calendario.
+    }
+    calendarEl.textContent = '';
 
     var calendar = new FullCalendar.Calendar(calendarEl, {
       initialView: 'dayGridMonth',

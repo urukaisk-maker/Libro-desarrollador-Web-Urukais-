@@ -41,7 +41,7 @@ No es un curso con certificación oficial ni promete encontrar trabajo. Es mater
 | Ejercicios con solución | 38 (uno por capítulo) |
 | Proyectos guiados | 7 |
 | Retos semanales | 5 |
-| Diagramas Mermaid | 32 bloques |
+| Diagramas Mermaid | 35 bloques |
 | Publicación del libro | GitHub Pages · [libro.urukais.com](https://libro.urukais.com) |
 
 | Nivel | Capítulos | Tema |

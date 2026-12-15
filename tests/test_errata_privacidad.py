@@ -158,7 +158,21 @@ class CifrasDelProyecto(unittest.TestCase):
 
     def test_diagramas_reales(self):
         total = self._cuenta(r"```mermaid")
-        self.assertEqual(total, 32, "el número de diagramas cambió: actualiza portada, prensa y presentación")
+        self.assertEqual(total, 35, "el número de diagramas cambió: actualiza portada, prensa y presentación")
+
+    def test_cifras_actuales_en_material_publico(self):
+        """La presentación y prensa también reflejan el número real de bloques."""
+        total = self._cuenta(r"```mermaid")
+        expected = {
+            "README.md": f"Diagramas Mermaid | {total} bloques",
+            "docs/prensa.md": f"{total} diagramas",
+            "docs/resumen-proyecto.md": f"{total}/{total}",
+            "docs/presentacion.html": f"{total} diagramas Mermaid",
+            "deploy/urukais.com/index.html": f"<dt>{total}</dt><dd>diagramas</dd>",
+        }
+        for fichero, texto in expected.items():
+            with self.subTest(fichero=fichero):
+                self.assertIn(texto, (RAIZ / fichero).read_text(encoding="utf-8"))
 
     def test_menu_del_proyecto_coincide(self):
         # Tercera copia de las mismas cifras, en overrides/main.html.
@@ -170,20 +184,20 @@ class CifrasDelProyecto(unittest.TestCase):
         )
         self.assertEqual(
             numeros,
-            [("38", "Capítulos"), ("7", "Niveles"), ("38", "Ejercicios"), ("32", "Diagramas")],
+            [("38", "Capítulos"), ("7", "Niveles"), ("38", "Ejercicios"), ("35", "Diagramas")],
             "el menú del proyecto repite las cifras y se desincroniza",
         )
 
     def test_portada_coincide_con_la_realidad(self):
         index = (RAIZ / "docs" / "index.md").read_text(encoding="utf-8")
-        # Las cifras del bloque de stats deben ser 38 / 7 / 38 / 32.
+        # Las cifras del bloque de stats deben ser 38 / 7 / 38 / 35.
         numeros = re.findall(
             r'book-stat__number">(\d+)</span>\s*<span class="book-stat__label">(\w+)',
             index,
         )
         self.assertEqual(
             numeros,
-            [("38", "Capítulos"), ("7", "Niveles"), ("38", "Ejercicios"), ("32", "Diagramas")],
+            [("38", "Capítulos"), ("7", "Niveles"), ("38", "Ejercicios"), ("35", "Diagramas")],
             "las cifras de la portada no coinciden con lo que hay de verdad",
         )
 

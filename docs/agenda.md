@@ -7,90 +7,29 @@
 
 ## 🗓️ Próximos eventos
 
-<div class="agenda-destacados">
+Las fechas se organizan según el día configurado en tu dispositivo. Solo aparecen eventos cuya información se haya confirmado; un evento con fecha de hoy permanece en esta lista durante todo el día.
 
-<div class="agenda-destacado">
-<div class="agenda-destacado__fecha">
-<span class="agenda-destacado__dia">25</span>
-<span class="agenda-destacado__mes">OCT</span>
-</div>
-<div class="agenda-destacado__info">
-<h3>Taller: Tu primer portfolio en 2 horas</h3>
-<p>🗣️ Online · 🕒 18:00–20:00 CET · 📺 YouTube Live</p>
-<p>Aprende a crear un portfolio profesional desde cero con HTML, CSS y JavaScript. Incluye plantilla descargable.</p>
-<a href="https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new?title=Quiero%20apuntarme%20a%20un%20evento" class="md-button md-button--primary" target="_blank" rel="noopener">Reservar plaza</a>
-</div>
-</div>
-
-<div class="agenda-destacado">
-<div class="agenda-destacado__fecha">
-<span class="agenda-destacado__dia">01</span>
-<span class="agenda-destacado__mes">NOV</span>
-</div>
-<div class="agenda-destacado__info">
-<h3>Reto del mes: La Galería Responsive</h3>
-<p>🗣️ Online · 🕒 Todo el mes · 💬 GitHub Discussions</p>
-<p>Construye una galería de imágenes responsive con CSS Grid. Comparte tu solución y recibe feedback de la comunidad.</p>
-<a href="../retos/" class="md-button">Ver reto</a>
-</div>
-</div>
-
-<div class="agenda-destacado">
-<div class="agenda-destacado__fecha">
-<span class="agenda-destacado__dia">15</span>
-<span class="agenda-destacado__mes">NOV</span>
-</div>
-<div class="agenda-destacado__info">
-<h3>Directo: Preguntas y respuestas sobre JavaScript</h3>
-<p>🗣️ Online · 🕒 19:00–20:30 CET · 📺 Twitch</p>
-<p>Sesión abierta para resolver dudas sobre JavaScript. Puedes enviar tus preguntas por adelantado o en el chat en directo.</p>
-<a href="https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new?title=Pregunta%20para%20un%20directo" class="md-button" target="_blank" rel="noopener">Enviar pregunta</a>
-</div>
-</div>
-
+<div id="agenda-proximos" aria-live="polite">
+<p>La lista de eventos necesita JavaScript. Si no puedes verla, pregunta por la agenda en la página de <a href="../contacto/">contacto</a>.</p>
 </div>
 
 ---
 
 ## 📆 Calendario completo
 
-<div id="agenda-calendario" class="agenda-calendario"></div>
+El calendario muestra los mismos eventos oficiales que las listas. También puedes añadir recordatorios personales pulsando un día: se guardan únicamente en este navegador y no se publican ni se sincronizan con otros dispositivos.
 
-!!! tip "Suscríbete al calendario"
-    Puedes suscribirte a este calendario desde tu app de calendario favorita (Google Calendar, Apple Calendar, Outlook…) para no perderte ningún evento.
+<div id="agenda-calendario" class="agenda-calendario">Si el calendario no se carga, consulta las listas de eventos de esta página.</div>
 
 ---
 
-## 🗂️ Todos los eventos
+## 🗂️ Eventos anteriores
 
-### Octubre 2026
+Esta lista reúne eventos confirmados cuya fecha ya ha pasado. Una fecha pasada no indica por sí sola si el evento finalmente se celebró.
 
-| Fecha | Evento | Lugar | Estado |
-| :--- | :--- | :--- | :--- |
-| 25 Oct | Taller: Tu primer portfolio en 2 horas | YouTube Live | 🟢 Abierto |
-| 31 Oct | Reto del mes: La Galería Responsive | GitHub Discussions | 🟢 Abierto |
-
-### Noviembre 2026
-
-| Fecha | Evento | Lugar | Estado |
-| :--- | :--- | :--- | :--- |
-| 01 Nov | Reto del mes: La Galería Responsive | GitHub Discussions | 🟢 Abierto |
-| 15 Nov | Directo: Preguntas y respuestas sobre JavaScript | Twitch | 🟢 Abierto |
-| 30 Nov | Reto del mes: El Validador de Formulario | GitHub Discussions | 🟡 Próximamente |
-
-### Diciembre 2026
-
-| Fecha | Evento | Lugar | Estado |
-| :--- | :--- | :--- | :--- |
-| 15 Dic | Directo: Repaso del año y novedades 2027 | Twitch | 🟡 Próximamente |
-| 31 Dic | Reto del mes: El Contador de Clics | GitHub Discussions | 🟡 Próximamente |
-
-### Eventos pasados
-
-| Fecha | Evento | Lugar | Estado |
-| :--- | :--- | :--- | :--- |
-| 18 Oct 2026 | Lanzamiento del libro | GitHub Pages | ✅ Completado |
-| 15 Oct 2026 | Charla: Introducción al desarrollo web | Meetup Madrid | ✅ Completado |
+<div id="agenda-pasados" aria-live="polite">
+<p>La lista de eventos necesita JavaScript. Si no puedes verla, pregunta por la agenda en la página de <a href="../contacto/">contacto</a>.</p>
+</div>
 
 ---
 
@@ -144,17 +83,8 @@ Los eventos propuestos se revisan cada semana. Si encajan con el proyecto, se a�
 
 ## 📅 Suscríbete al calendario
 
-Puedes importar el calendario a tu app de calendario favorita con estos enlaces:
-
-| Servicio | Enlace |
-| :--- | :--- |
-| **Google Calendar** | [Añadir calendario](https://calendar.google.com/calendar/render?action=TEMPLATE) |
-| **Apple Calendar** | [Solicitar](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new?title=Solicitud%20de%20evento) |
-| **Outlook** | [Añadir calendario](https://calendar.google.com/calendar/render?action=TEMPLATE) |
-| **Suscripción .ics** | [Solicitar](https://github.com/urukaisk-maker/Libro-desarrollador-Web-Urukais-/issues/new?title=Solicitud%20de%20evento) |
-
-!!! note "Próximamente"
-    La suscripción al calendario está en desarrollo. Mientras tanto, puedes consultar los eventos en esta página.
+!!! note "En preparación"
+    Todavía no hay un calendario compartido ni una suscripción `.ics`. Cuando estén disponibles, se publicarán aquí. Los recordatorios personales que añades arriba permanecen en este navegador.
 
 ---
 
@@ -191,7 +121,7 @@ Si quieres organizar un evento conmigo o proponer uno:
 
 ## ➡️ Siguientes pasos
 
-[📝 Ver los retos semanales](../retos/){ .md-button .md-button--primary }
+[📝 Ver los retos semanales](retos.md){ .md-button .md-button--primary }
 [🎓 Ver mi progreso](logros.md){ .md-button }
 [📖 Volver al índice](index.md){ .md-button }
 

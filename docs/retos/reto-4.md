@@ -26,6 +26,8 @@ Crea una galería que:
 
 ## 🖥️ Editor
 
+Las imágenes son ilustraciones futuristas locales, no capturas de proyectos reales.
+
 <div class="playground-ejercicio" data-ejercicio="reto-4">
 <div class="playground__editor">
 <div class="playground__tabs">
@@ -34,17 +36,17 @@ Crea una galería que:
 <button class="playground__tab" data-lang="js">JS</button>
 </div>
 <textarea class="playground__textarea" data-lang="html" spellcheck="false"><div class="galeria">
-  <img src="https://picsum.photos/id/10/400/300" alt="Imagen 1" loading="lazy">
-  <img src="https://picsum.photos/id/20/400/300" alt="Imagen 2" loading="lazy">
-  <img src="https://picsum.photos/id/30/400/300" alt="Imagen 3" loading="lazy">
-  <img src="https://picsum.photos/id/40/400/300" alt="Imagen 4" loading="lazy">
-  <img src="https://picsum.photos/id/50/400/300" alt="Imagen 5" loading="lazy">
-  <img src="https://picsum.photos/id/60/400/300" alt="Imagen 6" loading="lazy">
+  <img src="../../img/gaming.webp" alt="Ilustración de mando de videojuegos luminoso" loading="lazy">
+  <img src="../../img/guardianes.webp" alt="Ilustración de escudo protector y nodos conectados" loading="lazy">
+  <img src="../../img/musica.webp" alt="Ilustración de auriculares y ondas musicales" loading="lazy">
+  <img src="../../img/navidad.webp" alt="Ilustración de árbol invernal geométrico" loading="lazy">
+  <img src="../../img/soloist.webp" alt="Ilustración de música y escenario futurista" loading="lazy">
+  <img src="../../img/tecnometal.webp" alt="Ilustración de guitarra y ondas de luz" loading="lazy">
 </div></textarea>
 <textarea class="playground__textarea is-hidden" data-lang="css" spellcheck="false">body { font-family: system-ui; padding: 1rem; margin: 0; }
 .galeria {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
   gap: 1rem;
 }
 .galeria img {
@@ -68,32 +70,62 @@ Crea una galería que:
 </div>
 </div>
 
-??? success "Solución"
+## 💡 Pistas progresivas
+
+??? tip "Pista 1 — Una cuadrícula que se adapta"
+    Revisa la regla `grid-template-columns` del CSS inicial: `auto-fit` y `minmax()` ayudan a ajustar el número de columnas. Las imágenes ya incluyen `loading="lazy"`; prueba la vista a distintos anchos.
+
+??? tip "Pista 2 — Abre la imagen dentro de la página"
+    Un elemento `<dialog>` con una imagen y un botón de cierre puede funcionar como lightbox sin abrir otra pestaña. Al seleccionar una miniatura, copia su URL y su texto alternativo a la imagen del diálogo y llama a `showModal()`.
+
+??? tip "Pista 3 — También con teclado"
+    Haz que cada miniatura sea alcanzable con Tab y se active con Enter o Espacio; al cerrar con el botón o Escape, devuelve el foco a la miniatura que abrió el diálogo.
+
+??? success "Solución de ejemplo"
+    El CSS inicial ya crea la cuadrícula. Este JavaScript añade el lightbox dentro de la vista previa:
+
     ```javascript
-    document.querySelectorAll('.galeria img').forEach(img => {
-      img.addEventListener('click', () => {
-        const w = window.open('');
-        w.document.write('<img src="' + img.src + '" style="max-width:100%">');
+    const dialogo = document.createElement('dialog');
+    dialogo.setAttribute('aria-label', 'Imagen ampliada');
+    const cerrar = document.createElement('button');
+    cerrar.type = 'button';
+    cerrar.textContent = 'Cerrar';
+    const ampliada = document.createElement('img');
+    ampliada.style.cssText = 'display:block;max-width:100%;max-height:70vh;object-fit:contain';
+    dialogo.append(cerrar, ampliada);
+    document.body.appendChild(dialogo);
+    let origen;
+
+    document.querySelectorAll('.galeria img').forEach((imagen) => {
+      imagen.tabIndex = 0;
+      imagen.setAttribute('role', 'button');
+      imagen.setAttribute('aria-label', 'Ampliar ' + imagen.alt);
+      function abrir() {
+        origen = imagen;
+        ampliada.src = imagen.src;
+        ampliada.alt = imagen.alt;
+        dialogo.showModal();
+        cerrar.focus();
+      }
+      imagen.addEventListener('click', abrir);
+      imagen.addEventListener('keydown', (evento) => {
+        if (evento.key === 'Enter' || evento.key === ' ') {
+          evento.preventDefault();
+          abrir();
+        }
       });
+    });
+    cerrar.addEventListener('click', () => dialogo.close());
+    dialogo.addEventListener('close', () => {
+      if (origen) origen.focus();
     });
     ```
 
-## 💡 Pistas progresivas
-
-??? tip "Pista 1 — Estructura base y flujo principal (Reto #4: Galería responsive)"
-    Empieza construyendo la estructura mínima funcional y comprueba que el flujo principal responde como esperas antes de añadir detalles visuales o casos extra.
-
-??? tip "Pista 2 — Estados, entradas y casos límite"
-    Revisa qué sucede con datos vacíos o inesperados, cambios de estado en la interfaz o eventos repetidos, y asegúrate de limpiar o actualizar el estado correctamente.
-
-??? tip "Pista 3 — Limpieza, accesibilidad y validación final"
-    Comprueba que no haya errores ni avisos en consola, que los elementos interactivos sean accesibles y que el código esté claro y modular.
-
 ## ✅ Checklist de comprobación
 
-- [ ] Se cumple el objetivo principal de Reto #4: Galería responsive sin errores en consola.
-- [ ] Funcionan los eventos, estados y casos límite descritos en el enunciado.
-- [ ] La solución es clara, mantenible y está verificada en el editor/navegador.
+- [ ] La cuadrícula se adapta a pantallas estrechas y las imágenes usan `loading="lazy"`.
+- [ ] Cada miniatura abre la imagen en un diálogo y el botón o Escape lo cierran.
+- [ ] Se puede abrir con teclado y el foco vuelve a la miniatura al cerrar.
 
 ## 🚀 Retos extra
 
@@ -105,9 +137,3 @@ Crea una galería que:
 
 [← Volver a retos](../retos.md){ .md-button }
 [🎯 Ir al Reto #5](reto-5.md){ .md-button .md-button--primary }
-
-## Pistas y criterios de evaluación
-
-- **Pistas**: revisa las pistas progresivas y la checklist para guiarte.
-- **Criterios**: la galería debe ser responsive, los clics deben abrir la imagen en una nueva ventana y no deben aparecer errores en consola. El código debe estar estructurado y comentado.
-

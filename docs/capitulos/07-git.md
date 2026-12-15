@@ -62,9 +62,23 @@ git add archivo.txt
 # 3. Crear un commit con un mensaje descriptivo
 git commit -m "feat: añadir página de contacto"
 
-# 4. Subir al repositorio remoto
-git push origin main
+# 4. Subir la rama de trabajo al repositorio remoto
+git push -u origin mi-rama
 ```
+
+Antes de este ejemplo, sitúate en tu rama de trabajo (por ejemplo, `git switch -c mi-rama`). Sustituye `mi-rama` por su nombre. En un proyecto compartido, abre una propuesta de cambios (*pull request*) y espera la revisión y las comprobaciones acordadas antes de fusionarla; no hagas `push` directo a la rama principal si está protegida.
+
+```mermaid
+flowchart LR
+  A[Editar archivos] --> B[Revisar con git status y git diff]
+  B --> C[Preparar con git add]
+  C --> D[Guardar con git commit]
+  D --> E[Subir rama con git push]
+  E --> F[Abrir propuesta y revisar]
+  F --> G[Fusionar cuando corresponda]
+```
+
+El diagrama muestra el recorrido desde los cambios locales hasta una revisión; **subir una rama no equivale a publicarla**.
 
 !!! tip "Buenos mensajes de commit"
     - `feat:` nueva funcionalidad
@@ -151,14 +165,14 @@ Para resolverlo:
 4. `git commit`
 
 !!! warning "No entres en pánico"
-    Los conflictos son normales. Léelos con calma, entiende qué cambió cada rama y decide. Git nunca pierde información: si algo sale mal, puedes volver atrás con `git merge --abort`.
+    Los conflictos son normales. Si hay una fusión en curso y quieres cancelarla, `git merge --abort` intenta volver al estado previo a esa fusión; puede fallar si había cambios sin guardar. No des por hecho que Git conserva todos los cambios no confirmados: antes de una operación arriesgada, revisa `git status` y guarda una copia de lo que no quieras perder.
 
 ---
 
 ## ↩️ Deshacer cambios
 
 ```bash
-# Descartar cambios sin stage
+# Descartar cambios sin stage (revisa antes: no conserva esos cambios)
 git restore archivo.txt
 
 # Quitar del stage
@@ -175,7 +189,7 @@ git revert <hash>
 ```
 
 !!! warning "Cuidado con --hard"
-    `git reset --hard` **borra** los cambios sin posibilidad de recuperarlos. Úsalo solo cuando estés seguro.
+    `git restore archivo.txt` descarta los cambios no preparados de ese archivo. `git reset --hard` también descarta cambios de archivos rastreados y mueve la rama. Los cambios no confirmados pueden perderse definitivamente; algunos commits anteriores podrían recuperarse con `git reflog`, pero no es una garantía. Haz una copia y evita reescribir commits compartidos.
 
 ---
 
@@ -193,9 +207,9 @@ git stash drop         # eliminar un stash
 
 ---
 
-## 🛠️ Git En Action: flujo moderno con ramas integrativas
+## 🛠️ Git en acción: flujo con ramas y revisión
 
-En equipos reales, el flujo más extendido hoy en día combina **Push Injia del Git Hub**, **revisión de código** y **Integración Continua**. A continuación tienes un mini-simulado de un PR típico.
+Muchos equipos combinan ramas de trabajo, **pull requests**, revisión de código e **integración continua**. El siguiente ejemplo es una simulación: adapta el nombre de la rama principal y las reglas al repositorio en el que trabajes.
 
 ### 1. Se crea la rama desde main actualizada
 

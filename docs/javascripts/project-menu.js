@@ -54,6 +54,12 @@
       toggle();
     });
 
+    // En navegación instantánea el menú puede seguir montado tras pulsar un
+    // enlace; cerrarlo aquí evita que tape la página de destino.
+    menu.addEventListener('click', (e) => {
+      if (e.target.closest('a')) close();
+    });
+
     document.addEventListener('click', (e) => {
       if (
         menu.classList.contains('is-open') &&

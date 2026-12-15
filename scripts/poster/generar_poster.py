@@ -24,7 +24,9 @@ sys.path.insert(0, str(RAIZ / "scripts"))
 from qr import matriz_qr  # noqa: E402
 
 SALIDA = RAIZ / "docs" / "assets" / "poster-libro.png"
-PORTADA = Path("/tmp/portada_recortada.png")
+# Alias antiguo conservado para enlaces externos; siempre muestra el cartel actual.
+ALIAS = RAIZ / "docs" / "assets" / "portada-libro-urukais-2026-11-30.png"
+PORTADA = RAIZ / "docs" / "assets" / "portada.png"
 URL = "https://libro.urukais.com"
 
 ANCHO, ALTO = 1080, 1350
@@ -161,6 +163,7 @@ def main() -> None:
 
     SALIDA.parent.mkdir(parents=True, exist_ok=True)
     lienzo.convert("RGB").save(SALIDA, optimize=True)
+    ALIAS.write_bytes(SALIDA.read_bytes())
     print("póster:", SALIDA, lienzo.size)
 
 

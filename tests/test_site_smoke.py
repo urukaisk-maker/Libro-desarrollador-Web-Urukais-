@@ -28,6 +28,42 @@ class BuiltSiteSmokeTests(unittest.TestCase):
         cls.exercise_elements = ElementParser()
         cls.exercise_elements.feed(cls.exercises)
 
+    def test_ultimas_entradas_enlazan_a_los_articulos_del_diario(self):
+        """Los enlaces de portada deben llegar a los dos artículos publicados."""
+        diario = ElementParser()
+        diario.feed((SITE / "diario" / "index.html").read_text(encoding="utf-8"))
+        portada = ElementParser()
+        portada.feed(self.home)
+        ids = {atributos.get("id") for _, atributos in diario.elements}
+        enlaces = {atributos.get("href") for etiqueta, atributos in portada.elements if etiqueta == "a"}
+        for ancla in ("check-verde-web-publicada", "dos-sitios-dos-despliegues"):
+            with self.subTest(ancla=ancla):
+                self.assertIn(ancla, ids)
+                self.assertIn(f"diario/#{ancla}", enlaces)
+
+    def test_videos_tienen_enlaces_y_no_precargan_youtube(self):
+        """Los enlaces sirven sin JS y el reproductor no se carga sin interacción."""
+        parser = ElementParser()
+        parser.feed((SITE / "videos" / "index.html").read_text(encoding="utf-8"))
+        tarjetas = [attrs for tag, attrs in parser.elements if tag == "a" and "video-tarjeta" in (attrs.get("class") or "").split()]
+        self.assertEqual(len(tarjetas), 3)
+        self.assertTrue(all(attrs.get("href", "").startswith("https://www.youtube.com/watch?v=") for attrs in tarjetas))
+        self.assertFalse(any(tag == "iframe" and "youtube" in attrs.get("src", "") for tag, attrs in parser.elements))
+        self.assertIn("videos.js", (SITE / "videos" / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("videos/", self.home)
+
+    def test_acceso_a_videos_en_menu_desde_portada_y_subpagina(self):
+        """El enlace rápido del menú debe resolver en todos los niveles."""
+        from urllib.parse import urljoin
+
+        for html, url in ((self.home, "https://ejemplo.test/"),
+                          ((SITE / "agenda" / "index.html").read_text(encoding="utf-8"), "https://ejemplo.test/agenda/")):
+            parser = ElementParser()
+            parser.feed(html)
+            enlaces = [attrs for tag, attrs in parser.elements
+                       if tag == "a" and "uru-pm__link" in (attrs.get("class") or "").split()]
+            self.assertEqual(sum(urljoin(url, a.get("href", "")) == "https://ejemplo.test/videos/" for a in enlaces), 1)
+
     def test_main_playground_has_valid_controls_and_preview(self):
         ids = {attrs.get("id") for _, attrs in self.playground_elements.elements}
         self.assertTrue({"pg-html", "pg-css", "pg-js", "pg-run", "pg-reset", "pg-output"}.issubset(ids))
@@ -137,8 +173,8 @@ class BuiltSiteSmokeTests(unittest.TestCase):
         bloques = 0
         for md in (ROOT / "docs").rglob("*.md"):
             bloques += md.read_text(encoding="utf-8").count("```mermaid")
-        self.assertEqual(bloques, 32, "El número de diagramas del libro cambió")
-        self.assertTrue(celda("32"), f"La portada no dice {bloques} diagramas")
+        self.assertEqual(bloques, 35, "El número de diagramas del libro cambió")
+        self.assertTrue(celda(str(bloques)), f"La portada no dice {bloques} diagramas")
         self.assertFalse(celda("14"), "La portada repite la cifra vieja de diagramas")
 
         # Y en la fuente: sin esto, el test solo vigila el último build y un
@@ -155,7 +191,7 @@ class BuiltSiteSmokeTests(unittest.TestCase):
         fuente = (ROOT / "docs" / "index.md").read_text(encoding="utf-8")
         fila = re.search(r"\|\s*\*\*Diagramas Mermaid\*\*\s*\|\s*(\d+)\s*\|", fuente)
         self.assertIsNotNone(fila, "Falta la fila de diagramas en docs/index.md")
-        self.assertEqual(fila.group(1), str(bloques), "docs/index.md no dice 32 diagramas")
+        self.assertEqual(fila.group(1), str(bloques), f"docs/index.md no dice {bloques} diagramas")
 
         # Ejercicios: un fichero por capítulo.
         ejercicios = list((ROOT / "docs" / "ejercicios").glob("[0-9]*.md"))
@@ -173,7 +209,7 @@ class BuiltSiteSmokeTests(unittest.TestCase):
         `docs/autor.md` usaba `img/1.jpg`, que es una imagen promocional de
         1280×720 con los logos de HTML5/CSS3/JS. Y `.autor-hero__avatar` no
         tenía CSS: se veía a tamaño completo y se ampliaba en el lightbox.
-        Ahora es un avatar decorativo con las iniciales, sin fichero.
+        Ahora se usa la fotografía original del autor con texto alternativo.
         """
         fuente = (ROOT / "docs" / "autor.md").read_text(encoding="utf-8")
         self.assertNotIn(
@@ -185,6 +221,15 @@ class BuiltSiteSmokeTests(unittest.TestCase):
         pagina = (SITE / "autor" / "index.html").read_text(encoding="utf-8")
         self.assertIn("autor-hero__avatar", pagina)
         self.assertNotIn("img/1.jpg", pagina, "La página del autor sirve la imagen del curso")
+        autor = ElementParser()
+        autor.feed(pagina)
+        fotos = [attrs for tag, attrs in autor.elements if tag == "img" and "autor-hero__avatar" in attrs.get("class", "").split()]
+        self.assertEqual(len(fotos), 1)
+        self.assertEqual(fotos[0].get("src"), "../assets/retrato-autor.webp")
+        self.assertEqual(fotos[0].get("alt"), "Fotografía de Manuel Casimiro Carrasco, Urukais")
+        from PIL import Image
+        with Image.open(SITE / "assets" / "retrato-autor.webp") as retrato:
+            self.assertEqual(retrato.size, (403, 363))
 
         css = (SITE / "assets" / "css" / "custom.css").read_text(encoding="utf-8")
         self.assertIn(".autor-hero__avatar", css, "El avatar no tiene estilos: se verá a tamaño natural")
@@ -200,8 +245,8 @@ class BuiltSiteSmokeTests(unittest.TestCase):
 
         og = SITE / "assets" / "og-libro.png"
         self.assertTrue(og.is_file(), "Falta la imagen de previsualización")
-        ancho, alto = Image.open(og).size
-        self.assertEqual((ancho, alto), (1200, 630))
+        with Image.open(og) as imagen:
+            self.assertEqual(imagen.size, (1200, 630))
 
         # El minificador quita las comillas: la aserción no puede depender de ellas.
         home = (SITE / "index.html").read_text(encoding="utf-8")
@@ -310,10 +355,9 @@ class BuiltSiteSmokeTests(unittest.TestCase):
         # fuera de la lógica, en su fichero de datos, registrado en mkdocs.yml.
         custom = (SITE / "assets" / "js" / "custom.js").read_text(encoding="utf-8")
         self.assertIn("agenda-calendario", custom, "initCalendar no apunta al id real del HTML")
-        self.assertIn(
-            "URUKAIS_AGENDA_EVENTOS", custom,
-            "custom.js no lee los eventos del fichero de datos de la agenda",
-        )
+        self.assertIn("URUKAIS_AGENDA.confirmados()", custom, "el calendario no usa el filtro compartido")
+        agenda_js = (SITE / "javascripts" / "agenda.js").read_text(encoding="utf-8")
+        self.assertIn("URUKAIS_AGENDA_EVENTOS", agenda_js, "la agenda no lee el fichero de datos")
         self.assertIn("agenda-eventos", pagina, "la agenda no carga su fichero de datos")
         datos = ROOT / "docs" / "assets" / "js" / "agenda-eventos.js"
         self.assertTrue(datos.is_file(), "falta assets/js/agenda-eventos.js")

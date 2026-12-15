@@ -41,7 +41,7 @@ Crea una tarjeta de presentación con:
     <a href="#">GitHub</a>
     <a href="#">LinkedIn</a>
   </div>
-  <button id="tema">🌙 Modo oscuro</button>
+  <button id="tema" type="button" aria-pressed="false">🌙 Modo oscuro</button>
 </div></textarea>
 <textarea class="playground__textarea is-hidden" data-lang="css" spellcheck="false">body { font-family: system-ui; padding: 1.5rem; display: flex; justify-content: center; }
 .card {
@@ -59,7 +59,9 @@ h2 { margin: .5rem 0 .25rem; }
 .social a { color: #6a5acd; text-decoration: none; font-weight: 600; }
 button { padding: .5rem 1rem; background: #6a5acd; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
 body.dark { background: #1a1726; }
-body.dark .card { background: #2a2342; color: #e8e5f5; }</textarea>
+body.dark .card { background: #2a2342; color: #e8e5f5; }
+body.dark .role { color: #ddd5f0; }
+body.dark .social a { color: #d0baff; }</textarea>
 <textarea class="playground__textarea is-hidden" data-lang="js" spellcheck="false">// Tu código aquí
 </textarea>
 <div class="playground__actions">
@@ -71,29 +73,31 @@ body.dark .card { background: #2a2342; color: #e8e5f5; }</textarea>
 </div>
 </div>
 
-??? success "Solución"
-    ```javascript
-    document.getElementById('tema').addEventListener('click', () => {
-      document.body.classList.toggle('dark');
-    });
-    ```
-
 ## 💡 Pistas progresivas
 
 
-??? tip "Pista 1 — Alterna el tema con una clase en `body`"
+??? tip "Pista 1 — Escucha el botón"
 
-    Selecciona el botón `#tema` y usa `document.body.classList.toggle('dark')` dentro de su manejador `click` para alternar entre modo claro y oscuro.
+    Selecciona `#tema` y escucha su evento `click`. ¿Qué elemento de la página puede llevar una clase que controle el tema completo?
 
 
 ??? tip "Pista 2 — Revisa contraste y estilos en modo oscuro"
 
-    Comprueba que tanto el fondo y la tarjeta (`.card`) como los textos, enlaces y bordes mantengan buen contraste al activar `body.dark`.
+    Alterna la clase `dark` en `body` con `classList.toggle()` y comprueba que el fondo, la tarjeta, los textos y los enlaces mantengan buen contraste.
 
 
 ??? tip "Pista 3 — Comprueba diseño responsive y accesibilidad"
 
-    Verifica en distintos anchos de pantalla que la tarjeta y los enlaces sociales se adapten bien y que el botón sea accesible por teclado.
+    Actualiza `aria-pressed` para comunicar si el modo oscuro está activo, manteniendo el mismo nombre del botón. Comprueba que se puede usar con teclado y que la tarjeta se adapta a pantallas estrechas.
+
+??? success "Solución de ejemplo"
+    ```javascript
+    const boton = document.getElementById('tema');
+    boton.addEventListener('click', () => {
+      const oscuro = document.body.classList.toggle('dark');
+      boton.setAttribute('aria-pressed', String(oscuro));
+    });
+    ```
 
 ## ✅ Checklist de comprobación
 
