@@ -866,6 +866,65 @@ for (let numero = 1; numero <= 5; numero++) {
   pagina.window.close();
 }
 
+/* ── Ejemplos ejecutables de formularios y accesibilidad ────────────────── */
+nuevaSeccion('Ejemplos de formularios y accesibilidad');
+{
+  const obtenerBloque = (documento, contiene) => [...documento.querySelectorAll('pre code')]
+    .map((bloque) => bloque.textContent).find((texto) => texto.includes(contiene));
+  const leerCapitulo = (nombre) => new JSDOM(
+    fs.readFileSync(path.join(SITE, 'capitulos', nombre, 'index.html'), 'utf8')
+  );
+  const pagina = leerCapitulo('06-formularios');
+  const codigo = obtenerBloque(pagina.window.document, 'function actualizarMensaje()');
+  comprueba('Formulario: existe el ejemplo de mensaje personalizado', Boolean(codigo));
+  if (codigo) {
+    const ejemplo = new JSDOM('<form><input id="email" type="email" required></form>', { runScripts: 'outside-only' });
+    try {
+      ejemplo.window.eval(codigo);
+      const campo = ejemplo.window.document.querySelector('#email');
+      campo.checkValidity();
+      comprueba('Formulario: detecta un correo vacío', campo.validity.customError && campo.validationMessage.includes('Introduce'));
+      campo.value = 'invalido';
+      campo.dispatchEvent(new ejemplo.window.Event('input'));
+      comprueba('Formulario: detecta un formato incorrecto', campo.validity.customError && campo.validationMessage.includes('formato'));
+      campo.value = 'hola@example.com';
+      campo.dispatchEvent(new ejemplo.window.Event('input'));
+      comprueba('Formulario: limpia el error al corregir', campo.checkValidity() && !campo.validity.customError);
+    } catch (error) {
+      comprueba('Formulario: se ejecuta el ejemplo', false, error.message);
+    } finally { ejemplo.window.close(); }
+  }
+  pagina.window.close();
+
+  const paginaA11y = leerCapitulo('14-accesibilidad');
+  const html = obtenerBloque(paginaA11y.window.document, '<form id="contact-form">');
+  const js = obtenerBloque(paginaA11y.window.document, "const form = document.getElementById('contact-form')");
+  comprueba('Accesibilidad: están el formulario y su ejemplo', Boolean(html && js));
+  if (html && js) {
+    const ejemplo = new JSDOM(html, { runScripts: 'outside-only', pretendToBeVisual: true });
+    try {
+      const w = ejemplo.window;
+      const d = w.document;
+      const form = d.querySelector('#contact-form');
+      comprueba('Accesibilidad: validación nativa disponible sin JavaScript', !form.noValidate);
+      w.eval(js);
+      const enviar = () => form.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+      const nombre = d.querySelector('#name');
+      const correo = d.querySelector('#email');
+      enviar();
+      comprueba('Accesibilidad: errores y foco en el primer campo', nombre.getAttribute('aria-invalid') === 'true' && correo.getAttribute('aria-invalid') === 'true' && d.activeElement === nombre);
+      nombre.value = 'Ana'; nombre.dispatchEvent(new w.Event('input'));
+      correo.value = 'ana@example.com'; correo.dispatchEvent(new w.Event('input'));
+      comprueba('Accesibilidad: elimina los errores corregidos', !nombre.hasAttribute('aria-invalid') && !correo.hasAttribute('aria-invalid') && !d.querySelector('#name-error').textContent && !d.querySelector('#email-error').textContent);
+      enviar();
+      comprueba('Accesibilidad: informa de que no se envían datos', d.querySelector('#contact-status').textContent.includes('no envía'));
+    } catch (error) {
+      comprueba('Accesibilidad: se ejecuta el ejemplo', false, error.message);
+    } finally { ejemplo.window.close(); }
+  }
+  paginaA11y.window.close();
+}
+
 /* ══════════════════════════════════════════════════════════════════════════
    Resumen
    ══════════════════════════════════════════════════════════════════════════ */

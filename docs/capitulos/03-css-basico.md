@@ -91,15 +91,31 @@ input[type="text"] { border: 1px solid #ccc; }
 
 ## ⚖️ Especificidad y cascada
 
-| Tipo | Peso | Ejemplo |
-| :--- | :--- | :--- |
-| Estilos inline | `1000` | `style="..."` |
-| IDs | `100` | `#header` |
-| Clases / atributos / pseudo-clases | `10` | `.boton`, `:hover` |
-| Etiquetas / pseudo-elementos | `1` | `p`, `::before` |
+La cascada compara primero la relevancia, el origen, la importancia y las capas aplicables. Si dos declaraciones siguen empatadas, compara su **especificidad**; después considera la proximidad de ámbito si se usa `@scope` y, como último desempate, el orden de aparición. Las animaciones y transiciones tienen además sus propias reglas de precedencia.
 
-!!! warning "Evita `!important`"
-    `!important` rompe la cascada y hace el CSS impredecible.
+La especificidad de un selector se expresa como tres columnas que se comparan de izquierda a derecha, no como una suma de puntos:
+
+| Selector | Especificidad (IDs, clases, tipos) | Explicación |
+| :--- | :--- | :--- |
+| `p` | `(0, 0, 1)` | Una etiqueta |
+| `.boton:hover` | `(0, 2, 0)` | Una clase y una pseudoclase |
+| `#cabecera p` | `(1, 0, 1)` | Un ID y una etiqueta |
+
+Por ejemplo, ningún número de clases compensa un ID en la primera columna. Los estilos declarados en `style` tienen precedencia sobre las reglas normales del autor, pero una declaración `!important` puede cambiar el resultado. Selectores como `:where()` y `:is()` tienen reglas particulares de especificidad.
+
+```mermaid
+flowchart TD
+  A[Declaraciones aplicables] --> B[Relevancia, origen e importancia]
+  B --> C[Capas de cascada]
+  C --> D[Especificidad del selector]
+  D --> E[Proximidad de ámbito si aplica]
+  E --> F[Orden de aparición]
+```
+
+El esquema resume cómo se desempata en la cascada: **la especificidad no se compara hasta después de origen, importancia y capas**.
+
+!!! warning "Usa `!important` con cuidado"
+    La importancia modifica la precedencia de la cascada y puede dificultar las sobrescrituras. Antes de usarla, comprueba el origen del conflicto y las capas.
 
 ---
 

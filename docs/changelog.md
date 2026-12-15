@@ -23,8 +23,12 @@
 ## [Unreleased]
 
 ### 🆕 Añadido
+- **Diagramas de aprendizaje**: esquemas comentados para la cascada de CSS, la validación de formularios y el flujo de Git con revisión de cambios.
 - **Vídeos relacionados**: los capítulos de HTML, CSS y JavaScript enlazan a vídeos que se abren bajo demanda en un diálogo; la sección de vídeos enlaza también a cada capítulo. Sin soporte de diálogo, los enlaces siguen disponibles en YouTube.
 - **Retos con pistas progresivas**: las cinco actividades ofrecen tres pistas antes de la solución. El contador explica las limitaciones de almacenamiento del editor aislado, la galería usa un diálogo accesible y el formulario de ejemplo valida sin enviar datos.
+
+### 🐛 Corregido
+- **Ejemplos de CSS, Git y formularios**: especificidad sin suma engañosa, flujo de trabajo con revisión, advertencias sobre cambios que pueden perderse y validación accesible que no afirma enviar datos. Las comprobaciones ejercitan los ejemplos de validación.
 
 ### 🎨 Estilo
 - **Identidad futurista**: portada, niveles, tarjetas, diario y recursos de proyectos renovados con ilustraciones; retrato ilustrado en la portada independiente, logotipo e iconos PWA actualizados, imagen social y póster con el QR verificado. Las ilustraciones se identifican como tales y no muestran interfaces ni lugares reales.

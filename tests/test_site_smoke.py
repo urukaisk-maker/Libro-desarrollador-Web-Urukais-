@@ -173,8 +173,8 @@ class BuiltSiteSmokeTests(unittest.TestCase):
         bloques = 0
         for md in (ROOT / "docs").rglob("*.md"):
             bloques += md.read_text(encoding="utf-8").count("```mermaid")
-        self.assertEqual(bloques, 32, "El número de diagramas del libro cambió")
-        self.assertTrue(celda("32"), f"La portada no dice {bloques} diagramas")
+        self.assertEqual(bloques, 35, "El número de diagramas del libro cambió")
+        self.assertTrue(celda(str(bloques)), f"La portada no dice {bloques} diagramas")
         self.assertFalse(celda("14"), "La portada repite la cifra vieja de diagramas")
 
         # Y en la fuente: sin esto, el test solo vigila el último build y un
@@ -191,7 +191,7 @@ class BuiltSiteSmokeTests(unittest.TestCase):
         fuente = (ROOT / "docs" / "index.md").read_text(encoding="utf-8")
         fila = re.search(r"\|\s*\*\*Diagramas Mermaid\*\*\s*\|\s*(\d+)\s*\|", fuente)
         self.assertIsNotNone(fila, "Falta la fila de diagramas en docs/index.md")
-        self.assertEqual(fila.group(1), str(bloques), "docs/index.md no dice 32 diagramas")
+        self.assertEqual(fila.group(1), str(bloques), f"docs/index.md no dice {bloques} diagramas")
 
         # Ejercicios: un fichero por capítulo.
         ejercicios = list((ROOT / "docs" / "ejercicios").glob("[0-9]*.md"))
@@ -245,8 +245,8 @@ class BuiltSiteSmokeTests(unittest.TestCase):
 
         og = SITE / "assets" / "og-libro.png"
         self.assertTrue(og.is_file(), "Falta la imagen de previsualización")
-        ancho, alto = Image.open(og).size
-        self.assertEqual((ancho, alto), (1200, 630))
+        with Image.open(og) as imagen:
+            self.assertEqual(imagen.size, (1200, 630))
 
         # El minificador quita las comillas: la aserción no puede depender de ellas.
         home = (SITE / "index.html").read_text(encoding="utf-8")

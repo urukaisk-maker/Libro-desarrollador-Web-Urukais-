@@ -13,7 +13,7 @@ Un libro técnico de desarrollo web **en español**, publicado como sitio estát
 | **Contenido** | 125 páginas · 26.902 líneas de Markdown |
 | **Recorrido** | 38 capítulos en 7 niveles, de «qué es HTML» a Docker, GraphQL y seguridad avanzada |
 | **Práctica** | 38 ejercicios resueltos (uno por capítulo) + 5 retos + 7 proyectos guiados |
-| **Referencia** | Glosario, chuletas rápidas, recursos por nivel, 32 diagramas Mermaid |
+| **Referencia** | Glosario, chuletas rápidas, recursos por nivel, 35 diagramas Mermaid |
 | **Idioma** | Español de España, tuteo |
 
 **Tres públicos**, con una ruta pensada para cada uno:
@@ -54,7 +54,7 @@ Qué vas a aprender → contenido + diagrama → ejercicio práctico
 - **38 quizzes interactivos**: eliges respuesta y te corrige al momento (`quiz.js`).
 - **38 quizzes de repaso** desplegables con **85 preguntas** de solución oculta.
 - **Playground**: editor que ejecuta HTML, CSS y JS en un iframe aislado (`playground.js`).
-- **32 diagramas Mermaid** de arquitectura y flujo, renderizados en el navegador.
+- **35 diagramas Mermaid** de arquitectura y flujo, renderizados en el navegador.
 - **Buscador rápido tipo VS Code** con `Ctrl+K` (`command-palette.js`).
 - **Barra de progreso de lectura** y navegación instantánea entre páginas.
 
@@ -118,7 +118,7 @@ Markdown (docs/)  ──►  MkDocs + Material  ──►  site/  ──►  Git
 | Bloqueantes | **0** |
 | Capítulos con ejercicio | 38/38 |
 | Capítulos con resumen | 38/38 |
-| Diagramas válidos (`mermaid.parse`) | 32/32 |
+| Diagramas válidos (`mermaid.parse`) | 35/35 |
 | Páginas huérfanas | 0 |
 | Tests | 29/29 |
 | Build estricto | 0 avisos |

@@ -115,8 +115,8 @@ Herramientas para comprobarlo:
 ```html
 <label for="email">Email:</label>
 <input type="email" id="email" name="email" required
-       aria-describedby="email-error">
-<small id="email-error" class="error">Introduce un email válido</small>
+       aria-describedby="email-ayuda">
+<small id="email-ayuda">Usa un correo electrónico válido.</small>
 ```
 
 Buenas prácticas:
@@ -169,10 +169,10 @@ Buenas prácticas:
 
 ## 🚀 Ejemplo práctico: Formulario accesible con validación
 
-A continuación tienes un mini‑formulario que sigue buenas prácticas de accesibilidad y muestra cómo validar con JavaScript sin perder la experiencia de teclado.
+A continuación tienes un mini‑formulario que sigue buenas prácticas de accesibilidad y muestra cómo validar con JavaScript sin perder la experiencia de teclado. Úsalo con datos ficticios: con JavaScript activo no envía información.
 
 ```html
-<form id="contact-form" novalidate>
+<form id="contact-form">
   <fieldset>
     <legend>Contacto</legend>
 
@@ -185,6 +185,7 @@ A continuación tienes un mini‑formulario que sigue buenas prácticas de acces
     <small id="email-error" class="error" aria-live="polite"></small>
 
     <button type="submit">Enviar</button>
+    <p id="contact-status" role="status"></p>
   </fieldset>
 </form>
 ```
@@ -202,43 +203,60 @@ A continuación tienes un mini‑formulario que sigue buenas prácticas de acces
 }
 ```
 
-```js
-document.getElementById('contact-form').addEventListener('submit', function (e) {
-  e.preventDefault();
-  const name = this.elements.name;
-  const email = this.elements.email;
-  let valid = true;
+```javascript
+const form = document.getElementById('contact-form');
+const nombre = form.elements.namedItem('name');
+const correo = form.elements.namedItem('email');
+const estado = document.getElementById('contact-status');
+const campos = [
+  { elemento: nombre, error: document.getElementById('name-error'), mensaje: 'Introduce tu nombre.' },
+  { elemento: correo, error: document.getElementById('email-error'), mensaje: 'Introduce un correo válido.' },
+];
 
-  // Reset errors
-  document.getElementById('name-error').textContent = '';
-  document.getElementById('email-error').textContent = '';
+function esValido(campo) {
+  return campo.elemento.validity.valid && campo.elemento.value.trim() !== '';
+}
 
-  if (!name.value.trim()) {
-    document.getElementById('name-error').textContent = 'Introduce tu nombre.';
-    name.focus();
-    valid = false;
-  }
+// Sin JavaScript permanece activa la validación nativa del navegador.
+form.noValidate = true;
+campos.forEach((campo) => {
+  campo.elemento.addEventListener('input', () => {
+    if (esValido(campo)) {
+      campo.elemento.removeAttribute('aria-invalid');
+      campo.error.textContent = '';
+    }
+    estado.textContent = '';
+  });
+});
 
-  if (!email.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) {
-    document.getElementById('email-error').textContent = 'Introduce un correo válido.';
-    if (valid) email.focus();
-    valid = false;
-  }
-
-  if (valid) {
-    // Aquí iría la lógica de envío (fetch, AJAX, etc.)
-    alert('¡Formulario enviado correctamente!');
-  }
+form.addEventListener('submit', (evento) => {
+  evento.preventDefault(); // Es una demostración: no envía datos.
+  estado.textContent = '';
+  let primerError = null;
+  campos.forEach((campo) => {
+    const valido = esValido(campo);
+    campo.error.textContent = valido ? '' : campo.mensaje;
+    if (valido) campo.elemento.removeAttribute('aria-invalid');
+    else {
+      campo.elemento.setAttribute('aria-invalid', 'true');
+      if (!primerError) primerError = campo.elemento;
+    }
+  });
+  if (primerError) primerError.focus();
+  else estado.textContent = 'Datos válidos. Este ejemplo no envía información.';
 });
 ```
 
 ### Qué observar
 - Cada `<input>` está asociado a su `<label>` mediante `for`/`id`.
-- Los mensajes de error usan `aria-describedby` y `aria-live="polite"` para que los lectores de pantalla los anuncien.
+- Los mensajes de error se relacionan mediante `aria-describedby`; se marca cada error con `aria-invalid` y el foco va al primero.
+- Sin JavaScript se conserva la validación nativa; con JavaScript, el estado se anuncia con `role="status"` y el ejemplo **no envía datos**.
 - No se elimina el `outline`; se mejora su contraste.
-- La validación se hace con JavaScript pero sin impedir la navegación por teclado.
 
-    Nada sustituye a probar tu web con un lector de pantalla real. En Linux puedes usar **Orca**, en Windows **NVDA** (gratis), en macOS **VoiceOver** (integrado).
+!!! warning "No uses datos reales en el ejemplo"
+    Sin JavaScript, el navegador valida de forma nativa y, si los datos son válidos, intenta enviar el formulario a la página actual con el método predeterminado GET; los valores pueden aparecer en la URL. Una aplicación real debe definir un destino y validar los datos también en el servidor.
+
+Nada sustituye a probar tu web con un lector de pantalla real: la combinación de `aria-live` y el cambio de foco puede comportarse de forma distinta según el lector. En Linux puedes usar **Orca**, en Windows **NVDA** (gratis) y en macOS **VoiceOver** (integrado).
 
 ---
 

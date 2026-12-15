@@ -44,7 +44,7 @@ hide:
     <span class="book-stat__label">Ejercicios</span>
   </div>
   <div class="book-stat">
-    <span class="book-stat__number">32</span>
+    <span class="book-stat__number">35</span>
     <span class="book-stat__label">Diagramas</span>
   </div>
 </div>
@@ -190,7 +190,7 @@ El manual abierto para aprender desarrollo web en español, desde los fundamento
 | **Ejercicios resueltos** | 38 (uno por capítulo) |
 | **Retos semanales** | 5 activos |
 | **Apéndices y páginas clave** | 3 apéndices · 25+ páginas principales |
-| **Diagramas Mermaid** | 32 |
+| **Diagramas Mermaid** | 35 |
 | **Licencia y coste** | MIT · Gratuito (0 €) |
 
 ---
@@ -205,7 +205,7 @@ El manual abierto para aprender desarrollo web en español, desde los fundamento
 * **Práctica interactiva:** cuestionarios al final de cada capítulo, editores en vivo de HTML, CSS y JavaScript, y laboratorios Node.js en **StackBlitz**.
 * **Progreso y certificación:** sistema de logros, seguimiento de avance y generación de certificado en **PDF**.
 * **Proyectos guiados:** recorridos paso a paso (Lista de Tareas, Portfolio, proyecto *El Niño*, entre otros).
-* **Visualización y comunidad:** 32 diagramas con **Mermaid.js**, comentarios con **Giscus** (*GitHub Discussions*), agenda con **FullCalendar**, diario y *Hall of Fame*.
+* **Visualización y comunidad:** 35 diagramas con **Mermaid.js**, comentarios con **Giscus** (*GitHub Discussions*), agenda con **FullCalendar**, diario y *Hall of Fame*.
 * **Experiencia de uso:** modo claro/oscuro adaptativo y soporte **PWA** instalable y utilizable sin conexión.
 
 ---

@@ -1,7 +1,7 @@
 # 📊 Galería de diagramas
 
 !!! quote "Visualiza lo que aprendes"
-    Todos los diagramas visuales del libro, recopilados en una sola página. Cada uno acompaña a un capítulo y te ayuda a entender conceptos complejos de un vistazo.
+    Una selección de diagramas visuales del libro, recopilados en una sola página. También encontrarás otros en sus capítulos, como los de [CSS básico](capitulos/03-css-basico.md), [formularios](capitulos/06-formularios.md) y [Git](capitulos/07-git.md).
 
 !!! tip "Cómo están hechos"
     Todos los diagramas están hechos con [Mermaid](https://mermaid.js.org/), un lenguaje de diagramas basado en texto. Se renderizan automáticamente en el navegador, se adaptan al modo claro/oscuro y son versionables en Git.

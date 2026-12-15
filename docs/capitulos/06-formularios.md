@@ -102,14 +102,41 @@ HTML5 incluye validación sin JavaScript:
 <input type="url">                                <!-- URL válida -->
 ```
 
-Cuando el usuario envía el formulario, el navegador valida y muestra un mensaje si algo falla.
+Cuando el usuario envía el formulario, el navegador valida y muestra un mensaje si algo falla. Si la validación nativa está activada, el flujo es este:
 
-!!! tip "Personalizar mensajes"
-    Puedes cambiar los mensajes con JavaScript usando la **Constraint Validation API**:
+```mermaid
+flowchart TD
+  A[La persona envía el formulario] --> B{¿Los campos son válidos?}
+  B -- No --> C[El navegador muestra el problema]
+  C --> D[La persona corrige el dato]
+  D --> A
+  B -- Sí --> E[Se envía la solicitud]
+  E --> F[El servidor vuelve a validar]
+```
+
+Si falla la validación del navegador, la persona puede corregir el campo antes de volver a intentar el envío. La comprobación del cliente mejora la experiencia, pero **no sustituye** la validación del servidor.
+
+!!! tip "Personalizar mensajes sin bloquear el campo"
+    La **Constraint Validation API** permite mostrar un mensaje propio. El siguiente ejemplo supone un campo existente con `id="email"`, `type="email"` y `required`:
 
     ```javascript
-    input.setCustomValidity('Este campo no es válido');
+    const input = document.querySelector('#email');
+
+    function actualizarMensaje() {
+      // Limpia primero el error personalizado anterior.
+      input.setCustomValidity('');
+      if (input.validity.valueMissing) {
+        input.setCustomValidity('Introduce tu correo electrónico.');
+      } else if (input.validity.typeMismatch) {
+        input.setCustomValidity('Revisa el formato del correo electrónico.');
+      }
+    }
+
+    input.addEventListener('input', actualizarMensaje);
+    input.addEventListener('invalid', actualizarMensaje);
     ```
+
+    El navegador sigue impidiendo el envío si el campo no es válido. Es imprescindible volver a llamar a `setCustomValidity('')`: de lo contrario, el mensaje anterior mantiene el campo inválido aunque la persona corrija el dato. La validación del servidor sigue siendo necesaria.
 
 ---
 

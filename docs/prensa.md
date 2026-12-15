@@ -16,7 +16,7 @@
 | **Licencia** | MIT (open source) |
 | **Idioma** | Español |
 | **Precio** | 100% gratuito, sin anuncios ni suscripciones |
-| **Contenido** | 38 capítulos · 7 niveles · 32 diagramas · 38 ejercicios |
+| **Contenido** | 38 capítulos · 7 niveles · 35 diagramas · 38 ejercicios |
 | **Público objetivo** | Personas que quieren aprender desarrollo web desde cero, estudiantes, autodidactas y profesionales en transición |
 | **Stack técnico** | MkDocs + Material for MkDocs, Python, GitHub Pages, GitHub Actions |
 | **Año de lanzamiento** | 2026 |
