@@ -209,7 +209,7 @@ class BuiltSiteSmokeTests(unittest.TestCase):
         `docs/autor.md` usaba `img/1.jpg`, que es una imagen promocional de
         1280×720 con los logos de HTML5/CSS3/JS. Y `.autor-hero__avatar` no
         tenía CSS: se veía a tamaño completo y se ampliaba en el lightbox.
-        Ahora es un avatar decorativo con las iniciales, sin fichero.
+        Ahora se usa la fotografía original del autor con texto alternativo.
         """
         fuente = (ROOT / "docs" / "autor.md").read_text(encoding="utf-8")
         self.assertNotIn(
@@ -221,6 +221,15 @@ class BuiltSiteSmokeTests(unittest.TestCase):
         pagina = (SITE / "autor" / "index.html").read_text(encoding="utf-8")
         self.assertIn("autor-hero__avatar", pagina)
         self.assertNotIn("img/1.jpg", pagina, "La página del autor sirve la imagen del curso")
+        autor = ElementParser()
+        autor.feed(pagina)
+        fotos = [attrs for tag, attrs in autor.elements if tag == "img" and "autor-hero__avatar" in attrs.get("class", "").split()]
+        self.assertEqual(len(fotos), 1)
+        self.assertEqual(fotos[0].get("src"), "../assets/retrato-autor.webp")
+        self.assertEqual(fotos[0].get("alt"), "Fotografía de Manuel Casimiro Carrasco, Urukais")
+        from PIL import Image
+        with Image.open(SITE / "assets" / "retrato-autor.webp") as retrato:
+            self.assertEqual(retrato.size, (403, 363))
 
         css = (SITE / "assets" / "css" / "custom.css").read_text(encoding="utf-8")
         self.assertIn(".autor-hero__avatar", css, "El avatar no tiene estilos: se verá a tamaño natural")

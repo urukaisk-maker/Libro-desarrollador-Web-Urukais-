@@ -9,7 +9,7 @@
 
 <div class="autor-hero" markdown>
 
-<div class="autor-hero__avatar" role="img" aria-label="Urukais"></div>
+<img class="autor-hero__avatar" src="../assets/retrato-autor.webp" alt="Fotografía de Manuel Casimiro Carrasco, Urukais" width="403" height="363" loading="lazy" decoding="async">
 
 <div class="autor-hero__bio" markdown>
 
