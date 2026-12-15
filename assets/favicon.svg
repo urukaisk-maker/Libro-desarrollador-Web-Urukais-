@@ -1,25 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Libro del Desarrollador Web</title>
   <defs>
-    <linearGradient id="grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#6366f1"/>
-      <stop offset="1" stop-color="#f59e0b"/>
-    </linearGradient>
-    <linearGradient id="grad2" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#4f46e5"/>
-      <stop offset="1" stop-color="#4338ca"/>
-    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11102c"/><stop offset="1" stop-color="#292052"/></linearGradient>
+    <linearGradient id="light" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffbe80"/><stop offset="0.55" stop-color="#77eafa"/><stop offset="1" stop-color="#b18cff"/></linearGradient>
   </defs>
-  <!-- Lomo del libro -->
-  <rect x="8" y="10" width="6" height="44" rx="2" fill="url(#grad2)"/>
-  <!-- Portada -->
-  <path d="M14 10 H52 C54.2 10 56 11.8 56 14 V50 C56 52.2 54.2 54 52 54 H14 Z" fill="url(#grad)"/>
-  <!-- Brillo superior -->
-  <path d="M14 10 H52 C54.2 10 56 11.8 56 14 V18 H14 Z" fill="#ffffff" opacity="0.25"/>
-  <!-- Líneas del texto -->
-  <rect x="20" y="22" width="28" height="2.5" rx="1.25" fill="#ffffff" opacity="0.9"/>
-  <rect x="20" y="28" width="22" height="2.5" rx="1.25" fill="#ffffff" opacity="0.75"/>
-  <rect x="20" y="34" width="26" height="2.5" rx="1.25" fill="#ffffff" opacity="0.6"/>
-  <rect x="20" y="40" width="18" height="2.5" rx="1.25" fill="#ffffff" opacity="0.45"/>
-  <!-- Marcador -->
-  <path d="M44 10 V22 L48 19 L52 22 V10 Z" fill="#fbbf24"/>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <path d="M32 46c-4.4-4-9.7-5.5-16-5V18c6.3-.7 11.6.8 16 5.3 4.4-4.5 9.7-6 16-5.3v23c-6.3-.5-11.6 1-16 5Z" fill="#251c53" stroke="url(#light)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M32 24v20M20 23c3.7-.1 6.1.8 8 2.3M44 23c-3.7-.1-6.1.8-8 2.3M20 29c3.7-.1 6.1.8 8 2.3M44 29c-3.7-.1-6.1.8-8 2.3" fill="none" stroke="#a6eaf8" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="32" cy="14" r="2" fill="#ffcc94"/>
 </svg>
