@@ -251,10 +251,7 @@
   }
 
   /* Ventana emergente de música */
-  /* El <dialog> ES la ventana: el navegador lo sube a la top layer, lo centra
-     con margin:auto y pinta el fondo con ::backdrop; no hace falta overlay ni
-     z-index. Abierto es display:block (no flex): sus hijos —cabecera,
-     buscador, reproductor, recientes, resultados— van uno debajo de otro. */
+  /* Diálogo nativo, centrado y con fondo atenuado. */
   .museura {
     box-sizing: border-box;
     width: min(560px, 100%);
@@ -2005,6 +2002,13 @@
 
   /* Puente de inicio: tres caminos hacia el libro. */
   .trayecto { background: #0b1429; border-block: 1px solid rgba(129, 235, 242, .18); }
+  .trayecto__cartel {
+    display: block; width: min(880px, calc(100% - 2.4rem)); margin: 1.4rem auto .25rem;
+    overflow: hidden; border: 1px solid rgba(129, 235, 242, .3); border-radius: 16px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .25);
+  }
+  .trayecto__cartel img { display: block; width: 100%; height: auto; }
+  .trayecto__cartel:hover { border-color: #81ebf2; }
   .trayecto__interior {
     display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.5fr);
     align-items: center; gap: 1.5rem; padding-block: 1.15rem;
@@ -2182,6 +2186,9 @@
   </section>
 
   <div class="trayecto">
+    <a class="trayecto__cartel" href="https://libro.urukais.com/" aria-label="Abrir el Libro del Desarrollador Web">
+      <img src="https://libro.urukais.com/assets/og-libro.png" alt="Imagen del Libro del Desarrollador Web: un libro luminoso y el lema Aprende, construye, comparte." width="1200" height="630" loading="lazy" decoding="async">
+    </a>
     <div class="envoltura trayecto__interior">
       <div class="trayecto__intro">
         <span>DESDE CERO / A TU RITMO</span>
@@ -2471,14 +2478,7 @@
     // La música NO se detiene: sigue reproduciéndose al cerrar la ventana.
   }
 
-  /* ════════════════════════════════════════════════════════════════════
-     BÚSQUEDA DE MÚSICA + REPRODUCTOR DE PREVIEWS.
-
-     Previews de 30 segundos. Se busca primero en iTunes, luego en Deezer
-     y, si fallan, en música libre de Openverse. Todas las APIs son públicas,
-     gratuitas y no necesitan clave; no se usa analítica ni cookies de
-     terceros. El audio se reproduce con un <audio> del navegador.
-     ════════════════════════════════════════════════════════════════════ */
+  /* Búsqueda musical con previews y reproductor HTML. */
 
   const audioPreview = document.getElementById("museura-audio");
 
