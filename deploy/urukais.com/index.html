@@ -26,7 +26,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=optional"></noscript>
 
 <style>
-  /* ── Base ────────────────────────────────────────────────────────────── */
+  /* Base */
   /* Métricas del respaldo para evitar saltos de texto. */
   @font-face {
     font-family: "Inter fallback";
@@ -111,7 +111,7 @@
     box-shadow: var(--sombra-alta);
   }
 
-  /* ── Cabecera ────────────────────────────────────────────────────────── */
+  /* Cabecera */
   .cabecera {
     position: sticky;
     top: 0;
@@ -184,7 +184,7 @@
     .boton-musica__texto { display: none; }
   }
 
-  /* ── Botón de música ambiente ────────────────────────────────────────── */
+  /* Botón de música ambiente */
   .boton-musica {
     display: inline-flex;
     align-items: center;
@@ -250,7 +250,7 @@
     to   { transform: scaleY(1); }
   }
 
-  /* ── Ventana emergente de música ─────────────────────────────────────── */
+  /* Ventana emergente de música */
   /* El <dialog> ES la ventana: el navegador lo sube a la top layer, lo centra
      con margin:auto y pinta el fondo con ::backdrop; no hace falta overlay ni
      z-index. Abierto es display:block (no flex): sus hijos —cabecera,
@@ -325,7 +325,7 @@
     background: rgba(167, 139, 250, 0.45);
   }
 
-  /* ── Buscador ───────────────────────────────────────────────────────── */
+  /* Buscador */
   .museura__buscador {
     margin-top: 1rem;
   }
@@ -370,7 +370,7 @@
     color: var(--tinta-suave);
   }
 
-  /* ── Reproductor ─────────────────────────────────────────────────────── */
+  /* Reproductor */
   .museura__reproductor {
     display: flex;
     align-items: center;
@@ -443,7 +443,7 @@
     white-space: nowrap;
   }
 
-  /* ── Recientes ──────────────────────────────────────────────────────── */
+  /* Recientes */
   .museura__recientes {
     margin-bottom: 1rem;
   }
@@ -492,7 +492,7 @@
     color: var(--tinta-suave);
   }
 
-  /* ── Resultados ──────────────────────────────────────────────────────── */
+  /* Resultados */
   .museura__resultados {
     display: flex;
     flex-direction: column;
@@ -625,7 +625,7 @@
     .museura__seek { flex: 1 1 calc(100% - 5.5rem); max-width: none; }
   }
 
-  /* ── Dirección editorial Urukais ─────────────────────────────────────── */
+  /* Dirección editorial Urukais */
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
@@ -1538,7 +1538,7 @@
 
   .contacto__link:hover { color: var(--morado-oscuro); }
 
-  /* ── Zonas táctiles (WCAG 2.2 AA, 2.5.8) ──────────────────────────────── */
+  /* Zonas táctiles (WCAG 2.2 AA, 2.5.8) */
   /* Ningún control por debajo de 24 × 24 px. Lighthouse seguía marcando los
      enlaces en línea del contacto y de las tarjetas, de ~19 px de alto. */
   .contacto__link,
@@ -1675,7 +1675,7 @@
     }
   }
 
-  /* ── Identidad futurista: misma estructura y funciones, nueva apariencia ── */
+  /* Identidad futurista: misma estructura y funciones, nueva apariencia */
   :root {
     --tinta: #f2f5ff;
     --tinta-suave: #b7c3db;
@@ -1846,7 +1846,7 @@
   }
 
 
-  /* ── Puertas de entrada y detalles de la portada ────────────────────── */
+  /* Puertas de entrada y detalles de la portada */
   .hero__orbita {
     position: absolute;
     z-index: 2;
@@ -2002,6 +2002,34 @@
     .libro__portada { width: min(82%, 280px); min-height: 320px; }
   }
 
+
+  /* Puente de inicio: tres caminos hacia el libro. */
+  .trayecto { background: #0b1429; border-block: 1px solid rgba(129, 235, 242, .18); }
+  .trayecto__interior {
+    display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.5fr);
+    align-items: center; gap: 1.5rem; padding-block: 1.15rem;
+  }
+  .trayecto__intro span, .trayecto__enlace span {
+    color: #9debf2; font: 700 .64rem/1.4 Consolas, monospace; letter-spacing: .08em;
+  }
+  .trayecto__intro p { margin: .4rem 0 0; color: #f2f5ff; font-size: 1.2rem; font-weight: 700; }
+  .trayecto__links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .trayecto__enlace {
+    display: flex; flex-direction: column; justify-content: center; gap: .15rem; min-width: 0; min-height: 68px;
+    padding: .65rem .8rem; border: 1px solid rgba(151, 180, 229, .25); border-radius: 12px;
+    background: linear-gradient(145deg, #1c2c4e, #111c36); color: #f2f5ff; text-decoration: none;
+    transition: border-color .2s ease, background-color .2s ease;
+  }
+  .trayecto__enlace strong { font-size: .82rem; line-height: 1.35; }
+  .trayecto__enlace:hover, .trayecto__enlace:focus-visible { color: #fff; border-color: #81ebf2; box-shadow: 0 0 18px rgba(129, 235, 242, .15); }
+  .seccion--libro { padding-top: clamp(2.5rem, 5vw, 4rem); }
+  @media (max-width: 720px) {
+    .trayecto__interior { grid-template-columns: 1fr; gap: .75rem; padding-block: 1rem; }
+    .trayecto__links { grid-template-columns: 1.1fr .95fr .95fr; }
+    .trayecto__enlace { padding: .6rem .45rem; }
+    .trayecto__enlace strong { font-size: .72rem; }
+  }
+
 </style>
 </head>
 <body>
@@ -2148,10 +2176,24 @@
       </figure>
     </div>
     <div class="envoltura hero__folio" aria-hidden="true">
-      <span>01 / Urukais</span>
+      <span>Urukais / Inicio</span>
       <span>Construir · explicar · compartir</span>
     </div>
   </section>
+
+  <div class="trayecto">
+    <div class="envoltura trayecto__interior">
+      <div class="trayecto__intro">
+        <span>DESDE CERO / A TU RITMO</span>
+        <p>Del primer paso a tu propia web.</p>
+      </div>
+      <nav class="trayecto__links" aria-label="Comienza a aprender">
+        <a class="trayecto__enlace" href="https://libro.urukais.com/introduccion/"><span>01 / LEE</span><strong>Introducción</strong></a>
+        <a class="trayecto__enlace" href="https://libro.urukais.com/ejercicios/"><span>02 / HAZ</span><strong>Ejercicios</strong></a>
+        <a class="trayecto__enlace" href="https://libro.urukais.com/proyectos-guiados/"><span>03 / CREA</span><strong>Proyectos</strong></a>
+      </nav>
+    </div>
+  </div>
 
   <section class="seccion seccion--libro" id="el-libro" aria-labelledby="titulo-libro">
     <div class="envoltura">
@@ -2456,7 +2498,7 @@
     return m + ":" + (r < 10 ? "0" + r : r);
   }
 
-  /* ── Proveedores ────────────────────────────────────────────────────── */
+  /* Proveedores */
   function buscarItunes(termino) {
     const url = "https://itunes.apple.com/search?term=" +
       encodeURIComponent(termino) + "&media=music&limit=25";
@@ -2544,7 +2586,7 @@
     return intento();
   }
 
-  /* ── Reproductor ────────────────────────────────────────────────────── */
+  /* Reproductor */
   function actualizarReproductor(reproduciendo) {
     const play = document.getElementById("museura-play");
     if (play) {
@@ -2662,7 +2704,7 @@
     }
   }
 
-  /* ── Resultados ─────────────────────────────────────────────────────── */
+  /* Resultados */
   function renderizarResultados(lista) {
     const contenedor = document.getElementById("museura-resultados");
     if (!contenedor) return;
@@ -2711,7 +2753,7 @@
     });
   }
 
-  /* ── Recientes (localStorage de primera parte) ─────────────────────── */
+  /* Recientes (localStorage de primera parte) */
   function leerRecientes() {
     try {
       const datos = JSON.parse(localStorage.getItem(RECENTES_KEY));
