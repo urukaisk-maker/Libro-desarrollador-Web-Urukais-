@@ -16,7 +16,7 @@
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary">
 
-  <link rel="preload" as="image" href="assets/retrato.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/retrato.webp?v=original" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Inter, subconjunto latino: es el único fichero de fuente que la página
@@ -972,8 +972,8 @@
     aspect-ratio: 4 / 4.8;
     border-radius: 48% 48% 4px 4px;
     object-fit: cover;
-    /* La ilustración deja el rostro centrado y aire por encima de la cabeza. */
-    object-position: 50% 32%;
+    /* El rostro queda a la izquierda del lienzo transparente: 12% centra la cara. */
+    object-position: 12% 32%;
     filter: saturate(.82);
   }
 
@@ -1940,11 +1940,11 @@
         <span class="hero__marco" aria-hidden="true"></span>
         <span class="hero__nota" aria-hidden="true">Abierto<br>y a mano</span>
         <div class="hero__foto-contenedor">
-          <img class="hero__foto" src="assets/retrato.webp" alt="Ilustración futurista de Manuel Casimiro Carrasco, Urukais, con gafas" width="403" height="363" loading="eager" fetchpriority="high" decoding="async">
+          <img class="hero__foto" src="assets/retrato.webp?v=original" alt="Retrato de Manuel Casimiro Carrasco, Urukais, desarrollador web" width="403" height="363" loading="eager" fetchpriority="high" decoding="async">
         </div>
         <figcaption class="hero__pie-foto">
           <span>Manuel Casimiro</span>
-          <span>Ilustración · desarrollador y autor</span>
+          <span>Desarrollador · autor</span>
         </figcaption>
       </figure>
     </div>
