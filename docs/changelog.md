@@ -28,6 +28,7 @@
 - **Retos con pistas progresivas**: las cinco actividades ofrecen tres pistas antes de la solución. El contador explica las limitaciones de almacenamiento del editor aislado, la galería usa un diálogo accesible y el formulario de ejemplo valida sin enviar datos.
 
 ### 🐛 Corregido
+- **Vídeo de HTML**: sustituido el enlace que se había vuelto privado por un curso público de HTML y CSS de freeCodeCamp Español.
 - **Ejemplos de CSS, Git y formularios**: especificidad sin suma engañosa, flujo de trabajo con revisión, advertencias sobre cambios que pueden perderse y validación accesible que no afirma enviar datos. Las comprobaciones ejercitan los ejemplos de validación.
 
 ### 🎨 Estilo

@@ -25,9 +25,9 @@ Una pequeña selección de recursos para acompañar el libro. Abre un vídeo sin
     </div>
     <div class="videos-grid">
       <article class="video-grupo">
-      <a class="video-tarjeta" href="https://www.youtube.com/watch?v=kN1XP-Bef7w">
+      <a class="video-tarjeta" href="https://www.youtube.com/watch?v=XqFR2lqBYPs">
         <span class="video-tarjeta__portada video-tarjeta__portada--html"><span class="video-tarjeta__codigo" aria-hidden="true">&lt;/&gt;</span><span class="video-tarjeta__play" aria-hidden="true">▶</span><span class="video-tarjeta__tema">01 / HTML</span></span>
-        <span class="video-tarjeta__contenido"><span class="video-tarjeta__nivel">FUNDAMENTOS · HTML</span><strong class="video-tarjeta__titulo">Curso de HTML desde cero</strong><span class="video-tarjeta__descripcion">Conoce las etiquetas y la estructura de una página web.</span><span class="video-tarjeta__accion">Ver vídeo <span aria-hidden="true">↗</span></span></span>
+        <span class="video-tarjeta__contenido"><span class="video-tarjeta__nivel">FUNDAMENTOS · HTML</span><strong class="video-tarjeta__titulo">Aprende HTML y CSS desde cero</strong><span class="video-tarjeta__descripcion">Curso de freeCodeCamp Español: estructura de páginas y primeros estilos.</span><span class="video-tarjeta__accion">Ver vídeo <span aria-hidden="true">↗</span></span></span>
       </a>
       <a class="video-capitulo-enlace" href="../capitulos/02-html-basico/">Leer capítulo de HTML →</a>
       </article>
