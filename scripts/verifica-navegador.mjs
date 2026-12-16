@@ -741,11 +741,11 @@ nuevaSeccion('Vídeos de YouTube');
   window.document$.next(doc); // La navegación instantánea no duplica los listeners.
   tarjeta.click();
   let marco = reproductor.querySelector('iframe');
-  comprueba('La tarjeta abre el diálogo con el vídeo correcto', dialogo.hasAttribute('open') && marco?.src === 'https://www.youtube-nocookie.com/embed/kN1XP-Bef7w');
+  comprueba('La tarjeta abre el diálogo con el vídeo correcto', dialogo.hasAttribute('open') && marco?.src === 'https://www.youtube-nocookie.com/embed/XqFR2lqBYPs');
   comprueba('El iframe tiene título accesible y opción de abrir el original', Boolean(marco?.title) && doc.querySelector('#videos-original').href === tarjeta.href);
   doc.querySelector('#videos-cerrar').click();
   comprueba('Cerrar detiene el vídeo y devuelve el foco', !dialogo.hasAttribute('open') && !reproductor.querySelector('iframe') && doc.activeElement === tarjeta);
-  entrada.value = 'https://youtube.com.ejemplo.com/watch?v=kN1XP-Bef7w';
+  entrada.value = 'https://youtube.com.ejemplo.com/watch?v=XqFR2lqBYPs';
   formulario.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
   comprueba('Un dominio ajeno se rechaza sin abrir el diálogo', !dialogo.hasAttribute('open') && Boolean(error.textContent) && entrada.getAttribute('aria-invalid') === 'true');
   entrada.value = 'https://youtu.be/1glVfFxj8a4?t=20';
@@ -760,7 +760,7 @@ nuevaSeccion('Vídeos de YouTube');
 
 nuevaSeccion('Vídeos relacionados en capítulos');
 for (const [capitulo, id] of [
-  ['02-html-basico', 'kN1XP-Bef7w'],
+  ['02-html-basico', 'XqFR2lqBYPs'],
   ['03-css-basico', 'kIkWatH_ZxU'],
   ['04-javascript', '1glVfFxj8a4'],
 ]) {

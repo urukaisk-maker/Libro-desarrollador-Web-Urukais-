@@ -354,7 +354,7 @@ En esta sección repasamos algunos errores típicos al escribir HTML y buenas pr
 
 ## 🎬 Vídeo relacionado
 
-[▶ Curso de HTML desde cero](https://www.youtube.com/watch?v=kN1XP-Bef7w){ .video-capitulo }
+[▶ Aprende HTML y CSS desde cero — freeCodeCamp Español](https://www.youtube.com/watch?v=XqFR2lqBYPs){ .video-capitulo }
 
 Al abrirlo, el reproductor conecta con YouTube. Si el vídeo no permite su inserción, puedes abrirlo directamente allí. Es un recurso de otro creador, complementario al capítulo.
 
