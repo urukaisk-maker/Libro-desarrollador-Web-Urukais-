@@ -107,6 +107,20 @@ class PortadaUrukaisTest(unittest.TestCase):
             self.assertIn(f"@keyframes {nombre}", css)
             self.assertRegex(movimiento.group(1), rf"animation:\s*{nombre}\b")
 
+    def test_entrada_movil_muestra_retrato_y_controles_sin_partirlos(self):
+        """En móvil, retrato y título comparten fila y los botones no se parten."""
+        css = re.search(
+            r"/\* En móvil el título y el retrato.*?@media \(max-width: 720px\) \{(.*?)\n  \}",
+            self.html, re.S,
+        )
+        self.assertIsNotNone(css, "falta la distribución compacta para móvil")
+        cuerpo = css.group(1)
+        self.assertIn(".heroe__texto { display: contents; }", cuerpo)
+        self.assertRegex(cuerpo, r"\.heroe h1 \{[^}]*grid-row:\s*2")
+        self.assertRegex(cuerpo, r"\.hero__retrato \{[^}]*grid-row:\s*2")
+        self.assertRegex(cuerpo, r"\.acciones \.boton \{[^}]*white-space:\s*nowrap")
+        self.assertIn(".libro__portada", cuerpo)
+
     def test_portal_conecta_las_cinco_herramientas_del_libro(self):
         """Cada acceso apunta a contenido real sin cambiar las tarjetas de proyectos."""
         portal = re.search(r'<nav class="portal__rejilla".*?</nav>', self.html, re.S)
