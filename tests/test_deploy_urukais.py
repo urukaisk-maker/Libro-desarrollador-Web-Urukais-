@@ -122,6 +122,21 @@ class PortadaUrukaisTest(unittest.TestCase):
         self.assertLess(self.html.index('class="envoltura hero__folio"'), self.html.index('class="trayecto"'))
         self.assertIn(".trayecto__enlace:focus-visible", self.html)
 
+    def test_imagen_del_libro_entre_presentacion_y_proyecto(self):
+        """La imagen es la gráfica real del libro y enlaza a su portada."""
+        bloque = re.search(
+            r'<a class="trayecto__cartel" href="https://libro\.urukais\.com/".*?</a>',
+            self.html, re.S,
+        )
+        self.assertIsNotNone(bloque, "falta la imagen enlazada del libro")
+        self.assertIn('src="https://libro.urukais.com/assets/og-libro.png"', bloque.group(0))
+        self.assertIn('alt="Imagen del Libro del Desarrollador Web:', bloque.group(0))
+        self.assertIn('loading="lazy"', bloque.group(0))
+        with Image.open(RAIZ / "docs" / "assets" / "og-libro.png") as imagen:
+            self.assertEqual(imagen.size, (1200, 630))
+        self.assertLess(self.html.index('class="envoltura hero__folio"'), bloque.start())
+        self.assertLess(bloque.end(), self.html.index('id="el-libro"'))
+
     def test_entrada_movil_muestra_retrato_y_controles_sin_partirlos(self):
         """En móvil, retrato y título comparten fila y los botones no se parten."""
         css = re.search(
