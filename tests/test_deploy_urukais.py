@@ -19,6 +19,7 @@ import re
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from PIL import Image
 
@@ -42,7 +43,7 @@ class PortadaUrukaisTest(unittest.TestCase):
             r'<(?:link[^>]+href|script[^>]+src)=["\'](?!https?:|//|data:)([^"\']+)["\']',
             self.html,
         )
-        locales = [ruta for ruta in locales if not ruta.endswith((".webp", ".png", ".jpg", ".svg"))]
+        locales = [ruta for ruta in locales if not urlsplit(ruta).path.endswith((".webp", ".png", ".jpg", ".svg"))]
         self.assertEqual(locales, [], f"la portada depende de ficheros locales: {locales}")
 
     def test_las_imagenes_estan_al_lado_y_no_dentro_del_html(self):
@@ -57,7 +58,7 @@ class PortadaUrukaisTest(unittest.TestCase):
             self.assertEqual(datos[:4], b"RIFF")
             self.assertEqual(datos[8:12], b"WEBP")
         # El retrato se precarga: es lo primero que se ve.
-        self.assertIn('rel="preload" as="image" href="assets/retrato.webp"', self.html)
+        self.assertIn('rel="preload" as="image" href="assets/retrato.webp?v=original"', self.html)
 
     def test_no_carga_analitica_ni_cookies_de_terceros(self):
         prohibido = ["googletagmanager", "google-analytics", "gtag(", "fbq(", "hotjar", "clarity"]
@@ -93,7 +94,7 @@ class PortadaUrukaisTest(unittest.TestCase):
     def test_retrato_usa_la_version_de_mas_resolucion(self):
         """El retrato de la portada debe conservar detalle en el tamaño editorial."""
         retrato = re.search(
-            r'<img class="hero__foto" src="assets/retrato\.webp" '
+            r'<img class="hero__foto" src="assets/retrato\.webp\?v=original" '
             r'alt="[^"]+" width="(\d+)" height="(\d+)"',
             self.html,
         )
@@ -101,8 +102,13 @@ class PortadaUrukaisTest(unittest.TestCase):
         with Image.open(PORTADA.parent / "assets" / "retrato.webp") as imagen:
             self.assertEqual(imagen.format, "WEBP")
             self.assertEqual(imagen.size, (403, 363))
-        self.assertIn('alt="Ilustración futurista de Manuel', self.html)
-        self.assertIn('Ilustración · desarrollador y autor', self.html)
+        self.assertIn('alt="Retrato de Manuel Casimiro Carrasco, Urukais, desarrollador web"', self.html)
+        self.assertIn('Desarrollador · autor', self.html)
+        self.assertEqual(
+            (PORTADA.parent / "assets" / "retrato.webp").read_bytes(),
+            (RAIZ / "docs" / "assets" / "retrato-autor.webp").read_bytes(),
+            "la portada debe mantener el retrato original del autor",
+        )
         self.assertGreaterEqual(int(retrato.group(1)), 400)
         self.assertGreaterEqual(int(retrato.group(2)), 350)
 
@@ -118,11 +124,11 @@ class PortadaUrukaisTest(unittest.TestCase):
         superior, _, inferior = map(float, padding.groups())
         self.assertGreater(superior, inferior, "el retrato necesita más aire por encima de la cabeza")
 
-    def test_retrato_ilustrado_mantiene_el_encuadre_centrado(self):
-        """La nueva ilustración sitúa el rostro en el centro del lienzo."""
+    def test_retrato_original_mantiene_el_rostro_centrado(self):
+        """El rostro está desplazado a la izquierda en el lienzo original."""
         foto = re.search(r"\.hero__foto\s*\{([^}]+)\}", self.html, re.S)
         self.assertIsNotNone(foto, "falta el estilo del retrato")
-        self.assertRegex(foto.group(1), r"object-position:\s*50%\s+32%")
+        self.assertRegex(foto.group(1), r"object-position:\s*12%\s+32%")
 
     def test_cada_proyecto_enlaza_su_demo_y_su_codigo(self):
         """La tarjeta del centro de mando existía con una URL de despliegue vieja.
