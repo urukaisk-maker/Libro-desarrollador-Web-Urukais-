@@ -1286,146 +1286,34 @@
     box-shadow: none;
   }
 
-  .preview {
+  .proyecto-imagen {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    display: block;
     width: 100%;
     aspect-ratio: 1.38 / 1;
     overflow: hidden;
-    padding: 1rem;
-    border: 1px solid rgba(28, 28, 37, .12);
-    border-radius: 5px;
+    border-radius: 10px;
+    background: #121e38;
   }
-
-  .preview--pardo { background: #e5e1f2; color: #282441; }
-  .preview--colmena { background: #e9ddb0; color: #332c1c; }
-  .preview--musica { background: #232330; color: #f7f4ed; }
-
-  .preview__top {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: .35rem;
-    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-    font-size: .57rem;
-    font-weight: 700;
-    letter-spacing: .1em;
-    text-transform: uppercase;
+  .proyecto-imagen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-
-  .preview__dots { display: flex; gap: .22rem; margin-right: .35rem; }
-  .preview__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .35; }
-  .preview__brand { margin-left: auto; opacity: .8; }
-
-  .preview__pane {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    gap: .45rem;
-    width: min(100%, 290px);
-    margin: auto;
-    padding: .9rem;
-    border: 1px solid rgba(28, 28, 37, .1);
-    border-radius: 5px;
-    background: rgba(255, 255, 255, .8);
-    box-shadow: 0 10px 25px rgba(28, 28, 37, .08);
-  }
-
-  .preview__eyebrow {
-    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-    font-size: .52rem;
-    font-weight: 700;
-    letter-spacing: .12em;
-    opacity: .8;
-    text-transform: uppercase;
-  }
-
-  .preview__title {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(1rem, 1.5vw, 1.35rem);
-    line-height: 1.05;
-    letter-spacing: -.04em;
-  }
-
-  .preview__rows { display: grid; gap: .35rem; margin-top: .3rem; }
-  .preview__row { display: flex; align-items: center; gap: .4rem; font-size: .57rem; }
-  .preview__bullet { width: 7px; height: 7px; border-radius: 50%; background: #6b58c9; }
-  .preview__row:nth-child(2) .preview__bullet { background: #9eaf59; }
-  .preview__row:nth-child(3) .preview__bullet { background: #d9965e; }
-  .preview__tag { margin-left: auto; opacity: .8; font-size: .5rem; }
-
-  .preview--colmena::after {
-    content: "117";
+  .proyecto-imagen__etiqueta {
     position: absolute;
-    right: -1.2rem;
-    bottom: -3rem;
-    color: rgba(82, 66, 35, .09);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 13rem;
-    line-height: 1;
-    letter-spacing: -.12em;
-  }
-
-  .preview__honeycomb {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: .4rem;
-    width: min(100%, 270px);
-    margin: auto;
-  }
-
-  .preview__honey {
-    min-height: 3rem;
-    padding: .45rem;
-    border: 1px solid rgba(51, 44, 28, .13);
-    border-radius: 4px;
-    background: rgba(255, 253, 246, .8);
-    font-size: .53rem;
+    right: .65rem;
+    bottom: .65rem;
+    padding: .3rem .55rem;
+    border: 1px solid rgba(185, 224, 244, .4);
+    border-radius: 6px;
+    background: rgba(6, 15, 34, .94);
+    color: #f2f5ff;
+    font-size: .65rem;
     font-weight: 700;
+    line-height: 1.3;
   }
-
-  .preview__honey span { display: block; margin-top: .35rem; font-size: .45rem; font-weight: 500; opacity: .8; }
-
-  .preview__track {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: .8rem;
-    width: min(100%, 270px);
-    margin: auto;
-    padding: .8rem;
-    border: 1px solid rgba(255, 255, 255, .16);
-    border-radius: 5px;
-    background: rgba(255, 255, 255, .07);
-  }
-
-  .preview__cover {
-    display: grid;
-    place-items: center;
-    width: 3.4rem;
-    aspect-ratio: 1;
-    flex: 0 0 auto;
-    background: linear-gradient(145deg, #9384ea, #61d1c4);
-    color: #20202b;
-    font-family: Georgia, serif;
-    font-size: 1.3rem;
-  }
-
-  .preview__track-copy { min-width: 0; }
-  .preview__track-title { display: block; font-size: .65rem; font-weight: 700; }
-  .preview__track-meta { display: block; margin-top: .2rem; color: rgba(247, 244, 237, .6); font-size: .53rem; }
-  .preview__wave { display: flex; align-items: center; justify-content: center; gap: 3px; height: 2.2rem; margin-top: .4rem; }
-  .preview__bar { width: 3px; height: 30%; border-radius: 9px; background: #91e1ce; }
-  .preview__bar:nth-child(3n) { height: 76%; }
-  .preview__bar:nth-child(4n) { height: 50%; }
-  .preview__bar:nth-child(5n) { height: 92%; }
 
   .tarjeta__meta {
     margin-top: .6rem;
@@ -1717,7 +1605,7 @@
     .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .mas-proyectos__lista { grid-template-columns: 1fr; }
     .tarjeta__bloque--destacada:last-child { grid-column: 1 / -1; }
-    .tarjeta__bloque--destacada:last-child .preview { aspect-ratio: 2.4 / 1; }
+    .tarjeta__bloque--destacada:last-child .proyecto-imagen { aspect-ratio: 2.4 / 1; }
   }
 
   @media (max-width: 720px) {
@@ -1786,9 +1674,7 @@
     .libro__datos { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1rem; }
     .rejilla { grid-template-columns: 1fr; }
     .tarjeta__bloque--destacada:last-child { grid-column: auto; }
-    .tarjeta__bloque--destacada:last-child .preview { aspect-ratio: 1.38 / 1; }
-    .preview { aspect-ratio: 1.48 / 1; }
-    .preview__title { font-size: 1.2rem; }
+    .tarjeta__bloque--destacada:last-child .proyecto-imagen { aspect-ratio: 1.38 / 1; }
     .mas-proyectos__cabecera { flex-direction: column; gap: .35rem; }
     .tarjeta__bloque--archivo .tarjeta { flex-wrap: wrap; }
     .archivo__tipo { min-width: 4.8rem; }
@@ -1900,7 +1786,6 @@
   }
   .tarjeta h3, .archivo__titulo { font-family: Inter, system-ui, sans-serif; font-weight: 700; }
   .tarjeta h3, .tarjeta p, .tarjeta__meta, .tarjeta__pie { margin-inline: .45rem; }
-  .preview { border-radius: 10px; }
   .tarjeta__bloque--archivo { border-color: var(--borde); }
   .seccion--sobre { background: linear-gradient(145deg, #141936, #0d1a30); }
   .sobre__figura { border: 1px solid var(--borde); box-shadow: 0 20px 60px rgba(0,0,0,.28); }
@@ -2185,21 +2070,10 @@
       <div class="rejilla">
         <div class="tarjeta__bloque tarjeta__bloque--destacada">
           <a class="tarjeta" href="https://pardo-agenda.vercel.app/" target="_blank" rel="noopener">
-            <span class="preview preview--pardo" aria-hidden="true">
-              <span class="preview__top">
-                <span class="preview__dots"><i class="preview__dot"></i><i class="preview__dot"></i><i class="preview__dot"></i></span>
-                Pardo / agenda
-                <span class="preview__brand">TU ESPACIO</span>
-              </span>
-              <span class="preview__pane">
-                <span class="preview__eyebrow">Hoy · a tu ritmo</span>
-                <span class="preview__title">Un poco cada día.</span>
-                <span class="preview__rows">
-                  <span class="preview__row"><i class="preview__bullet"></i> Paseo y notas <span class="preview__tag">hecho</span></span>
-                  <span class="preview__row"><i class="preview__bullet"></i> Hábitos <span class="preview__tag">en curso</span></span>
-                  <span class="preview__row"><i class="preview__bullet"></i> Cuidar a Pardo</span>
-                </span>
-              </span>
+            <span class="proyecto-imagen">
+              <img src="https://libro.urukais.com/assets/proyecto-pardo.webp"
+                   alt="Ilustración conceptual de una mascota junto a un calendario y una agenda futuristas." width="960" height="696" loading="lazy" decoding="async">
+              <span class="proyecto-imagen__etiqueta" aria-hidden="true">Ilustración conceptual</span>
             </span>
             <span class="tarjeta__meta">01 · Producto personal</span>
             <h3>Pardo Agenda</h3>
@@ -2210,20 +2084,10 @@
 
         <div class="tarjeta__bloque tarjeta__bloque--destacada">
           <a class="tarjeta" href="https://la-colmena-beige.vercel.app/" target="_blank" rel="noopener">
-            <span class="preview preview--colmena" aria-hidden="true">
-              <span class="preview__top">
-                <span class="preview__dots"><i class="preview__dot"></i><i class="preview__dot"></i><i class="preview__dot"></i></span>
-                La Colmena
-                <span class="preview__brand">HERRAMIENTAS IA</span>
-              </span>
-              <span class="preview__honeycomb">
-                <span class="preview__honey">Buscar<span>117 fichas</span></span>
-                <span class="preview__honey">Código<span>Agentes</span></span>
-                <span class="preview__honey">Crear<span>Modelos</span></span>
-                <span class="preview__honey">Probar<span>Gratis</span></span>
-                <span class="preview__honey">Publicar<span>Open source</span></span>
-                <span class="preview__honey">Explorar<span>Y más</span></span>
-              </span>
+            <span class="proyecto-imagen">
+              <img src="https://libro.urukais.com/assets/proyecto-colmena.webp"
+                   alt="Ilustración conceptual de una colmena digital con herramientas de inteligencia artificial." width="960" height="696" loading="lazy" decoding="async">
+              <span class="proyecto-imagen__etiqueta" aria-hidden="true">Ilustración conceptual</span>
             </span>
             <span class="tarjeta__meta">02 · Catálogo abierto</span>
             <h3>La Colmena</h3>
@@ -2234,22 +2098,10 @@
 
         <div class="tarjeta__bloque tarjeta__bloque--destacada">
           <a class="tarjeta" href="https://thriving-otter-cc1e25.netlify.app/" target="_blank" rel="noopener">
-            <span class="preview preview--musica" aria-hidden="true">
-              <span class="preview__top">
-                <span class="preview__dots"><i class="preview__dot"></i><i class="preview__dot"></i><i class="preview__dot"></i></span>
-                Urukais Music
-                <span class="preview__brand">EXPLORAR</span>
-              </span>
-              <span class="preview__track">
-                <span class="preview__cover">U.</span>
-                <span class="preview__track-copy">
-                  <span class="preview__track-title">Música, APIs y código</span>
-                  <span class="preview__track-meta">Un laboratorio de audio en la web</span>
-                  <span class="preview__wave">
-                    <i class="preview__bar"></i><i class="preview__bar"></i><i class="preview__bar"></i><i class="preview__bar"></i><i class="preview__bar"></i><i class="preview__bar"></i><i class="preview__bar"></i><i class="preview__bar"></i><i class="preview__bar"></i><i class="preview__bar"></i><i class="preview__bar"></i><i class="preview__bar"></i><i class="preview__bar"></i><i class="preview__bar"></i><i class="preview__bar"></i><i class="preview__bar"></i><i class="preview__bar"></i><i class="preview__bar"></i>
-                  </span>
-                </span>
-              </span>
+            <span class="proyecto-imagen">
+              <img src="https://libro.urukais.com/assets/proyecto-musica.webp"
+                   alt="Ilustración conceptual de auriculares y ondas musicales luminosas." width="960" height="696" loading="lazy" decoding="async">
+              <span class="proyecto-imagen__etiqueta" aria-hidden="true">Ilustración conceptual</span>
             </span>
             <span class="tarjeta__meta">03 · Audio en la web</span>
             <h3>Urukais Music</h3>

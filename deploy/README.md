@@ -4,6 +4,8 @@ La fuente de la portada independiente está en `deploy/urukais.com/index.html`.
 Conserva el retrato original en `assets/retrato.webp` y muestra una ilustración
 conceptual servida desde `https://libro.urukais.com/assets/ilustracion-portada.webp`.
 La misma ilustración se guarda también en `deploy/urukais.com/assets/` como fuente.
+Las tres imágenes conceptuales de proyectos también se sirven desde `docs/assets/`
+del libro; sus nombres empiezan por `proyecto-`.
 Las imágenes no se incrustan en el HTML. El libro y la portada se publican en
 repositorios de GitHub Pages diferentes.
 
