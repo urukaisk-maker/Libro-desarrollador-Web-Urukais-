@@ -349,22 +349,29 @@ class PortadaUrukaisTest(unittest.TestCase):
             self.html.index('class="sobre__texto"'),
         )
 
-    def test_el_texto_diminuto_de_los_mockups_se_lee(self):
-        """Lighthouse dio 91 en accesibilidad por contraste en los mockups.
-
-        Los textos de las miniaturas (0,45-0,53 rem) iban con `opacity`
-        entre .54 y .65 sobre fondos claros: eso dejaba ratios de 3,5-4,1:1,
-        por debajo del 4,5:1 que exige el nivel AA. A .8 pasan de 6:1 sin
-        perder el aire de «interfaz de juguete».
-        """
-        for regla in (".preview__brand", ".preview__tag", ".preview__honey span"):
-            bloque = re.search(re.escape(regla) + r"\s*\{([^}]+)\}", self.html)
-            self.assertIsNotNone(bloque, f"falta la regla {regla}")
-            opacidad = re.search(r"opacity:\s*([\d.]+)", bloque.group(1))
-            self.assertIsNotNone(opacidad, f"{regla} debería declarar su opacidad")
-            self.assertGreaterEqual(
-                float(opacidad.group(1)), 0.8, f"{regla} vuelve a bajar del contraste AA"
+    def test_proyectos_llevan_ilustraciones_identificadas_y_optimizadas(self):
+        """Las imágenes son ilustraciones, no capturas de las aplicaciones."""
+        proyectos = {
+            "pardo": "https://pardo-agenda.vercel.app/",
+            "colmena": "https://la-colmena-beige.vercel.app/",
+            "musica": "https://thriving-otter-cc1e25.netlify.app/",
+        }
+        for nombre, url in proyectos.items():
+            patron = (
+                r'<a class="tarjeta" href="' + re.escape(url) + r'"[^>]*>'
+                r'(.*?)</a>'
             )
+            tarjeta = re.search(patron, self.html, re.S)
+            self.assertIsNotNone(tarjeta, f"falta la tarjeta {nombre}")
+            contenido = tarjeta.group(1)
+            self.assertIn(f"https://libro.urukais.com/assets/proyecto-{nombre}.webp", contenido)
+            self.assertIn('alt="Ilustración conceptual de ', contenido)
+            self.assertIn('Ilustración conceptual</span>', contenido)
+            self.assertIn('loading="lazy"', contenido)
+            with Image.open(RAIZ / "docs" / "assets" / f"proyecto-{nombre}.webp") as imagen:
+                self.assertEqual(imagen.format, "WEBP")
+                self.assertEqual(imagen.size, (960, 696))
+            self.assertLess((RAIZ / "docs" / "assets" / f"proyecto-{nombre}.webp").stat().st_size, 250_000)
 
     def test_las_zonas_tactiles_llegan_a_24_px(self):
         """Ningún control visible por debajo de 24x24 px (WCAG 2.2, 2.5.8).

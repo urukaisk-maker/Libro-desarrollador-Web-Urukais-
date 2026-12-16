@@ -11,3 +11,8 @@ alternativo; el editor conserva su aislamiento sin `allow-same-origin`.
 
 La antigua ruta `docs/assets/portada-libro-urukais-2026-11-30.png` se
 mantiene como alias del cartel actual, no como documento histórico.
+
+Las tres tarjetas de proyectos de la portada independiente usan las imágenes
+`docs/assets/proyecto-{pardo,colmena,musica}.webp`. Son ilustraciones conceptuales
+generadas, no capturas ni representaciones exactas de las aplicaciones; se
+identifican también en la propia portada.
