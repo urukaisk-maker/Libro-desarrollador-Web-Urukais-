@@ -1,23 +1,24 @@
 # Publicar `urukais.com`
 
-La portada de `urukais.com` es `urukais.com/index.html` (~88 KB: tipografía, color, CSS,
-un pequeño motor Web Audio y canvas inline) más **dos imágenes** en
-`urukais.com/assets/`, y se sirve desde **GitHub Pages**, como el libro.
-
-Hasta el 4 de diciembre de 2026 las dos imágenes viajaban dentro del HTML en base64:
-eran 101 KiB crudos y **79,6 de los 99 KiB comprimidos** que el navegador tenía que
-descargar antes de pintar el primer píxel. Fuera, el HTML baja a 19,4 KiB comprimidos y
-la ilustración (que está bajo el pliegue) ni se descarga hasta que el lector baja. El
-retrato sí se precarga con `<link rel="preload">` porque es lo primero que se ve. Pero no desde este repositorio:
-GitHub Pages sirve un sitio por repo y el de aquí es el libro (`libro.urukais.com`).
-La portada vive en un sitio aparte.
+La fuente de la portada independiente está en `deploy/urukais.com/index.html`.
+Conserva el retrato original en `assets/retrato.webp` y muestra una ilustración
+conceptual servida desde `https://libro.urukais.com/assets/ilustracion-portada.webp`.
+La misma ilustración se guarda también en `deploy/urukais.com/assets/` como fuente.
+Las imágenes no se incrustan en el HTML. El libro y la portada se publican en
+repositorios de GitHub Pages diferentes.
 
 | Qué | Dónde |
 | :-- | :-- |
-| Fuente (lo que se edita y se revisa) | `deploy/urukais.com/index.html` en este repo |
-| Sitio publicado | [`urukaisk-maker/urukaisk-maker.github.io`](https://github.com/urukaisk-maker/urukaisk-maker.github.io) (sitio de usuario, `CNAME urukais.com`) |
-| Quién la lleva allí | `sync.yml` en el sitio: a mano (*Run workflow*; el cron de cada 15 minutos casi no corre) descarga `index.html` **y las dos imágenes** de `master`, comprueba que están enteras, lo commitea si ha cambiado y pide a Pages que lo publique. Copia de referencia: [`sitio/sync.yml`](sitio/sync.yml) (si cambias uno, cambia el otro) |
-| Quién vigila que todo apunte bien | `python3 scripts/estado-dominio.py` |
+| Fuente y pruebas | `deploy/urukais.com/index.html` y `tests/test_deploy_urukais.py` en este repositorio |
+| Sitio publicado | [`urukaisk-maker/urukaisk-maker.github.io`](https://github.com/urukaisk-maker/urukaisk-maker.github.io), con `CNAME urukais.com` |
+| Sincronización real | El workflow `sync.yml` del sitio descarga el **HTML** de `master`; su versión actual no copia imágenes. `deploy/sitio/sync.yml` es solo una referencia y no coincide con él. |
+
+Tras fusionar cambios, espera primero a que se publique el libro si cambia la
+ilustración alojada allí. Después ejecuta *Actions → Sincronizar portada → Run
+workflow* en el repositorio del sitio. Comprueba el resultado en `urukais.com`.
+Si cambia el retrato local, sincronizar el HTML por sí solo **no** lo actualizará:
+hay que actualizar el workflow real o copiar la imagen por un procedimiento
+revisado en el repositorio del sitio. El cron de sincronización no es puntual.
 
 ## Por qué no el hosting de OVH
 

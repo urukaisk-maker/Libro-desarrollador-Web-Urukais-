@@ -1804,6 +1804,120 @@
       scroll-behavior: auto !important;
     }
   }
+
+  /* ── Identidad futurista: misma estructura y funciones, nueva apariencia ── */
+  :root {
+    --tinta: #f2f5ff;
+    --tinta-suave: #b7c3db;
+    --papel: #080e20;
+    --papel-hueso: #10172e;
+    --borde: rgba(151, 180, 229, .24);
+    --morado: #c9b6ff;
+    --morado-oscuro: #a4eafa;
+    --acento-verde: #81ebf2;
+    --degradado: linear-gradient(110deg, #75e8f4, #b39aff);
+    --ancho: 1180px;
+  }
+  body { background: var(--papel); }
+  ::selection { background: #81ebf2; color: #091223; }
+  :focus-visible { outline-color: #81ebf2; }
+  .cabecera {
+    background: rgba(8, 14, 32, .93);
+    border-bottom: 1px solid rgba(126, 228, 246, .2);
+  }
+  .marca__inicial {
+    background: var(--degradado); color: #0b1020;
+    border-radius: 11px; box-shadow: 0 0 22px rgba(118, 215, 240, .25);
+  }
+  .marca__punto, .nav a:hover, .nav .nav__contacto { color: #81ebf2; }
+  .boton-musica, .menu-movil summary { border-color: var(--borde); color: var(--tinta); }
+  .boton-musica:hover, .boton-musica--activo, .boton-musica--activo:hover,
+  .menu-movil[open] summary { color: #091223; background: #81ebf2; }
+  .boton-musica--activo .boton-musica__eq i { background: #263a60; }
+  .menu-movil__panel { background: #131c36; }
+  .menu-movil__panel a:hover { background: #263458; }
+  .heroe {
+    background:
+      radial-gradient(ellipse at 78% 35%, rgba(98, 67, 201, .34), transparent 38%),
+      radial-gradient(ellipse at 8% 14%, rgba(30, 155, 183, .17), transparent 38%),
+      linear-gradient(135deg, #080e20, #10112d 65%, #08172c);
+  }
+  .heroe::before {
+    width: 44rem; right: -16rem; top: -18rem;
+    border-color: rgba(129, 235, 242, .2);
+    box-shadow: 0 0 0 4rem rgba(129, 235, 242, .025), 0 0 0 8rem rgba(179, 154, 255, .025);
+  }
+  .heroe h1, .libro__texto h2, .sobre__titulo, .seccion__cabecera h2, .contacto__titulo {
+    font-family: Inter, "Inter fallback", system-ui, sans-serif;
+    font-weight: 800; letter-spacing: -.055em;
+  }
+  .heroe h1 em { color: #81ebf2; font-style: normal; }
+  .etiqueta { color: #a6ecf2; }
+  .punto-vivo { background: #81ebf2; box-shadow: 0 0 15px #81ebf2; }
+  .boton { border-radius: 12px; }
+  .boton--principal, .seccion--libro .boton--principal {
+    background: var(--degradado); color: #091223;
+    box-shadow: 0 8px 28px rgba(98, 187, 222, .2);
+  }
+  .boton--principal:hover, .seccion--libro .boton--principal:hover {
+    background: #c4f9ff; color: #091223;
+  }
+  .boton--fantasma:hover { background: rgba(129, 235, 242, .08); }
+  .heroe__credencial span {
+    padding: .35rem .6rem; border: 1px solid var(--borde);
+    border-radius: 6px; background: rgba(22, 34, 62, .7);
+  }
+  .hero__foto-contenedor {
+    border: 1px solid rgba(129, 235, 242, .6);
+    border-radius: 26px; transform: none;
+    background: linear-gradient(155deg, #1a3152, #181934);
+    box-shadow: 0 0 0 8px rgba(129, 235, 242, .06), 0 20px 70px rgba(74, 161, 209, .22);
+  }
+  .hero__foto { border-radius: 18px; filter: none; }
+  .hero__marco { border-color: rgba(129, 235, 242, .36); }
+  .hero__nota {
+    background: #81ebf2; color: #091223; transform: rotate(-9deg);
+    box-shadow: 0 0 25px rgba(129, 235, 242, .25);
+  }
+  .seccion--libro {
+    background: radial-gradient(ellipse at 20% 45%, #1c2852, transparent 55%), #0c142b;
+  }
+  .seccion--libro::before { border-color: rgba(129, 235, 242, .2); }
+  .libro__portada {
+    border-radius: 18px; transform: rotate(-2deg);
+    background: linear-gradient(145deg, #293b82, #161d46 48%, #0b1930);
+    box-shadow: 12px 12px 0 rgba(129, 235, 242, .45), 0 28px 60px rgba(0, 0, 0, .38);
+  }
+  .libro__portada-titulo, .libro__dato dt { font-family: Inter, system-ui, sans-serif; font-weight: 800; }
+  .libro__texto > p:not(.seccion__sobrelinea), .libro__dato dd, .seccion__nota { color: #c5cfe2; }
+  .seccion--proyectos { background: #090f22; }
+  .tarjeta__bloque--destacada .tarjeta {
+    padding: .75rem .75rem 1.15rem; border: 1px solid var(--borde);
+    border-radius: 16px; background: linear-gradient(155deg, #192443, #10192f);
+  }
+  .tarjeta__bloque--destacada .tarjeta:hover, .tarjeta__bloque--destacada .tarjeta:focus-visible {
+    border: 1px solid #81ebf2; box-shadow: 0 14px 35px rgba(0, 0, 0, .25);
+  }
+  .tarjeta h3, .archivo__titulo { font-family: Inter, system-ui, sans-serif; font-weight: 700; }
+  .tarjeta h3, .tarjeta p, .tarjeta__meta, .tarjeta__pie { margin-inline: .45rem; }
+  .preview { border-radius: 10px; }
+  .tarjeta__bloque--archivo { border-color: var(--borde); }
+  .seccion--sobre { background: linear-gradient(145deg, #141936, #0d1a30); }
+  .sobre__figura { border: 1px solid var(--borde); box-shadow: 0 20px 60px rgba(0,0,0,.28); }
+  .sobre__figura figcaption { padding: .65rem 1rem; color: #c5cfe2; background: #10172e; font-size: .75rem; }
+  .sobre__cita { border-color: #81ebf2; font-family: Inter, system-ui, sans-serif; font-weight: 700; }
+  .contacto { background: linear-gradient(120deg, #182b4d, #29204f); border-top: 1px solid var(--borde); }
+  .contacto__cabecera, .contacto__texto { color: #d0d9eb; border-color: var(--borde); }
+  .contacto__redes { border-color: var(--borde); }
+  .contacto__cta { background: var(--degradado); color: #091223; border-radius: 12px; }
+  .contacto__cta:hover { background: #c4f9ff; color: #091223; }
+  .pie { background: #080e20; border-top: 1px solid var(--borde); }
+  @media (max-width: 720px) {
+    .heroe__interior { gap: 2.25rem; }
+    .hero__retrato { width: min(82%, 330px); }
+    .hero__nota { left: -1rem; }
+  }
+
 </style>
 </head>
 <body>
@@ -2137,9 +2251,10 @@
         <p class="seccion__indice">03 / Sobre mí</p>
         <h2 class="sobre__titulo" id="titulo-sobre">Aprendí haciendo. Ahora documento el camino.</h2>
         <figure class="sobre__figura">
-          <img src="assets/ilustracion.webp"
+          <img src="https://libro.urukais.com/assets/ilustracion-portada.webp"
                alt="Ilustración futurista de un libro luminoso que comparte conocimiento con una comunidad junto al mar."
                width="1000" height="477" loading="lazy" decoding="async">
+          <figcaption>Ilustración conceptual · aprender en comunidad</figcaption>
         </figure>
       </div>
       <div class="sobre__texto">

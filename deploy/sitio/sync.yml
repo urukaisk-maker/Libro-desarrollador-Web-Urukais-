@@ -72,7 +72,7 @@ jobs:
             [ "$(head -c 4 "assets/${nombre}")" = "RIFF" ] || { echo "::error::assets/${nombre} no es un WebP"; exit 1; }
           done
           grep -q 'assets/retrato.webp' index.html
-          grep -q 'assets/ilustracion.webp' index.html
+          grep -q 'https://libro.urukais.com/assets/ilustracion-portada.webp' index.html
 
       - name: Publicar si ha cambiado
         id: publicar
