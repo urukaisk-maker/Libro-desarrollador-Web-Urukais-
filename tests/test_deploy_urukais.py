@@ -35,8 +35,8 @@ class PortadaUrukaisTest(unittest.TestCase):
     def test_no_depende_de_css_ni_js_locales(self):
         """Sin ficheros propios de CSS o JS: si los hubiera, un fichero sería mentira.
 
-        Las dos imágenes sí viven al lado (assets/), porque llevarlas en base64
-        costaba 80 KiB de los 99 que se descargan antes del primer píxel.
+        El retrato se sirve junto a la portada y la ilustración desde el libro;
+        ninguna va incrustada en el HTML.
         """
         self.assertTrue(PORTADA.exists(), "falta deploy/urukais.com/index.html")
         locales = re.findall(
@@ -46,14 +46,15 @@ class PortadaUrukaisTest(unittest.TestCase):
         locales = [ruta for ruta in locales if not urlsplit(ruta).path.endswith((".webp", ".png", ".jpg", ".svg"))]
         self.assertEqual(locales, [], f"la portada depende de ficheros locales: {locales}")
 
-    def test_las_imagenes_estan_al_lado_y_no_dentro_del_html(self):
+    def test_las_imagenes_no_se_incrustan_en_el_html(self):
         """En base64 pesaban 101 KiB crudos y bloqueaban el primer pintado."""
         self.assertNotIn("data:image/webp;base64,", self.html, "volvieron a incrustar una imagen")
         self.assertLess(len(self.html.encode()), 100_000, "el HTML ha vuelto a engordar")
         for nombre in ("retrato.webp", "ilustracion.webp"):
             fichero = PORTADA.parent / "assets" / nombre
             self.assertTrue(fichero.is_file(), f"falta {fichero}")
-            self.assertIn(f"assets/{nombre}", self.html, f"el HTML no usa {nombre}")
+            if nombre == "retrato.webp":
+                self.assertIn("assets/retrato.webp", self.html)
             datos = fichero.read_bytes()
             self.assertEqual(datos[:4], b"RIFF")
             self.assertEqual(datos[8:12], b"WEBP")
@@ -309,12 +310,14 @@ class PortadaUrukaisTest(unittest.TestCase):
     def test_la_seccion_sobre_mi_lleva_ilustracion(self):
         """La ilustración va al lado del HTML y se carga solo al acercarse."""
         figura = re.search(
-            r'<figure class="sobre__figura">\s*<img src="assets/ilustracion\.webp"'
+            r'<figure class="sobre__figura">\s*<img src="https://libro\.urukais\.com/assets/ilustracion-portada\.webp"'
             r'\s*\n?\s*alt="([^"]+)"[^>]*width="(\d+)" height="(\d+)"',
             self.html,
         )
         self.assertIsNotNone(figura, "falta la ilustración de «Sobre mí»")
-        imagen = (PORTADA.parent / "assets" / "ilustracion.webp").read_bytes()
+        imagen = (RAIZ / "docs" / "assets" / "ilustracion-portada.webp").read_bytes()
+        self.assertEqual(imagen, (PORTADA.parent / "assets" / "ilustracion.webp").read_bytes())
+        self.assertIn("Ilustración conceptual · aprender en comunidad", self.html)
         self.assertEqual(imagen[:4], b"RIFF")
         self.assertEqual(imagen[8:12], b"WEBP")  # VP8 (con pérdida) o VP8X
         self.assertGreater(len(figura.group(1)), 20, "la ilustración necesita un alt descriptivo")
