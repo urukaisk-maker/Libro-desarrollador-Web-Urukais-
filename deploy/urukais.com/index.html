@@ -1918,6 +1918,64 @@
     .hero__nota { left: -1rem; }
   }
 
+
+  /* Cielo de puntos decorativos: no bloquea enlaces ni requiere JavaScript. */
+  .heroe::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle, rgba(145, 241, 255, .72) 1px, transparent 1.8px),
+      radial-gradient(circle, rgba(202, 180, 255, .65) 1px, transparent 1.8px);
+    background-size: 191px 157px, 277px 211px;
+    background-position: 23px 41px, 117px 82px;
+    opacity: .35;
+  }
+  .hero__marco::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: calc(50% - 4px);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #baf9ff;
+    box-shadow: 0 0 10px 3px rgba(129, 235, 242, .55);
+    pointer-events: none;
+  }
+  .heroe__interior, .hero__folio { position: relative; z-index: 1; }
+  .boton, .tarjeta__bloque--destacada .tarjeta {
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background-color .25s ease;
+  }
+  .boton:focus-visible, .tarjeta__bloque--destacada .tarjeta:focus-visible {
+    box-shadow: 0 0 0 4px rgba(129, 235, 242, .2), 0 12px 32px rgba(64, 202, 227, .2);
+  }
+  @media (hover: hover) {
+    .boton:hover { box-shadow: 0 10px 32px rgba(64, 202, 227, .28); }
+    .tarjeta__bloque--destacada .tarjeta:hover {
+      box-shadow: 0 0 0 1px rgba(129, 235, 242, .2), 0 18px 42px rgba(31, 151, 192, .22);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .heroe::after { animation: cielo-respira 9s ease-in-out infinite alternate; }
+    .hero__marco { animation: orbita-suave 30s linear infinite; }
+    .hero__foto-contenedor { animation: retrato-flota 7s ease-in-out infinite; }
+  }
+  @keyframes cielo-respira {
+    from { opacity: .2; transform: translateY(0); }
+    to { opacity: .5; transform: translateY(-8px); }
+  }
+  @keyframes orbita-suave { to { transform: rotate(360deg); } }
+  @keyframes retrato-flota {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .boton:hover, .tarjeta:hover, .contacto__cta:hover { transform: none; }
+  }
+
 </style>
 </head>
 <body>

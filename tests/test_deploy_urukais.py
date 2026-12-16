@@ -92,6 +92,21 @@ class PortadaUrukaisTest(unittest.TestCase):
         self.assertIn('id="titulo-portada"', self.html)
         self.assertIn("La web se", self.html)
 
+    def test_efectos_decorativos_respetan_el_movimiento_reducido(self):
+        """Los efectos no tapan los enlaces y solo se mueven con permiso del sistema."""
+        bloque = re.search(r"/\* Cielo de puntos decorativos.*?</style>", self.html, re.S)
+        self.assertIsNotNone(bloque)
+        css = bloque.group(0)
+        self.assertIn("pointer-events: none;", css)
+        movimiento = re.search(
+            r"@media \(prefers-reduced-motion: no-preference\)\s*\{(.*?)\n  \}", css, re.S
+        )
+        self.assertIsNotNone(movimiento, "las animaciones deben depender de la preferencia del sistema")
+        self.assertIn("@media (prefers-reduced-motion: reduce)", css)
+        for nombre in ("cielo-respira", "orbita-suave", "retrato-flota"):
+            self.assertIn(f"@keyframes {nombre}", css)
+            self.assertRegex(movimiento.group(1), rf"animation:\s*{nombre}\b")
+
     def test_retrato_usa_la_version_de_mas_resolucion(self):
         """El retrato de la portada debe conservar detalle en el tamaño editorial."""
         retrato = re.search(
