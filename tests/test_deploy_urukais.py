@@ -107,6 +107,20 @@ class PortadaUrukaisTest(unittest.TestCase):
             self.assertIn(f"@keyframes {nombre}", css)
             self.assertRegex(movimiento.group(1), rf"animation:\s*{nombre}\b")
 
+    def test_portal_conecta_las_cinco_herramientas_del_libro(self):
+        """Cada acceso apunta a contenido real sin cambiar las tarjetas de proyectos."""
+        portal = re.search(r'<nav class="portal__rejilla".*?</nav>', self.html, re.S)
+        self.assertIsNotNone(portal)
+        self.assertIn('aria-label="Accesos al libro"', portal.group(0))
+        for ruta in ("rutas", "retos", "diario", "videos", "agenda"):
+            self.assertIn(f'href="https://libro.urukais.com/{ruta}/"', portal.group(0))
+            self.assertTrue((RAIZ / "docs" / f"{ruta}.md").is_file(), f"falta {ruta}.md")
+        self.assertEqual(portal.group(0).count('class="portal__enlace"'), 5)
+        self.assertIn("Conoce el proceso", portal.group(0))  # El diario es de desarrollo.
+        self.assertIn("Eventos y recordatorios", portal.group(0))
+        self.assertIn(".portal__enlace:focus-visible", self.html)
+        self.assertIn("@media (prefers-reduced-motion: reduce) { .portal__enlace:hover", self.html)
+
     def test_retrato_usa_la_version_de_mas_resolucion(self):
         """El retrato de la portada debe conservar detalle en el tamaño editorial."""
         retrato = re.search(

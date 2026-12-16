@@ -1861,6 +1861,135 @@
     .boton:hover, .tarjeta:hover, .contacto__cta:hover { transform: none; }
   }
 
+
+  /* ── Puertas de entrada y detalles de la portada ────────────────────── */
+  .hero__orbita {
+    position: absolute;
+    z-index: 2;
+    top: 5%;
+    right: -1rem;
+    display: grid;
+    place-items: center;
+    width: 3.8rem;
+    aspect-ratio: 1;
+    border: 1px solid rgba(129, 235, 242, .5);
+    border-radius: 16px;
+    background: #142741;
+    color: #adf7ff;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, .3), 0 0 24px rgba(129, 235, 242, .15);
+    font: 700 .85rem/1 Consolas, monospace;
+    transform: rotate(9deg);
+    pointer-events: none;
+  }
+  .portal {
+    position: relative;
+    margin-top: clamp(3.5rem, 7vw, 6rem);
+    padding: clamp(1.15rem, 2.5vw, 2rem);
+    border: 1px solid rgba(157, 209, 244, .24);
+    border-radius: 22px;
+    background: linear-gradient(130deg, rgba(39, 62, 109, .68), rgba(14, 25, 49, .88));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 22px 60px rgba(0, 0, 0, .18);
+  }
+  .portal::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 2rem;
+    width: min(35%, 14rem);
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #81ebf2, #b39aff, transparent);
+    pointer-events: none;
+  }
+  .portal__cabecera {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .7rem 1.5rem;
+    margin-bottom: 1.4rem;
+  }
+  .portal__indice {
+    margin: 0 0 .55rem;
+    color: #91ebf4;
+    font: 700 .67rem/1.4 Consolas, monospace;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+  .portal__cabecera h3 {
+    color: #f2f5ff;
+    font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+    letter-spacing: -.035em;
+  }
+  .portal__cabecera > p { margin: 0; color: #c5cfe2; font-size: .85rem; }
+  .portal__rejilla { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .7rem; }
+  .portal__enlace {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .3rem;
+    min-width: 0;
+    min-height: 148px;
+    padding: .95rem;
+    border: 1px solid rgba(153, 194, 228, .2);
+    border-radius: 14px;
+    background: rgba(8, 17, 36, .76);
+    color: #f2f5ff;
+    text-decoration: none;
+    transition: transform .22s ease, border-color .22s ease, background-color .22s ease, box-shadow .22s ease;
+  }
+  .portal__enlace:hover, .portal__enlace:focus-visible {
+    color: #fff;
+    border-color: #81ebf2;
+    background: #182c4c;
+    box-shadow: 0 10px 28px rgba(30, 174, 203, .18);
+    transform: translateY(-3px);
+  }
+  .portal__icono {
+    display: grid;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    margin-bottom: .45rem;
+    border: 1px solid rgba(129, 235, 242, .35);
+    border-radius: 10px;
+    background: rgba(80, 192, 225, .12);
+    color: #a8f2f8;
+    font: 700 .9rem/1 Consolas, monospace;
+  }
+  .portal__enlace:nth-child(even) .portal__icono {
+    color: #d9ccff;
+    border-color: rgba(194, 173, 255, .4);
+    background: rgba(163, 135, 245, .12);
+  }
+  .portal__enlace:hover .portal__icono, .portal__enlace:focus-visible .portal__icono {
+    box-shadow: 0 0 18px rgba(129, 235, 242, .23);
+  }
+  .portal__nombre { color: #f2f5ff; font-weight: 800; line-height: 1.3; }
+  .portal__descripcion { color: #c5cfe2; font-size: .76rem; line-height: 1.45; }
+  .seccion--libro { padding-bottom: clamp(3rem, 5vw, 4.5rem); }
+  .seccion--proyectos {
+    padding-top: clamp(3rem, 5vw, 4.5rem);
+    background: radial-gradient(ellipse at 90% 12%, rgba(68, 69, 153, .19), transparent 35%), #090f22;
+  }
+  .tarjeta__bloque--archivo {
+    padding: .1rem .85rem;
+    border: 1px solid rgba(151, 180, 229, .2);
+    border-radius: 12px;
+    background: rgba(22, 34, 61, .7);
+  }
+  .mas-proyectos__lista { gap: .7rem; }
+  .tarjeta__bloque--archivo .tarjeta { height: auto; }
+  .tarjeta__bloque--archivo:hover { border-color: rgba(129, 235, 242, .55); }
+  .sobre__figura { position: relative; }
+  .contacto { box-shadow: inset 0 1px 0 rgba(129, 235, 242, .2); }
+  @media (max-width: 900px) { .portal__rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 600px) {
+    .portal__rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .portal__enlace:last-child { grid-column: 1 / -1; min-height: 120px; }
+    .hero__orbita { right: -.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .portal__enlace:hover, .portal__enlace:focus-visible { transform: none; } }
+
 </style>
 </head>
 <body>
@@ -1995,6 +2124,7 @@
 
       <figure class="hero__retrato">
         <span class="hero__marco" aria-hidden="true"></span>
+        <span class="hero__orbita" aria-hidden="true">&lt;/&gt;</span>
         <span class="hero__nota" aria-hidden="true">Abierto<br>y a mano</span>
         <div class="hero__foto-contenedor">
           <img class="hero__foto" src="assets/retrato.webp?v=original" alt="Retrato de Manuel Casimiro Carrasco, Urukais, desarrollador web" width="403" height="363" loading="eager" fetchpriority="high" decoding="async">
@@ -2050,6 +2180,32 @@
             <div class="libro__dato"><dt>35</dt><dd>diagramas</dd></div>
           </dl>
         </div>
+      </div>
+      <div class="portal" aria-labelledby="portal-titulo">
+        <div class="portal__cabecera">
+          <div>
+            <p class="portal__indice">Tu siguiente paso · 01—05</p>
+            <h3 id="portal-titulo">Un universo para explorar.</h3>
+          </div>
+          <p>Elige por dónde empezar. El camino lo marcas tú.</p>
+        </div>
+        <nav class="portal__rejilla" aria-label="Accesos al libro">
+          <a class="portal__enlace" href="https://libro.urukais.com/rutas/">
+            <span class="portal__icono" aria-hidden="true">↗</span><span class="portal__nombre">Rutas</span><span class="portal__descripcion">Encuentra tu camino</span>
+          </a>
+          <a class="portal__enlace" href="https://libro.urukais.com/retos/">
+            <span class="portal__icono" aria-hidden="true">&lt;/&gt;</span><span class="portal__nombre">Retos</span><span class="portal__descripcion">Ponlo en práctica</span>
+          </a>
+          <a class="portal__enlace" href="https://libro.urukais.com/diario/">
+            <span class="portal__icono" aria-hidden="true">✎</span><span class="portal__nombre">Diario</span><span class="portal__descripcion">Conoce el proceso</span>
+          </a>
+          <a class="portal__enlace" href="https://libro.urukais.com/videos/">
+            <span class="portal__icono" aria-hidden="true">▶</span><span class="portal__nombre">Vídeos</span><span class="portal__descripcion">Aprende mirando</span>
+          </a>
+          <a class="portal__enlace" href="https://libro.urukais.com/agenda/">
+            <span class="portal__icono" aria-hidden="true">⌁</span><span class="portal__nombre">Agenda</span><span class="portal__descripcion">Eventos y recordatorios</span>
+          </a>
+        </nav>
       </div>
     </div>
   </section>
