@@ -6,6 +6,9 @@ on:
     paths:
       - 'docs/**/*.md'
       - 'README.md'
+      - '.github/workflows/links.yml'
+      - 'scripts/anotar_enlaces.py'
+      - 'tests/test_anotar_enlaces.py'
   schedule:
     - cron: "0 6 * * 0"   # Cada domingo a las 06:00 UTC
   workflow_dispatch:       # También se puede lanzar a mano desde Actions
@@ -57,20 +60,17 @@ jobs:
             "docs/**/*.md" "README.md"
           fail: true
 
-      # El informe completo ya llega al job summary (jobSummary, por defecto),
-      # pero lo que se ve sin abrir la ejecución son las anotaciones del check:
-      # ahí solo aparecía «exit code 2» y ni la URL rota ni el log (que caduca).
-      # Este paso extrae del informe markdown de lychee las URLs con error o
-      # timeout y las publica como anotaciones de error.
+      # El reporte se adjunta aunque Lychee falle; no modifica su resultado.
+      # Las anotaciones permiten identificar las URL sin depender de los logs.
       - name: Anotar las URLs rotas en el check
         if: failure()
-        run: |
-          if [ -f lychee/out.md ]; then
-            awk '
-              /^### (Errors|Timeouts) in / { dentro = 1; next }
-              /^##/ { dentro = 0 }
-              dentro && /^\* \[/ { print }
-            ' lychee/out.md | head -10 | sed 's/^/error::/'
-          else
-            echo "::error::No se encontró lychee/out.md para detallar el fallo"
-          fi
+        run: python3 scripts/anotar_enlaces.py lychee/out.md
+
+      - name: Guardar informe de enlaces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-enlaces
+          path: lychee/out.md
+          if-no-files-found: warn
+          retention-days: 7
