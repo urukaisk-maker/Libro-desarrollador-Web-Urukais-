@@ -107,6 +107,21 @@ class PortadaUrukaisTest(unittest.TestCase):
             self.assertIn(f"@keyframes {nombre}", css)
             self.assertRegex(movimiento.group(1), rf"animation:\s*{nombre}\b")
 
+    def test_puente_de_inicio_enlaza_a_contenidos_reales(self):
+        """La franja entre la presentación y el libro es útil y navegable."""
+        puente = re.search(r'<div class="trayecto">(.*?)<section class="seccion seccion--libro"', self.html, re.S)
+        self.assertIsNotNone(puente)
+        html = puente.group(1)
+        self.assertIn('aria-label="Comienza a aprender"', html)
+        for ruta, archivo in (("introduccion", "introduccion.md"),
+                              ("ejercicios", "ejercicios/index.md"),
+                              ("proyectos-guiados", "proyectos-guiados.md")):
+            self.assertIn(f'href="https://libro.urukais.com/{ruta}/"', html)
+            self.assertTrue((RAIZ / "docs" / archivo).is_file())
+        self.assertEqual(html.count('class="trayecto__enlace"'), 3)
+        self.assertLess(self.html.index('class="envoltura hero__folio"'), self.html.index('class="trayecto"'))
+        self.assertIn(".trayecto__enlace:focus-visible", self.html)
+
     def test_entrada_movil_muestra_retrato_y_controles_sin_partirlos(self):
         """En móvil, retrato y título comparten fila y los botones no se parten."""
         css = re.search(
